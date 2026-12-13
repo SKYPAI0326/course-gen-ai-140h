@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>提示詞庫工作台｜辦公室 AI 工具</title>
+<meta name="description" content="50 套工作提示詞，填入自己的資料後可直接修改全文、複製與下載。">
+<meta property="og:title" content="提示詞庫工作台｜辦公室 AI 工具">
+<meta property="og:description" content="50 套工作提示詞，填入自己的資料後可直接修改全文、複製與下載。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nungyixia.com/courses/office-ai-cases/prompt-workbench.html">
+<meta property="og:image" content="https://nungyixia.com/_assets/og-default.png">
+<link rel="canonical" href="https://nungyixia.com/courses/office-ai-cases/prompt-workbench.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="提示詞庫工作台｜辦公室 AI 工具">
+<meta name="twitter:description" content="50 套工作提示詞，填入自己的資料後可直接修改全文、複製與下載。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c-bg:#f5f3ee;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-strong:#bcb4a4;
+  --c-text:#2c2c2c;--c-mute:#8a8278;--c-faint:#a8a193;
+  --c-accent:#c9963a;--c-accent-soft:#f1e3c3;--c-accent-deep:#9f7322;
+  --c-tag-bg:#efeae0;--c-success:#5a7a5a;--c-success-soft:#e3ebe0;
+  --radius:6px;--radius-lg:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--c-bg);color:var(--c-text);font-family:"Noto Sans TC",sans-serif;font-weight:400;line-height:1.7;font-feature-settings:"palt"}
+button,input,textarea,select{font-family:inherit;color:inherit}
+a{color:var(--c-accent-deep);text-decoration:none}a:hover{text-decoration:underline}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--c-text);color:#fff;padding:8px 14px;border-radius:0 0 6px 0;z-index:1000}
+.skip-link:focus{left:0}
+:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px;border-radius:4px}
+
+.page{max-width:1280px;margin:0 auto;padding:48px 32px 80px}
+
+.hero{border-bottom:1px solid var(--c-border);padding-bottom:32px;margin-bottom:36px}
+.hero-eyebrow{font-size:12px;letter-spacing:3px;color:var(--c-accent-deep);text-transform:uppercase;font-weight:500;margin-bottom:14px}
+.hero h1{font-family:"Shippori Mincho",serif;font-weight:700;font-size:42px;line-height:1.2;margin:0 0 14px;color:var(--c-text);letter-spacing:1px}
+.hero h1 em{font-style:normal;background:var(--c-accent-soft);padding:0 6px;border-radius:3px}
+.hero-sub{font-size:15px;color:var(--c-mute);max-width:780px;line-height:1.9}
+.hero-howto{margin-top:18px;padding:16px 20px;background:var(--c-card);border:1px solid var(--c-border);border-left:3px solid var(--c-accent);border-radius:var(--radius);font-size:13.5px;line-height:1.95;color:var(--c-text)}
+.hero-howto b{color:var(--c-accent-deep);font-weight:500;letter-spacing:.5px}
+.hero-meta{display:flex;gap:24px;margin-top:22px;font-size:13px;color:var(--c-faint);flex-wrap:wrap}
+.hero-meta strong{color:var(--c-text);font-weight:500;letter-spacing:.5px}
+
+.controls{display:flex;flex-direction:column;gap:18px;margin-bottom:28px}
+.search-wrap{position:relative}
+.search-wrap input{width:100%;padding:14px 18px 14px 48px;font-size:15px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);outline:none;transition:border-color .15s ease}
+.search-wrap input:focus{border-color:var(--c-accent)}
+.search-wrap::before{content:"";position:absolute;left:18px;top:50%;width:18px;height:18px;transform:translateY(-50%);background:no-repeat center/contain url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8278' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='7'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>")}
+.search-clear{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--c-mute);font-size:18px;cursor:pointer;padding:6px;line-height:1;border-radius:50%;display:none}
+.search-clear:hover{background:var(--c-tag-bg)}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filter-label{font-size:12px;color:var(--c-mute);letter-spacing:1.5px;margin-right:6px;font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;font-size:13px;background:var(--c-card);border:1px solid var(--c-border);color:var(--c-text);border-radius:99px;cursor:pointer;transition:background .15s ease,border-color .15s ease;letter-spacing:.5px}
+.chip:hover{background:#fafaf6;border-color:var(--c-border-strong)}
+.chip.active{background:var(--c-text);color:#fff;border-color:var(--c-text)}
+.chip .count{font-size:11px;opacity:.6}.chip.active .count{opacity:.8}
+
+.stats{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--c-mute);margin-bottom:18px;padding-bottom:12px;border-bottom:1px dashed var(--c-border);flex-wrap:wrap;gap:10px}
+.stats strong{color:var(--c-text);font-weight:500}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.p-btn{text-align:left;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-lg);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:background .15s ease,border-color .15s ease;position:relative;font-family:inherit}
+.p-btn:hover{background:#fefdfa;border-color:var(--c-accent)}
+.p-btn-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.p-btn-topic{font-size:11px;letter-spacing:1.5px;color:var(--c-accent-deep);font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.p-btn-topic .dot{width:6px;height:6px;border-radius:50%;background:var(--c-accent)}
+.p-btn-title{font-family:"Shippori Mincho",serif;font-weight:700;font-size:16px;line-height:1.45;color:var(--c-text);margin:0;letter-spacing:.3px}
+.p-btn-use{font-size:12.5px;color:var(--c-mute);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p-btn-meta{display:flex;gap:10px;font-size:11.5px;color:var(--c-mute);margin-top:4px;letter-spacing:.3px}
+.p-btn-meta b{color:var(--c-accent-deep);font-weight:500}
+.p-btn-meta .pill{display:inline-flex;align-items:center;gap:4px}
+.p-btn-arrow{position:absolute;right:18px;bottom:14px;color:var(--c-faint);font-size:14px;transition:color .2s ease}
+.p-btn:hover .p-btn-arrow{color:var(--c-accent)}
+.empty{text-align:center;padding:64px 32px;color:var(--c-mute)}
+.empty h3{font-family:"Shippori Mincho",serif;font-weight:500;font-size:22px;color:var(--c-text);margin:0 0 8px}
+
+.modal-mask{position:fixed;inset:0;background:rgba(28,28,28,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal-mask.open{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.builder{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-lg);max-width:1180px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.builder-head{padding:22px 28px 18px;border-bottom:1px solid var(--c-border);position:relative;flex-shrink:0;background:#fafaf6}
+.builder-eyebrow{font-size:11px;letter-spacing:2px;color:var(--c-accent-deep);text-transform:uppercase;font-weight:500;margin-bottom:6px}
+.builder-title{font-family:"Shippori Mincho",serif;font-weight:700;font-size:22px;line-height:1.35;margin:0;color:var(--c-text);padding-right:48px;letter-spacing:.5px}
+.builder-meta{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap;font-size:12px;color:var(--c-mute);align-items:center}
+.builder-meta .meta-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:var(--c-tag-bg);border-radius:99px}
+.builder-close{position:absolute;top:18px;right:20px;background:none;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;color:var(--c-mute);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .15s ease,color .15s ease}
+.builder-close:hover{background:var(--c-tag-bg);color:var(--c-text)}
+.builder-body{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;flex:1;min-height:0}
+.builder-col{padding:22px 26px;overflow-y:auto;display:block}
+.builder-col > * + *{margin-top:14px}
+.builder-col.left{border-right:1px solid var(--c-border);background:#fafaf6}
+.col-label{font-size:11px;letter-spacing:2px;color:var(--c-mute);text-transform:uppercase;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.col-label .hint{font-size:11px;color:var(--c-faint);text-transform:none;letter-spacing:.3px}
+.template-box{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px;font-family:"JetBrains Mono","Noto Sans TC",monospace;font-size:13.5px;line-height:1.95;color:var(--c-text);white-space:pre-wrap;word-break:break-word;letter-spacing:.3px;max-height:280px;overflow-y:auto}
+.ph-mark{display:inline-block;background:var(--c-accent-soft);color:var(--c-accent-deep);padding:1px 7px;border-radius:4px;font-size:12.5px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:border-color .15s ease,background .15s ease;letter-spacing:.3px}
+.ph-mark:hover{background:#e8d4a3;border-color:var(--c-accent)}
+.ph-mark.filled{background:var(--c-success-soft);color:var(--c-success);border:1px dashed var(--c-success)}
+.ph-mark.passthrough{background:transparent;color:var(--c-mute);padding:0;cursor:default;font-weight:400;border:none}
+.ph-mark.passthrough:hover{background:transparent;border:none}
+.fields-list{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.field-group{display:flex;flex-direction:column;gap:6px}
+.field-label{font-size:12.5px;color:var(--c-text);letter-spacing:.5px;font-weight:500;display:flex;align-items:center;gap:8px}
+.field-label .num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;background:var(--c-accent);color:#fff;border-radius:50%;font-size:10px;font-weight:600}
+.field-input,.field-textarea,.field-select{width:100%;padding:10px 13px;font-size:14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);outline:none;color:var(--c-text);transition:border-color .15s ease;font-family:"Noto Sans TC",sans-serif}
+.field-input:focus,.field-textarea:focus,.field-select:focus{border-color:var(--c-accent)}
+.field-textarea{resize:vertical;min-height:90px;line-height:1.75;font-family:"JetBrains Mono","Noto Sans TC",monospace;font-size:13px}
+.field-input::placeholder,.field-textarea::placeholder{color:var(--c-faint)}
+.no-fields{padding:24px;text-align:center;color:var(--c-mute);font-size:13px;background:var(--c-card);border:1px dashed var(--c-border);border-radius:var(--radius)}
+.no-fields b{color:var(--c-success);display:block;margin-bottom:6px;font-size:14px}
+.result-box{background:#1e1d1a;color:#f0ece4;border-radius:var(--radius);padding:18px 20px;font-family:"JetBrains Mono","Noto Sans TC",monospace;font-size:13.5px;line-height:1.95;white-space:pre-wrap;word-break:break-word;letter-spacing:.3px;max-height:60vh;overflow-y:auto;border:1px solid #2c2a26;margin:0}
+.builder-foot{padding:14px 26px;border-top:1px solid var(--c-border);display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fafaf6;flex-wrap:wrap;flex-shrink:0}
+.foot-info{font-size:12px;color:var(--c-mute);letter-spacing:.5px}
+.foot-info b{color:var(--c-text)}
+.foot-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:9px 16px;border-radius:var(--radius);font-size:13px;cursor:pointer;border:1px solid var(--c-border);background:var(--c-card);color:var(--c-text);letter-spacing:.5px;display:inline-flex;align-items:center;gap:6px;transition:background .15s ease,border-color .15s ease;font-weight:500}
+.btn:hover{border-color:var(--c-accent)}.btn svg{width:14px;height:14px}
+.btn-primary{background:var(--c-text);color:#fff;border-color:var(--c-text)}
+.btn-primary:hover{background:#000;border-color:#000}
+.btn-primary.copied{background:var(--c-success);border-color:var(--c-success)}
+.btn-ghost{background:none;color:var(--c-mute);border-color:transparent}
+.btn-ghost:hover{color:var(--c-text);background:var(--c-tag-bg);border-color:var(--c-tag-bg)}
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--c-text);color:#fff;padding:12px 24px;border-radius:var(--radius);font-size:13px;letter-spacing:.5px;opacity:0;transition:transform .25s ease,opacity .25s ease;z-index:200;display:flex;align-items:center;gap:8px;border:1px solid #1a1a1a}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast svg{width:16px;height:16px}
+.foot{margin-top:64px;padding-top:24px;border-top:1px solid var(--c-border);font-size:12px;color:var(--c-faint);text-align:center;letter-spacing:.5px;line-height:2}
+@media (max-width:960px){.builder-body{grid-template-columns:1fr}.builder-col.left{border-right:none;border-bottom:1px solid var(--c-border)}}
+@media (max-width:700px){.page{padding:32px 20px 64px}.hero h1{font-size:30px}.grid{grid-template-columns:1fr;gap:12px}.builder-head,.builder-col,.builder-foot{padding-left:18px;padding-right:18px}.builder-title{font-size:19px}.modal-mask{padding:10px}}
+
+/* Editable prompt result and preparation guidance. */
+.result-box{display:block;width:100%;height:48vh;min-height:320px;max-height:none;resize:vertical;font-family:"JetBrains Mono","Noto Sans TC",monospace;outline-offset:3px}
+.edit-status,.save-status,.preparation{font-size:12px;line-height:1.8;color:var(--c-mute);overflow-wrap:anywhere}
+.preparation{padding:12px 14px;background:var(--c-accent-soft);color:var(--c-text);border-radius:var(--radius)}
+.field-label small{font-size:11px;color:var(--c-mute);font-weight:400}
+.ph-mark{font-family:inherit;line-height:inherit}
+.toast{max-width:calc(100vw - 32px);width:max-content;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:960px){.builder-body{display:block;overflow-y:auto}.builder-col{overflow:visible}.result-box{height:400px;min-height:300px}.builder-foot{gap:8px}.foot-actions{width:100%}}
+@media(max-width:430px){.builder-head,.builder-col,.builder-foot{padding-left:14px;padding-right:14px}.foot-actions .btn{font-size:12px;padding:8px 10px}.builder-title{font-size:18px}.result-box{font-size:13px}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">跳到主內容</a>
+<main id="main" class="page">
+
+  <header class="hero">
+    <div class="hero-eyebrow">PROMPT WORKBENCH · OFFICE AI</div>
+    <h1>辦公室 AI 工具 · <em>提示詞庫工作台</em></h1>
+    <p class="hero-sub">整合週報、行程、業績、費用、商品分析與簡報常用任務，共 50 套提示詞。填入自己的工作資料，合併後可直接調整全文，再複製或下載。附件任務與接續對話都有使用前提示，可另存 HTML 離線使用。</p>
+    <div class="hero-howto">
+      <b>怎麼用：</b>① 搜尋或選主題　② 開啟工作台並依提示準備資料　③ 填寫必要欄位　④ 在右側調整完整提示詞　⑤ 複製或下載。全文修改後再改欄位，需按「套用最新欄位」才會重新合併。
+    </div>
+    <div class="hero-meta">
+      <span><strong>50</strong>＿套提示詞</span>
+      <span><strong>10</strong>＿個主題分類</span>
+      <span><strong>118</strong>＿個可填寫欄位</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="search-wrap">
+      <input id="search" type="text" placeholder="搜尋提示詞內容、主題、標題…（按 / 鍵快速聚焦）" autocomplete="off">
+      <button class="search-clear" id="searchClear" aria-label="清除搜尋">×</button>
+    </div>
+    <div class="filter-row" id="topicFilter">
+      <span class="filter-label">主題</span>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div>顯示中 <strong id="visibleCount">0</strong> / 共 <strong id="allCount">0</strong> 套提示詞</div>
+    <div>選任務、填自己的資料、直接修改全文</div>
+  </div>
+
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" style="display:none">
+    <h3>沒有符合條件的提示詞</h3>
+    <p>試試清除篩選或換個關鍵字。</p>
+  </div>
+
+  <footer class="foot" data-platform-version="2026-05-20" data-built-at="2026-10-12">
+    弄一下工作室 · 提示詞工作台 · 可右鍵另存新檔離線使用
+  </footer>
+</main>
+
+<div class="modal-mask" id="modalMask" aria-hidden="true">
+  <div class="builder" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+    <div class="builder-head">
+      <div class="builder-eyebrow" id="builderEyebrow"></div>
+      <h2 class="builder-title" id="builderTitle"></h2>
+      <div class="builder-meta" id="builderMeta"></div>
+      <button class="builder-close" id="builderClose" aria-label="關閉">×</button>
+    </div>
+    <div class="builder-body">
+      <div class="builder-col left">
+        <p class="preparation" id="preparation" hidden></p>
+        <div class="col-label">原始模板 <span class="hint">點高亮空格跳到對應欄位</span></div>
+        <div class="template-box" id="templateBox"></div>
+        <div class="col-label" style="margin-top:8px">填寫欄位 <span class="hint" id="fieldCountHint"></span></div>
+        <div class="fields-list" id="fieldsList"></div>
+      </div>
+      <div class="builder-col right">
+        <div class="col-label">目前提示詞 · 可直接編輯 <span class="hint">複製與下載使用目前文字</span></div>
+        <textarea class="result-box" id="resultBox" aria-label="目前提示詞，可直接編輯" spellcheck="false"></textarea>
+        <p class="edit-status" id="editStatus" role="status" aria-live="polite"></p>
+        <p class="save-status" id="saveStatus" role="status" aria-live="polite"></p>
+        <div class="col-label" style="margin-top:8px">必要欄位填寫進度 <span class="hint" id="progressHint">0 / 0</span></div>
+        <div style="height:6px;background:var(--c-tag-bg);border-radius:99px;overflow:hidden">
+          <div id="progressFill" style="height:100%;width:0%;background:var(--c-accent);transition:width .25s ease"></div>
+        </div>
+      </div>
+    </div>
+    <div class="builder-foot">
+      <div class="foot-info" id="footProgress">—</div>
+      <div class="foot-actions">
+        <button id="btnApply" class="btn" hidden>套用最新欄位</button>
+        <button id="btnRestore" class="btn">還原合併結果</button>
+        <button id="btnReset" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          清空欄位
+        </button>
+        <button id="btnDownload" class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          下載 .txt
+        </button>
+        <button id="btnCopy" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          複製目前提示詞
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastText">已複製</span>
+</div>
+
+<script>
+const PROMPTS = [{"title":"工作日誌轉完整週報","text":"你是擅長整理工作成果的寫作助理。\n職務或部門：[職務或部門]\n報告期間：[報告期間]\n根據日誌整理主要成果、例行工作與下期計畫。成果寫動作與實際結果；例行工作歸納一至兩句；計畫只採用有依據的待辦，缺時間標待確認。\n格式純文字，有區塊標題，二百字內，客觀專業。不補未提供的成果、日期或數字。最後列實際引用的紀錄數與覆蓋日期。\n工作日誌：\n[工作日誌]","fields":[{"id":"f1","raw":"職務或部門","label":"職務或部門","type":"input","options":null,"required":false,"default":"","placeholder":"填入職務或部門"},{"id":"f2","raw":"報告期間","label":"報告期間","type":"input","options":null,"required":false,"default":"","placeholder":"填入報告期間"},{"id":"f3","raw":"工作日誌","label":"工作日誌","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的工作日誌","legacyRaw":"貼上工作日誌"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"週報生成","id":"office-01","legacyKey":{"topic":"週報生成","title":"進階版週報（5 骨架完整版）"}},{"title":"給主管的一百字精簡週報","text":"請根據日誌寫給主管的精簡週報：\n第一行寫本週最重要的實際成果；接著最多三條重要事項，每條二十字內；最後寫最重要的一項下期待辦。\n整份一百字內。成果與數字依原文，沒有待辦就標待確認，不編造。\n工作日誌：\n[工作日誌]","fields":[{"id":"f1","raw":"工作日誌","label":"工作日誌","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的工作日誌","legacyRaw":"貼上工作日誌"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"週報生成","id":"office-02","legacyKey":{"topic":"週報生成","title":"變奏版：給主管的精簡版"}},{"title":"跨部門協作週報","text":"請根據日誌寫跨部門協作週報。\n協作對象：[協作對象]\n包含本週共同完成事項、目前需要對方協助的事項、下期跨部門事項。\n每項寫相關部門、動作與實際結果；求助寫誰、何時、做什麼，缺資訊標待確認。語氣友善直接，一百五十字內。\n工作日誌：\n[工作日誌]","fields":[{"id":"f1","raw":"協作對象","label":"協作對象","type":"input","options":null,"required":true,"default":"","placeholder":"填入協作對象"},{"id":"f2","raw":"工作日誌","label":"工作日誌","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的工作日誌","legacyRaw":"貼上工作日誌"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"週報生成","id":"office-03","legacyKey":{"topic":"週報生成","title":"變奏版：給跨部門同事的協作版"}},{"title":"個人週復盤與下週優先序","text":"請根據日誌生成個人週復盤：最多兩件做得好的事與依據、一個可改善處及具體做法、下週最多三件優先事項、一句學習。\n語氣自然，二百字內。實際事實與反思建議分開；資料不足不要湊數。\n工作日誌：\n[工作日誌]","fields":[{"id":"f1","raw":"工作日誌","label":"工作日誌","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的工作日誌","legacyRaw":"貼上工作日誌"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"週報生成","id":"office-04","legacyKey":{"topic":"週報生成","title":"變奏版：自我備忘版（含反思）"}},{"title":"週報前的日誌不確定性盤點","text":"請先盤點日誌中看不懂、資訊缺漏、必須假設或可能矛盾的內容。\n逐條引用對應紀錄，再說缺什麼、影響什麼。每項說明盡量精簡；沒有問題寫未發現，不強製編造疑點。這一步先列問題，不產生週報。\n工作日誌：\n[工作日誌]","fields":[{"id":"f1","raw":"工作日誌","label":"工作日誌","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的工作日誌","legacyRaw":"貼上工作日誌"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"週報生成","id":"office-05","legacyKey":{"topic":"週報生成","title":"風險檢查：列出不確定事項"}},{"title":"工作日誌轉一張重點投影片","text":"請從日誌提取一張重點投影片：\n標題一句話，二十字內；最多三項實際成果，每項二十五字內；下一期重點最多一項。\n成果必須有原文的具體產出或數字；沒有三件就按實際件數，不寫「持續推進」。\n工作日誌：\n[工作日誌]","fields":[{"id":"f1","raw":"工作日誌","label":"工作日誌","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的工作日誌","legacyRaw":"貼上工作日誌"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"週報生成","id":"office-06","legacyKey":{"topic":"週報生成","title":"投影片素材版（給案例 ④ 用）"}},{"title":"依日期與條件規劃客戶拜訪","text":"請根據拜訪資料與排程條件安排可行行程。\n開始日期：[開始日期]\n結束日期：[結束日期]\n出發點與交通方式：[出發點與交通方式]\n可用時段、固定約訪及移動時間資料：\n[排程條件]\n每天拜訪上限：[每天拜訪上限]\n優先規則：[優先規則]\n同日盡量同區；尊重約訪時段。缺交通時間或地址時，不聲稱最優路線，標需要核對的部分。\n輸出日期、客戶、地區、優先級、目的、注意事項，並核對排入數量與衝突。\n拜訪資料：\n[拜訪資料]","fields":[{"id":"f1","raw":"開始日期","label":"開始日期","type":"input","options":null,"required":true,"default":"","placeholder":"填入開始日期"},{"id":"f2","raw":"結束日期","label":"結束日期","type":"input","options":null,"required":true,"default":"","placeholder":"填入結束日期"},{"id":"f3","raw":"出發點與交通方式","label":"出發點與交通方式","type":"input","options":null,"required":true,"default":"","placeholder":"填入出發點與交通方式"},{"id":"f4","raw":"排程條件","label":"排程條件","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的排程條件"},{"id":"f5","raw":"每天拜訪上限","label":"每天拜訪上限","type":"input","options":null,"required":true,"default":"3","placeholder":"填入每天拜訪上限"},{"id":"f6","raw":"優先規則","label":"優先規則","type":"textarea","options":null,"required":true,"default":"已確認約訪優先；其餘依狀態、預估成交金額與地區安排。","placeholder":"貼上你的優先規則"},{"id":"f7","raw":"拜訪資料","label":"拜訪資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的拜訪資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"行程規劃","id":"office-07","legacyKey":{"topic":"行程規劃","title":"進階版：路線優化 + 優先級（5 骨架）"}},{"title":"依指定優先規則排序拜訪行程","text":"請安排指定期間的拜訪行程。\n日期區間：[日期區間]\n優先排序規則：[優先排序規則]\n每日上限：[每日上限]\n固定約訪與限製：[固定約訪與限製]\n輸出日期、客戶、狀態與下次行動；相同優先級依資料中的可用時間排序。缺日期與時段須待確認，不把曆史拜訪當未來已確認約訪。\n拜訪資料：\n[拜訪資料]","fields":[{"id":"f1","raw":"日期區間","label":"日期區間","type":"input","options":null,"required":true,"default":"","placeholder":"填入日期區間"},{"id":"f2","raw":"優先排序規則","label":"優先排序規則","type":"textarea","options":null,"required":true,"default":"跟進中的客戶優先，同級依可用日期排序。","placeholder":"貼上你的優先排序規則"},{"id":"f3","raw":"每日上限","label":"每日上限","type":"input","options":null,"required":true,"default":"3","placeholder":"填入每日上限"},{"id":"f4","raw":"固定約訪與限製","label":"固定約訪與限製","type":"input","options":null,"required":false,"default":"","placeholder":"填入固定約訪與限製"},{"id":"f5","raw":"拜訪資料","label":"拜訪資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的拜訪資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"行程規劃","id":"office-08","legacyKey":{"topic":"行程規劃","title":"變奏版：三種排序策略"}},{"title":"逐客戶生成拜訪開場白","text":"請為資料中的每位客戶寫一段三十秒內的開場白，六十字內。\n提公司、聯絡人、拜訪目的，按實際合作狀態調整語氣；缺聯絡人姓名不捏造。只使用資料支持的背景，不假裝有過未記載的交談。\n輸出客戶名稱與開場白。\n預定拜訪資料：\n[預定拜訪資料]","fields":[{"id":"f1","raw":"預定拜訪資料","label":"預定拜訪資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的預定拜訪資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"行程規劃","id":"office-09","legacyKey":{"topic":"行程規劃","title":"變奏版：30 秒開場白素材"}},{"title":"逐客戶生成三個拜訪問題","text":"請為資料中每位客戶提出最多三個具體問題，附該問題與拜訪目的或狀態的關係。\n跟進對象問決策條件；已合作對象問下一步需求；流失對象問原因。只根據資料，狀態不清先列確認問題。\n輸出客戶名稱與問題清單。\n客戶與拜訪資料：\n[客戶與拜訪資料]","fields":[{"id":"f1","raw":"客戶與拜訪資料","label":"客戶與拜訪資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的客戶與拜訪資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"行程規劃","id":"office-10","legacyKey":{"topic":"行程規劃","title":"變奏版：3 個關鍵問題"}},{"title":"拜訪資料的時間、地區與缺漏檢查","text":"請檢查拜訪資料中的時間衝突、潛在跨區風險、模糊下一步與重要金額缺漏。\n每項列問題類型、客戶、日期與原始依據。真正時間衝突要有時間或移動時間支持；只知道地區時只能標潛在風險。沒有問題照實說明。\n拜訪資料：\n[拜訪資料]","fields":[{"id":"f1","raw":"拜訪資料","label":"拜訪資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的拜訪資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"行程規劃","id":"office-11","legacyKey":{"topic":"行程規劃","title":"風險檢查：找資料問題"}},{"title":"行程結果轉投影片重點","text":"根據排好的行程產出一張投影片：\n標題使用實際日期區間；摘要列排入拜訪數與地區數、最重要的潛在合作、最需解決的跟進事項、最多一項風險。\n金額、日期與數量由提供資料辨識；沒有預估成交額就標未提供，不編數字。每項盡量二十五字內。\n已排行程與補充資料：\n[已排行程與補充資料]","fields":[{"id":"f1","raw":"已排行程與補充資料","label":"已排行程與補充資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的已排行程與補充資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"行程規劃","id":"office-12","legacyKey":{"topic":"行程規劃","title":"投影片素材：本週行程重點"}},{"title":"業績分析：月份、業務員與產品","text":"你是商業數據分析助理。請先確認分析口徑。\n分析期間：[分析期間]\n幣別與金額單位：[幣別與金額單位]\n欄位對照與排除規則：[欄位對照與排除規則]\n按月份、業務員、產品分別列總金額與交易筆數，後兩項按金額排序；每表後寫有資料依據的主要發現。\n最後列實際處理筆數、總額、覆蓋日期、欄位與計算公式。缺欄位先追問，不自行換單位或把資料抽樣當完整分析。\n業績資料：\n[業績資料]","fields":[{"id":"f1","raw":"分析期間","label":"分析期間","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析期間"},{"id":"f2","raw":"幣別與金額單位","label":"幣別與金額單位","type":"input","options":null,"required":false,"default":"","placeholder":"填入幣別與金額單位"},{"id":"f3","raw":"欄位對照與排除規則","label":"欄位對照與排除規則","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的欄位對照與排除規則"},{"id":"f4","raw":"業績資料","label":"業績資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的業績資料","legacyRaw":"貼上業績資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"業績分析","id":"office-13","legacyKey":{"topic":"業績分析","title":"進階版：5 骨架完整分析"}},{"title":"給主管的一頁業績摘要","text":"請根據業績資料整理一百五十字內摘要。\n先列實際期間與總額；上期或目標有資料才比較；列金額最高的業務員與產品及對應筆數，最多兩項資料支持的注意事項。\n姓名與產品名由資料取得，不預填答案。明示幣別與單位。\n業績資料：\n[業績資料]","fields":[{"id":"f1","raw":"業績資料","label":"業績資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的業績資料","legacyRaw":"貼上業績資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"業績分析","id":"office-14","legacyKey":{"topic":"業績分析","title":"變奏版：給主管 1 頁摘要"}},{"title":"業務員績效排名與差距","text":"請根據資料比較所有業務員，表格為排名、姓名、總額、筆數、平均單筆與第一名差距。\n排序指標：[排序指標]\n說明首末差距、交易多但單筆較低的對象與平均單筆最高者。原因若資料沒有說明，標待驗證假設，不編客戶或努力程度。\n最後列公式、單位、處理筆數與排除規則。\n業績資料：\n[業績資料]","fields":[{"id":"f1","raw":"排序指標","label":"排序指標","type":"input","options":null,"required":true,"default":"總業績由高到低","placeholder":"填入排序指標"},{"id":"f2","raw":"業績資料","label":"業績資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的業績資料","legacyRaw":"貼上業績資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"業績分析","id":"office-15","legacyKey":{"topic":"業績分析","title":"變奏版：同儕比較版"}},{"title":"客戶集中度與最大客戶影響","text":"請按客戶加總業績，列所有客戶的金額與佔比。\n前幾大客戶：[前幾大客戶]\n集中度參考門檻（百分比）：[集中度參考門檻]\n加總前幾大客戶佔比，計算最大客戶完全流失的金額與比例影響（標為情境假設）；不宣稱實際會流失。\n最後寫有數字支持的集中度說明、總筆數、客戶數、總額與公式。\n業績資料：\n[業績資料]","fields":[{"id":"f1","raw":"前幾大客戶","label":"前幾大客戶","type":"input","options":null,"required":true,"default":"3","placeholder":"填入前幾大客戶"},{"id":"f2","raw":"集中度參考門檻","label":"集中度參考門檻","type":"input","options":null,"required":true,"default":"50","placeholder":"填入集中度參考門檻"},{"id":"f3","raw":"業績資料","label":"業績資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的業績資料","legacyRaw":"貼上業績資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"業績分析","id":"office-16","legacyKey":{"topic":"業績分析","title":"變奏版：客戶集中度分析"}},{"title":"業績分析的欄位、公式與實際行數核對","text":"請列分析使用的欄位、實際處理行數（不含表頭）、每個數值的公式、排除條件與假設。行數須對照實際來源，不預設固定筆數；無法重新核對時明說。\n若下方沒有另附內容，使用同一對話前面的相關分析與資料；找不到時先請我提供，不自行假設。\n分析結果：\n[分析結果]\n原始資料與規則：\n[原始資料與規則]","fields":[{"id":"f1","raw":"分析結果","label":"分析結果","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析結果"},{"id":"f2","raw":"原始資料與規則","label":"原始資料與規則","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的原始資料與規則"}],"mode":"followup","preparation":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","use":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","version":2,"topic":"業績分析","id":"office-17","legacyKey":{"topic":"業績分析","title":"風險檢查：列出計算欄位和取樣行數"}},{"title":"業績資料轉趨勢投影片與圖表點","text":"請將資料整理成業績趨勢投影片：實際期間標題、總額與交易數、最佳月、需要關注的月份與數字依據。\n列圖表類型、月份資料點、金額單位與公式；沒有多月資料時不編折線趨勢，沒有異常依據則不強製列異常月。\n業績資料或月度分析：\n[業績資料或月度分析]","fields":[{"id":"f1","raw":"業績資料或月度分析","label":"業績資料或月度分析","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的業績資料或月度分析"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"業績分析","id":"office-18","legacyKey":{"topic":"業績分析","title":"投影片素材：業績趨勢圖"}},{"title":"費用疑似異常：主要規則與備註交叉檢視","text":"請依提供的規則篩選待核對費用，不直接判定違規或動機。\n欄位對照：[欄位對照]\n主要異常規則與門檻：\n[主要異常規則]\n第一階段只用日期、部門、項目、分類、金額、申請人、憑證等對應欄位；不以備註直接產生答案。\n第二階段再檢視命中紀錄的備註，區分補充、反證與資訊不足。\n表 A：記錄識別、命中規則、日期、申請人、分類、金額、依據。表 B：對應記錄、備註原文、是否支持與原因。\n最後列實際處理筆數、各規則命中數、重疊數、分類平均值公式與排除條件。國定假日判斷必須有適用地區與日曆，缺少則該規則不執行。\n費用資料：\n[費用資料]","fields":[{"id":"f1","raw":"欄位對照","label":"欄位對照","type":"input","options":null,"required":false,"default":"","placeholder":"填入欄位對照"},{"id":"f2","raw":"主要異常規則","label":"主要異常規則","type":"textarea","options":null,"required":true,"default":"建議起始規則，請依公司規範調整：\n1. 同分類金額高於該分類平均值 3 倍，平均值先用所有可用紀錄，列出公式。\n2. 單筆小於 10 元，標金額待確認。\n3. 項目與提供的分類標準不符；未提供標準只列待確認。\n4. 整數或特殊尾數僅列人工檢查，不單憑金額判違規。\n5. 同申請人、同日、相同項目且金額差在 5% 內，列疑似重複。百分差以兩金額較大值為分母。","placeholder":"貼上你的主要異常規則"},{"id":"f3","raw":"費用資料","label":"費用資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的費用資料","legacyRaw":"貼上費用資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"費用異常","id":"office-19","legacyKey":{"topic":"費用異常","title":"進階版：5 骨架 + 明確異常規則（5 骨架）"}},{"title":"依自訂規則找疑似重複報帳","text":"請依規則列出疑似重複費用組合，不判定申請人意圖。\n比對天數：[比對天數]\n允許金額差（百分比）：[允許金額差]\n其他比對條件：[其他比對條件]\n百分差定義為兩筆差的絕對值除以較大金額；兩筆都零則差為零。輸出各組的記錄編號、日期、申請人、分類、金額、差額與天數；重複組合不得重複計數。\n最後列組數與資料處理數，缺字段先追問。\n費用資料：\n[費用資料]","fields":[{"id":"f1","raw":"比對天數","label":"比對天數","type":"input","options":null,"required":true,"default":"15","placeholder":"填入比對天數"},{"id":"f2","raw":"允許金額差","label":"允許金額差","type":"input","options":null,"required":true,"default":"10","placeholder":"填入允許金額差"},{"id":"f3","raw":"其他比對條件","label":"其他比對條件","type":"textarea","options":null,"required":true,"default":"同一申請人、同一費用分類。","placeholder":"貼上你的其他比對條件"},{"id":"f4","raw":"費用資料","label":"費用資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的費用資料","legacyRaw":"貼上費用資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"費用異常","id":"office-20","legacyKey":{"topic":"費用異常","title":"變奏版：找重複報帳"}},{"title":"費用支出與實際預算比較","text":"請比較費用與我提供的預算，不能用示例預算替代公司政策。\n分析期間：[分析期間]\n預算表與口徑（含對象、分類、週期與金額）：\n[預算表與口徑]\n標示門檻（預算倍數）：[預算倍數]\n依預算定義按個人或部門加總，不混用口徑。列對象、分類、實際支出、預算、比值、超支金額與來源。\n無預算或期間不完整的分類寫無法判斷，先列需補資訊。\n費用資料：\n[費用資料]","fields":[{"id":"f1","raw":"分析期間","label":"分析期間","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析期間"},{"id":"f2","raw":"預算表與口徑","label":"預算表與口徑","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的預算表與口徑"},{"id":"f3","raw":"預算倍數","label":"預算倍數","type":"textarea","options":null,"required":true,"default":"1.5","placeholder":"貼上你的預算倍數"},{"id":"f4","raw":"費用資料","label":"費用資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的費用資料","legacyRaw":"貼上費用資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"費用異常","id":"office-21","legacyKey":{"topic":"費用異常","title":"變奏版：找超預算費用"}},{"title":"費用項目與分類規則的矛盾檢查","text":"請依分類標準檢查費用項目是否與分類不符。\n分類標準：\n[分類標準]\n列識別、申請人、原項目、現分類、對應規則、建議分類與需確認資訊。未有明確規則只標待確認，不從描述推斷「故意錯分」。\n最後列發現數、可按規則確認的數量與資料不足數量。\n費用資料：\n[費用資料]","fields":[{"id":"f1","raw":"分類標準","label":"分類標準","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的分類標準"},{"id":"f2","raw":"費用資料","label":"費用資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的費用資料","legacyRaw":"貼上費用資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"費用異常","id":"office-22","legacyKey":{"topic":"費用異常","title":"變奏版：找分類矛盾"}},{"title":"費用分析的規則與筆數核對","text":"請列實際處理筆數、每條實際執行的異常規則、平均值公式與排除紀錄、重複比對定義，以及是否使用資料外常識。若採用主觀判斷則與規則命中分開；不能將分析自述當成已重新計算的驗證。\n若下方沒有另附內容，使用同一對話前面的相關分析與資料；找不到時先請我提供，不自行假設。\n分析結果：\n[分析結果]\n原始資料與規則：\n[原始資料與規則]","fields":[{"id":"f1","raw":"分析結果","label":"分析結果","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析結果"},{"id":"f2","raw":"原始資料與規則","label":"原始資料與規則","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的原始資料與規則"}],"mode":"followup","preparation":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","use":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","version":2,"topic":"費用異常","id":"office-23","legacyKey":{"topic":"費用異常","title":"風險檢查：列出計算規則和樣本筆數"}},{"title":"費用分析結果轉異常清單投影片","text":"請將分析結果轉成投影片：實際期間標題、處理筆數、疑似異常數與比例、最需確認事項、最多五條按依據排序的清單、下一步核對動作。\n同一條觸發多規則不能重複算異常記錄數；無處理總數則不能編異常率。所有金額與判斷引用分析結果。\n費用分析結果：\n[費用分析結果]","fields":[{"id":"f1","raw":"費用分析結果","label":"費用分析結果","type":"input","options":null,"required":true,"default":"","placeholder":"填入費用分析結果"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"費用異常","id":"office-24","legacyKey":{"topic":"費用異常","title":"投影片素材：異常清單"}},{"title":"商品銷售：ABC、Top SKU 與長尾決策","text":"你是商品分析助理。請依資料先說明金額口徑、期間與退貨處理。\nABC 累計門檻：[ABC 累計門檻]\n零銷售處理：[零銷售處理]\n1. 按銷售額排序做 ABC 分類；說明跨越門檻那筆及同額商品的處理方式。\n2. A/B 類逐商品明細；C 類總數、銷售額、佔比、最多十個有銷售的 C 類商品，以及實際零銷售完整清單。\n3. 銷售額 Top 10，列金額、數量、平均單價（銷售額÷數量）。\n4. 長尾建議區分清倉、保留觀察、補曝光、停止採購；庫存、毛利、上架日與曝光不足時僅列待補資料，不能下確定建議。\n最後列實際訂單行數、總額、訂單去重商品數、商品主檔數、ABC 各類數、欄位與公式。商品沒有對應主檔須列出。\n訂單資料：\n[訂單資料]\n商品主檔：\n[商品主檔]","fields":[{"id":"f1","raw":"ABC 累計門檻","label":"ABC 累計門檻","type":"input","options":null,"required":true,"default":"A 累計至 80%，B 至 95%，其餘 C；門檻跨越項目的歸類先明示。","placeholder":"填入ABC 累計門檻"},{"id":"f2","raw":"零銷售處理","label":"零銷售處理","type":"input","options":null,"required":true,"default":"商品主檔中無銷售者納入 C，並另列零銷售清單。","placeholder":"填入零銷售處理"},{"id":"f3","raw":"訂單資料","label":"訂單資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的訂單資料","legacyRaw":"貼上訂單資料"},{"id":"f4","raw":"商品主檔","label":"商品主檔","type":"input","options":null,"required":true,"default":"","placeholder":"填入商品主檔"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"商品銷售分析","id":"office-25","legacyKey":{"topic":"商品銷售分析","title":"進階版：5 骨架 + ABC + Top SKU + 長尾分布"}},{"title":"商品矩陣：銷量與毛利率","text":"請依訂單與商品資料製作四象限矩陣。\n觀察期間：[觀察期間]\n銷量高低門檻：[銷量門檻]\n毛利率門檻（百分比）：[毛利率門檻]\n毛利口徑：[毛利口徑]\n銷量與毛利等於門檻都歸高組；缺成本或售價標無法分類，不當零。\n高銷量高毛利為重點維護、高銷量低毛利為毛利改善、低銷量高毛利為曝光觀察、低銷量低毛利為待評估。列商品、銷量、毛利率、象限與依據，最後統計數量。\n訂單資料：\n[訂單資料]\n商品主檔：\n[商品主檔]","fields":[{"id":"f1","raw":"觀察期間","label":"觀察期間","type":"input","options":null,"required":false,"default":"","placeholder":"填入觀察期間"},{"id":"f2","raw":"銷量門檻","label":"銷量門檻","type":"input","options":null,"required":true,"default":"所有納入商品的觀察期平均月銷量中位數","placeholder":"填入銷量門檻"},{"id":"f3","raw":"毛利率門檻","label":"毛利率門檻","type":"input","options":null,"required":true,"default":"30","placeholder":"填入毛利率門檻"},{"id":"f4","raw":"毛利口徑","label":"毛利口徑","type":"input","options":null,"required":true,"default":"以主檔售價與成本計算 (售價-成本)/售價，作標準毛利率；不混用成交毛利。","placeholder":"填入毛利口徑"},{"id":"f5","raw":"訂單資料","label":"訂單資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的訂單資料"},{"id":"f6","raw":"商品主檔","label":"商品主檔","type":"input","options":null,"required":true,"default":"","placeholder":"填入商品主檔"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"商品銷售分析","id":"office-26","legacyKey":{"topic":"商品銷售分析","title":"變奏版：商品矩陣（毛利 × 銷量）"}},{"title":"活動或促銷的前後銷售比較","text":"請比較活動前後銷售。\n活動名稱：[活動名稱]\n基準期間：[基準期間]\n活動期間：[活動期間]\n後續觀察期間：[後續觀察期間]\n比較三時期每日平均訂單數與銷售額；說明天數與缺日期處理，不把不同期間總額直接當成成長。\n列活動期提升的最多五個商品與前後差異最大的商品，基期為零時不編成長百分比。資料超出或未覆蓋期間須標示，不從短期比較推定活動因果。\n訂單資料：\n[訂單資料]","fields":[{"id":"f1","raw":"活動名稱","label":"活動名稱","type":"input","options":null,"required":true,"default":"","placeholder":"填入活動名稱"},{"id":"f2","raw":"基準期間","label":"基準期間","type":"input","options":null,"required":true,"default":"","placeholder":"填入基準期間"},{"id":"f3","raw":"活動期間","label":"活動期間","type":"input","options":null,"required":true,"default":"","placeholder":"填入活動期間"},{"id":"f4","raw":"後續觀察期間","label":"後續觀察期間","type":"input","options":null,"required":true,"default":"","placeholder":"填入後續觀察期間"},{"id":"f5","raw":"訂單資料","label":"訂單資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的訂單資料","legacyRaw":"貼上訂單資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"商品銷售分析","id":"office-27","legacyKey":{"topic":"商品銷售分析","title":"變奏版：季節性分析（母親節週）"}},{"title":"依庫存、交期與預算提出補貨優先序","text":"請根據資料給補貨優先序，不假定庫存已告急。\n補貨規則：[補貨規則]\n可用預算與限製：[預算與限製]\n訂單與銷售資料：\n[訂單與銷售資料]\n商品、庫存、安全庫存、到貨交期與成本資料：\n[商品與庫存資料]\n先確認資料足夠，再列最多十項商品、優先序、依據與需補資訊。缺庫存、交期或成本不得斷言應補數量。ABC 分類與活動變化若採用須說明口徑，不預設某節日。\n最後列暫緩補貨的依據，未提供門檻就標待確認。","fields":[{"id":"f1","raw":"補貨規則","label":"補貨規則","type":"textarea","options":null,"required":true,"default":"先看預計缺貨風險、交期與銷售速度，再參照 ABC；在預算內排序。","placeholder":"貼上你的補貨規則"},{"id":"f2","raw":"預算與限製","label":"預算與限製","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的預算與限製"},{"id":"f3","raw":"訂單與銷售資料","label":"訂單與銷售資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的訂單與銷售資料"},{"id":"f4","raw":"商品與庫存資料","label":"商品與庫存資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的商品與庫存資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"商品銷售分析","id":"office-28","legacyKey":{"topic":"商品銷售分析","title":"變奏版：庫存補貨建議"}},{"title":"商品分析的公式、完整性與假設檢查","text":"請列 ABC 的指標與分類邊界、銷售額加總公式、實際分析行數、商品數、退貨或空值排除，以及額外假設。若無額外假設，可說明依明確規則處理；缺資料則指出不能判斷的部分，不強製編假設。\n若下方沒有另附內容，使用同一對話前面的相關分析與資料；找不到時先請我提供，不自行假設。\n分析結果：\n[分析結果]\n原始資料與規則：\n[原始資料與規則]","fields":[{"id":"f1","raw":"分析結果","label":"分析結果","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析結果"},{"id":"f2","raw":"原始資料與規則","label":"原始資料與規則","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的原始資料與規則"}],"mode":"followup","preparation":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","use":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","version":2,"topic":"商品銷售分析","id":"office-29","legacyKey":{"topic":"商品銷售分析","title":"風險檢查：列出計算公式和假設條件"}},{"title":"商品分析轉圖表與行動投影片","text":"請根據商品分析結果產出投影片素材：實際期間標題、實際訂單與商品數、ABC 或其他核心分布、最高銷售商品、建議圖表（含軸與數值口徑）、最多一條資料支持的下一步。\n不填固定訂單數或預設最佳商品。圖表數據不足先列所需資料。\n商品分析結果：\n[商品分析結果]","fields":[{"id":"f1","raw":"商品分析結果","label":"商品分析結果","type":"input","options":null,"required":true,"default":"","placeholder":"填入商品分析結果"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"商品銷售分析","id":"office-30","legacyKey":{"topic":"商品銷售分析","title":"投影片素材：商品矩陣圖"}},{"title":"多份分析摘要組成數據簡報","text":"請根據多份摘要生成數據分析簡報。\n受眾與決策目的：[受眾與目的]\n頁數上限：[頁數上限]\n每份來源名稱與摘要：\n[來源清單與摘要]\n先列來源清單，按實際內容分配總覽、主要發現、相關圖表、風險與行動頁。每頁含十五字內標題、一句核心資訊、最多五條要點、圖表及軸、建議。\n每個數字注明實際來源名稱；推算寫公式，不能新增原因、金額、姓名或結論。沒有資料的頁面不硬編，列待補。\n最後列頁數、各頁來源、引用與推算數字清單及人工確認項。","fields":[{"id":"f1","raw":"受眾與目的","label":"受眾與目的","type":"input","options":null,"required":true,"default":"","placeholder":"填入受眾與目的"},{"id":"f2","raw":"頁數上限","label":"頁數上限","type":"input","options":null,"required":true,"default":"8","placeholder":"填入頁數上限"},{"id":"f3","raw":"來源清單與摘要","label":"來源清單與摘要","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的來源清單與摘要"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"簡報組裝","id":"office-31","legacyKey":{"topic":"簡報組裝","title":"進階版：5 骨架 + 圖表建議 + 防幻覺"}},{"title":"分析摘要轉主管五頁簡報","text":"請根據摘要製作最多五頁的主管簡報。\n第一頁先寫結論，最後一頁寫最多三項下一步；每頁最多三條、每條二十字內。事實與數字來自摘要，行動責任與期限缺漏標待確認。\n分析摘要：\n[分析摘要]","fields":[{"id":"f1","raw":"分析摘要","label":"分析摘要","type":"input","options":null,"required":true,"default":"","placeholder":"填入分析摘要"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"簡報組裝","id":"office-32","legacyKey":{"topic":"簡報組裝","title":"變奏版：主管簡報版（最精簡 5 頁）"}},{"title":"內部分析轉可對外的客戶提案","text":"請把內部分析轉為客戶提案。\n客戶需求：[客戶需求]\n可公開與不可公開資訊：[公開範圍]\n按範圍去除內部姓名、金額與機密，用資料有依據的機會及方案組織五至八頁。每頁有標題、核心訊息與最多三點。\n缺外部市場或效益數據時標需要補充，不從內部結果推成已驗證的市場事實。\n分析摘要：\n[分析摘要]","fields":[{"id":"f1","raw":"客戶需求","label":"客戶需求","type":"input","options":null,"required":true,"default":"","placeholder":"填入客戶需求"},{"id":"f2","raw":"公開範圍","label":"公開範圍","type":"input","options":null,"required":true,"default":"","placeholder":"填入公開範圍"},{"id":"f3","raw":"分析摘要","label":"分析摘要","type":"input","options":null,"required":true,"default":"","placeholder":"填入分析摘要"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"簡報組裝","id":"office-33","legacyKey":{"topic":"簡報組裝","title":"變奏版：客戶簡報版"}},{"title":"分析摘要轉團隊行動簡報","text":"請根據摘要生成團隊內部簡報：本期數字、問題與機會、行動表、跨部門協助。\n行動表含行動、負責人、期限、預期成果；缺責任或日期標待確認，不自動指派。\n每個數字與問題要有來源，問題與機會按實際數量輸出。跨部門請求寫清楚需要哪個部門何時前做什麼。\n分析摘要：\n[分析摘要]","fields":[{"id":"f1","raw":"分析摘要","label":"分析摘要","type":"input","options":null,"required":true,"default":"","placeholder":"填入分析摘要"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"簡報組裝","id":"office-34","legacyKey":{"topic":"簡報組裝","title":"變奏版：團隊內部簡報版"}},{"title":"逐頁核對簡報中的數字來源","text":"請對每一頁列數字、來源名稱與定位、引用或推算、推算公式與不確定點。沒有原始來源不能宣稱已經驗證。各頁數依實際簡報，不預設頁數。\n若下方沒有另附內容，使用同一對話前面的相關分析與資料；找不到時先請我提供，不自行假設。\n分析結果：\n[分析結果]\n原始資料與規則：\n[原始資料與規則]","fields":[{"id":"f1","raw":"分析結果","label":"分析結果","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析結果"},{"id":"f2","raw":"原始資料與規則","label":"原始資料與規則","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的原始資料與規則"}],"mode":"followup","preparation":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","use":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","version":2,"topic":"簡報組裝","id":"office-35","legacyKey":{"topic":"簡報組裝","title":"風險檢查：列出每頁引用的具體數字"}},{"title":"五份獨立素材組裝成簡報","text":"請把以下獨立素材組裝成一份邏輯連貫的簡報。\n頁數上限：[頁數上限]\n素材一（含來源名稱）：\n[素材一]\n素材二（含來源名稱）：\n[素材二]\n素材三（含來源名稱）：\n[素材三]\n素材四（含來源名稱）：\n[素材四]\n素材五（含來源名稱）：\n[素材五]\n只採用實際提供的素材，至少一份；可以少於五份。按總覽、主要發現、相關分析、結論與行動組織。\n每頁標題、核心訊息、最多五條要點與來源；末頁行動有依據、缺責任或期限標待確認。不新增數字。輸出可貼進簡報的軟件文本，不承諾生成簡報檔案。","fields":[{"id":"f1","raw":"頁數上限","label":"頁數上限","type":"input","options":null,"required":true,"default":"8","placeholder":"填入頁數上限"},{"id":"f2","raw":"素材一","label":"素材一","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的素材一"},{"id":"f3","raw":"素材二","label":"素材二","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的素材二"},{"id":"f4","raw":"素材三","label":"素材三","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的素材三"},{"id":"f5","raw":"素材四","label":"素材四","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的素材四"},{"id":"f6","raw":"素材五","label":"素材五","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的素材五"}],"mode":"standalone","preparation":"","use":"","version":2,"requiredGroups":[{"fields":["素材一","素材二","素材三","素材四","素材五"],"min":1,"label":"至少提供一份素材"}],"topic":"簡報組裝","id":"office-36","legacyKey":{"topic":"簡報組裝","title":"投影片組裝 Wrapper"}},{"title":"追問計算使用的欄位、公式與行數","text":"請列具體欄位名稱、每個數值的完整公式、實際處理行數與排除條件。公式不要為限字截短，未實際重新計算需說明。\n若下方沒有另附內容，使用同一對話前面的相關分析與資料；找不到時先請我提供，不自行假設。\n分析結果：\n[分析結果]\n原始資料與規則：\n[原始資料與規則]","fields":[{"id":"f1","raw":"分析結果","label":"分析結果","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析結果"},{"id":"f2","raw":"原始資料與規則","label":"原始資料與規則","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的原始資料與規則"}],"mode":"followup","preparation":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","use":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","version":2,"topic":"防呆追問","id":"office-37","legacyKey":{"topic":"防呆追問","title":"計算公式追問"}},{"title":"追問結論的具體資料依據","text":"請列支持結論的最多五筆具體記錄，含實際識別、日期、相關欄位值與如何支持結論。資料少於五筆按實列出；總體統計須說明完整加總方式，抽樣不能證明全體總額。\n若下方沒有另附內容，使用同一對話前面的相關分析與資料；找不到時先請我提供，不自行假設。\n分析結果：\n[分析結果]\n原始資料與規則：\n[原始資料與規則]","fields":[{"id":"f1","raw":"分析結果","label":"分析結果","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析結果"},{"id":"f2","raw":"原始資料與規則","label":"原始資料與規則","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的原始資料與規則"}],"mode":"followup","preparation":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","use":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","version":2,"topic":"防呆追問","id":"office-38","legacyKey":{"topic":"防呆追問","title":"資料依據追問"}},{"title":"追問分析的不確定點與核對方法","text":"請如實列最多三個不確定點，每點包含具體描述、原因與使用者可執行的核對方法。可以沒有額外疑點，但應說明依據；不得以信心代替核對。\n若下方沒有另附內容，使用同一對話前面的相關分析與資料；找不到時先請我提供，不自行假設。\n分析結果：\n[分析結果]\n原始資料與規則：\n[原始資料與規則]","fields":[{"id":"f1","raw":"分析結果","label":"分析結果","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析結果"},{"id":"f2","raw":"原始資料與規則","label":"原始資料與規則","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的原始資料與規則"}],"mode":"followup","preparation":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","use":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","version":2,"topic":"防呆追問","id":"office-39","legacyKey":{"topic":"防呆追問","title":"不確定點追問"}},{"title":"與人工計算值交叉核對","text":"請核對我提供的人工計算值與分析結果。\n待核對分析結果：\n[待核對分析結果]\n原始資料與計算口徑：\n[原始資料與計算口徑]\n人工核對清單（每行：指標或識別、公式／範圍、人工值、單位）：\n[人工核對清單]\n數量依實際清單，可以每行不同指標和值。逐項列人工值、重新計算值、差額與原因；沒有原始資料不能聲稱獨立重新計算。結果相同仍說明公式，不能照抄人工值。","fields":[{"id":"f1","raw":"待核對分析結果","label":"待核對分析結果","type":"input","options":null,"required":true,"default":"","placeholder":"填入待核對分析結果"},{"id":"f2","raw":"原始資料與計算口徑","label":"原始資料與計算口徑","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的原始資料與計算口徑"},{"id":"f3","raw":"人工核對清單","label":"人工核對清單","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的人工核對清單"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"防呆追問","id":"office-40","legacyKey":{"topic":"防呆追問","title":"計算結果驗證"}},{"title":"分析結果轉主管決策摘要","text":"請改寫成主管摘要：三十字內的最重要結論、最多三條支持依據、最多兩項需要決策的事項。整份一百五十字內。只引用有依據的數據，不強製湊滿數量。\n若下方沒有另附內容，使用同一對話前面的相關分析與資料；找不到時先請我提供，不自行假設。\n分析結果：\n[分析結果]\n原始資料與規則：\n[原始資料與規則]","fields":[{"id":"f1","raw":"分析結果","label":"分析結果","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析結果"},{"id":"f2","raw":"原始資料與規則","label":"原始資料與規則","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的原始資料與規則"}],"mode":"followup","preparation":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","use":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","version":2,"topic":"對象變奏","id":"office-41","legacyKey":{"topic":"對象變奏","title":"給主管的「結論先行」摘要"}},{"title":"分析結果轉跨部門協作討論","text":"請列最多三項分析重點、最多三個需共同確認的問題與原因、一個可執行的下一步。責任與時間沒有資料時標待確認，問題數量以實際疑點為准。\n若下方沒有另附內容，使用同一對話前面的相關分析與資料；找不到時先請我提供，不自行假設。\n分析結果：\n[分析結果]\n原始資料與規則：\n[原始資料與規則]","fields":[{"id":"f1","raw":"分析結果","label":"分析結果","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析結果"},{"id":"f2","raw":"原始資料與規則","label":"原始資料與規則","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的原始資料與規則"}],"mode":"followup","preparation":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","use":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","version":2,"topic":"對象變奏","id":"office-42","legacyKey":{"topic":"對象變奏","title":"給同事的「協作討論」版"}},{"title":"分析結果轉客戶成果說明","text":"請保留對客戶有意義且可公開的結果，移除內部個人資訊與機密金額；三段，每段五十字內。區分已完成成果、發現的問題與建議，不能把待解決寫成已解決；效益數字缺資料就說明未量化，不編效益。\n若下方沒有另附內容，使用同一對話前面的相關分析與資料；找不到時先請我提供，不自行假設。\n分析結果：\n[分析結果]\n原始資料與規則：\n[原始資料與規則]","fields":[{"id":"f1","raw":"分析結果","label":"分析結果","type":"input","options":null,"required":false,"default":"","placeholder":"填入分析結果"},{"id":"f2","raw":"原始資料與規則","label":"原始資料與規則","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的原始資料與規則"}],"mode":"followup","preparation":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","use":"接在已有分析結果的同一 AI 對話中使用；也可貼入分析結果與原始資料，獨立核對。","version":2,"topic":"對象變奏","id":"office-43","legacyKey":{"topic":"對象變奏","title":"給客戶的「成果展示」版"}},{"title":"分析過程轉個人備忘與反思","text":"請根據分析過程與結果整理備忘：做了什麼、最多三項重要結論、AI 輸出需要改善的部分、下次可調整的一條提示詞。\n區分事實與反思，不編造未出現的錯誤。\n保存日期：[保存日期]\n分析過程與結果：\n[分析過程與結果]","fields":[{"id":"f1","raw":"保存日期","label":"保存日期","type":"input","options":null,"required":false,"default":"","placeholder":"填入保存日期"},{"id":"f2","raw":"分析過程與結果","label":"分析過程與結果","type":"input","options":null,"required":true,"default":"","placeholder":"填入分析過程與結果"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"對象變奏","id":"office-44","legacyKey":{"topic":"對象變奏","title":"給自己的「備忘 + 反思」版"}},{"title":"資料過大時的樣本分析","text":"請先分析這份樣本資料，不代表完整資料。\n完整資料總筆數：[完整資料總筆數]\n分析任務與規則：\n[分析任務與規則]\n樣本資料：\n[樣本資料]\n說明實際樣本行數、選樣資訊是否可知、結果的適用範圍。完整總數未知就寫未知，不能把樣本結果推廣到總體。\n最後列完整分析還需要的資料與處理方式，不預設平台額度或能力。","fields":[{"id":"f1","raw":"完整資料總筆數","label":"完整資料總筆數","type":"textarea","options":null,"required":false,"default":"","placeholder":"貼上你的完整資料總筆數"},{"id":"f2","raw":"分析任務與規則","label":"分析任務與規則","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的分析任務與規則"},{"id":"f3","raw":"樣本資料","label":"樣本資料","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的樣本資料"}],"mode":"standalone","preparation":"","use":"","version":2,"topic":"平台 Wrapper","id":"office-45","legacyKey":{"topic":"平台 Wrapper","title":"跨平台適配 Wrapper 集（4 種情況）"}},{"title":"已加入文件轉 FAQ 與來源引用","text":"根據已加入文件，產出讀者最可能問的 FAQ。\n讀者與範圍：[讀者與範圍]\n最多十五題，每題列問題、文件支持的答案、來源文件及頁碼或段落。資料不足時減少題數。\n同一問題有不同說法要分別引用；找不到答案寫未提及，不自行補充。未收到或無法讀文件時先請我提供。","fields":[{"id":"f1","raw":"讀者與範圍","label":"讀者與範圍","type":"input","options":null,"required":false,"default":"","placeholder":"填入讀者與範圍"}],"mode":"attachment","preparation":"先將文件加入 NotebookLM 或使用的 AI 對話，確認來源可讀。","use":"先將文件加入 NotebookLM 或使用的 AI 對話，確認來源可讀。","version":2,"topic":"NotebookLM 知識庫","id":"office-46","legacyKey":{"topic":"NotebookLM 知識庫","title":"多份文件自動產 FAQ"}},{"title":"會議文件的有來源摘要","text":"根據已提供會議文件，整理日期、出席者、議題、實際主要決議、待辦與未決問題。\n每項附原文引用與位置；待辦寫負責人、期限，缺漏標未指定。沒有三至五項決議就按實際數量，不編造。\n未收到文件先請我提供。","fields":[],"mode":"attachment","preparation":"先加入會議紀錄文件；引用應能回到實際段落或頁碼。","use":"先加入會議紀錄文件；引用應能回到實際段落或頁碼。","version":2,"topic":"NotebookLM 知識庫","id":"office-47","legacyKey":{"topic":"NotebookLM 知識庫","title":"會議紀錄的 Source-Grounded 摘要"}},{"title":"技術或政策文件的引用式問答","text":"請只根據已提供文件回答問題。\n問題：[問題]\n輸出直接答案、依據原文、實際頁碼或段落；必要時加一至兩句解釋。文件未提及就寫未提及，不用外部知識補出文件答案。未收到文件先請我提供。","fields":[{"id":"f1","raw":"問題","label":"問題","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的問題"}],"mode":"attachment","preparation":"先加入技術文件或政策手冊，再填入要問的問題。","use":"先加入技術文件或政策手冊，再填入要問的問題。","version":2,"topic":"NotebookLM 知識庫","id":"office-48","legacyKey":{"topic":"NotebookLM 知識庫","title":"技術文件的引用式問答"}},{"title":"多份文件的規則與效力對照","text":"請根據實際文件做跨文件對照。\n文件名稱、類型、生效日及已知效力：\n[文件清單與效力]\n比較議題：[比較議題]\n只比較已提供文件，輸出議題、各文件位置與引用、一致性判定、差異原因與需確認事項。文件數按實際設置欄位。\n區分規範、單次事件、補充說明與真正矛盾。不能僅憑文件叫「會議記錄」就排除其規範效力；依據發布者、內容、適用範圍與日期，缺依據標需確認。\n沒有相同措辭時說明最接近原文的差異，不硬找一致。","fields":[{"id":"f1","raw":"文件清單與效力","label":"文件清單與效力","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的文件清單與效力"},{"id":"f2","raw":"比較議題","label":"比較議題","type":"input","options":null,"required":false,"default":"","placeholder":"填入比較議題"}],"mode":"attachment","preparation":"先加入要比較的文件，再列出檔名與已知效力；未知的效力可明寫未知。","use":"先加入要比較的文件，再列出檔名與已知效力；未知的效力可明寫未知。","version":2,"topic":"NotebookLM 知識庫","id":"office-49","legacyKey":{"topic":"NotebookLM 知識庫","title":"跨文件 Cross-Reference 分析"}},{"title":"文件衝突、措辭差異與適用範圍檢查","text":"請檢視實際文件的差異，不預設有或沒有衝突。\n文件名稱、版本、生效日與已知效力：\n[文件清單與效力]\n比對範圍：[比對範圍]\n分三類：規則內容矛盾、規則一致但措辭不同、適用對象或日期不同造成的表面差異。每項附雙方原文與位置，列影響與需確認資訊。\n會議決議是否具有規範效力須依據文件證據；工具許可與資料限製是否衝突也按具體範圍判斷，不套預設答案。\n最後按實際發現給優先處理清單，沒有某類就明說，不湊三條結論。","fields":[{"id":"f1","raw":"文件清單與效力","label":"文件清單與效力","type":"textarea","options":null,"required":true,"default":"","placeholder":"貼上你的文件清單與效力"},{"id":"f2","raw":"比對範圍","label":"比對範圍","type":"input","options":null,"required":false,"default":"","placeholder":"填入比對範圍"}],"mode":"attachment","preparation":"先加入實際文件與版本資訊；缺少效力或適用範圍時先列待確認。","use":"先加入實際文件與版本資訊；缺少效力或適用範圍時先列待確認。","version":2,"topic":"NotebookLM 知識庫","id":"office-50","legacyKey":{"topic":"NotebookLM 知識庫","title":"文件衝突檢測（政策 vs 事件辨識）"}}];
+const TOPIC_ORDER = ["週報生成", "行程規劃", "業績分析", "費用異常", "商品銷售分析", "簡報組裝", "防呆追問", "對象變奏", "平台 Wrapper", "NotebookLM 知識庫"];
+const STORAGE_KEY = 'prompt-workbench-·-office-ai';
+const state = { q:'', topic:'all', current:null, values:{}, generatedText:'', editedText:null, editBase:'', returnFocus:null };
+// Each file keeps its existing storage namespace; entries now use stable prompt IDs.
+const storage = loadStorage();
+function loadStorage(){
+  try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');return data && typeof data==='object' && !Array.isArray(data)?data:{};}catch(e){return {};}
+}
+function saveDraft(){
+  if(!state.current)return;
+  const p=state.current;
+  storage[p.id]={version:p.version,values:Object.fromEntries(fieldsOf(p).map(f=>[f.id,state.values[f.raw]||''])),editedText:state.editedText,baseText:state.editBase};
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(storage));document.getElementById('saveStatus').textContent='已儲存在此瀏覽器';}
+  catch(e){document.getElementById('saveStatus').textContent='無法儲存，請複製或下載保存；目前修改仍保留在本次頁面。';}
+}
+function fieldsOf(p){return p.fields||[];}
+function escape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=((h<<5)-h)+s.charCodeAt(i)|0;return 'h'+(h>>>0).toString(36);}
+function buildFilters(){
+  const counts={};PROMPTS.forEach(p=>counts[p.topic]=(counts[p.topic]||0)+1);
+  const tf=document.getElementById('topicFilter');
+  tf.querySelectorAll('.chip').forEach(el=>el.remove());
+  tf.appendChild(makeChip('all','全部',PROMPTS.length));
+  TOPIC_ORDER.forEach(t=>{if(counts[t])tf.appendChild(makeChip(t,t,counts[t]));});
+}
+function makeChip(value,label,count){
+  const b=document.createElement('button');b.type='button';b.className='chip'+(state.topic===value?' active':'');b.dataset.value=value;
+  b.innerHTML=escape(label)+' <span class="count">'+count+'</span>';b.setAttribute('aria-pressed',String(state.topic===value));
+  b.addEventListener('click',()=>{state.topic=value;document.querySelectorAll('.chip').forEach(el=>{const active=el.dataset.value===value;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));});render();});return b;
+}
+function filtered(){return PROMPTS.filter(p=>(state.topic==='all'||p.topic===state.topic)&&(!state.q||(p.text+' '+p.title+' '+p.topic+' '+(p.use||'')).toLowerCase().includes(state.q.toLowerCase())));}
+function render(){
+  const list=filtered(),grid=document.getElementById('grid');grid.replaceChildren(...list.map(makeButton));
+  document.getElementById('visibleCount').textContent=list.length;document.getElementById('empty').style.display=list.length?'none':'block';
+}
+function makeButton(p){
+  const b=document.createElement('button');b.type='button';b.className='p-btn';b.dataset.promptId=p.id;
+  const mode=p.mode==='attachment'?'先加入附件':p.mode==='followup'?'接續對話或貼入資料':'填入自己的資料';
+  b.innerHTML=`<div class="p-btn-head"><span class="p-btn-topic"><span class="dot"></span>${escape(p.topic)}</span></div><h3 class="p-btn-title">${escape(p.title)}</h3><div class="p-btn-use">${mode}</div><div class="p-btn-meta"><span class="pill"><b>${fieldsOf(p).length}</b> 個欄位</span><span class="pill">${p.text.length} 字</span></div><span class="p-btn-arrow" aria-hidden="true">→</span>`;
+  b.addEventListener('click',()=>openBuilder(p));return b;
+}
+function openBuilder(p){
+  clearTimeout(toastTimer);document.getElementById('toast').classList.remove('show');document.getElementById('btnCopy').classList.remove('copied');
+  state.returnFocus=document.activeElement;state.current=p;state.values={};state.editedText=null;state.editBase='';
+  const entry=storage[p.id],legacy=p.legacyKey?storage[hash(p.legacyKey.topic+'::'+p.legacyKey.title)]:null;
+  const matching=entry && entry.version===p.version;
+  fieldsOf(p).forEach(f=>{
+    let v=f.default||'';
+    if(matching && entry.values && typeof entry.values[f.id]==='string')v=entry.values[f.id];
+    else if(!entry && legacy && f.legacyRaw && typeof legacy[f.legacyRaw]==='string')v=legacy[f.legacyRaw];
+    state.values[f.raw]=v;
+  });
+  if(entry && typeof entry.editedText==='string'){state.editedText=entry.editedText;state.editBase=typeof entry.baseText==='string'?entry.baseText:'';}
+  document.getElementById('builderEyebrow').textContent=p.topic;document.getElementById('builderTitle').textContent=p.title;
+  document.getElementById('builderMeta').textContent=fieldsOf(p).length+' 個欄位 · 可直接調整全文';
+  const prep=document.getElementById('preparation');prep.hidden=!p.preparation;prep.textContent=p.preparation||'';
+  document.getElementById('saveStatus').textContent=entry?'已恢復本機草稿':'修改後自動儲存在此瀏覽器';
+  if(entry && !matching)document.getElementById('saveStatus').textContent='模板已更新；保留全文草稿，請重新確認欄位。';
+  renderTemplate(p.text,fieldsOf(p));renderFields(fieldsOf(p));updateResult();
+  const mask=document.getElementById('modalMask');mask.classList.add('open');mask.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  document.getElementById('builderClose').focus();
+}
+function closeBuilder(){
+  document.getElementById('modalMask').classList.remove('open');document.getElementById('modalMask').setAttribute('aria-hidden','true');document.body.style.overflow='';
+  state.current=null;if(state.returnFocus && state.returnFocus.isConnected)state.returnFocus.focus();
+}
+function renderTemplate(text,fields){
+  const box=document.getElementById('templateBox');box.replaceChildren();const map=new Map(fields.map(f=>[f.raw,f]));
+  const re=/\[([^\[\]\n]+)\]/g;let last=0,m;
+  while((m=re.exec(text))){
+    box.appendChild(document.createTextNode(text.slice(last,m.index)));const f=map.get(m[1]);
+    if(f){const mark=document.createElement('button');mark.type='button';mark.className='ph-mark';mark.dataset.raw=f.raw;mark.textContent=f.label;mark.classList.toggle('filled',!!state.values[f.raw]?.trim());mark.addEventListener('click',()=>document.getElementById('field-'+f.id)?.focus());box.appendChild(mark);}
+    else box.appendChild(document.createTextNode(m[0]));last=re.lastIndex;
+  }
+  box.appendChild(document.createTextNode(text.slice(last)));
+}
+function renderFields(fields){
+  const list=document.getElementById('fieldsList');list.replaceChildren();document.getElementById('fieldCountHint').textContent=fields.length+' 個';
+  if(!fields.length){const n=document.createElement('div');n.className='no-fields';n.textContent=state.current.mode==='attachment'?'先將附件加入 AI 對話，再複製提示詞。':'此任務可產生空白模板，也可在右側直接調整全文。';list.appendChild(n);return;}
+  fields.forEach((f,i)=>{
+    const group=document.createElement('div');group.className='field-group';const id='field-'+f.id,value=state.values[f.raw]||'';
+    const label=document.createElement('label');label.className='field-label';label.htmlFor=id;
+    label.innerHTML=`<span class="num">${i+1}</span><span>${escape(f.label)} <small>${f.required?'必填':'選填'}</small></span>`;
+    let input;
+    if(f.type==='select'){
+      input=document.createElement('select');input.className='field-select';input.appendChild(new Option('— 請選擇 —',''));(f.options||[]).forEach(o=>input.appendChild(new Option(o,o)));input.value=value;
+    }else{
+      input=document.createElement(f.type==='textarea'?'textarea':'input');input.className=f.type==='textarea'?'field-textarea':'field-input';if(f.type==='textarea')input.rows=3;else input.type='text';input.value=value;input.placeholder=f.placeholder||'填入你的內容';
+    }
+    input.id=id;input.dataset.raw=f.raw;input.setAttribute('aria-required',String(f.required));input.addEventListener('input',onFieldInput);input.addEventListener('change',onFieldInput);
+    group.append(label,input);list.appendChild(group);
+  });
+}
+function onFieldInput(e){if(!state.current)return;state.values[e.target.dataset.raw]=e.target.value;updateResult();saveDraft();}
+function generateText(p,values){
+  const map=new Map(fieldsOf(p).map(f=>[f.raw,f]));let lines=p.text.split('\n');
+  // An empty optional input omits its own label and value, not nearby task instructions.
+  const omit=new Set();
+  lines.forEach((line,i)=>{
+    const tokens=[...line.matchAll(/\[([^\[\]\n]+)\]/g)];
+    if(tokens.length===1){const f=map.get(tokens[0][1]);if(f && !f.required && !(values[f.raw]||'').trim()){
+      omit.add(i);if(line.trim()==='['+f.raw+']' && i>0 && lines[i-1].trim().endsWith('：'))omit.add(i-1);
+    }}
+  });
+  return lines.filter((_,i)=>!omit.has(i)).join('\n').replace(/\[([^\[\]\n]+)\]/g,(full,raw)=>{
+    const f=map.get(raw);if(!f)return full;const v=(values[raw]||'').trim();return v||full;
+  }).replace(/\n{3,}/g,'\n\n').trim();
+}
+function updateResult(){
+  if(!state.current)return;state.generatedText=generateText(state.current,state.values);
+  const editor=document.getElementById('resultBox');if(state.editedText===null){editor.value=state.generatedText;state.editBase=state.generatedText;}
+  else if(editor.value!==state.editedText)editor.value=state.editedText;
+  document.querySelectorAll('.ph-mark[data-raw]').forEach(el=>el.classList.toggle('filled',!!(state.values[el.dataset.raw]||'').trim()));
+  const required=fieldsOf(state.current).filter(f=>f.required),groups=state.current.requiredGroups||[];
+  const needed=required.length+groups.reduce((n,g)=>n+g.min,0),filled=required.filter(f=>(state.values[f.raw]||'').trim()).length+groups.reduce((n,g)=>n+Math.min(g.min,g.fields.filter(raw=>(state.values[raw]||'').trim()).length),0);
+  document.getElementById('progressHint').textContent=needed?filled+' / '+needed:state.current.mode==='attachment'?'需先加入附件':'無必填欄位';
+  document.getElementById('progressFill').style.width=(needed?Math.round(filled/needed*100):0)+'%';
+  const pending=state.editedText!==null && state.editBase!==state.generatedText;
+  document.getElementById('btnApply').hidden=!pending;
+  document.getElementById('editStatus').textContent=pending?'欄位已更新；目前全文修改已保留。按「套用最新欄位」才會重新合併。':state.editedText!==null?'已手動調整全文；複製與下載使用目前文字。':'填寫欄位會即時合併；也可直接修改全文。';
+  document.getElementById('footProgress').textContent=state.editedText!==null?'全文已自訂，請確認必要資訊':needed?'必要資訊已填 '+filled+' / '+needed:state.current.mode==='attachment'?'請確認附件已加入 AI 對話':'依使用提示準備資料';
+}
+function onResultInput(){
+  if(!state.current)return;const text=document.getElementById('resultBox').value;
+  if(state.editedText===null)state.editBase=state.generatedText;
+  state.editedText=text===state.generatedText?null:text;updateResult();saveDraft();
+}
+function restoreMerged(){
+  if(!state.current)return;
+  if(state.editedText!==null && !window.confirm('這會用目前欄位重新合併，覆蓋右側全文修改。要繼續嗎？'))return;
+  state.editedText=null;updateResult();saveDraft();showToast('已套用目前欄位，還原合併結果');
+}
+function resetFields(){
+  if(!state.current)return;state.values={};renderFields(fieldsOf(state.current));updateResult();saveDraft();showToast(state.editedText!==null?'已清空欄位；全文修改仍保留':'已清空欄位');
+}
+function currentText(){
+  if(!state.current)return null;const text=document.getElementById('resultBox').value;
+  if(!text.trim()){showToast('目前提示詞是空白，請先填寫或編輯');document.getElementById('resultBox').focus();return null;}
+  const missing=fieldsOf(state.current).filter(f=>f.required && !(state.values[f.raw]||'').trim() && text.includes('['+f.raw+']'));
+  if(missing.length){showToast('尚缺：'+missing.map(f=>f.label).join('、')+'。可填左側欄位或直接修改全文。');return null;}
+  if(state.editedText===null){const group=(state.current.requiredGroups||[]).find(g=>g.fields.filter(raw=>(state.values[raw]||'').trim()).length<g.min);if(group){showToast(group.label);return null;}}
+  return text;
+}
+async function copyResult(btn){
+  const text=currentText();if(text===null)return;
+  try{
+    if(navigator.clipboard && window.isSecureContext)await navigator.clipboard.writeText(text);
+    else fallbackCopy(text);
+    showToast('已複製目前提示詞（'+text.length+' 字）');btn.classList.add('copied');setTimeout(()=>btn.classList.remove('copied'),1600);
+  }catch(e){
+    try{fallbackCopy(text);showToast('已複製目前提示詞（'+text.length+' 字）');}
+    catch(e2){document.getElementById('resultBox').focus();document.getElementById('resultBox').select();showToast('自動複製未成功，文字已選取，請手動複製');}
+  }
+}
+function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{if(!document.execCommand('copy'))throw new Error('copy failed');}finally{ta.remove();}}
+function downloadResult(){
+  const text=currentText();if(text===null)return;const blob=new Blob([text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=state.current.title.replace(/[^\u4e00-\u9fffA-Za-z0-9-_]/g,'_').slice(0,60)+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('已下載目前提示詞');
+}
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toastText').textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),4000);}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('allCount').textContent=PROMPTS.length;buildFilters();render();
+  const search=document.getElementById('search'),clear=document.getElementById('searchClear');
+  search.addEventListener('input',e=>{state.q=e.target.value.trim();clear.style.display=state.q?'block':'none';render();});
+  clear.addEventListener('click',()=>{search.value='';state.q='';clear.style.display='none';search.focus();render();});
+  document.getElementById('builderClose').addEventListener('click',closeBuilder);
+  document.getElementById('modalMask').addEventListener('click',e=>{if(e.target.id==='modalMask')closeBuilder();});
+  document.getElementById('btnReset').addEventListener('click',resetFields);
+  document.getElementById('btnApply').addEventListener('click',restoreMerged);document.getElementById('btnRestore').addEventListener('click',restoreMerged);
+  document.getElementById('resultBox').addEventListener('input',onResultInput);
+  document.getElementById('btnCopy').addEventListener('click',e=>copyResult(e.currentTarget));document.getElementById('btnDownload').addEventListener('click',downloadResult);
+  document.addEventListener('keydown',e=>{
+    if(state.current){
+      if(e.key==='Escape'){closeBuilder();return;}
+      if(e.key==='Tab'){
+        const focusables=[...document.querySelectorAll('.builder button,.builder input,.builder select,.builder textarea')].filter(el=>!el.hidden && !el.disabled && el.getClientRects().length);
+        const first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+      }
+    }else if(e.key==='/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName) && !document.activeElement.isContentEditable){e.preventDefault();search.focus();}
+  });
+});
+</script>
+</body>
+</html>
