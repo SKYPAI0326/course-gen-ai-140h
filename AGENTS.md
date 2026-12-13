@@ -6,3 +6,8 @@
 - **線上發布網址**：https://skypai0326.github.io/course-gen-ai-140h/
 - **課程大綱**：`_outlines/`
 - **單元教案**：`_lessons/gen-ai-140h/`
+
+## 內部教案與規劃文件位址（2026-12-14 公私分離）
+- 本課程講師教案（`_lessons/`）與內部品質關卡／規劃文件已於 `2026-12-14` 依公私分離原則遷入私有倉庫：
+  - https://github.com/SKYPAI0326/private-course-lessons/tree/main/course-gen-ai-140h
+- 公開倉僅保留學員講義頁面、公開資源與 `_outlines/` 大綱。
