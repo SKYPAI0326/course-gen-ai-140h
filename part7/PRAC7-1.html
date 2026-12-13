@@ -18,12 +18,12 @@
 <link rel="canonical" href="https://skypai0326.github.io/course-gen-ai-140h/part7/PRAC7-1.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a1:#6b7fa3;--c-a2:#c9963a;--c-a3:#5a7a5a;--c-a4:#6b7fa3;--c-a5:#7a9ea3;--c-accent:#7a9ea3;--radius:4px;--content-w:780px}
+:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a1:#37528c;--c-a2:#37528c;--c-a3:#2a6b5e;--c-a4:#435378;--c-a5:#3c5a73;--c-accent:#37528c;--radius:4px;--content-w:780px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}.topbar-sub{font-size:.8rem;color:var(--c-muted)}.spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-accent);border:1px solid rgba(122,158,163,.3);background:rgba(122,158,163,.07);padding:3px 12px;border-radius:99px;font-weight:500}
+.topbar-tag{font-size:.75rem;color:var(--c-accent);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.07);padding:3px 12px;border-radius:99px;font-weight:500}
 .prac-hero{max-width:var(--content-w);margin:0 auto;padding:72px 48px 56px}
 .back-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);text-decoration:none;margin-bottom:32px}.back-link:hover{color:var(--c-accent)}
 .hero-meta{display:flex;align-items:center;gap:12px;margin-bottom:20px}
@@ -46,8 +46,8 @@
 .step-title{font-size:1rem;font-weight:700;color:var(--c-text);margin-bottom:8px}
 .step-desc{font-size:.9rem;color:var(--c-muted);line-height:1.8;margin-bottom:12px}
 .step-desc strong{color:var(--c-text);font-weight:700}
-.step-desc code{font-family:'Courier New',monospace;font-size:.8rem;background:rgba(122,158,163,.1);color:#3a7080;padding:1px 5px;border-radius:3px}
-.step-note{font-size:.8rem;padding:12px 16px;background:rgba(122,158,163,.05);border:1px solid rgba(122,158,163,.2);border-radius:var(--radius);color:var(--c-text);line-height:1.7}
+.step-desc code{font-family:'Courier New',monospace;font-size:.8rem;background:rgba(55,82,140,.1);color:#3a7080;padding:1px 5px;border-radius:3px}
+.step-note{font-size:.8rem;padding:12px 16px;background:rgba(55,82,140,.05);border:1px solid rgba(55,82,140,.2);border-radius:var(--radius);color:var(--c-text);line-height:1.7}
 .tool-wrap{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin-bottom:48px}
 .tool-toolbar{display:flex;align-items:center;padding:10px 16px;background:var(--c-surface);border-bottom:1px solid var(--c-border);gap:8px}
 .dot{width:11px;height:11px;border-radius:50%}.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
@@ -85,7 +85,7 @@ textarea:focus,input[type="text"]:focus{border-color:var(--c-accent)}
 
 /* 延伸案例組件 · case-study */
 :root{--radius-sm:4px}
-.case-study{background:#fafaf5;border:1px solid var(--c-border);border-left:4px solid var(--c-a1);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
+.case-study{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-a1);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
 .case-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
 .case-eyebrow{font-size:.7rem;letter-spacing:2px;color:var(--c-a1);font-weight:500;text-transform:uppercase}
 .case-meta{display:flex;gap:8px}
@@ -108,10 +108,10 @@ textarea:focus,input[type="text"]:focus{border-color:var(--c-accent)}
 .case-reference summary::-webkit-details-marker{display:none}
 .case-reference summary::after{content:'▼';font-size:.7rem;position:absolute;right:16px;top:50%;transform:translateY(-50%);transition:transform .2s}
 .case-reference[open] summary::after{transform:translateY(-50%) rotate(180deg)}
-.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fdfdfa;white-space:pre-wrap}
+.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fcfdfe;white-space:pre-wrap}
 .case-variants{display:flex;flex-direction:column;gap:8px}
 .case-variant{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.8;padding:10px 14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
-.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(107,127,163,.12);color:var(--c-a1);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
+.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a1);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
 .case-check{display:flex;flex-direction:column;gap:8px;padding-top:18px;margin-top:6px;border-top:1px dashed var(--c-border)}
 .case-check-label{font-size:.73rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:4px;font-weight:500}
 .case-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
@@ -120,9 +120,9 @@ textarea:focus,input[type="text"]:focus{border-color:var(--c-accent)}
 @media(max-width:600px){.case-study{padding:24px 22px}}
 
 /* 自我壓測活動組件 · peer-activity（保留 class 名）*/
-.peer-activity{background:#fbf8f3;border:1px solid var(--c-border);border-left:4px solid #b5703a;border-radius:var(--radius);padding:32px 36px;margin:40px 0}
+.peer-activity{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid #37528c;border-radius:var(--radius);padding:32px 36px;margin:40px 0}
 .peer-head{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
-.peer-eyebrow{font-size:.7rem;letter-spacing:2px;color:#b5703a;font-weight:600;text-transform:uppercase;margin-bottom:6px}
+.peer-eyebrow{font-size:.7rem;letter-spacing:2px;color:#37528c;font-weight:600;text-transform:uppercase;margin-bottom:6px}
 .peer-title{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;color:var(--c-text);line-height:1.4}
 .peer-meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .peer-tag{font-size:.7rem;color:var(--c-muted);border:1px solid var(--c-border);padding:2px 10px;border-radius:99px;background:var(--c-card)}
@@ -130,24 +130,24 @@ textarea:focus,input[type="text"]:focus{border-color:var(--c-accent)}
 .peer-roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
 @media(max-width:560px){.peer-roles{grid-template-columns:1fr}}
 .peer-role{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:16px 18px}
-.peer-role-name{font-family:'Shippori Mincho',serif;font-size:.92rem;font-weight:700;color:#b5703a;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.peer-role-badge{width:24px;height:24px;border-radius:50%;background:rgba(181,112,58,.14);color:#b5703a;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif}
+.peer-role-name{font-family:'Shippori Mincho',serif;font-size:.92rem;font-weight:700;color:#37528c;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.peer-role-badge{width:24px;height:24px;border-radius:50%;background:rgba(55,82,140,.14);color:#37528c;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif}
 .peer-role-task{font-size:.85rem;line-height:1.85;color:var(--c-text)}
 .peer-flow{margin-bottom:22px}
-.peer-flow-label{font-size:.73rem;color:#b5703a;letter-spacing:1.5px;font-weight:600;margin-bottom:12px;text-transform:uppercase}
+.peer-flow-label{font-size:.73rem;color:#37528c;letter-spacing:1.5px;font-weight:600;margin-bottom:12px;text-transform:uppercase}
 .peer-step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:.85rem;line-height:1.8;color:var(--c-text)}
-.peer-step-num{width:22px;height:22px;border-radius:50%;background:rgba(181,112,58,.12);color:#b5703a;font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Shippori Mincho',serif}
+.peer-step-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:#37528c;font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Shippori Mincho',serif}
 .peer-step-time{font-size:.73rem;color:var(--c-muted);margin-left:4px}
 .peer-rubric{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:22px}
-.peer-rubric-label{font-size:.73rem;color:#b5703a;letter-spacing:1.5px;font-weight:600;margin-bottom:10px;text-transform:uppercase}
+.peer-rubric-label{font-size:.73rem;color:#37528c;letter-spacing:1.5px;font-weight:600;margin-bottom:10px;text-transform:uppercase}
 .peer-rubric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 @media(max-width:560px){.peer-rubric-grid{grid-template-columns:1fr}}
 .peer-rubric-row{font-size:.8rem;color:var(--c-text);line-height:1.7;display:flex;gap:8px;align-items:flex-start}
-.peer-rubric-row b{color:#b5703a;font-weight:600;flex-shrink:0;min-width:60px}
+.peer-rubric-row b{color:#37528c;font-weight:600;flex-shrink:0;min-width:60px}
 .peer-check{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px dashed var(--c-border)}
 .peer-check-label{font-size:.73rem;color:var(--c-muted);letter-spacing:1px;font-weight:500;margin-bottom:4px}
 .peer-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
-.peer-check input{margin-top:5px;accent-color:#b5703a;flex-shrink:0;cursor:pointer}
+.peer-check input{margin-top:5px;accent-color:#37528c;flex-shrink:0;cursor:pointer}
 .peer-check input:checked ~ span{color:var(--c-muted);text-decoration:line-through}
 @media(max-width:600px){.peer-activity{padding:24px 22px}}
 
@@ -157,15 +157,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#37528c;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#37528c;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#293f6e}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -328,7 +328,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 [貼上專題定義器產出的 spec 全文]</pre>
     </div>
 
-    <div style="background:rgba(122,158,163,.08);border:1px solid rgba(122,158,163,.25);border-radius:var(--radius);padding:14px 18px;font-size:.85rem;line-height:1.85;color:var(--c-text);margin-bottom:18px"><strong style="color:var(--c-accent);font-weight:600">期待 LLM 回覆會看到</strong><br>① 模糊偵測表（3-5 列，每列含原文／為何模糊／建議改寫三欄）<br>② MVP 三級分類（必做／可砍／越界各帶 1 句理由）<br>③ GWT 驗收條件清單（每個必做功能 1 行）<br>④ 30 字優先級結論<br><br><span style="color:var(--c-muted);font-size:.82rem">⚠ 若 LLM 只回「整體看起來不錯」這種泛用評語，代表 spec 太薄餵不出具體建議——回去重填工具欄位（特別是 System Prompt 與「先不做」欄）再來。</span></div>
+    <div style="background:rgba(55,82,140,.08);border:1px solid rgba(55,82,140,.25);border-radius:var(--radius);padding:14px 18px;font-size:.85rem;line-height:1.85;color:var(--c-text);margin-bottom:18px"><strong style="color:var(--c-accent);font-weight:600">期待 LLM 回覆會看到</strong><br>① 模糊偵測表（3-5 列，每列含原文／為何模糊／建議改寫三欄）<br>② MVP 三級分類（必做／可砍／越界各帶 1 句理由）<br>③ GWT 驗收條件清單（每個必做功能 1 行）<br>④ 30 字優先級結論<br><br><span style="color:var(--c-muted);font-size:.82rem">⚠ 若 LLM 只回「整體看起來不錯」這種泛用評語，代表 spec 太薄餵不出具體建議——回去重填工具欄位（特別是 System Prompt 與「先不做」欄）再來。</span></div>
 
     <div style="border-top:1px dashed var(--c-border);padding-top:14px">
       <div style="font-size:.73rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:10px;font-weight:500">演練檢核</div>
@@ -358,9 +358,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
     <div class="challenge-list" id="check-list">
       <label class="challenge-item" id="ci-0"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">完成專題定義器，生成了 v0 規格書</span></label>
       <label class="challenge-item" id="ci-1"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">HTML 骨架完成：有輸入區、送出按鈕、輸出區</span></label>
-      <label class="challenge-item" id="ci-2"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">AI 串接跑通：輸入內容 <span aria-hidden="true">→</span> 顯示 AI 回應（需先完成 <a href="../ENV-SETUP.html" style="color:var(--c-a5);text-decoration:none;border-bottom:1px solid rgba(122,158,163,.4);">開發環境建置</a> 與 PRAC6-1 的真實呼叫步驟）</span></label>
+      <label class="challenge-item" id="ci-2"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">AI 串接跑通：輸入內容 <span aria-hidden="true">→</span> 顯示 AI 回應（需先完成 <a href="../ENV-SETUP.html" style="color:var(--c-a5);text-decoration:none;border-bottom:1px solid rgba(55,82,140,.4);">開發環境建置</a> 與 PRAC6-1 的真實呼叫步驟）</span></label>
       <label class="challenge-item" id="ci-3"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">跑了三個測試案例，結果截圖存好</span></label>
-      <label class="challenge-item" id="ci-4"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">程式碼 push 到 GitHub（需先完成 <a href="../part5/CH5-3.html" style="color:var(--c-a5);text-decoration:none;border-bottom:1px solid rgba(122,158,163,.4);">CH5-3 Git 操作</a>；.env 已加入 .gitignore）</span></label>
+      <label class="challenge-item" id="ci-4"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">程式碼 push 到 GitHub（需先完成 <a href="../part5/CH5-3.html" style="color:var(--c-a5);text-decoration:none;border-bottom:1px solid rgba(55,82,140,.4);">CH5-3 Git 操作</a>；.env 已加入 .gitignore）</span></label>
     </div>
   </div>
 </div>
@@ -599,8 +599,8 @@ claude-haiku-4-5-20251001 / 0.3
       <label style="display:flex;align-items:flex-start;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox"><span>我已跑過 1 種 LLM 人格追問</span></label>
     </div>
 
-    <details style="margin-top:18px;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;background:#fbf8f3">
-      <summary style="font-size:.85rem;color:#b5703a;font-weight:600;cursor:pointer;letter-spacing:.5px">進階選配 · 不計入課程時數（含限時錄影 + 24h 隔離 + 三人格追問三件組）</summary>
+    <details style="margin-top:18px;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;background:#fcfdfe">
+      <summary style="font-size:.85rem;color:#37528c;font-weight:600;cursor:pointer;letter-spacing:.5px">進階選配 · 不計入課程時數（含限時錄影 + 24h 隔離 + 三人格追問三件組）</summary>
       <div style="margin-top:16px">
     <div class="peer-roles">
       <div class="peer-role">
@@ -666,8 +666,8 @@ claude-haiku-4-5-20251001 / 0.3
       <label style="display:flex;align-items:flex-start;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox"><span>我已跑過 1 種 LLM 人格追問</span></label>
     </div>
 
-    <details style="margin-top:18px;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;background:#fbf8f3">
-      <summary style="font-size:.85rem;color:#b5703a;font-weight:600;cursor:pointer;letter-spacing:.5px">進階選配 · 不計入課程時數（含 5 分鐘錄影 + 24h 隔離 + LLM 三角色刁鑽三件組）</summary>
+    <details style="margin-top:18px;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;background:#fcfdfe">
+      <summary style="font-size:.85rem;color:#37528c;font-weight:600;cursor:pointer;letter-spacing:.5px">進階選配 · 不計入課程時數（含 5 分鐘錄影 + 24h 隔離 + LLM 三角色刁鑽三件組）</summary>
       <div style="margin-top:16px">
     <div class="peer-roles">
       <div class="peer-role">

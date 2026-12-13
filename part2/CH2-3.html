@@ -18,16 +18,16 @@
 <link rel="canonical" href="https://skypai0326.github.io/course-gen-ai-140h/part2/CH2-3.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a1:#6b7fa3;--c-a2:#c9963a;--c-a3:#5a7a5a;--c-a4:#6b7fa3;--radius:4px;--radius-sm:3px;--content-w:780px}
+:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a1:#37528c;--c-a2:#37528c;--c-a3:#2a6b5e;--c-a4:#435378;--radius:4px;--radius-sm:3px;--content-w:780px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}
 .topbar-sub{font-size:.8rem;color:var(--c-muted)}
 .spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-a1);border:1px solid rgba(107,127,163,.3);background:rgba(107,127,163,.07);padding:3px 12px;border-radius:99px;font-weight:500}
+.topbar-tag{font-size:.75rem;color:var(--c-a1);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.07);padding:3px 12px;border-radius:99px;font-weight:500}
 .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
 .progress-fill{height:100%;background:var(--c-text);width:0%;transition:width .1s;opacity:.75}
 /* 側邊章節導航 */
@@ -60,10 +60,10 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 .section-rule{border:none;border-top:1px solid var(--c-border);margin:64px 0}
 .prompt-example{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:20px 0}
 .pe-header{padding:12px 18px;border-bottom:1px solid var(--c-border);display:flex;align-items:center;gap:10px}
-.pe-badge{font-size:.68rem;color:var(--c-a1);background:rgba(107,127,163,.1);border:1px solid rgba(107,127,163,.2);padding:2px 8px;border-radius:99px;font-weight:500}
+.pe-badge{font-size:.68rem;color:var(--c-a1);background:rgba(55,82,140,.1);border:1px solid rgba(55,82,140,.2);padding:2px 8px;border-radius:99px;font-weight:500}
 .pe-label{font-size:.8rem;font-weight:700;color:var(--c-text)}
 .pe-body{padding:14px 18px}
-.pe-prompt{font-size:.85rem;color:var(--c-text);line-height:1.8;background:rgba(107,127,163,.04);border-left:2px solid rgba(107,127,163,.3);padding:10px 14px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:8px}
+.pe-prompt{font-size:.85rem;color:var(--c-text);line-height:1.8;background:rgba(55,82,140,.04);border-left:2px solid rgba(55,82,140,.3);padding:10px 14px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:8px}
 .pe-note{font-size:.78rem;color:var(--c-muted);line-height:1.7}
 .callout{display:flex;gap:16px;padding:18px 22px;border-radius:var(--radius);margin:24px 0}
 
@@ -76,7 +76,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 .risk-item{display:flex;gap:12px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:14px 16px}
 .ri-icon{width:24px;height:24px;border-radius:50%;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:.75rem}
 .ri-icon.high{background:rgba(180,80,60,.1);color:#b44040}
-.ri-icon.low{background:rgba(90,122,90,.1);color:#5a7a5a}
+.ri-icon.low{background:rgba(55,82,140,.1);color:#37528c}
 .ri-content{flex:1}
 .ri-title{font-size:.85rem;font-weight:700;color:var(--c-text);margin-bottom:3px}
 .ri-desc{font-size:.8rem;color:var(--c-muted);line-height:1.65}
@@ -89,8 +89,8 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 .si-desc{font-size:.8rem;color:var(--c-muted);line-height:1.65}
 /* Nav Footer */
 .nav-footer{max-width:var(--content-w);margin:0 auto;padding:0 48px 64px;display:flex;justify-content:space-between;align-items:center}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-a1);text-decoration:none;padding:10px 20px;border:1px solid rgba(107,127,163,.3);border-radius:var(--radius);transition:background .2s}
-.nav-btn:hover{background:rgba(107,127,163,.06)}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-a1);text-decoration:none;padding:10px 20px;border:1px solid rgba(55,82,140,.3);border-radius:var(--radius);transition:background .2s}
+.nav-btn:hover{background:rgba(55,82,140,.06)}
 .nav-btn.primary{background:var(--c-a1);color:#fff;border-color:var(--c-a1)}
 .nav-btn.primary:hover{background:#9e6030}
 .footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
@@ -101,7 +101,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 @media(max-width:1024px){.topbar{padding:0 32px}.lesson-hero{padding:56px 32px 40px}.lesson-body{padding:0 32px 80px}.lesson-nav{padding:0 32px 80px}}
 
 /* 迷你練習組件 · mini-practice */
-.mini-prac{background:#fafaf5;border:1px solid var(--c-border);border-left:3px solid var(--c-a2);border-radius:var(--radius);padding:28px 30px;margin:32px 0}
+.mini-prac{background:#fcfdfe;border:1px solid var(--c-border);border-left:3px solid var(--c-a2);border-radius:var(--radius);padding:28px 30px;margin:32px 0}
 .mini-prac-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
 .mini-prac-eyebrow{font-size:.68rem;letter-spacing:2px;color:var(--c-a2);font-weight:500;text-transform:uppercase}
 .mini-prac-time{font-size:.7rem;color:var(--c-muted);border:1px solid var(--c-border);padding:2px 10px;border-radius:99px;background:var(--c-card)}
@@ -109,7 +109,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 .mini-prac-intro{font-size:.85rem;color:var(--c-muted);line-height:1.85;margin-bottom:18px}
 .mini-prac-steps{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
 .mini-prac-step{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;line-height:1.8;color:var(--c-text)}
-.mini-prac-step-num{width:22px;height:22px;border-radius:50%;background:rgba(201,150,58,.12);color:var(--c-a2);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Shippori Mincho',serif}
+.mini-prac-step-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a2);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Shippori Mincho',serif}
 .mini-prac-output{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:16px}
 .mini-prac-output-label{font-size:.68rem;color:var(--c-a2);letter-spacing:1px;font-weight:500;margin-bottom:6px}
 .mini-prac-output-text{font-size:.85rem;color:var(--c-text);line-height:1.75}
@@ -124,20 +124,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 6px 0;font-size:.85rem;text-decoration:none}.skip-link:focus{left:0}</style>
 <link rel="stylesheet" href="../_assets/interactivity-v1.css">
 <link rel="stylesheet" href="../_assets/assignment-v1.css">
-<style>:root{--c-main:#c9963a}</style>
+<style>:root{--c-main:#37528c}</style>
 <link rel="stylesheet" href="../_assets/prac-sample.css">
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#37528c;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#37528c;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#293f6e}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">

@@ -18,12 +18,12 @@
 <link rel="canonical" href="https://skypai0326.github.io/course-gen-ai-140h/part7/PRAC7-2.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a1:#6b7fa3;--c-a2:#c9963a;--c-a3:#5a7a5a;--c-a4:#6b7fa3;--c-a5:#7a9ea3;--c-accent:#7a9ea3;--radius:4px;--content-w:780px}
+:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a1:#37528c;--c-a2:#37528c;--c-a3:#2a6b5e;--c-a4:#435378;--c-a5:#3c5a73;--c-accent:#37528c;--radius:4px;--content-w:780px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}.topbar-sub{font-size:.8rem;color:var(--c-muted)}.spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-accent);border:1px solid rgba(122,158,163,.3);background:rgba(122,158,163,.07);padding:3px 12px;border-radius:99px;font-weight:500}
+.topbar-tag{font-size:.75rem;color:var(--c-accent);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.07);padding:3px 12px;border-radius:99px;font-weight:500}
 .prac-hero{max-width:var(--content-w);margin:0 auto;padding:72px 48px 56px}
 .back-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);text-decoration:none;margin-bottom:32px}.back-link:hover{color:var(--c-accent)}
 .hero-meta{display:flex;align-items:center;gap:12px;margin-bottom:20px}
@@ -46,7 +46,7 @@
 .step-title{font-size:1rem;font-weight:700;color:var(--c-text);margin-bottom:8px}
 .step-desc{font-size:.9rem;color:var(--c-muted);line-height:1.8;margin-bottom:12px}
 .step-desc strong{color:var(--c-text);font-weight:700}
-.step-note{font-size:.8rem;padding:12px 16px;background:rgba(122,158,163,.05);border:1px solid rgba(122,158,163,.2);border-radius:var(--radius);color:var(--c-text);line-height:1.7}
+.step-note{font-size:.8rem;padding:12px 16px;background:rgba(55,82,140,.05);border:1px solid rgba(55,82,140,.2);border-radius:var(--radius);color:var(--c-text);line-height:1.7}
 .tool-wrap{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin-bottom:48px}
 .tool-toolbar{display:flex;align-items:center;padding:10px 16px;background:var(--c-surface);border-bottom:1px solid var(--c-border);gap:8px}
 .dot{width:11px;height:11px;border-radius:50%}.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
@@ -70,8 +70,8 @@ textarea:focus{border-color:var(--c-accent)}
 .priority-item{display:flex;gap:12px;padding:12px 16px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);align-items:center}
 .priority-badge{font-size:.68rem;padding:2px 8px;border-radius:99px;font-weight:600;flex-shrink:0}
 .priority-badge.high{background:rgba(181,60,60,.08);color:#b03030;border:1px solid rgba(181,60,60,.2)}
-.priority-badge.mid{background:rgba(201,150,58,.08);color:#7a5010;border:1px solid rgba(201,150,58,.2)}
-.priority-badge.low{background:rgba(90,122,90,.08);color:#3a5a3a;border:1px solid rgba(90,122,90,.2)}
+.priority-badge.mid{background:rgba(55,82,140,.08);color:#7a5010;border:1px solid rgba(55,82,140,.2)}
+.priority-badge.low{background:rgba(55,82,140,.08);color:#3a5a3a;border:1px solid rgba(55,82,140,.2)}
 .priority-text{font-size:.9rem;color:var(--c-text);flex:1}
 .challenge-wrap{padding:0 48px 80px;max-width:var(--content-w);margin:0 auto}
 .challenge-title{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;color:var(--c-text);margin-bottom:16px}
@@ -97,7 +97,7 @@ textarea:focus{border-color:var(--c-accent)}
 
 /* 延伸案例組件 · case-study */
 :root{--radius-sm:4px}
-.case-study{background:#fafaf5;border:1px solid var(--c-border);border-left:4px solid var(--c-a1);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
+.case-study{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-a1);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
 .case-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
 .case-eyebrow{font-size:.7rem;letter-spacing:2px;color:var(--c-a1);font-weight:500;text-transform:uppercase}
 .case-meta{display:flex;gap:8px}
@@ -120,10 +120,10 @@ textarea:focus{border-color:var(--c-accent)}
 .case-reference summary::-webkit-details-marker{display:none}
 .case-reference summary::after{content:'▼';font-size:.7rem;position:absolute;right:16px;top:50%;transform:translateY(-50%);transition:transform .2s}
 .case-reference[open] summary::after{transform:translateY(-50%) rotate(180deg)}
-.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fdfdfa;white-space:pre-wrap}
+.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fcfdfe;white-space:pre-wrap}
 .case-variants{display:flex;flex-direction:column;gap:8px}
 .case-variant{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.8;padding:10px 14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
-.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(107,127,163,.12);color:var(--c-a1);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
+.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a1);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
 .case-check{display:flex;flex-direction:column;gap:8px;padding-top:18px;margin-top:6px;border-top:1px dashed var(--c-border)}
 .case-check-label{font-size:.73rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:4px;font-weight:500}
 .case-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
@@ -153,16 +153,16 @@ textarea:focus{border-color:var(--c-accent)}
 
 /* quiz-grid · 5 題 4 選 1 */
 .quiz-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:20px}
-.quiz-item{background:#fafaf5;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:16px 18px}
+.quiz-item{background:#fcfdfe;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:16px 18px}
 .quiz-q{font-size:.9rem;font-weight:700;color:var(--c-text);line-height:1.7;margin-bottom:12px}
-.quiz-q-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:rgba(107,127,163,.12);color:var(--c-a4);font-size:.72rem;font-weight:700;line-height:22px;text-align:center;margin-right:8px;font-family:'Shippori Mincho',serif}
+.quiz-q-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a4);font-size:.72rem;font-weight:700;line-height:22px;text-align:center;margin-right:8px;font-family:'Shippori Mincho',serif}
 .quiz-options{display:flex;flex-direction:column;gap:8px;margin-left:30px}
 .quiz-options label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer;padding:6px 10px;border-radius:var(--radius-sm);transition:background .15s}
-.quiz-options label:hover{background:rgba(107,127,163,.06)}
+.quiz-options label:hover{background:rgba(55,82,140,.06)}
 .quiz-options input{margin-top:4px;accent-color:var(--c-a4);flex-shrink:0;cursor:pointer}
-.quiz-item.answered label[data-pick="correct"]{background:rgba(90,122,90,.12);color:var(--c-a3);font-weight:500}
+.quiz-item.answered label[data-pick="correct"]{background:rgba(55,82,140,.12);color:var(--c-a3);font-weight:500}
 .quiz-item.answered label[data-pick="wrong"]{background:rgba(180,80,60,.08);color:#b44040;text-decoration:line-through}
-.quiz-explain{margin-top:10px;margin-left:30px;padding:10px 14px;background:rgba(107,127,163,.06);border-left:2px solid var(--c-a4);border-radius:var(--radius-sm);font-size:.8rem;line-height:1.75;color:var(--c-text);display:none}
+.quiz-explain{margin-top:10px;margin-left:30px;padding:10px 14px;background:rgba(55,82,140,.06);border-left:2px solid var(--c-a4);border-radius:var(--radius-sm);font-size:.8rem;line-height:1.75;color:var(--c-text);display:none}
 .quiz-item.answered .quiz-explain{display:block}
 
 /* a11y: focus-visible ring */
@@ -172,15 +172,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#37528c;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#37528c;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#293f6e}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -249,8 +249,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
     </div>
   </div>
 
-  <details style="margin:24px 0 0;padding:14px 18px;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:#fbf8f3">
-    <summary style="font-size:.85rem;color:#b5703a;font-weight:600;cursor:pointer;letter-spacing:.5px">進階選配 · 不計入課程時數（4 步驟錄影 + 上傳 + LLM 三人格 + 24h 自評）</summary>
+  <details style="margin:24px 0 0;padding:14px 18px;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:#fcfdfe">
+    <summary style="font-size:.85rem;color:#37528c;font-weight:600;cursor:pointer;letter-spacing:.5px">進階選配 · 不計入課程時數（4 步驟錄影 + 上傳 + LLM 三人格 + 24h 自評）</summary>
     <div class="steps-list" style="margin-top:16px">
       <div class="step-item">
         <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
@@ -297,7 +297,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
         <div style="font-size:.73rem;color:var(--c-muted);letter-spacing:1px;font-weight:500;margin-bottom:8px">主流程驗收</div>
         <div style="font-size:.85rem;line-height:1.85;color:var(--c-text)">只需填寫 <strong>「LLM 人格 1 · 樂觀使用者」</strong>（或改成你選的那一種人格）的「一讚 + 一疑 + 一建議」，按生成清單即可。其餘 3 套（人格 2、人格 3、24h 後自評）屬於進階選配，不必填——填了會讓清單更完整，沒填也不影響課程驗收。</div>
       </div>
-      <p style="font-size:.8rem;color:var(--c-muted);margin-bottom:20px;">把 3 種 LLM 人格回饋與 24h 後自評共 <strong>4 套</strong>（每套「一讚 + 一疑 + 一建議」）填入，點擊「生成改進清單」產出 PRAC7-3 的工作清單。<em style="color:#b5703a">主流程只需填第 1 套，其餘為進階選配。</em></p>
+      <p style="font-size:.8rem;color:var(--c-muted);margin-bottom:20px;">把 3 種 LLM 人格回饋與 24h 後自評共 <strong>4 套</strong>（每套「一讚 + 一疑 + 一建議」）填入，點擊「生成改進清單」產出 PRAC7-3 的工作清單。<em style="color:#37528c">主流程只需填第 1 套，其餘為進階選配。</em></p>
       <div id="feedback-forms">
         <div class="field-row" style="border-bottom:1px solid var(--c-border);padding-bottom:20px;margin-bottom:20px;">
           <div style="font-size:.8rem;font-weight:700;color:var(--c-accent);margin-bottom:12px;">LLM 人格 1 · 樂觀使用者</div>
@@ -362,8 +362,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
     <div class="challenge-list" id="check-list">
       <label class="challenge-item" id="ci-0"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">必做：我已跑過 1 種 LLM 人格給回饋，整理出 v1 要先動的 1–2 個改動</span></label>
     </div>
-    <details style="margin-top:18px;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;background:#fbf8f3">
-      <summary style="font-size:.85rem;color:#b5703a;font-weight:600;cursor:pointer;letter-spacing:.5px">進階選配 · 不計入課程時數（跑完 4 套回饋整合）</summary>
+    <details style="margin-top:18px;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;background:#fcfdfe">
+      <summary style="font-size:.85rem;color:#37528c;font-weight:600;cursor:pointer;letter-spacing:.5px">進階選配 · 不計入課程時數（跑完 4 套回饋整合）</summary>
       <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
         <label style="display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer"><input type="checkbox" style="margin-top:5px;flex-shrink:0;cursor:pointer"><span>5 分鐘 demo 已限時錄影、上傳 YouTube unlisted / Loom，連結存記事本</span></label>
         <label style="display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer"><input type="checkbox" style="margin-top:5px;flex-shrink:0;cursor:pointer"><span>3 種 LLM 人格（樂觀使用者 / 挑剔技術主管 / 素人）回饋對話截圖留檔</span></label>
@@ -482,8 +482,8 @@ Demo 內容：生成「環保餐具品牌」3 組 logo 草稿
     </div>
   </div>
 
-  <details style="margin-top:24px;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;background:#fbf8f3">
-    <summary style="font-size:.85rem;color:#b5703a;font-weight:600;cursor:pointer;letter-spacing:.5px">進階選配 · 不計入課程時數（案例 02 · 16 格自審矩陣）</summary>
+  <details style="margin-top:24px;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;background:#fcfdfe">
+    <summary style="font-size:.85rem;color:#37528c;font-weight:600;cursor:pointer;letter-spacing:.5px">進階選配 · 不計入課程時數（案例 02 · 16 格自審矩陣）</summary>
     <div style="margin-top:18px">
   <div class="case-study" data-case="prac7-2-c2">
     <div class="case-head">

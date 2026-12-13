@@ -19,9 +19,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --c-bg:#f5f3ee; --c-surface:#edeae3; --c-card:#ffffff;
-  --c-border:#d8d4cb; --c-text:#2c2b28; --c-muted:#7a766d;
-  --c-a1:#6b7fa3; --c-a2:#c9963a; --c-a3:#5a7a5a; --c-a4:#6b7fa3;
+  --c-bg:#f7fafc; --c-surface:#eef3f9; --c-card:#fcfdfe;
+  --c-border:#dee7ef; --c-text:#344552; --c-muted:#586c80;
+  --c-a1:#37528c; --c-a2:#37528c; --c-a3:#2a6b5e; --c-a4:#435378;
   --radius:6px; --radius-sm:4px; --content-w:780px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -29,12 +29,12 @@ html{scroll-behavior:smooth}
 body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* ── 頂部列 ── */
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}
 .topbar-sub{font-size:.8rem;color:var(--c-muted)}
 .spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-a1);border:1px solid rgba(107,127,163,.3);background:rgba(107,127,163,.07);padding:3px 12px;border-radius:99px;font-weight:500}
+.topbar-tag{font-size:.75rem;color:var(--c-a1);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.07);padding:3px 12px;border-radius:99px;font-weight:500}
 
 /* ── 閱讀進度條 ── */
 .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
@@ -68,7 +68,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 /* ── 對比格 ── */
 .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
 .compare-card{padding:24px 26px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius)}
-.compare-card.highlight{border-color:rgba(107,127,163,.4);background:rgba(107,127,163,.04)}
+.compare-card.highlight{border-color:rgba(55,82,140,.4);background:rgba(55,82,140,.04)}
 .compare-label{font-size:.7rem;font-weight:500;letter-spacing:1px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--c-border)}
 .compare-card .compare-label{color:var(--c-muted)}
 .compare-card.highlight .compare-label{color:var(--c-a1)}
@@ -172,7 +172,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 @media(max-width:768px){.topbar{padding:0 16px;gap:8px;.lesson-tagline{max-width:100%}}.topbar-sub,.topbar-divider{display:none}.lesson-hero{padding:40px 20px 36px}.lesson-title{font-size:1.45rem}.lesson-body{padding:0 20px 60px}.lesson-nav{padding:0 20px 60px;flex-direction:column}.nav-btn{flex:none}.compare-grid,.preview-grid{grid-template-columns:1fr}.tag-row{grid-template-columns:1fr}.footer{padding:20px}}
 
 /* 迷你練習組件 · mini-practice */
-.mini-prac{background:#fafaf5;border:1px solid var(--c-border);border-left:3px solid var(--c-a2);border-radius:var(--radius);padding:28px 30px;margin:32px 0}
+.mini-prac{background:#fcfdfe;border:1px solid var(--c-border);border-left:3px solid var(--c-a2);border-radius:var(--radius);padding:28px 30px;margin:32px 0}
 .mini-prac-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
 .mini-prac-eyebrow{font-size:.7rem;letter-spacing:2px;color:var(--c-a2);font-weight:500;text-transform:uppercase}
 .mini-prac-time{font-size:.7rem;color:var(--c-muted);border:1px solid var(--c-border);padding:2px 10px;border-radius:99px;background:var(--c-card)}
@@ -180,7 +180,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 .mini-prac-intro{font-size:.85rem;color:var(--c-muted);line-height:1.85;margin-bottom:18px}
 .mini-prac-steps{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
 .mini-prac-step{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;line-height:1.8;color:var(--c-text)}
-.mini-prac-step-num{width:22px;height:22px;border-radius:50%;background:rgba(201,150,58,.12);color:var(--c-a2);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Shippori Mincho',serif}
+.mini-prac-step-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a2);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Shippori Mincho',serif}
 .mini-prac-output{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:16px}
 .mini-prac-output-label{font-size:.7rem;color:var(--c-a2);letter-spacing:1px;font-weight:500;margin-bottom:6px}
 .mini-prac-output-text{font-size:.85rem;color:var(--c-text);line-height:1.75}
@@ -198,27 +198,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <link rel="stylesheet" href="../_assets/prac-sample.css">
 <style id="navigation-action-fix">
 .nav-return{max-width:var(--content-w,780px);margin:0 auto;padding:0 48px 16px;display:flex;justify-content:center}
-.nav-return-link{font-size:.82rem!important;color:var(--c-muted,#7a766d)!important;background:transparent!important;border-color:var(--c-border,#d8d4cb)!important}
-.nav-return-link:hover{color:var(--c-main,#6f624f)!important;background:var(--c-surface,#edeae3)!important;border-color:var(--c-main,#6f624f)!important}
-.nav-disabled{color:var(--c-faint,#bcb8ae)!important;background:transparent!important;border-color:var(--c-border-soft,#e8e4da)!important;cursor:not-allowed;opacity:.8}
-.nav-disabled:hover{color:var(--c-faint,#bcb8ae)!important;background:transparent!important;border-color:var(--c-border-soft,#e8e4da)!important}
+.nav-return-link{font-size:.82rem!important;color:var(--c-muted,#586c80)!important;background:transparent!important;border-color:var(--c-border,#dee7ef)!important}
+.nav-return-link:hover{color:var(--c-main,#586c80)!important;background:var(--c-surface,#eef3f9)!important;border-color:var(--c-main,#586c80)!important}
+.nav-disabled{color:var(--c-faint,#5d7083)!important;background:transparent!important;border-color:var(--c-border-soft,#e8eef4)!important;cursor:not-allowed;opacity:.8}
+.nav-disabled:hover{color:var(--c-faint,#5d7083)!important;background:transparent!important;border-color:var(--c-border-soft,#e8eef4)!important}
 @media(max-width:768px){.nav-return{padding-left:20px;padding-right:20px}}
 @media(max-width:600px){.nav-return{padding-left:24px;padding-right:24px}}
 .nav-return{align-items:center;gap:10px;flex-wrap:wrap}
-.nav-return-note{font-size:.82rem;color:var(--c-muted,#7a766d);line-height:1.7}
+.nav-return-note{font-size:.82rem;color:var(--c-muted,#586c80);line-height:1.7}
 </style>
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#37528c;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#37528c;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#293f6e}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -513,7 +513,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <span class="code-tag">&lt;/div&gt;</span></pre>
     </div>
 
-    <p class="body-text">每個 HTML 標籤都有開頭 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(107,127,163,.1);padding:1px 6px;border-radius:3px;">&lt;tag&gt;</code> 和結尾 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(107,127,163,.1);padding:1px 6px;border-radius:3px;">&lt;/tag&gt;</code>，中間包住內容。認識常見標籤是讀懂 AI 程式碼的第一步：</p>
+    <p class="body-text">每個 HTML 標籤都有開頭 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(55,82,140,.1);padding:1px 6px;border-radius:3px;">&lt;tag&gt;</code> 和結尾 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(55,82,140,.1);padding:1px 6px;border-radius:3px;">&lt;/tag&gt;</code>，中間包住內容。認識常見標籤是讀懂 AI 程式碼的第一步：</p>
 
     <div class="tag-anatomy">
       <div class="tag-row">
@@ -842,7 +842,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <span class="code-keyword">let</span> isLoading = <span class="code-keyword">false</span>;           <span class="code-comment">// 布林值：true/false</span></pre>
     </div>
 
-    <p class="body-text">看到 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(107,127,163,.1);padding:1px 6px;border-radius:3px;">const</code> 或 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(107,127,163,.1);padding:1px 6px;border-radius:3px;">let</code> 就是在宣告變數。<code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(107,127,163,.1);padding:1px 6px;border-radius:3px;">const</code> 是固定值，<code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(107,127,163,.1);padding:1px 6px;border-radius:3px;">let</code> 是可以被重新賦值的。</p>
+    <p class="body-text">看到 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(55,82,140,.1);padding:1px 6px;border-radius:3px;">const</code> 或 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(55,82,140,.1);padding:1px 6px;border-radius:3px;">let</code> 就是在宣告變數。<code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(55,82,140,.1);padding:1px 6px;border-radius:3px;">const</code> 是固定值，<code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(55,82,140,.1);padding:1px 6px;border-radius:3px;">let</code> 是可以被重新賦值的。</p>
 
     <h3 style="font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:700;color:var(--c-text);margin:28px 0 12px;">概念二：函式——可以重複執行的步驟包</h3>
 
@@ -870,7 +870,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <span class="code-fn">generate</span>();</pre>
     </div>
 
-    <p class="body-text">函式用 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(107,127,163,.1);padding:1px 6px;border-radius:3px;">function 名稱() { ... }</code> 定義，用 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(107,127,163,.1);padding:1px 6px;border-radius:3px;">名稱()</code> 執行。按鈕的 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(107,127,163,.1);padding:1px 6px;border-radius:3px;">onclick="generate()"</code> 就是「按下去時執行 generate 函式」。</p>
+    <p class="body-text">函式用 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(55,82,140,.1);padding:1px 6px;border-radius:3px;">function 名稱() { ... }</code> 定義，用 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(55,82,140,.1);padding:1px 6px;border-radius:3px;">名稱()</code> 執行。按鈕的 <code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(55,82,140,.1);padding:1px 6px;border-radius:3px;">onclick="generate()"</code> 就是「按下去時執行 generate 函式」。</p>
 
     <h3 style="font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:700;color:var(--c-text);margin:28px 0 12px;">概念三：事件——使用者動作的觸發點</h3>
 
@@ -924,7 +924,7 @@ el.classList.<span class="code-fn">remove</span>(<span class="code-str">'hidden'
 el.classList.<span class="code-fn">toggle</span>(<span class="code-str">'open'</span>);  <span class="code-comment">// 有就移除，沒有就加上</span></pre>
     </div>
 
-    <p class="body-text">DOM（Document Object Model）就是「JS 看到的頁面結構」。<code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(107,127,163,.1);padding:1px 6px;border-radius:3px;">getElementById</code> 是「去找 id 叫這個名字的元素」，<code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(107,127,163,.1);padding:1px 6px;border-radius:3px;">querySelector</code> 是「去找第一個符合這個 CSS 選擇器的元素」。找到之後就可以改它的文字、樣式、或套用不同的 class。</p>
+    <p class="body-text">DOM（Document Object Model）就是「JS 看到的頁面結構」。<code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(55,82,140,.1);padding:1px 6px;border-radius:3px;">getElementById</code> 是「去找 id 叫這個名字的元素」，<code style="font-family:'Courier New',monospace;font-size:.85em;background:rgba(55,82,140,.1);padding:1px 6px;border-radius:3px;">querySelector</code> 是「去找第一個符合這個 CSS 選擇器的元素」。找到之後就可以改它的文字、樣式、或套用不同的 class。</p>
 
     <div class="callout info">
       <div class="callout-icon" aria-hidden="true">📌</div>

@@ -47,7 +47,7 @@
 .as-btn.saved{background:transparent;color:var(--c-main)}
 .as-hint{font-size:.78rem;color:var(--c-muted);flex:1;min-width:200px}
 /* === .peer-handoff === Task 5 */
-.peer-handoff{background:#fbf8f3;border:1px solid var(--c-border);border-left:4px solid var(--c-main);border-radius:var(--radius);padding:18px 22px;margin:24px 0}
+.peer-handoff{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-main);border-radius:var(--radius);padding:18px 22px;margin:24px 0}
 .ph-eyebrow{font-family:'Shippori Mincho',serif;font-size:.72rem;color:var(--c-main);letter-spacing:.15em;font-weight:500;margin-bottom:8px}
 .ph-task{font-size:.92rem;color:var(--c-text);line-height:1.85;margin-bottom:8px;font-weight:500}
 .ph-time{font-size:.78rem;color:var(--c-muted);margin-bottom:12px}
@@ -136,7 +136,7 @@
 .rc-pick:focus{border-color:var(--c-text);background:#fff}
 @media(max-width:700px){.rc-grid{grid-template-columns:1fr}}
 /* === .gallery-walk === Phase 3.2 (Codex 補) */
-.gallery-walk{background:#fbf8f3;border:1px solid var(--c-border);border-left:4px solid var(--c-main);border-radius:var(--radius);padding:20px 24px;margin:32px 0}
+.gallery-walk{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-main);border-radius:var(--radius);padding:20px 24px;margin:32px 0}
 .gw-eyebrow{font-family:'Shippori Mincho',serif;font-size:.72rem;color:var(--c-main);letter-spacing:.15em;font-weight:500;margin-bottom:10px}
 .gw-title{font-size:1rem;font-weight:500;color:var(--c-text);margin-bottom:12px;font-family:'Shippori Mincho',serif}
 .gw-steps{padding-left:1.4em;margin-bottom:14px;font-size:.88rem;color:var(--c-text);line-height:1.85}

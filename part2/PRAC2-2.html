@@ -19,17 +19,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;
-  --c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a4:#6b7fa3;--radius:4px;--radius-sm:3px;--content-w:860px;
+  --c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;
+  --c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a4:#435378;--radius:4px;--radius-sm:3px;--content-w:860px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-serif;font-size:15px;line-height:1.7;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}
 .topbar-sub{font-size:.8rem;color:var(--c-muted)}
 .spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-a4);border:1px solid rgba(107,127,163,.3);background:rgba(107,127,163,.08);padding:3px 12px;border-radius:99px;font-weight:500}
+.topbar-tag{font-size:.75rem;color:var(--c-a4);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.08);padding:3px 12px;border-radius:99px;font-weight:500}
 .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
 .progress-fill{height:100%;background:var(--c-text);width:0%;transition:width .1s;opacity:.75}
 .page-hero{max-width:var(--content-w);margin:0 auto;padding:56px 48px 40px}
@@ -51,7 +51,7 @@ body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-
 .panel-action:hover{background:var(--c-surface)}
 .panel-body{padding:16px 18px}
 textarea.notes-input{width:100%;background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:12px 14px;font-size:.85rem;color:var(--c-text);font-family:'Noto Sans TC',sans-serif;resize:vertical;min-height:320px;line-height:1.7;transition:border-color .2s}
-textarea.notes-input:focus{outline:none;border-color:rgba(107,127,163,.6)}
+textarea.notes-input:focus{outline:none;border-color:rgba(55,82,140,.6)}
 textarea.notes-input::placeholder{color:var(--c-muted);opacity:.7}
 
 /* Output area */
@@ -69,13 +69,13 @@ textarea.notes-input::placeholder{color:var(--c-muted);opacity:.7}
 .ai-task.done-text{text-decoration:line-through;color:var(--c-muted)}
 .ai-meta{display:flex;gap:8px;flex-wrap:wrap}
 .ai-tag{font-size:.68rem;padding:1px 8px;border-radius:99px;border:1px solid var(--c-border);color:var(--c-muted)}
-.ai-tag.owner{color:var(--c-a4);border-color:rgba(107,127,163,.3);background:rgba(107,127,163,.07)}
-.ai-tag.due{color:#b5703a;border-color:rgba(107,127,163,.3);background:rgba(107,127,163,.06)}
-.ai-tag.type-decision{color:#5a7a5a;border-color:rgba(90,122,90,.3);background:rgba(90,122,90,.06)}
-.ai-tag.type-pending{color:#8c8880;border-color:var(--c-border)}
+.ai-tag.owner{color:var(--c-a4);border-color:rgba(55,82,140,.3);background:rgba(55,82,140,.07)}
+.ai-tag.due{color:#37528c;border-color:rgba(55,82,140,.3);background:rgba(55,82,140,.06)}
+.ai-tag.type-decision{color:#37528c;border-color:rgba(55,82,140,.3);background:rgba(55,82,140,.06)}
+.ai-tag.type-pending{color:#586c80;border-color:var(--c-border)}
 
 /* Summary section */
-.summary-box{background:rgba(107,127,163,.05);border:1px solid rgba(107,127,163,.2);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px}
+.summary-box{background:rgba(55,82,140,.05);border:1px solid rgba(55,82,140,.2);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px}
 .summary-label{font-size:.68rem;color:var(--c-a4);letter-spacing:1.5px;font-weight:500;margin-bottom:8px}
 .summary-text{font-size:.85rem;color:var(--c-text);line-height:1.8}
 
@@ -88,20 +88,20 @@ textarea.notes-input::placeholder{color:var(--c-muted);opacity:.7}
 /* Main action bar */
 .action-bar{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
 .btn-primary{background:var(--c-a4);color:#fff;border:none;padding:11px 24px;border-radius:var(--radius);font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
-.btn-primary:hover{background:#5c6f91}
+.btn-primary:hover{background:#293f6e}
 .btn-secondary{background:transparent;color:var(--c-muted);border:1px solid var(--c-border);padding:11px 18px;border-radius:var(--radius);font-size:.9rem;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
 .btn-secondary:hover{background:var(--c-surface)}
 
 /* Filter tabs */
 .filter-tabs{display:flex;gap:6px;margin-bottom:16px}
 .filter-tab{font-size:.78rem;color:var(--c-muted);border:1px solid var(--c-border);background:transparent;padding:4px 14px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all .2s}
-.filter-tab.active{border-color:var(--c-a4);color:var(--c-a4);background:rgba(107,127,163,.08)}
+.filter-tab.active{border-color:var(--c-a4);color:var(--c-a4);background:rgba(55,82,140,.08)}
 
 /* Examples */
 .examples-label{font-size:.7rem;color:var(--c-muted);letter-spacing:2px;font-weight:500;margin:28px 0 10px}
 .example-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
-.example-chip{font-size:.78rem;color:var(--c-a4);border:1px solid rgba(107,127,163,.3);background:transparent;padding:5px 14px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
-.example-chip:hover{background:rgba(107,127,163,.07)}
+.example-chip{font-size:.78rem;color:var(--c-a4);border:1px solid rgba(55,82,140,.3);background:transparent;padding:5px 14px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
+.example-chip:hover{background:rgba(55,82,140,.07)}
 
 /* Export */
 .export-area{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin-top:20px}
@@ -111,15 +111,15 @@ textarea.notes-input::placeholder{color:var(--c-muted);opacity:.7}
 .export-text{font-size:.8rem;color:var(--c-text);line-height:1.85;white-space:pre-wrap;font-family:'Noto Sans TC',monospace}
 
 /* Toast */
-.toast{position:fixed;bottom:32px;right:32px;background:#2c2b28;color:#f5f3ee;padding:10px 20px;border-radius:var(--radius);font-size:.85rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:100}
+.toast{position:fixed;bottom:32px;right:32px;background:#344552;color:#f7fafc;padding:10px 20px;border-radius:var(--radius);font-size:.85rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:100}
 .toast.show{opacity:1}
 
 /* Nav */
 .nav-footer{max-width:var(--content-w);margin:0 auto;padding:0 48px 64px;display:flex;justify-content:space-between;align-items:center}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-a4);text-decoration:none;padding:10px 20px;border:1px solid rgba(107,127,163,.3);border-radius:var(--radius);transition:background .2s}
-.nav-btn:hover{background:rgba(107,127,163,.07)}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-a4);text-decoration:none;padding:10px 20px;border:1px solid rgba(55,82,140,.3);border-radius:var(--radius);transition:background .2s}
+.nav-btn:hover{background:rgba(55,82,140,.07)}
 .nav-btn.primary{background:var(--c-a4);color:#fff;border-color:var(--c-a4)}
-.nav-btn.primary:hover{background:#5c6f91}
+.nav-btn.primary:hover{background:#293f6e}
 .footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
 .footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}
 .footer-div{width:1px;height:14px;background:var(--c-border)}
@@ -132,7 +132,7 @@ textarea.notes-input::placeholder{color:var(--c-muted);opacity:.7}
 @media(max-width:1024px){.topbar{padding:0 32px}.step-hero{padding:40px 32px 32px}.step-body{padding:0 32px 32px}.step-nav{padding:0 32px 48px}}
 
 /* 延伸案例組件 · case-study */
-.case-study{background:#fafaf5;border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
+.case-study{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
 .case-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
 .case-eyebrow{font-size:.7rem;letter-spacing:2px;color:var(--c-a4);font-weight:500;text-transform:uppercase}
 .case-meta{display:flex;gap:8px}
@@ -155,10 +155,10 @@ textarea.notes-input::placeholder{color:var(--c-muted);opacity:.7}
 .case-reference summary::-webkit-details-marker{display:none}
 .case-reference summary::after{content:'▼';font-size:.7rem;position:absolute;right:16px;top:50%;transform:translateY(-50%);transition:transform .2s}
 .case-reference[open] summary::after{transform:translateY(-50%) rotate(180deg)}
-.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fdfdfa;white-space:pre-wrap}
+.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fcfdfe;white-space:pre-wrap}
 .case-variants{display:flex;flex-direction:column;gap:8px}
 .case-variant{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.8;padding:10px 14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
-.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(107,127,163,.12);color:var(--c-a4);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
+.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a4);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
 .case-check{display:flex;flex-direction:column;gap:8px;padding-top:18px;margin-top:6px;border-top:1px dashed var(--c-border)}
 .case-check-label{font-size:.73rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:4px;font-weight:500}
 .case-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
@@ -186,16 +186,16 @@ textarea.notes-input::placeholder{color:var(--c-muted);opacity:.7}
 
 /* quiz-grid · 5 題 4 選 1 */
 .quiz-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:20px}
-.quiz-item{background:#fafaf5;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:16px 18px}
+.quiz-item{background:#fcfdfe;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:16px 18px}
 .quiz-q{font-size:.9rem;font-weight:700;color:var(--c-text);line-height:1.7;margin-bottom:12px}
-.quiz-q-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:rgba(107,127,163,.12);color:var(--c-a4);font-size:.72rem;font-weight:700;line-height:22px;text-align:center;margin-right:8px;font-family:'Shippori Mincho',serif}
+.quiz-q-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a4);font-size:.72rem;font-weight:700;line-height:22px;text-align:center;margin-right:8px;font-family:'Shippori Mincho',serif}
 .quiz-options{display:flex;flex-direction:column;gap:8px;margin-left:30px}
 .quiz-options label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer;padding:6px 10px;border-radius:var(--radius-sm);transition:background .15s}
-.quiz-options label:hover{background:rgba(107,127,163,.06)}
+.quiz-options label:hover{background:rgba(55,82,140,.06)}
 .quiz-options input{margin-top:4px;accent-color:var(--c-a4);flex-shrink:0;cursor:pointer}
-.quiz-item.answered label[data-pick="correct"]{background:rgba(90,122,90,.12);color:#5a7a5a;font-weight:500}
+.quiz-item.answered label[data-pick="correct"]{background:rgba(55,82,140,.12);color:#37528c;font-weight:500}
 .quiz-item.answered label[data-pick="wrong"]{background:rgba(180,80,60,.08);color:#b44040;text-decoration:line-through}
-.quiz-explain{margin-top:10px;margin-left:30px;padding:10px 14px;background:rgba(107,127,163,.06);border-left:2px solid var(--c-a4);border-radius:var(--radius-sm);font-size:.8rem;line-height:1.75;color:var(--c-text);display:none}
+.quiz-explain{margin-top:10px;margin-left:30px;padding:10px 14px;background:rgba(55,82,140,.06);border-left:2px solid var(--c-a4);border-radius:var(--radius-sm);font-size:.8rem;line-height:1.75;color:var(--c-text);display:none}
 .quiz-item.answered .quiz-explain{display:block}
 
 /* a11y: focus-visible ring */
@@ -205,15 +205,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#37528c;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#37528c;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#293f6e}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -228,7 +228,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 
 <link rel="stylesheet" href="../_assets/interactivity-v1.css">
-<style>:root{--c-main:#c9963a}</style>
+<style>:root{--c-main:#37528c}</style>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar">
   <a href="https://skypai0326.github.io/courses/index.html" class="logo">弄一下工作室</a>
@@ -767,7 +767,7 @@ Step 2：歸納——合併相同主題不同問法，產出 Top 10 高頻 FAQ�
 小慧：好，那凱文禮拜一定稿、阿傑排除 OTP 問題、阿宇 5/2 前給文案。啊還有客服 Emma 上次提的歡迎信模板，她等我們回覆。
 阿宇：我今天下班前把模板草稿丟群組。
 小慧：收到，下週三一樣時間同步。</div>
-      <div class="ps-label" style="margin-top:14px">整理 Prompt（複製後貼到 AI）<span style="margin-left:8px;font-size:.7rem;color:var(--c-a2);background:rgba(201,150,58,.1);border:1px solid rgba(201,150,58,.3);padding:2px 8px;border-radius:99px;font-weight:500;letter-spacing:.05em">跨部門 · action items</span></div>
+      <div class="ps-label" style="margin-top:14px">整理 Prompt（複製後貼到 AI）<span style="margin-left:8px;font-size:.7rem;color:var(--c-a2);background:rgba(55,82,140,.1);border:1px solid rgba(55,82,140,.3);padding:2px 8px;border-radius:99px;font-weight:500;letter-spacing:.05em">跨部門 · action items</span></div>
       <div class="ps-prompt">你是會議紀錄整理專員。下方是一段跨部門週會逐字稿，請抽出所有 action items，每條標註負責人、截止日、所屬部門，並另列一欄「模糊待確認」記錄沒講清楚的項目。
 
 會議逐字稿：
@@ -828,7 +828,7 @@ Step 2：歸納——合併相同主題不同問法，產出 Top 10 高頻 FAQ�
 李總：沒有耶，你們有配合的就好。哦然後那個報表最好可以匯 Excel 給會計，不然她每次都跟我抱怨。
 阿明：好的，我整理一下會後給你需求清單確認。
 李總：對了忘了講，我們希望這個月底前可以上線。</div>
-      <div class="ps-label" style="margin-top:14px">整理 Prompt（複製後貼到 AI）<span style="margin-left:8px;font-size:.7rem;color:var(--c-a2);background:rgba(201,150,58,.1);border:1px solid rgba(201,150,58,.3);padding:2px 8px;border-radius:99px;font-weight:500;letter-spacing:.05em">客戶訪談 · 隱性需求</span></div>
+      <div class="ps-label" style="margin-top:14px">整理 Prompt（複製後貼到 AI）<span style="margin-left:8px;font-size:.7rem;color:var(--c-a2);background:rgba(55,82,140,.1);border:1px solid rgba(55,82,140,.3);padding:2px 8px;border-radius:99px;font-weight:500;letter-spacing:.05em">客戶訪談 · 隱性需求</span></div>
       <div class="ps-prompt">你是資深 PM，下方是與客戶的需求訪談逐字稿。請拆解出 action items，並特別標示「客戶口語中看似順便、實則重大」的需求（通常以「可以順便」「對了」「忘了講」開頭）。
 
 會議逐字稿：
@@ -876,7 +876,7 @@ Step 2：歸納——合併相同主題不同問法，產出 Top 10 高頻 FAQ�
 主管：（語氣轉輕）你最近看起來也有點累，不用都自己扛。
 你：我 OK 啦。
 主管：嗯…我知道了。</div>
-      <div class="ps-label" style="margin-top:14px">整理 Prompt（複製後貼到 AI）<span style="margin-left:8px;font-size:.7rem;color:var(--c-a2);background:rgba(201,150,58,.1);border:1px solid rgba(201,150,58,.3);padding:2px 8px;border-radius:99px;font-weight:500;letter-spacing:.05em">績效對齊 · 雙向 actions</span></div>
+      <div class="ps-label" style="margin-top:14px">整理 Prompt（複製後貼到 AI）<span style="margin-left:8px;font-size:.7rem;color:var(--c-a2);background:rgba(55,82,140,.1);border:1px solid rgba(55,82,140,.3);padding:2px 8px;border-radius:99px;font-weight:500;letter-spacing:.05em">績效對齊 · 雙向 actions</span></div>
       <div class="ps-prompt">你是協助主管與部屬對齊共識的 HR BP。下方是一對一月度回報逐字稿。請抽出兩類 action items：
 
 A 類 · 口頭明講的：主管直接交代、部屬應允的。
@@ -923,7 +923,7 @@ Jenny：好，那我們下週前每個點子都要有初步研究：市場規模
 Jenny：那就…大家回去想一下，下週再定。
 Tom：我可以看一下品牌識別那塊。
 Jenny：OK 那其他三個我下午私訊看誰有空吧。</div>
-      <div class="ps-label" style="margin-top:14px">整理 Prompt（複製後貼到 AI）<span style="margin-left:8px;font-size:.7rem;color:var(--c-a2);background:rgba(201,150,58,.1);border:1px solid rgba(201,150,58,.3);padding:2px 8px;border-radius:99px;font-weight:500;letter-spacing:.05em">發散收斂 · 任務指派</span></div>
+      <div class="ps-label" style="margin-top:14px">整理 Prompt（複製後貼到 AI）<span style="margin-left:8px;font-size:.7rem;color:var(--c-a2);background:rgba(55,82,140,.1);border:1px solid rgba(55,82,140,.3);padding:2px 8px;border-radius:99px;font-weight:500;letter-spacing:.05em">發散收斂 · 任務指派</span></div>
       <div class="ps-prompt">你是協助會議主持人把「發散討論」收斂為「可追蹤任務」的會議教練。下方是腦力激盪逐字稿，請抽出所有候選點子並強制為每個點子補上負責人建議，若逐字稿沒認領則標「待 Jenny 指派」並提出指派邏輯（根據誰提出、誰最有相關經驗）。
 
 逐字稿：

@@ -20,13 +20,13 @@
 <link rel="stylesheet" href="../_assets/prac-sample.css">
 <style>
 :root {
-  --c-bg:#f5f3ee;
-  --c-surface:#edeae3;
-  --c-card:#ffffff;
-  --c-border:#d8d4cb;
-  --c-text:#2c2b28;
-  --c-muted:#7a766d;
-  --c-a4:#6b7fa3;
+  --c-bg:#f7fafc;
+  --c-surface:#eef3f9;
+  --c-card:#fcfdfe;
+  --c-border:#dee7ef;
+  --c-text:#344552;
+  --c-muted:#586c80;
+  --c-a4:#435378;
   --radius:6px;
   --radius-sm:4px;
   --content-w:860px;
@@ -35,12 +35,12 @@
 body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-serif;font-size:15px;line-height:1.7;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Topbar */
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}
 .topbar-sub{font-size:.8rem;color:var(--c-muted)}
 .spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-a4);border:1px solid rgba(107,127,163,.3);background:rgba(107,127,163,.08);padding:3px 12px;border-radius:99px;font-weight:500}
+.topbar-tag{font-size:.75rem;color:var(--c-a4);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.08);padding:3px 12px;border-radius:99px;font-weight:500}
 
 /* Progress bar */
 .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
@@ -86,9 +86,9 @@ body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-
 .timer-controls{display:flex;justify-content:center;gap:12px;margin-top:24px}
 .tc-btn{padding:10px 28px;border-radius:var(--radius);font-size:.9rem;font-family:'Noto Sans TC',sans-serif;cursor:pointer;border:1px solid;transition:background .2s}
 .tc-btn.start{background:var(--c-a4);color:#fff;border-color:var(--c-a4)}
-.tc-btn.start:hover{background:#5c6f91}
-.tc-btn.pause{background:transparent;color:var(--c-a4);border-color:rgba(107,127,163,.4)}
-.tc-btn.pause:hover{background:rgba(107,127,163,.08)}
+.tc-btn.start:hover{background:#293f6e}
+.tc-btn.pause{background:transparent;color:var(--c-a4);border-color:rgba(55,82,140,.4)}
+.tc-btn.pause:hover{background:rgba(55,82,140,.08)}
 .tc-btn.reset{background:transparent;color:var(--c-muted);border-color:var(--c-border)}
 .tc-btn.reset:hover{background:var(--c-surface)}
 
@@ -101,27 +101,27 @@ body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-
 .agenda-dur:focus{border-color:var(--c-a4)}
 .agenda-del{width:32px;height:36px;background:none;border:1px solid var(--c-border);border-radius:var(--radius-sm);color:var(--c-muted);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center}
 .agenda-del:hover{background:rgba(180,80,60,.06);border-color:rgba(180,80,60,.3);color:#b44040}
-.btn-add-agenda{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-a4);background:rgba(107,127,163,.06);border:1px dashed rgba(107,127,163,.3);padding:8px 16px;border-radius:var(--radius);cursor:pointer;font-family:'Noto Sans TC',sans-serif}
-.btn-add-agenda:hover{background:rgba(107,127,163,.12)}
+.btn-add-agenda{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-a4);background:rgba(55,82,140,.06);border:1px dashed rgba(55,82,140,.3);padding:8px 16px;border-radius:var(--radius);cursor:pointer;font-family:'Noto Sans TC',sans-serif}
+.btn-add-agenda:hover{background:rgba(55,82,140,.12)}
 
 /* Agenda list (active) */
 .agenda-list-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden}
 .agenda-list-header{padding:12px 20px;border-bottom:1px solid var(--c-border);font-size:.73rem;color:var(--c-muted);letter-spacing:1.5px}
 .agenda-item-row{display:flex;align-items:center;gap:0;padding:12px 20px;border-bottom:1px solid var(--c-surface)}
 .agenda-item-row:last-child{border-bottom:none}
-.agenda-item-row.active-item{background:rgba(107,127,163,.06)}
+.agenda-item-row.active-item{background:rgba(55,82,140,.06)}
 .ai-indicator{width:4px;height:36px;border-radius:2px;background:var(--c-border);margin-right:14px;flex-shrink:0}
 .agenda-item-row.active-item .ai-indicator{background:var(--c-a4)}
 .ai-name{flex:1;font-size:.9rem;color:var(--c-text)}
 .agenda-item-row.done-item .ai-name{color:var(--c-muted);text-decoration:line-through}
 .ai-dur{font-size:.8rem;color:var(--c-muted);min-width:48px;text-align:right}
 .ai-status{font-size:.73rem;padding:2px 8px;border-radius:99px;margin-left:10px}
-.ai-status.current{background:rgba(107,127,163,.1);color:var(--c-a4)}
-.ai-status.done{background:rgba(90,122,90,.1);color:#5a7a5a}
+.ai-status.current{background:rgba(55,82,140,.1);color:var(--c-a4)}
+.ai-status.done{background:rgba(55,82,140,.1);color:#37528c}
 
 /* Start meeting btn */
 .btn-start-meeting{width:100%;padding:14px;background:var(--c-a4);color:#fff;border:none;border-radius:var(--radius);font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;cursor:pointer;transition:background .2s;margin-top:20px}
-.btn-start-meeting:hover{background:#5c6f91}
+.btn-start-meeting:hover{background:#293f6e}
 
 /* ── TOOL B: QUOTE CALCULATOR ── */
 .quote-form{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin-bottom:20px}
@@ -142,16 +142,16 @@ body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-
 .item-qty{width:60px;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:8px 12px;font-family:'Noto Sans TC',sans-serif;font-size:.85rem;color:var(--c-text);outline:none;text-align:center}
 .item-del{width:32px;height:34px;background:none;border:1px solid var(--c-border);border-radius:var(--radius-sm);color:var(--c-muted);cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .item-del:hover{background:rgba(180,80,60,.06);border-color:rgba(180,80,60,.3);color:#b44040}
-.btn-add-item{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-a4);background:rgba(107,127,163,.06);border:1px dashed rgba(107,127,163,.3);padding:7px 14px;border-radius:var(--radius);cursor:pointer;font-family:'Noto Sans TC',sans-serif;margin-top:4px}
-.btn-add-item:hover{background:rgba(107,127,163,.12)}
+.btn-add-item{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-a4);background:rgba(55,82,140,.06);border:1px dashed rgba(55,82,140,.3);padding:7px 14px;border-radius:var(--radius);cursor:pointer;font-family:'Noto Sans TC',sans-serif;margin-top:4px}
+.btn-add-item:hover{background:rgba(55,82,140,.12)}
 
 /* Quote result */
 .quote-result{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;display:none}
 .quote-result.visible{display:block}
 .qr-header{padding:16px 24px;border-bottom:1px solid var(--c-border);display:flex;align-items:center;justify-content:space-between}
 .qr-title{font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;color:var(--c-text)}
-.btn-export{font-size:.78rem;color:var(--c-a4);background:rgba(107,127,163,.08);border:1px solid rgba(107,127,163,.25);padding:5px 14px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif}
-.btn-export:hover{background:rgba(107,127,163,.18)}
+.btn-export{font-size:.78rem;color:var(--c-a4);background:rgba(55,82,140,.08);border:1px solid rgba(55,82,140,.25);padding:5px 14px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif}
+.btn-export:hover{background:rgba(55,82,140,.18)}
 .qr-body{padding:24px}
 .quote-meta{margin-bottom:20px}
 .qm-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--c-surface)}
@@ -170,14 +170,14 @@ body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-
 
 /* Calc button */
 .btn-calc{width:100%;padding:14px;background:var(--c-a4);color:#fff;border:none;border-radius:var(--radius);font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;cursor:pointer;transition:background .2s}
-.btn-calc:hover{background:#5c6f91}
+.btn-calc:hover{background:#293f6e}
 
 /* Nav Footer */
 .nav-footer{max-width:var(--content-w);margin:0 auto;padding:0 48px 64px;display:flex;justify-content:space-between;align-items:center}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-a4);text-decoration:none;padding:10px 20px;border:1px solid rgba(107,127,163,.3);border-radius:var(--radius);transition:background .2s}
-.nav-btn:hover{background:rgba(107,127,163,.07)}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-a4);text-decoration:none;padding:10px 20px;border:1px solid rgba(55,82,140,.3);border-radius:var(--radius);transition:background .2s}
+.nav-btn:hover{background:rgba(55,82,140,.07)}
 .nav-btn.primary{background:var(--c-a4);color:#fff;border-color:var(--c-a4)}
-.nav-btn.primary:hover{background:#5c6f91}
+.nav-btn.primary:hover{background:#293f6e}
 
 /* Footer */
 .footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
@@ -186,7 +186,7 @@ body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-
 .footer-note{font-size:.75rem;color:var(--c-muted)}
 
 /* Toast */
-.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:#2c2b28;color:#f5f3ee;font-size:.8rem;padding:10px 22px;border-radius:99px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:100}
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:#344552;color:#f7fafc;font-size:.8rem;padding:10px 22px;border-radius:99px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:100}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media(prefers-reduced-motion:reduce){.reveal,.section-rule{opacity:1!important;transform:none!important;transition:none!important}*{animation:none!important}}
@@ -198,7 +198,7 @@ body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-
 }
 
 /* 延伸案例組件 · case-study */
-.case-study{background:#fafaf5;border:1px solid var(--c-border);border-left:4px solid var(--c-a1);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
+.case-study{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-a1);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
 .case-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
 .case-eyebrow{font-size:.7rem;letter-spacing:2px;color:var(--c-a1);font-weight:500;text-transform:uppercase}
 .case-meta{display:flex;gap:8px}
@@ -221,10 +221,10 @@ body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-
 .case-reference summary::-webkit-details-marker{display:none}
 .case-reference summary::after{content:'▼';font-size:.7rem;position:absolute;right:16px;top:50%;transform:translateY(-50%);transition:transform .2s}
 .case-reference[open] summary::after{transform:translateY(-50%) rotate(180deg)}
-.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fdfdfa;white-space:pre-wrap}
+.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fcfdfe;white-space:pre-wrap}
 .case-variants{display:flex;flex-direction:column;gap:8px}
 .case-variant{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.8;padding:10px 14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
-.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(107,127,163,.12);color:var(--c-a1);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
+.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a1);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
 .case-check{display:flex;flex-direction:column;gap:8px;padding-top:18px;margin-top:6px;border-top:1px dashed var(--c-border)}
 .case-check-label{font-size:.73rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:4px;font-weight:500}
 .case-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
@@ -238,15 +238,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#37528c;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#37528c;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#293f6e}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -480,7 +480,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   </div>
 
   <div class="section-label">STEP 2 · 產生工具的 Prompt 範本</div>
-  <div style="background:#2c2b28;color:#e8e4dc;font-family:'Courier New',monospace;font-size:.8rem;padding:22px 24px;border-radius:var(--radius);white-space:pre-wrap;line-height:1.8;margin-bottom:20px;overflow-x:auto;"><span style="color:#6b9b8a;">// 生成工具的通用 Prompt 結構</span>
+  <div style="background:#344552;color:#eef3f9;font-family:'Courier New',monospace;font-size:.8rem;padding:22px 24px;border-radius:var(--radius);white-space:pre-wrap;line-height:1.8;margin-bottom:20px;overflow-x:auto;"><span style="color:#6b9b8a;">// 生成工具的通用 Prompt 結構</span>
 
 <span style="color:#9bb4d4;">你是一位前端開發工程師，擅長用純 HTML/CSS/JavaScript 製作實用的單頁工具。</span>
 
@@ -519,9 +519,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   <div style="background:var(--c-card);border:1px solid var(--c-border);border-left:3px solid var(--c-a4);border-radius:var(--radius);padding:20px 24px;margin:20px 0">
     <div style="font-size:.7rem;color:var(--c-a4);letter-spacing:1.5px;font-weight:600;margin-bottom:14px;text-transform:uppercase">作業 · Hands-on（3 步驟）</div>
     <ol style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px">
-      <li style="display:flex;gap:12px;align-items:flex-start;font-size:.9rem;line-height:1.8;color:var(--c-text)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(107,127,163,.12);color:var(--c-a4);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Shippori Mincho',serif;margin-top:2px">1</span><span><strong>選一個重複任務</strong>：挑你工作中每週做超過 3 次、每次花超過 5 分鐘的手動任務（填表、查價、組信件、算稅額皆可）。</span></li>
-      <li style="display:flex;gap:12px;align-items:flex-start;font-size:.9rem;line-height:1.8;color:var(--c-text)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(107,127,163,.12);color:var(--c-a4);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Shippori Mincho',serif;margin-top:2px">2</span><span><strong>套用 STEP 2 的 Prompt 範本</strong>：填入工具名稱、輸入欄位、輸出格式、技術要求，貼到 ChatGPT / Claude / Gemini 跑出 v1 HTML 並存檔。</span></li>
-      <li style="display:flex;gap:12px;align-items:flex-start;font-size:.9rem;line-height:1.8;color:var(--c-text)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(107,127,163,.12);color:var(--c-a4);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Shippori Mincho',serif;margin-top:2px">3</span><span><strong>貼回工作群組分享</strong>：把成品 HTML（或 demo 截圖）丟到部門 LINE / Slack，附一句「我用 AI 做了個 X，誰要試用回饋給我」——看誰真的點開試用，這是把 AI 工作能力外顯給同事最快的方式。</span></li>
+      <li style="display:flex;gap:12px;align-items:flex-start;font-size:.9rem;line-height:1.8;color:var(--c-text)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a4);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Shippori Mincho',serif;margin-top:2px">1</span><span><strong>選一個重複任務</strong>：挑你工作中每週做超過 3 次、每次花超過 5 分鐘的手動任務（填表、查價、組信件、算稅額皆可）。</span></li>
+      <li style="display:flex;gap:12px;align-items:flex-start;font-size:.9rem;line-height:1.8;color:var(--c-text)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a4);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Shippori Mincho',serif;margin-top:2px">2</span><span><strong>套用 STEP 2 的 Prompt 範本</strong>：填入工具名稱、輸入欄位、輸出格式、技術要求，貼到 ChatGPT / Claude / Gemini 跑出 v1 HTML 並存檔。</span></li>
+      <li style="display:flex;gap:12px;align-items:flex-start;font-size:.9rem;line-height:1.8;color:var(--c-text)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a4);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Shippori Mincho',serif;margin-top:2px">3</span><span><strong>貼回工作群組分享</strong>：把成品 HTML（或 demo 截圖）丟到部門 LINE / Slack，附一句「我用 AI 做了個 X，誰要試用回饋給我」——看誰真的點開試用，這是把 AI 工作能力外顯給同事最快的方式。</span></li>
     </ol>
   </div>
 
@@ -1046,7 +1046,7 @@ explanation - 解釋
   <h2 style="font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:10px;letter-spacing:.5px">把四個工具都做完，再加一點自己的味道</h2>
   <p style="font-size:.92rem;color:var(--c-muted);line-height:1.85;margin-bottom:24px">工具三要素跑過一次，剩下就是量的累積。把四個情境都跑一輪，你會發現 Prompt 寫法開始穩定：輸入、運算、輸出三段一貼，AI 就能給你堪用成品。之後的改造與優化，就是把「堪用」推到「你自己會想天天用」。</p>
 
-  <div class="callout tip" style="background:rgba(107,127,163,.06);border:1px solid rgba(107,127,163,.2);border-left:4px solid var(--c-a4)">
+  <div class="callout tip" style="background:rgba(55,82,140,.06);border:1px solid rgba(55,82,140,.2);border-left:4px solid var(--c-a4)">
     <span class="callout-icon" aria-hidden="true">●</span>
     <div class="callout-body">
       <strong style="display:block;margin-bottom:10px;font-size:.92rem;color:var(--c-text)">延伸挑戰（約 20 分鐘）</strong>
@@ -1122,8 +1122,8 @@ explanation - 解釋
 
   </div>
 
-  <div id="quiz-result" style="display:none;background:rgba(90,122,90,.06);border:1px solid rgba(90,122,90,.22);border-left:4px solid #5a7a5a;border-radius:var(--radius);padding:18px 22px;margin-bottom:8px">
-    <div style="font-size:.72rem;color:#5a7a5a;letter-spacing:1.5px;font-weight:500;margin-bottom:6px">QUIZ 結果</div>
+  <div id="quiz-result" style="display:none;background:rgba(55,82,140,.06);border:1px solid rgba(55,82,140,.22);border-left:4px solid #37528c;border-radius:var(--radius);padding:18px 22px;margin-bottom:8px">
+    <div style="font-size:.72rem;color:#37528c;letter-spacing:1.5px;font-weight:500;margin-bottom:6px">QUIZ 結果</div>
     <div id="quiz-score" style="font-size:.92rem;color:var(--c-text);line-height:1.8"></div>
   </div>
 

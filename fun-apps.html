@@ -19,35 +19,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_assets/interactivity-v1.css">
 <style>
-:root{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a1:#6b7fa3;--c-a2:#c9963a;--c-a3:#5a7a5a;--c-a4:#6b7fa3;--c-a5:#7a9ea3;--c-main:#7a9ea3;--radius:6px;--radius-sm:4px;--content-w:980px}
+:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a1:#37528c;--c-a2:#37528c;--c-a3:#2a6b5e;--c-a4:#435378;--c-a5:#3c5a73;--c-main:#37528c;--radius:6px;--radius-sm:4px;--content-w:980px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}
 .topbar-sub{font-size:.8rem;color:var(--c-muted)}
 .spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-main);border:1px solid rgba(122,158,163,.3);background:rgba(122,158,163,.07);padding:3px 12px;border-radius:99px;font-weight:500}
+.topbar-tag{font-size:.75rem;color:var(--c-main);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.07);padding:3px 12px;border-radius:99px;font-weight:500}
 .guide-hero{max-width:var(--content-w);margin:0 auto;padding:72px 48px 40px}
 .back-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);text-decoration:none;margin-bottom:32px}
 .back-link:hover{color:var(--c-main)}
 .hero-eyebrow{font-size:.7rem;color:var(--c-main);letter-spacing:2px;font-weight:500;margin-bottom:16px;text-transform:uppercase}
 .guide-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:20px}
 .guide-tagline{font-size:1rem;color:var(--c-muted);line-height:1.9;max-width:640px;margin-bottom:24px}
-.notice{display:flex;gap:12px;padding:14px 18px;background:rgba(201,150,58,.06);border:1px solid rgba(201,150,58,.25);border-left:3px solid var(--c-a2);border-radius:var(--radius-sm);font-size:.83rem;line-height:1.75;color:var(--c-text);max-width:640px}
+.notice{display:flex;gap:12px;padding:14px 18px;background:rgba(55,82,140,.06);border:1px solid rgba(55,82,140,.25);border-left:3px solid var(--c-a2);border-radius:var(--radius-sm);font-size:.83rem;line-height:1.75;color:var(--c-text);max-width:640px}
 .notice-icon{font-size:1rem;flex-shrink:0;color:var(--c-a2)}
 .notice strong{font-weight:700}
 .guide-body{max-width:var(--content-w);margin:0 auto;padding:24px 48px 80px}
 .part-block{margin-bottom:56px;--p:var(--c-main)}
-.part-block.p1{--p:#b5703a}
-.part-block.p2{--p:#c9963a}
-.part-block.p3{--p:#5a7a5a}
-.part-block.p4{--p:#6b7fa3}
-.part-block.p5{--p:#7a9ea3}
+.part-block.p1{--p:#37528c}
+.part-block.p2{--p:#37528c}
+.part-block.p3{--p:#37528c}
+.part-block.p4{--p:#37528c}
+.part-block.p5{--p:#37528c}
 .part-block.p6{--p:#a37a6b}
 .part-block.p7{--p:#7a6ba3}
-.part-block.bonus{--p:#2c2b28}
+.part-block.bonus{--p:#344552}
 .part-block.diy{--p:#4a7a8c}
 .part-head{display:flex;align-items:baseline;gap:14px;margin-bottom:10px;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
 .part-eyebrow{font-size:.7rem;color:var(--p);letter-spacing:2px;text-transform:uppercase;font-weight:600;white-space:nowrap}
@@ -70,14 +70,14 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 .prompt-text{font-size:.8rem;line-height:1.7;color:var(--c-text);background:var(--c-surface);border:1px solid var(--c-border-soft);border-radius:var(--radius-sm);padding:12px 14px;white-space:pre-wrap;word-break:break-word}
 .copy-btn{margin-top:8px;align-self:flex-start;font-family:inherit;font-size:.74rem;color:var(--p);background:transparent;border:1px solid var(--p);border-radius:99px;padding:5px 14px;cursor:pointer;transition:background .2s,color .2s}
 .copy-btn:hover{background:var(--p);color:#fff}
-.copy-btn.copied{background:#5a7a5a;border-color:#5a7a5a;color:#fff}
+.copy-btn.copied{background:#37528c;border-color:#37528c;color:#fff}
 .section-rule{border:none;border-top:1px solid var(--c-border);margin:8px 0 56px}
 .expiry-note{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin-top:24px}
 .expiry-title{font-size:.78rem;color:var(--c-text);letter-spacing:1.5px;font-weight:600;margin-bottom:14px;text-transform:uppercase}
 .expiry-list{display:flex;flex-direction:column;gap:8px;font-size:.85rem;color:var(--c-muted);line-height:1.75}
 .expiry-list strong{color:var(--c-text);font-weight:600}
-.expiry-list .label-evergreen{color:#5a7a5a;font-weight:600}
-.expiry-list .label-warn{color:#b5703a;font-weight:600}
+.expiry-list .label-evergreen{color:#37528c;font-weight:600}
+.expiry-list .label-warn{color:#37528c;font-weight:600}
 .expiry-list .label-retire{color:#a36b6b;font-weight:600}
 .footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
 .footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}
@@ -91,15 +91,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#37528c;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#37528c;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#293f6e}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -628,7 +628,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
           <div class="prompt-text">請用單一 HTML 檔做一份「個人介紹單頁」，包含：姓名與一句話自我定位、關於我、3 項技能、3 個作品占位區、聯絡方式。風格簡潔現代、米白底、手機可讀。我先貼上我的資料你再產生程式碼，請先回我「請貼上你的資料」。</div>
           <button class="copy-btn" type="button" onclick="_cp(this)">複製提示詞</button>
         </div>
-        <div class="app-tie">接 Part 5 部署實戰，學員把成品丟上 Bolt 或 GitHub Pages 就有個人網站。<a href="part5/PRAC5-13.html" style="color:#b5703a;text-decoration:underline;font-weight:600;">→ 正式練習見 PRAC5-13</a></div>
+        <div class="app-tie">接 Part 5 部署實戰，學員把成品丟上 Bolt 或 GitHub Pages 就有個人網站。<a href="part5/PRAC5-13.html" style="color:#37528c;text-decoration:underline;font-weight:600;">→ 正式練習見 PRAC5-13</a></div>
       </div>
 
       <div class="prompt-card">
@@ -638,7 +638,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
           <div class="prompt-text">請用單一 HTML 檔做一個中文猜詞遊戲：我會給你 10 個課程關鍵詞，玩家每輪猜一個詞，系統提示「字數」與「猜對幾個字」，6 次內猜中得分。介面用米白底、深灰格線。請先回我「請給我關鍵詞清單」。</div>
           <button class="copy-btn" type="button" onclick="_cp(this)">複製提示詞</button>
         </div>
-        <div class="app-tie">把單元術語變成複習遊戲，下課前 10 分鐘炒熱記憶。<a href="part5/PRAC5-14.html" style="color:#b5703a;text-decoration:underline;font-weight:600;">→ 正式練習見 PRAC5-14（含記憶配對、打地鼠選項）</a></div>
+        <div class="app-tie">把單元術語變成複習遊戲，下課前 10 分鐘炒熱記憶。<a href="part5/PRAC5-14.html" style="color:#37528c;text-decoration:underline;font-weight:600;">→ 正式練習見 PRAC5-14（含記憶配對、打地鼠選項）</a></div>
       </div>
 
       <div class="prompt-card">

@@ -19,21 +19,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --c-bg:#f5f3ee; --c-surface:#edeae3; --c-card:#ffffff;
-  --c-border:#d8d4cb; --c-text:#2c2b28; --c-muted:#7a766d;
-  --c-a1:#6b7fa3; --c-a2:#c9963a; --c-a3:#5a7a5a; --c-a4:#6b7fa3;
-  --c-accent:#6b7fa3;
+  --c-bg:#f7fafc; --c-surface:#eef3f9; --c-card:#fcfdfe;
+  --c-border:#dee7ef; --c-text:#344552; --c-muted:#586c80;
+  --c-a1:#37528c; --c-a2:#37528c; --c-a3:#2a6b5e; --c-a4:#435378;
+  --c-accent:#37528c;
   --radius:6px; --radius-sm:4px; --content-w:780px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}
 .topbar-sub{font-size:.8rem;color:var(--c-muted)}
 .spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-accent);border:1px solid rgba(107,127,163,.3);background:rgba(107,127,163,.07);padding:3px 12px;border-radius:99px;font-weight:500}
+.topbar-tag{font-size:.75rem;color:var(--c-accent);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.07);padding:3px 12px;border-radius:99px;font-weight:500}
 .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
 .progress-fill{height:100%;background:var(--c-accent);width:0%;transition:width .1s;opacity:.75}
 .lesson-hero{max-width:var(--content-w);margin:0 auto;padding:72px 48px 56px}
@@ -43,7 +43,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 .hero-part{font-size:.73rem;color:var(--c-muted);letter-spacing:.08em;font-weight:500;font-variant-numeric:tabular-nums}
 .hero-divider-v{width:1px;height:14px;background:var(--c-border)}
 .hero-num{font-size:.73rem;color:var(--c-accent);letter-spacing:1px;font-weight:500}
-.prac-badge-hero{display:inline-flex;align-items:center;font-size:.73rem;color:var(--c-accent);border:1px solid rgba(107,127,163,.3);background:rgba(107,127,163,.07);padding:4px 12px;border-radius:99px;font-weight:500;margin-bottom:20px}
+.prac-badge-hero{display:inline-flex;align-items:center;font-size:.73rem;color:var(--c-accent);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.07);padding:4px 12px;border-radius:99px;font-weight:500;margin-bottom:20px}
 .lesson-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:20px;letter-spacing:-.005em}
 .lesson-title em{font-style:normal;color:var(--c-accent)}
 .lesson-tagline{font-size:1rem;color:var(--c-muted);line-height:1.9;max-width:38em;margin-bottom:36px}
@@ -76,7 +76,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 .step-title{font-size:.92rem;font-weight:700;color:var(--c-text);margin-bottom:6px}
 .step-desc{font-size:.85rem;color:var(--c-muted);line-height:1.75}
 .step-desc strong{color:var(--c-text);font-weight:700}
-.step-desc code{font-family:'Courier New',monospace;font-size:.8rem;background:rgba(107,127,163,.1);color:#4a5f8a;padding:1px 6px;border-radius:3px}
+.step-desc code{font-family:'Courier New',monospace;font-size:.8rem;background:rgba(55,82,140,.1);color:#4a5f8a;padding:1px 6px;border-radius:3px}
 /* ── 工具：部署檢查清單 ── */
 .tool-wrap{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:32px 0}
 .tool-topbar{background:var(--c-surface);border-bottom:1px solid var(--c-border);padding:10px 16px;display:flex;align-items:center;gap:8px}
@@ -127,7 +127,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 @media(max-width:1100px){.section-dots{display:none}}
 
 /* 延伸案例組件 · case-study */
-.case-study{background:#fafaf5;border:1px solid var(--c-border);border-left:4px solid var(--c-a1);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
+.case-study{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-a1);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
 .case-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
 .case-eyebrow{font-size:.7rem;letter-spacing:2px;color:var(--c-a1);font-weight:500;text-transform:uppercase}
 .case-meta{display:flex;gap:8px}
@@ -150,10 +150,10 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-
 .case-reference summary::-webkit-details-marker{display:none}
 .case-reference summary::after{content:'▼';font-size:.7rem;position:absolute;right:16px;top:50%;transform:translateY(-50%);transition:transform .2s}
 .case-reference[open] summary::after{transform:translateY(-50%) rotate(180deg)}
-.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fdfdfa;white-space:pre-wrap}
+.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fcfdfe;white-space:pre-wrap}
 .case-variants{display:flex;flex-direction:column;gap:8px}
 .case-variant{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.8;padding:10px 14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
-.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(107,127,163,.12);color:var(--c-a1);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
+.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a1);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
 .case-check{display:flex;flex-direction:column;gap:8px;padding-top:18px;margin-top:6px;border-top:1px dashed var(--c-border)}
 .case-check-label{font-size:.73rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:4px;font-weight:500}
 .case-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
@@ -167,15 +167,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#37528c;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#37528c;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#293f6e}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -248,7 +248,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
     <div class="section-eyebrow">照著做主線 · STEP 2 / 5 · 看成品（10 分鐘）</div>
     <h2 class="section-heading">先認得「部署成功長什麼樣」</h2>
     <p class="body-text">動手前先看一次成功的樣子。等一下你照著做完，就拿這兩個徵兆對照——對得上才算過關。</p>
-    <div style="background:#fafaf5;border:1px solid var(--c-border);border-radius:var(--radius);padding:24px 28px;margin:24px 0">
+    <div style="background:#fcfdfe;border:1px solid var(--c-border);border-radius:var(--radius);padding:24px 28px;margin:24px 0">
       <div style="font-size:.85rem;color:var(--c-text);font-weight:600;margin-bottom:10px">成功徵兆 1 · 平台給你一個公開網址</div>
       <div style="background:#1f2937;color:#e5e7eb;border-radius:var(--radius);padding:20px 22px;font-family:'Courier New',monospace;font-size:.82rem;line-height:1.85;white-space:pre-wrap"># 部署完成後，Vercel dashboard 會顯示：
 ✅ Production Deployment — Ready
@@ -354,7 +354,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
     <div class="section-eyebrow">照著做主線 · STEP 5 / 5 · 結果檢查表（5 分鐘）</div>
     <h2 class="section-heading">離開前用這張卡打 4 個勾</h2>
     <p class="body-text">下面 4 項全部確認過，今天的主線才算完成。對不上的，回 STEP 4 對照常見卡點重做一次。</p>
-    <div style="background:#fafaf5;border:1px solid var(--c-border);border-radius:var(--radius);padding:24px 28px;margin:24px 0">
+    <div style="background:#fcfdfe;border:1px solid var(--c-border);border-radius:var(--radius);padding:24px 28px;margin:24px 0">
       <div style="font-size:.73rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:12px;font-weight:500">結果檢查表</div>
       <label style="display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.75;color:var(--c-text);cursor:pointer;margin-bottom:8px"><input type="checkbox" style="margin-top:5px;accent-color:var(--c-accent);flex-shrink:0"><span><strong>部署狀態是 Ready</strong>：Vercel dashboard 上這次部署顯示綠色 Ready / Published，不是紅色 Error。</span></label>
       <label style="display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.75;color:var(--c-text);cursor:pointer;margin-bottom:8px"><input type="checkbox" style="margin-top:5px;accent-color:var(--c-accent);flex-shrink:0"><span><strong>拿到一個公開網址</strong>：你手上有一個 <code>.vercel.app</code>（或 <code>.netlify.app</code>）結尾的網址，複製得下來。</span></label>
@@ -477,7 +477,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
     <h2 class="section-heading">部署卡住怎麼辦：把錯誤訊息丟給 LLM <em>除錯</em></h2>
     <p class="body-text">部署最常炸的點不是「不會用」，是「莫名其妙跑不起來」——build log 一堆紅字、頁面空白、404。這時候不要硬猜，把錯誤訊息整段貼到網頁版 LLM 配合下方 Prompt，平均 2 分鐘可以拿到「原因 → 修法 → 驗證指令」三段回應，比 Google 翻 Stack Overflow 快得多。</p>
 
-    <div style="background:#fafaf5;border:1px solid var(--c-border);border-radius:var(--radius);padding:24px 28px;margin-bottom:20px">
+    <div style="background:#fcfdfe;border:1px solid var(--c-border);border-radius:var(--radius);padding:24px 28px;margin-bottom:20px">
       <div style="font-size:.72rem;color:var(--c-text);font-weight:600;margin-bottom:10px;letter-spacing:.5px">複製下方 Prompt → 貼到 ChatGPT / Claude / Gemini → 把錯誤訊息與環境資訊填進對應段落</div>
 
       <div style="position:relative;background:#1f2937;color:#e5e7eb;border-radius:var(--radius);padding:20px 22px;margin-bottom:14px">
@@ -502,7 +502,7 @@ Repo 結構（貼 ls -la 或 GitHub 檔案列表）：
 [列已嘗試的 1-3 件事，免得 LLM 重複建議]</pre>
       </div>
 
-      <div style="background:rgba(107,127,163,.08);border:1px solid rgba(107,127,163,.25);border-radius:var(--radius);padding:14px 18px;font-size:.85rem;line-height:1.85;color:var(--c-text);margin-bottom:14px"><strong style="color:var(--c-a4);font-weight:600">期待 LLM 回覆樣本（以「部署後頁面空白」為例）</strong><br><br><strong>1. 最可能原因</strong>：HTML 引用的 CSS／JS 用了絕對路徑 <code>/Users/...</code>，部署到雲端後對應檔案 404，瀏覽器拿不到樣式所以畫面空白。<br><br><strong>2. 立即修法</strong><br>① VS Code 開 index.html，搜尋 <code>/Users</code> 把所有絕對路徑改為相對路徑（如 <code>./style.css</code>）<br>② 終端機執行 <code>git add . &amp;&amp; git commit -m "fix: relative paths" &amp;&amp; git push</code><br>③ Vercel 偵測到 push 自動重新部署，回 dashboard 等綠燈<br><br><strong>3. 驗證指令</strong><br>瀏覽器開公開網址 <span aria-hidden="true">→</span> 開 DevTools (F12) <span aria-hidden="true">→</span> Network 分頁 <span aria-hidden="true">→</span> 重整 <span aria-hidden="true">→</span> 確認所有檔案 status 都是 200，沒有 404<br><br><strong>4. 避免再犯</strong>：建檔時養成全部用相對路徑的習慣，本機 <code>open index.html</code> 跑得起來，雲端就跑得起來。<br><br><span style="color:var(--c-muted);font-size:.82rem">⚠ 若 LLM 回的不是 4 段、或第 1 點變成「可能 A 或 B 或 C」，代表你 prompt 的脈絡段沒填夠——回去補 Repo 結構與錯誤訊息全文再送一次。</span></div>
+      <div style="background:rgba(55,82,140,.08);border:1px solid rgba(55,82,140,.25);border-radius:var(--radius);padding:14px 18px;font-size:.85rem;line-height:1.85;color:var(--c-text);margin-bottom:14px"><strong style="color:var(--c-a4);font-weight:600">期待 LLM 回覆樣本（以「部署後頁面空白」為例）</strong><br><br><strong>1. 最可能原因</strong>：HTML 引用的 CSS／JS 用了絕對路徑 <code>/Users/...</code>，部署到雲端後對應檔案 404，瀏覽器拿不到樣式所以畫面空白。<br><br><strong>2. 立即修法</strong><br>① VS Code 開 index.html，搜尋 <code>/Users</code> 把所有絕對路徑改為相對路徑（如 <code>./style.css</code>）<br>② 終端機執行 <code>git add . &amp;&amp; git commit -m "fix: relative paths" &amp;&amp; git push</code><br>③ Vercel 偵測到 push 自動重新部署，回 dashboard 等綠燈<br><br><strong>3. 驗證指令</strong><br>瀏覽器開公開網址 <span aria-hidden="true">→</span> 開 DevTools (F12) <span aria-hidden="true">→</span> Network 分頁 <span aria-hidden="true">→</span> 重整 <span aria-hidden="true">→</span> 確認所有檔案 status 都是 200，沒有 404<br><br><strong>4. 避免再犯</strong>：建檔時養成全部用相對路徑的習慣，本機 <code>open index.html</code> 跑得起來，雲端就跑得起來。<br><br><span style="color:var(--c-muted);font-size:.82rem">⚠ 若 LLM 回的不是 4 段、或第 1 點變成「可能 A 或 B 或 C」，代表你 prompt 的脈絡段沒填夠——回去補 Repo 結構與錯誤訊息全文再送一次。</span></div>
 
       <div style="border-top:1px dashed var(--c-border);padding-top:14px">
         <div style="font-size:.73rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:10px;font-weight:500">演練檢核</div>

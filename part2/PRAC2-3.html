@@ -19,16 +19,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;
-  --c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a4:#6b7fa3;--radius:4px;--radius-sm:3px;--content-w:860px}
+  --c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;
+  --c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a4:#435378;--radius:4px;--radius-sm:3px;--content-w:860px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-serif;font-size:15px;line-height:1.7;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}
 .topbar-sub{font-size:.8rem;color:var(--c-muted)}
 .spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-a4);border:1px solid rgba(107,127,163,.3);background:rgba(107,127,163,.08);padding:3px 12px;border-radius:99px;font-weight:500}
+.topbar-tag{font-size:.75rem;color:var(--c-a4);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.08);padding:3px 12px;border-radius:99px;font-weight:500}
 .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
 .progress-fill{height:100%;background:var(--c-text);width:0%;transition:width .1s;opacity:.75}
 .page-hero{max-width:var(--content-w);margin:0 auto;padding:56px 48px 40px}
@@ -47,19 +47,19 @@ body{background:var(--c-bg);color:var(--c-text);font-family:'Noto Sans TC',sans-
 .field-group{display:flex;flex-direction:column;gap:6px}
 .field-label{font-size:.75rem;color:var(--c-muted);font-weight:500;letter-spacing:.5px}
 .field-input{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:9px 12px;font-size:.85rem;color:var(--c-text);font-family:'Noto Sans TC',sans-serif;transition:border-color .2s}
-.field-input:focus{outline:none;border-color:rgba(107,127,163,.6)}
+.field-input:focus{outline:none;border-color:rgba(55,82,140,.6)}
 .field-input::placeholder{color:var(--c-muted);opacity:.7}
 textarea.field-input{min-height:80px;resize:vertical;line-height:1.7}
 
 /* Style presets */
 .style-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 .style-chip{font-size:.78rem;color:var(--c-muted);border:1px solid var(--c-border);background:var(--c-card);padding:5px 14px;border-radius:99px;cursor:pointer;transition:all .2s;font-family:'Noto Sans TC',sans-serif}
-.style-chip.active{border-color:var(--c-a4);color:var(--c-a4);background:rgba(107,127,163,.08)}
+.style-chip.active{border-color:var(--c-a4);color:var(--c-a4);background:rgba(55,82,140,.08)}
 
 /* Action bar */
 .action-bar{display:flex;gap:10px;margin-bottom:28px}
 .btn-gen{background:var(--c-a4);color:#fff;border:none;padding:11px 28px;border-radius:var(--radius);font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
-.btn-gen:hover{background:#5c6f91}
+.btn-gen:hover{background:#293f6e}
 .btn-clear{background:transparent;color:var(--c-muted);border:1px solid var(--c-border);padding:11px 18px;border-radius:var(--radius);font-size:.9rem;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
 .btn-clear:hover{background:var(--c-surface)}
 
@@ -68,12 +68,12 @@ textarea.field-input{min-height:80px;resize:vertical;line-height:1.7}
 .output-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .output-title{font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:700;color:var(--c-text)}
 .output-actions{display:flex;gap:8px}
-.out-btn{font-size:.78rem;color:var(--c-a4);border:1px solid rgba(107,127,163,.3);background:transparent;padding:5px 14px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
-.out-btn:hover{background:rgba(107,127,163,.07)}
+.out-btn{font-size:.78rem;color:var(--c-a4);border:1px solid rgba(55,82,140,.3);background:transparent;padding:5px 14px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
+.out-btn:hover{background:rgba(55,82,140,.07)}
 .slides-grid{display:flex;flex-direction:column;gap:12px}
 .slide-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;transition:border-color .2s}
 .slide-card:hover{border-color:var(--c-text)}
-.slide-card-header{padding:10px 16px;background:rgba(107,127,163,.05);border-bottom:1px solid var(--c-border);display:flex;align-items:center;gap:12px}
+.slide-card-header{padding:10px 16px;background:rgba(55,82,140,.05);border-bottom:1px solid var(--c-border);display:flex;align-items:center;gap:12px}
 .slide-num{font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;color:var(--c-a4);opacity:.5;width:24px;flex-shrink:0}
 .slide-page-title{font-size:.85rem;font-weight:700;color:var(--c-text)}
 .slide-card-body{padding:14px 16px}
@@ -91,19 +91,19 @@ textarea.field-input{min-height:80px;resize:vertical;line-height:1.7}
 /* Examples */
 .examples-label{font-size:.7rem;color:var(--c-muted);letter-spacing:2px;font-weight:500;margin:32px 0 10px}
 .example-chips{display:flex;gap:8px;flex-wrap:wrap}
-.example-chip{font-size:.78rem;color:var(--c-a4);border:1px solid rgba(107,127,163,.3);background:transparent;padding:5px 14px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
-.example-chip:hover{background:rgba(107,127,163,.07)}
+.example-chip{font-size:.78rem;color:var(--c-a4);border:1px solid rgba(55,82,140,.3);background:transparent;padding:5px 14px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
+.example-chip:hover{background:rgba(55,82,140,.07)}
 
 /* Toast */
-.toast{position:fixed;bottom:32px;right:32px;background:#2c2b28;color:#f5f3ee;padding:10px 20px;border-radius:var(--radius);font-size:.85rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:100}
+.toast{position:fixed;bottom:32px;right:32px;background:#344552;color:#f7fafc;padding:10px 20px;border-radius:var(--radius);font-size:.85rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:100}
 .toast.show{opacity:1}
 
 /* Nav */
 .nav-footer{max-width:var(--content-w);margin:0 auto;padding:0 48px 64px;display:flex;justify-content:space-between;align-items:center}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-a4);text-decoration:none;padding:10px 20px;border:1px solid rgba(107,127,163,.3);border-radius:var(--radius);transition:background .2s}
-.nav-btn:hover{background:rgba(107,127,163,.07)}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-a4);text-decoration:none;padding:10px 20px;border:1px solid rgba(55,82,140,.3);border-radius:var(--radius);transition:background .2s}
+.nav-btn:hover{background:rgba(55,82,140,.07)}
 .nav-btn.primary{background:var(--c-a4);color:#fff;border-color:var(--c-a4)}
-.nav-btn.primary:hover{background:#5c6f91}
+.nav-btn.primary:hover{background:#293f6e}
 .footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
 .footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}
 .footer-div{width:1px;height:14px;background:var(--c-border)}
@@ -115,7 +115,7 @@ textarea.field-input{min-height:80px;resize:vertical;line-height:1.7}
 }
 
 /* 延伸案例組件 · case-study */
-.case-study{background:#fafaf5;border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
+.case-study{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
 .case-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
 .case-eyebrow{font-size:.7rem;letter-spacing:2px;color:var(--c-a4);font-weight:500;text-transform:uppercase}
 .case-meta{display:flex;gap:8px}
@@ -138,10 +138,10 @@ textarea.field-input{min-height:80px;resize:vertical;line-height:1.7}
 .case-reference summary::-webkit-details-marker{display:none}
 .case-reference summary::after{content:'▼';font-size:.7rem;position:absolute;right:16px;top:50%;transform:translateY(-50%);transition:transform .2s}
 .case-reference[open] summary::after{transform:translateY(-50%) rotate(180deg)}
-.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fdfdfa;white-space:pre-wrap}
+.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fcfdfe;white-space:pre-wrap}
 .case-variants{display:flex;flex-direction:column;gap:8px}
 .case-variant{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.8;padding:10px 14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
-.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(107,127,163,.12);color:var(--c-a4);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
+.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a4);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
 .case-check{display:flex;flex-direction:column;gap:8px;padding-top:18px;margin-top:6px;border-top:1px dashed var(--c-border)}
 .case-check-label{font-size:.73rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:4px;font-weight:500}
 .case-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
@@ -156,15 +156,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#37528c;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#37528c;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#293f6e}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -179,7 +179,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 
 <link rel="stylesheet" href="../_assets/interactivity-v1.css">
-<style>:root{--c-main:#c9963a}</style>
+<style>:root{--c-main:#37528c}</style>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar">
   <a href="https://skypai0326.github.io/courses/index.html" class="logo">弄一下工作室</a>
@@ -224,7 +224,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   <div style="font-size:.72rem;color:var(--c-a4);letter-spacing:1.5px;font-weight:600;margin-bottom:10px;text-transform:uppercase">照著做主線 · STEP 2 / 5 · 看示範（8 分鐘）</div>
   <h2 style="font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:8px;letter-spacing:.5px">先看「成品該長什麼樣」</h2>
   <p style="font-size:.9rem;color:var(--c-muted);line-height:1.85;margin-bottom:8px">動手前先看一次。下面是把背景資料貼進 AI、用 STEP 3 主版 Prompt 跑出來的<strong>預期輸出</strong>。注意每個數字後面都附了出處或算式——這就是「站得住腳」的樣子。</p>
-  <div class="ps-expect" style="margin-top:12px;padding:12px 14px;background:rgba(107,127,163,.05);border-radius:var(--radius-sm);font-size:.82rem;line-height:1.95"><strong>預期輸出（節錄）</strong><br><br>
+  <div class="ps-expect" style="margin-top:12px;padding:12px 14px;background:rgba(55,82,140,.05);border-radius:var(--radius-sm);font-size:.82rem;line-height:1.95"><strong>預期輸出（節錄）</strong><br><br>
   〔本骨架用到的背景資料數字〕8 人、每週 5 場會、每場紀錄 40 分、每場 6 個 action、漏追率 30%、時薪 NT$400、A 款 36,000／B 30,000／C 48,000、預算上限 5 萬。<br><br>
   P1 痛點：每週 5 場會，做紀錄就耗掉 200 分鐘（5×40）<br>
   P2 損失：每月漏追蹤約 <strong>36 個</strong> action item（5 場×4 週×6 個×30%）<br>
@@ -241,7 +241,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   <div style="font-size:.72rem;color:var(--c-a4);letter-spacing:1.5px;font-weight:600;margin-bottom:10px;text-transform:uppercase">照著做主線 · STEP 3 / 5 · 認識主版 Prompt（7 分鐘）</div>
   <h2 style="font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:8px;letter-spacing:.5px">主版 Prompt（直接複製，不用改）</h2>
   <p style="font-size:.9rem;color:var(--c-muted);line-height:1.85;margin-bottom:12px">這套 Prompt 由 5 個骨架組成：角色、資料、任務、頁次與格式、例外處理。你不用改它，直接按「複製」就能用。</p>
-  <div class="ps-prompt"><button class="copy-btn" type="button" onclick="copyPsPrompt(this)" style="position:absolute;top:10px;right:10px;font-size:.72rem;color:var(--c-a4);border:1px solid rgba(107,127,163,.3);background:var(--c-card);padding:4px 10px;border-radius:99px;cursor:pointer;font-family:inherit">複製</button>【角色】你是協助部門對主管提「工具採購案」的簡報顧問，熟悉 15 分鐘限時簡報的節奏。
+  <div class="ps-prompt"><button class="copy-btn" type="button" onclick="copyPsPrompt(this)" style="position:absolute;top:10px;right:10px;font-size:.72rem;color:var(--c-a4);border:1px solid rgba(55,82,140,.3);background:var(--c-card);padding:4px 10px;border-radius:99px;cursor:pointer;font-family:inherit">複製</button>【角色】你是協助部門對主管提「工具採購案」的簡報顧問，熟悉 15 分鐘限時簡報的節奏。
 
 【資料】以下是這份提案的背景資料，簡報裡所有數字與工具資訊都只能從這裡來：
 
@@ -786,13 +786,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
     <summary style="cursor:pointer;padding:14px 20px;font-size:.92rem;color:var(--c-text);font-weight:700;list-style:none;font-family:'Shippori Mincho',serif;border-bottom:1px solid var(--c-border-soft)">四個情境演練（點擊收合 / 展開）</summary>
     <div style="padding:20px 22px">
 
-      <div class="ps-block" style="border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:18px;background:#fafaf5">
+      <div class="ps-block" style="border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:18px;background:#fcfdfe">
         <div class="ps-label" style="font-size:.72rem;color:var(--c-a4);letter-spacing:1.5px;font-weight:600;margin-bottom:10px;text-transform:uppercase">情境 A｜對主管提「工具採購」</div>
         <div class="ps-material" style="background:var(--c-card);border:1px dashed var(--c-border);border-radius:var(--radius-sm);padding:12px 14px;font-size:.85rem;line-height:1.8;margin-bottom:12px;white-space:pre-wrap">題目：導入 AI 會議紀錄工具（團隊 8 人 / 每週 5 場會議）
 受眾：部門主管（30 分鐘空檔 + 要看 ROI）
 時限：8 頁 / 15 分鐘口頭報告
 希望達成：主管點頭核准 5 萬以內預算的採購，並同意下月試用 1 個月</div>
-        <div class="ps-prompt"><button class="copy-btn" type="button" onclick="copyPsPrompt(this)" style="position:absolute;top:10px;right:10px;font-size:.72rem;color:var(--c-a4);border:1px solid rgba(107,127,163,.3);background:var(--c-card);padding:4px 10px;border-radius:99px;cursor:pointer;font-family:inherit">複製</button>【角色】你是協助部門負責人對主管提工具採購案的簡報顧問，熟悉 15 分鐘限時簡報節奏：2 分鐘講痛、8 分鐘講方案、5 分鐘講 ROI 與下一步。
+        <div class="ps-prompt"><button class="copy-btn" type="button" onclick="copyPsPrompt(this)" style="position:absolute;top:10px;right:10px;font-size:.72rem;color:var(--c-a4);border:1px solid rgba(55,82,140,.3);background:var(--c-card);padding:4px 10px;border-radius:99px;cursor:pointer;font-family:inherit">複製</button>【角色】你是協助部門負責人對主管提工具採購案的簡報顧問，熟悉 15 分鐘限時簡報節奏：2 分鐘講痛、8 分鐘講方案、5 分鐘講 ROI 與下一步。
 
 【任務】根據下方素材產出 8 頁提案骨架。
 
@@ -809,7 +809,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 - 最後一頁要明確寫「請主管做什麼決定」，不要停在「謝謝聆聽」
 
 【輸出格式】依 8 頁條列，末段加「15 分鐘時間分配建議」。</div>
-        <div class="ps-expect" style="margin-top:12px;padding:12px 14px;background:rgba(107,127,163,.05);border-radius:var(--radius-sm);font-size:.82rem;line-height:1.85"><strong>預期 8 頁結構</strong><br>P1 痛點：每週 200 分鐘耗在紀錄上<br>P2 損失：每月漏追蹤 6 個 action item<br>P3 三款工具比較表<br>P4 推薦：A 款（整合 + 繁中 + 價格）<br>P5 ROI：月省 13.3 工時 × 時薪<br>P6 試用：1 個月試行範圍與里程碑<br>P7 風險：隱私 / 學習曲線 / 續約<br>P8 請主管核准 5 萬試用預算</div>
+        <div class="ps-expect" style="margin-top:12px;padding:12px 14px;background:rgba(55,82,140,.05);border-radius:var(--radius-sm);font-size:.82rem;line-height:1.85"><strong>預期 8 頁結構</strong><br>P1 痛點：每週 200 分鐘耗在紀錄上<br>P2 損失：每月漏追蹤 6 個 action item<br>P3 三款工具比較表<br>P4 推薦：A 款（整合 + 繁中 + 價格）<br>P5 ROI：月省 13.3 工時 × 時薪<br>P6 試用：1 個月試行範圍與里程碑<br>P7 風險：隱私 / 學習曲線 / 續約<br>P8 請主管核准 5 萬試用預算</div>
       </div>
 
       <div class="ai-recycler" data-rk="prac2-3-recycle" data-prompt="【角色】你是協助部門負責人對主管提工具採購案的簡報顧問，熟悉 15 分鐘限時簡報節奏：2 分痛、8 分方案、5 分 ROI 與下一步。【任務】根據素材產出 8 頁提案骨架。【素材】團隊 8 人、每週 5 場會議、每場紀錄耗時 40 分鐘；現況紀錄品質參差、漏 action item 30%；候選工具 3 款、預算上限 5 萬、已試用 2 款。【限制】頁次：P1 痛點｜P2 量化損失｜P3 候選方案比較｜P4 推薦方案｜P5 ROI 試算｜P6 試用計畫｜P7 風險應對｜P8 決策請求；每頁格式 [頁碼][頁名][一句主張][3 個支撐][建議視覺]；ROI 必須是『工時×時薪』具體數字；風險頁含隱私／學習成本／續約；最後頁明寫『請主管做什麼決定』。【輸出】8 頁條列＋15 分鐘時間分配建議。">
@@ -833,13 +833,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
         <button class="iv-btn iv-btn-primary ar-save">存到我的作品集</button>
       </div>
 
-      <div class="ps-block" style="border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:18px;background:#fafaf5">
+      <div class="ps-block" style="border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:18px;background:#fcfdfe">
         <div class="ps-label" style="font-size:.72rem;color:var(--c-a4);letter-spacing:1.5px;font-weight:600;margin-bottom:10px;text-transform:uppercase">情境 B｜對客戶提「服務升級方案」</div>
         <div class="ps-material" style="background:var(--c-card);border:1px dashed var(--c-border);border-radius:var(--radius-sm);padding:12px 14px;font-size:.85rem;line-height:1.8;margin-bottom:12px;white-space:pre-wrap">題目：既有電商客戶年度合約續約 + 加價升級到「全方位品牌方案」
 受眾：客戶行銷經理 + 老闆（兩人在場，決策權在老闆）
 時限：8 頁 / 25 分鐘 + 10 分鐘 Q&A
 希望達成：簽下升級版合約（原年度 36 萬 → 升級年度 72 萬），或至少同意 3 個月 pilot</div>
-        <div class="ps-prompt"><button class="copy-btn" type="button" onclick="copyPsPrompt(this)" style="position:absolute;top:10px;right:10px;font-size:.72rem;color:var(--c-a4);border:1px solid rgba(107,127,163,.3);background:var(--c-card);padding:4px 10px;border-radius:99px;cursor:pointer;font-family:inherit">複製</button>【角色】你是協助行銷代理商做「續約升級」提案的業務策略顧問，熟悉說服型簡報：先肯定既有成果、再打開想像、再給報價與風險應對。
+        <div class="ps-prompt"><button class="copy-btn" type="button" onclick="copyPsPrompt(this)" style="position:absolute;top:10px;right:10px;font-size:.72rem;color:var(--c-a4);border:1px solid rgba(55,82,140,.3);background:var(--c-card);padding:4px 10px;border-radius:99px;cursor:pointer;font-family:inherit">複製</button>【角色】你是協助行銷代理商做「續約升級」提案的業務策略顧問，熟悉說服型簡報：先肯定既有成果、再打開想像、再給報價與風險應對。
 
 【任務】根據下方素材產出 8 頁升級提案骨架。
 
@@ -858,16 +858,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 - 禁用 buzzword：「賦能」「生態」「創造價值」「共贏」
 
 【輸出格式】依 8 頁條列，末段附「25 分鐘時間分配 + 預期反駁話術 3 條」。</div>
-        <div class="ps-expect" style="margin-top:12px;padding:12px 14px;background:rgba(107,127,163,.05);border-radius:var(--radius-sm);font-size:.82rem;line-height:1.85"><strong>預期 8 頁結構</strong><br>P1 成績單：+75% 營收 / +120% 粉絲 / 導購 3800 單<br>P2 市場變化：短影音 + 私域 + AI 三股力道<br>P3 升級輪廓：從執行 → 策略夥伴<br>P4 四模組：識別 / 月刊 / KOL / EDM<br>P5 競品比較（我方多 KOL + 現有熟悉度）<br>P6 年費 72 萬 / 季付 / 達標分潤選項<br>P7 風險：月檢視 + 6 個月未達標可終止<br>P8 選項 A：3 個月 pilot；選項 B：年約立簽</div>
+        <div class="ps-expect" style="margin-top:12px;padding:12px 14px;background:rgba(55,82,140,.05);border-radius:var(--radius-sm);font-size:.82rem;line-height:1.85"><strong>預期 8 頁結構</strong><br>P1 成績單：+75% 營收 / +120% 粉絲 / 導購 3800 單<br>P2 市場變化：短影音 + 私域 + AI 三股力道<br>P3 升級輪廓：從執行 → 策略夥伴<br>P4 四模組：識別 / 月刊 / KOL / EDM<br>P5 競品比較（我方多 KOL + 現有熟悉度）<br>P6 年費 72 萬 / 季付 / 達標分潤選項<br>P7 風險：月檢視 + 6 個月未達標可終止<br>P8 選項 A：3 個月 pilot；選項 B：年約立簽</div>
       </div>
 
-      <div class="ps-block" style="border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:18px;background:#fafaf5">
+      <div class="ps-block" style="border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:18px;background:#fcfdfe">
         <div class="ps-label" style="font-size:.72rem;color:var(--c-a4);letter-spacing:1.5px;font-weight:600;margin-bottom:10px;text-transform:uppercase">情境 C｜對團隊提「流程優化」</div>
         <div class="ps-material" style="background:var(--c-card);border:1px dashed var(--c-border);border-radius:var(--radius-sm);padding:12px 14px;font-size:.85rem;line-height:1.8;margin-bottom:12px;white-space:pre-wrap">題目：把「客訴處理流程」從散亂的 Email 改成統一工單系統
 受眾：客服團隊 12 人（資深 3 人反彈最大）+ 客服主管
 時限：8 頁 / 20 分鐘 + 20 分鐘討論
 希望達成：資深 3 人從反對 → 至少願意試跑 2 週；團隊整體達成「下月正式上線」的共識</div>
-        <div class="ps-prompt"><button class="copy-btn" type="button" onclick="copyPsPrompt(this)" style="position:absolute;top:10px;right:10px;font-size:.72rem;color:var(--c-a4);border:1px solid rgba(107,127,163,.3);background:var(--c-card);padding:4px 10px;border-radius:99px;cursor:pointer;font-family:inherit">複製</button>【角色】你是協助內部流程變革的組織發展顧問，熟悉「遇阻力的共識型簡報」節奏：先承認痛、再讓反對方被聽見、再給折衷方案。
+        <div class="ps-prompt"><button class="copy-btn" type="button" onclick="copyPsPrompt(this)" style="position:absolute;top:10px;right:10px;font-size:.72rem;color:var(--c-a4);border:1px solid rgba(55,82,140,.3);background:var(--c-card);padding:4px 10px;border-radius:99px;cursor:pointer;font-family:inherit">複製</button>【角色】你是協助內部流程變革的組織發展顧問，熟悉「遇阻力的共識型簡報」節奏：先承認痛、再讓反對方被聽見、再給折衷方案。
 
 【任務】根據下方素材產出 8 頁團隊共識提案骨架。
 
@@ -885,16 +885,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 - 禁用：「擁抱改變」「走出舒適圈」
 
 【輸出格式】依 8 頁條列，末段補「若有人堅決反對，主管如何收尾」的話術建議。</div>
-        <div class="ps-expect" style="margin-top:12px;padding:12px 14px;background:rgba(107,127,163,.05);border-radius:var(--radius-sm);font-size:.82rem;line-height:1.85"><strong>預期 8 頁結構</strong><br>P1 共鳴：我們都接過凌晨的客訴<br>P2 損失：漏接 42 件 / 退費 13 萬<br>P3 Email 撐不住的 3 個原因<br>P4 新系統做什麼（分流 / 追蹤 / 回報）<br>P5 回應資深同事 3 個顧慮<br>P6 2 週試跑 + 每週回饋會<br>P7 角色分工與學習資源<br>P8 1 號上線 vs 延後的代價</div>
+        <div class="ps-expect" style="margin-top:12px;padding:12px 14px;background:rgba(55,82,140,.05);border-radius:var(--radius-sm);font-size:.82rem;line-height:1.85"><strong>預期 8 頁結構</strong><br>P1 共鳴：我們都接過凌晨的客訴<br>P2 損失：漏接 42 件 / 退費 13 萬<br>P3 Email 撐不住的 3 個原因<br>P4 新系統做什麼（分流 / 追蹤 / 回報）<br>P5 回應資深同事 3 個顧慮<br>P6 2 週試跑 + 每週回饋會<br>P7 角色分工與學習資源<br>P8 1 號上線 vs 延後的代價</div>
       </div>
 
-      <div class="ps-block" style="border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:4px;background:#fafaf5">
+      <div class="ps-block" style="border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:4px;background:#fcfdfe">
         <div class="ps-label" style="font-size:.72rem;color:var(--c-a4);letter-spacing:1.5px;font-weight:600;margin-bottom:10px;text-transform:uppercase">情境 D｜對投資人提「早期產品」</div>
         <div class="ps-material" style="background:var(--c-card);border:1px dashed var(--c-border);border-radius:var(--radius-sm);padding:12px 14px;font-size:.85rem;line-height:1.8;margin-bottom:12px;white-space:pre-wrap">題目：第一次見天使投資人，介紹團隊的 AI 教育平台 MVP
 受眾：天使投資人（看過 200 個 pitch / 愛問「為什麼是你」）
 時限：8 頁 / 5 分鐘 pitch + 10 分鐘問答
 希望達成：拿到下次 30 分鐘深談的機會（不是當場簽）</div>
-        <div class="ps-prompt"><button class="copy-btn" type="button" onclick="copyPsPrompt(this)" style="position:absolute;top:10px;right:10px;font-size:.72rem;color:var(--c-a4);border:1px solid rgba(107,127,163,.3);background:var(--c-card);padding:4px 10px;border-radius:99px;cursor:pointer;font-family:inherit">複製</button>【角色】你是協助早期新創做 5 分鐘 pitch 的創投顧問，熟悉投資人 30 秒內判斷「值不值得再聊」的節奏：痛 → 解 → 為何是你 → 數字 → 要什麼。
+        <div class="ps-prompt"><button class="copy-btn" type="button" onclick="copyPsPrompt(this)" style="position:absolute;top:10px;right:10px;font-size:.72rem;color:var(--c-a4);border:1px solid rgba(55,82,140,.3);background:var(--c-card);padding:4px 10px;border-radius:99px;cursor:pointer;font-family:inherit">複製</button>【角色】你是協助早期新創做 5 分鐘 pitch 的創投顧問，熟悉投資人 30 秒內判斷「值不值得再聊」的節奏：痛 → 解 → 為何是你 → 數字 → 要什麼。
 
 【任務】根據下方素材產出 5 分鐘 pitch 用的 8 頁骨架（每頁最多 20 秒）。
 
@@ -913,7 +913,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 - 禁用縮寫：TAM / SAM / SOM 請改成「全台有多少中小企業主 + 其中我們能服務多少」
 
 【輸出格式】依 8 頁條列，末段補「投資人 3 個常問問題 + 30 秒答題卡」。</div>
-        <div class="ps-expect" style="margin-top:12px;padding:12px 14px;background:rgba(107,127,163,.05);border-radius:var(--radius-sm);font-size:.82rem;line-height:1.85"><strong>預期 8 頁結構</strong><br>P1 10 分鐘學會一個 AI 工具<br>P2 中小企業主想學但沒時間<br>P3 AI 普及 + 老闆學習意願最高<br>P4 產品畫面（3 張截圖）<br>P5 180 付費 / 62% 留存 / LTV≈2340<br>P6 訂閱制 390/月 + 企業版年約<br>P7 教學背景 + 產品背景互補<br>P8 募 500 萬 / 要下次 30 分鐘深談</div>
+        <div class="ps-expect" style="margin-top:12px;padding:12px 14px;background:rgba(55,82,140,.05);border-radius:var(--radius-sm);font-size:.82rem;line-height:1.85"><strong>預期 8 頁結構</strong><br>P1 10 分鐘學會一個 AI 工具<br>P2 中小企業主想學但沒時間<br>P3 AI 普及 + 老闆學習意願最高<br>P4 產品畫面（3 張截圖）<br>P5 180 付費 / 62% 留存 / LTV≈2340<br>P6 訂閱制 390/月 + 企業版年約<br>P7 教學背景 + 產品背景互補<br>P8 募 500 萬 / 要下次 30 分鐘深談</div>
       </div>
 
     </div>
@@ -924,7 +924,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   <h2 style="font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:8px;letter-spacing:.5px">延伸挑戰 + Quiz</h2>
   <p style="font-size:.9rem;color:var(--c-muted);line-height:1.85;margin-bottom:24px">骨架做完不代表結束。真正讓結構內化的方式是「換一個條件再寫一次」。以下挑戰約 30 分鐘，Quiz 5 題快速自我檢核。</p>
 
-  <div class="callout tip" style="background:#fafaf5;border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius);padding:22px 26px;margin-bottom:32px">
+  <div class="callout tip" style="background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-a4);border-radius:var(--radius);padding:22px 26px;margin-bottom:32px">
     <div style="font-size:.72rem;color:var(--c-a4);letter-spacing:1.5px;font-weight:600;margin-bottom:12px;text-transform:uppercase">延伸挑戰｜約 30 分鐘</div>
     <div style="display:flex;flex-direction:column;gap:14px">
       <div style="font-size:.9rem;line-height:1.85"><span style="font-weight:700;color:var(--c-a4)" aria-hidden="true">🎯</span> <strong>把 4 個情境其中一個真的做成 PPT</strong>：挑一個貼近你工作的情境，用骨架輸出實際做出 8 頁 PPT。規則：每頁 ≤ 30 字（強迫收斂主張，不要倒垃圾）。做完後回頭看——哪幾頁其實可以空白只放一張圖？</div>
