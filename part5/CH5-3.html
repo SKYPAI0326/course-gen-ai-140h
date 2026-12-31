@@ -1054,11 +1054,11 @@ git log --oneline
 # 7d2e901 新增聯絡表單，調整版面
 # 4b1a034 完成首頁 Hero 區塊設計
 # c9e2f57 初始版本：工具頁面基本架構完成</span></pre>
-</div></figure><p>每個 commit 都有一個獨特的 ID（上面的 <code>a3f8c12</code> 這類的短碼）。你可以用這個 ID 做三件事：</p><section data-kind="步驟" data-label="9"><h3>查</h3><p><strong>查看兩個版本之間的差異</strong><br/>
+</div></figure><p>每個 commit 都有一個獨特的 ID（上面的 <code>a3f8c12</code> 這類的短碼）。你可以用這個 ID 做三件事：</p><section data-kind="步驟" data-label="9"><h3>查 查看兩個版本之間的差異</h3><p><br/>
 <code>git diff 4b1a034 a3f8c12</code> — 會顯示從第一個 commit 到第二個 commit，每一行程式碼的新增（綠色 +）與刪除（紅色 -）。
-        </p></section><section data-kind="步驟" data-label="10"><h3>回</h3><p><strong>回到某個舊版本來查看</strong><br/>
+        </p></section><section data-kind="步驟" data-label="10"><h3>回 回到某個舊版本來查看</h3><p><br/>
 <code>git checkout 4b1a034</code> — 你的工作目錄會暫時變成那個版本的狀態。看完後用 <code>git checkout main</code> 回到現在。
-        </p></section><section data-kind="步驟" data-label="11"><h3>還</h3><p><strong>正式回到舊版本（產生一個新 commit）</strong><br/>
+        </p></section><section data-kind="步驟" data-label="11"><h3>還 正式回到舊版本（產生一個新 commit）</h3><p><br/>
 <code>git revert a3f8c12</code> — 這會「反轉」指定的 commit，把它的修改撤銷，同時產生一筆新的紀錄。這是最安全的回溯方式，不會破壞歷史。
         </p></section><section data-kind="重點"><p>🔑
 <strong>revert vs reset：</strong>初學者請優先使用 <code>git revert</code>——它在現有歷史上疊加「撤銷」，不破壞任何既有紀錄。<code>git reset --hard</code> 雖然「更徹底」，但會直接刪除歷史，操作錯誤的話真的回不來。
