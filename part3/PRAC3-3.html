@@ -1524,12 +1524,13 @@ LINE Bot 收訊 → AI 評估情緒＋急迫度 → 按優先級通知主管（P
 建議語氣：正式道歉 + 主管親簽回覆<br/>
 <strong>檢核重點</strong>：is_repeat_complaint = true 正確抓出「上禮拜已經 LINE 問客服」；churn_risk 判 high 不要手軟；同時 Notion 工單一定要帶原文全文，主管開會秀給客人看時不會掉字。<br/>
 <strong>易漏點</strong>：LINE Reply 節點要放在最後（給客人看的）不能跟主管通知同一個路徑，否則客人看到「已通知主管」會以為被已讀不回。</p></details><section data-kind="重點"><p>●
-</p><section data-kind="重點"><p><strong>延伸挑戰（挑 1–2 項做，約 30 分鐘）</strong>
+
+<strong>延伸挑戰（挑 1–2 項做，約 30 分鐘）</strong>
 </p><ul>
 <li>🎯 <strong>接你公司真實表單</strong>：把上面任一條鏈的第一步 Webhook／Sheets 觸發，改成接你公司實際在用的聯絡表單、請假單或客服管道，跑 5 筆真實資料，看哪個欄位 AI 摘不乾淨、哪個分派規則漏掉真實情境。改規則、再跑一次，直到通知訊息值得你下週一早上看到不覺得是雜訊。</li>
 <li>🎯 <strong>加重試與錯誤通報</strong>：AI 節點包 Retry（最多 3 次，exponential backoff），第 3 次還失敗就寫進一個 failure log Sheets，每天早上 9 點發一次摘要給你自己（「昨天 5 筆成功 1 筆失敗，失敗原因：AI 回非 JSON」）。沒有錯誤通報的自動化，等你哪天發現時已經漏了兩週訊息。</li>
 <li>🎯 <strong>監控儀表板</strong>：把每條鏈的執行紀錄（觸發時間、AI 分類結果、通知送到哪、耗時）寫進一個 Sheets 當 log，用 Looker Studio 或 Google Sheets 內建圖表做成每日看板：今日觸發數／平均處理秒數／AI 分類分布／失敗率。看三個禮拜的趨勢，你會知道哪條鏈值得繼續投資、哪條該砍掉。</li>
-</ul></section></section><figure data-kind="互動" data-value="part3/PRAC3-3.html#8"><div class="quiz-grid" id="prac33-quiz">
+</ul></section><figure data-kind="互動" data-value="part3/PRAC3-3.html#8"><div class="quiz-grid" id="prac33-quiz">
 <div class="quiz-item" data-correct="c">
 <div class="quiz-q"><span class="quiz-q-num">1</span>設計一條「表單 <span aria-hidden="true">→</span> AI <span aria-hidden="true">→</span> 通知」自動化時，首要考慮的是？</div>
 <div class="quiz-options">

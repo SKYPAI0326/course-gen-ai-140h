@@ -865,7 +865,8 @@ Part 2 收尾
 <label><input type="checkbox"/><span><strong>捏造檢查</strong>：「Q3 行銷預算初稿」日誌只寫「主管交辦」、這週沒做——AI 有沒有誤寫成「已完成」放進主要成果？正確是放「下週計畫」。</span></label>
 <label><input type="checkbox"/><span><strong>主要成果</strong>：母親節 EDM 寄出 8,500 人、部落格文章發布、社群成效成長——這些最重要的成果，有沒有出現在週報主要成果區？</span></label>
 </div></figure><p data-kind="導言">4 個勾全打完，你已經手動完成一份合格週報。想再多練——往下「進階練習池」會帶你把這條手動流程接成「每週五自動執行」的完整專案，還有文件分析工作流與延伸案例。</p><p data-kind="眉標">PRACTICE POOL · 進階練習池</p><h2>完成主線後的自選加練區</h2><p data-kind="導言">下面是完整練習池：把週報接成「每週五自動執行」的完整自動化專案（Schedule → 收集 Calendar/Sheets/Gmail → AI 生成 → Email 發送 + 錯誤處理）、文件分析工作流情境演練、2 個職場延伸案例與通關檢測。主線只帶你手動跑一次週報，這裡讓你把它變成不用動手的流程。挑有興趣的做，不必全做。</p><section data-kind="重點"><p>●
-</p><section data-kind="重點"><p><strong>專案目標：</strong>建立一條每週五下午 5:00 自動執行的流程，從 Google Sheets、Google Calendar、Gmail 收集本週資料，用 AI 生成結構化週報，自動發送 Email。同時加入錯誤處理和執行確認機制。</p></section></section><p>系統架構
+<strong>專案目標：</strong>建立一條每週五下午 5:00 自動執行的流程，從 Google Sheets、Google Calendar、Gmail 收集本週資料，用 AI 生成結構化週報，自動發送 Email。同時加入錯誤處理和執行確認機制。
+</p></section><p>系統架構
 </p><figure data-kind="示意"><div class="arch-card">
 <div class="arch-header">ARCHITECTURE · 系統架構</div>
 <div class="arch-body">
@@ -1508,12 +1509,14 @@ User:
 - 不要自己虛構沒在合約中出現的條文
 
 ## 輸出格式
-先輸出第 1 階段（位置清單、不帶意見），再用「=== 以下為風險與建議 ===」分隔，再輸出第 2 階段（每條三段式）。最末加一行「建議在法務會議先討論的前 3 條」。</pre><p data-kind="看到"><strong>預期輸出格式</strong><br/>兩階段：先純「位置清單」（條號 + 原文節錄 + 頁碼，不帶意見），再「風險 + 建議改法」三段式。按損失大小排序，末尾標示「先開會討論的前 3 條」。</p></details><p data-kind="眉標">CHALLENGE &amp; QUIZ · 延伸挑戰 + 通關檢測</p><h2>用真文件跑一次，再<em>自測</em>有沒有抓到要領</h2><p data-kind="導言">看完 4 個範例情境還不夠。文件分析的手感是「看 AI 錯在哪裡」練出來的。下面 3 個挑戰會逼你用自己的文件跑一輪、做準確度校驗、比較不同工具差異。跑完再做 5 題自測。</p><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p><strong>延伸挑戰（預計 20 分鐘）</strong>
+先輸出第 1 階段（位置清單、不帶意見），再用「=== 以下為風險與建議 ===」分隔，再輸出第 2 階段（每條三段式）。最末加一行「建議在法務會議先討論的前 3 條」。</pre><p data-kind="看到"><strong>預期輸出格式</strong><br/>兩階段：先純「位置清單」（條號 + 原文節錄 + 頁碼，不帶意見），再「風險 + 建議改法」三段式。按損失大小排序，末尾標示「先開會討論的前 3 條」。</p></details><p data-kind="眉標">CHALLENGE &amp; QUIZ · 延伸挑戰 + 通關檢測</p><h2>用真文件跑一次，再<em>自測</em>有沒有抓到要領</h2><p data-kind="導言">看完 4 個範例情境還不夠。文件分析的手感是「看 AI 錯在哪裡」練出來的。下面 3 個挑戰會逼你用自己的文件跑一輪、做準確度校驗、比較不同工具差異。跑完再做 5 題自測。</p><section data-kind="重點"><p>🎯
+
+<strong>延伸挑戰（預計 20 分鐘）</strong>
 </p><figure data-kind="示意"><div class="challenge-list">
 <div class="challenge-item"><strong>實戰</strong>拿你下週真的要讀的一份文件（週會簡報、客戶提案、合作草約任選一），套用情境 A 或 D 的 Prompt 跑一次分析。驗收：輸出是否直接可貼到會議紀錄或法務便條，不需再排版。</div>
 <div class="challenge-item"><strong>準確度校驗</strong>從 AI 的輸出裡隨機挑 3 個結論，翻回原文去驗證。記錄：(1) 完全正確幾條、(2) 頁碼錯幾條、(3) 內容被自行腦補幾條。這會告訴你哪種任務可以放心交給 AI、哪種要自己再讀。</div>
 <div class="challenge-item"><strong>工具切換</strong>同一份文件、同一段 Prompt，分別丟進 ChatGPT、Claude、Gemini 各跑一次。觀察：哪個工具對長 PDF 引用頁碼最穩？哪個對手寫圖 OCR 最準？哪個容易在合約審閱時「裝懂」？把差異寫成 3 行筆記，存起來以後選工具用。</div>
-</div></figure></section></section><figure data-kind="互動" data-value="part2/PRAC2-4.html#7"><div class="quiz-grid" style="margin-top:28px">
+</div></figure></section><figure data-kind="互動" data-value="part2/PRAC2-4.html#7"><div class="quiz-grid" style="margin-top:28px">
 <div class="quiz-item">
 <div class="quiz-q"><span class="quiz-q-num">1</span>要分析一份 40 頁以上的長 PDF 報告，選工具時最關鍵的優勢是什麼？</div>
 <div aria-label="第 1 題選項" class="quiz-opts" role="radiogroup">

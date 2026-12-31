@@ -1020,7 +1020,9 @@ Prompt 結尾寫法：</textarea>
 <label><input type="checkbox"/><span>格式選擇有對應到實際工具，不是憑感覺。</span></label>
 <label><input type="checkbox"/><span>Prompt 結尾已經寫到可以直接複製使用。</span></label>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>✅</p></section><section data-kind="重點"><p><strong>進階技巧：</strong>如果你想要 JSON 但 AI 多說了廢話，在結尾加上「只輸出 JSON，不要其他說明文字」即可。這叫「輸出限制」，是格式控制的進階版。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch1-2-mp2">
+</div></figure><section data-kind="重點"><p>✅
+<strong>進階技巧：</strong>如果你想要 JSON 但 AI 多說了廢話，在結尾加上「只輸出 JSON，不要其他說明文字」即可。這叫「輸出限制」，是格式控制的進階版。
+</p></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch1-2-mp2">
 <div class="mini-prac-head">
 <div class="mini-prac-eyebrow">Mini Practice · 迷你練習 02</div>
 <div class="mini-prac-time">約 10 分鐘</div>
@@ -1105,14 +1107,19 @@ A 主管：主視覺下週二會議再討論，今天先確認：手冊延到 4/
 <summary style="cursor:pointer;font-size:.85rem;color:var(--c-muted);letter-spacing:.5px">進階選配 · 不計入課程時數（給想加練的學員）</summary>
 <div style="padding:8px 0;font-size:.85rem;line-height:1.75;color:var(--c-muted)">把 LLM 對話截圖存到學習資料夾，或貼到自己的工作群組／社群求 review。這些痕跡在轉職投履歷時可作為作品集素材。</div>
 </details>
-</div></figure><p data-kind="眉標">(04) · Few-shot</p><h2>Few-shot 範例法：<em>給例子比給說明更有效</em></h2><p>你有沒有試過把要求說得很清楚，但 AI 還是搞錯風格或格式？這時候，與其繼續用文字解釋，不如直接<strong>給一個你想要的例子</strong>——這就是 few-shot 提示法。</p><section data-kind="重點"><section data-kind="重點"><p>📋</p></section><section data-kind="重點"><p><strong>Zero-shot（不給例子）：</strong><br/>
+</div></figure><p data-kind="眉標">(04) · Few-shot</p><h2>Few-shot 範例法：<em>給例子比給說明更有效</em></h2><p>你有沒有試過把要求說得很清楚，但 AI 還是搞錯風格或格式？這時候，與其繼續用文字解釋，不如直接<strong>給一個你想要的例子</strong>——這就是 few-shot 提示法。</p><section data-kind="重點"><p>📋
+
+<strong>Zero-shot（不給例子）：</strong><br/>
         「請用簡短、有行動感的語氣改寫以下句子。」<br/><br/>
 <strong>Few-shot（給 2 個例子）：</strong><br/>
         「請用以下風格改寫句子。<br/>
         原句：我們計畫推出新產品。→ 新品即將上市，敬請期待。<br/>
         原句：本次活動歡迎各界人士報名。→ 名額有限，立即搶先報名！<br/>
         現在請改寫：本季業績表現優異。」
-      </p></section></section><p>Few-shot 特別適合<strong>風格、語氣、格式有嚴格要求</strong>的任務。用文字描述「俏皮但不失專業」很難，但給三個例子，AI 馬上就懂了。</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>最佳實務：</strong>2–5 個例子最有效。太少沒有規律，太多 AI 容易死板地複製例子。選你最想要的那種結果當例子。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch1-2-mp3">
+      
+</p></section><p>Few-shot 特別適合<strong>風格、語氣、格式有嚴格要求</strong>的任務。用文字描述「俏皮但不失專業」很難，但給三個例子，AI 馬上就懂了。</p><section data-kind="重點"><p>💡
+<strong>最佳實務：</strong>2–5 個例子最有效。太少沒有規律，太多 AI 容易死板地複製例子。選你最想要的那種結果當例子。
+</p></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch1-2-mp3">
 <div class="mini-prac-head">
 <div class="mini-prac-eyebrow">Mini Practice · 迷你練習 03</div>
 <div class="mini-prac-time">約 15 分鐘</div>
@@ -1173,7 +1180,11 @@ A 主管：主視覺下週二會議再討論，今天先確認：手冊延到 4/
 <label><input type="checkbox"/><span>Few-shot 版本輸出風格比 zero-shot 更一致</span></label>
 <label><input type="checkbox"/><span>我能判斷下次哪類任務該優先改用 few-shot</span></label>
 </div>
-</div></figure><p data-kind="眉標">(05) · Chain-of-Thought</p><h2>讓 AI 先想再答：<em>Chain-of-Thought 基礎</em></h2><p>對於需要推理或判斷的任務，直接問 AI 答案往往不準。讓 AI 先說明它的思考過程，再給出結論，準確度會顯著提升——這就是 Chain-of-Thought（思維鏈）技巧。</p><section data-kind="步驟" data-label="1"><h3>加上「請逐步說明你的推理過程」</h3><p>——讓 AI 把判斷邏輯攤開，你也能驗證它的推理是否合理。</p></section><section data-kind="步驟" data-label="2"><h3>加上「先分析，再給結論」</h3><p>——迫使 AI 不要跳結論，對複雜問題特別有效。</p></section><section data-kind="步驟" data-label="3"><h3>加上「請先整理你的假設，再回答」</h3><p>——對有歧義的問題，先讓 AI 說清楚它的理解，再給答案。</p></section><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>注意：</strong>Chain-of-Thought 會讓輸出變長、變慢，適合用在需要推理、準確度要求高的任務。只是要產出一段文字的場合，不需要用——那樣只是浪費 token。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>✅</p></section><section data-kind="重點"><p><strong>本節帶走產出：</strong>用四要素公式改寫 10 個工作中常用的指令，並至少做出 2 種輸出格式（建議：表格 + Email）。這是 PRAC 1.1 的前置作業。</p></section></section><figure data-kind="互動" data-value="part1/CH1-2.html#7"><div class="result-compare" data-rk="ch1-2-compare">
+</div></figure><p data-kind="眉標">(05) · Chain-of-Thought</p><h2>讓 AI 先想再答：<em>Chain-of-Thought 基礎</em></h2><p>對於需要推理或判斷的任務，直接問 AI 答案往往不準。讓 AI 先說明它的思考過程，再給出結論，準確度會顯著提升——這就是 Chain-of-Thought（思維鏈）技巧。</p><section data-kind="步驟" data-label="1"><h3>加上「請逐步說明你的推理過程」</h3><p>——讓 AI 把判斷邏輯攤開，你也能驗證它的推理是否合理。</p></section><section data-kind="步驟" data-label="2"><h3>加上「先分析，再給結論」</h3><p>——迫使 AI 不要跳結論，對複雜問題特別有效。</p></section><section data-kind="步驟" data-label="3"><h3>加上「請先整理你的假設，再回答」</h3><p>——對有歧義的問題，先讓 AI 說清楚它的理解，再給答案。</p></section><section data-kind="重點"><p>⚠️
+<strong>注意：</strong>Chain-of-Thought 會讓輸出變長、變慢，適合用在需要推理、準確度要求高的任務。只是要產出一段文字的場合，不需要用——那樣只是浪費 token。
+</p></section><section data-kind="重點"><p>✅
+<strong>本節帶走產出：</strong>用四要素公式改寫 10 個工作中常用的指令，並至少做出 2 種輸出格式（建議：表格 + Email）。這是 PRAC 1.1 的前置作業。
+</p></section><figure data-kind="互動" data-value="part1/CH1-2.html#7"><div class="result-compare" data-rk="ch1-2-compare">
 <div class="rc-eyebrow">RESULT COMPARE · 三模型對打：四要素有沒有差？</div>
 <div class="rc-prompt">你是資深行銷顧問，專長是 B2B SaaS 產品定位。
 請幫我改寫下方產品說明，目標讀者是中小企業 IT 決策者，

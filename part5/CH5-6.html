@@ -756,7 +756,9 @@ figure[data-kind="示意"] .sdot.active,figure[data-kind="互動"] .sdot.active{
 </tbody>
 </table><figure data-kind="示意"><div class="big-quote">
     不要學怎麼傳多檔，要學怎麼叫 AI 把多檔變回一檔。
-  </div></figure><p>這 1.5 小時教你另一條路：用一段「整合單檔」提示詞，叫 AI 把四個檔案重新打包成一個 <code>index.html</code>，你再回頭走 CH5-5 的五步。<strong>改變 AI 產出的形態，比學 git 通用一萬倍——這是元能力。</strong></p><section data-kind="重點"><section data-kind="重點"><p>→</p></section><section data-kind="重點"><p><strong>最低完成線（傻瓜路徑，人人能過）：</strong>只要把多檔產出貼上整合提示詞、拿到「一段就是全部」的單檔，就算過。真的部署上 GitHub 是加分——沒環境的同學交「整合前 vs 整合後」對照截圖也算完成。</p></section></section><p data-kind="眉標">(02)</p><h2>為什麼 AI 會給你<em>多檔</em>？</h2><p>先理解「多檔不是 bug，是 AI 在模仿真實工程習慣」。</p><table>
+  </div></figure><p>這 1.5 小時教你另一條路：用一段「整合單檔」提示詞，叫 AI 把四個檔案重新打包成一個 <code>index.html</code>，你再回頭走 CH5-5 的五步。<strong>改變 AI 產出的形態，比學 git 通用一萬倍——這是元能力。</strong></p><section data-kind="重點"><p>→
+<strong>最低完成線（傻瓜路徑，人人能過）：</strong>只要把多檔產出貼上整合提示詞、拿到「一段就是全部」的單檔，就算過。真的部署上 GitHub 是加分——沒環境的同學交「整合前 vs 整合後」對照截圖也算完成。
+</p></section><p data-kind="眉標">(02)</p><h2>為什麼 AI 會給你<em>多檔</em>？</h2><p>先理解「多檔不是 bug，是 AI 在模仿真實工程習慣」。</p><table>
 <thead>
 <tr>
 <th>來源</th>
@@ -803,7 +805,9 @@ figure[data-kind="示意"] .sdot.active,figure[data-kind="互動"] .sdot.active{
 <div class="error-title">程式碼裡有 <code>&lt;img src="me.jpg"&gt;</code> 或 <code>./assets/...</code></div>
 <div class="error-symptom">圖片用本地路徑，沒有圖片檔就全破圖</div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>看到任何 <code>./</code> 或沒有 <code>https://</code> 開頭的本地檔名 = 「該整合了」。反之，<code>https://</code> 開頭的（公開 CDN）→ 不算，那是單檔 OK 的。<strong>不用看懂程式碼，看到 <code>./</code> 就動手。</strong></p></section></section><p data-kind="眉標">(03)</p><h2>核心：<em>整合單檔提示詞拆解</em> + 現場示範（30 分鐘）</h2><p>這段是本單元核心。講師現場示範一次，學員現場跟做一次。</p><p data-kind="導言">整合單檔提示詞範本</p><p data-kind="導言">課程素材包有「複製」按鈕，按了就進剪貼簿。</p><pre data-kind="複製">整合單檔提示詞範本（直接複製貼給 AI）請把你剛剛做的這個網站，重新整理成單一 HTML 檔的版本：
+</div></figure><section data-kind="重點"><p>💡
+看到任何 <code>./</code> 或沒有 <code>https://</code> 開頭的本地檔名 = 「該整合了」。反之，<code>https://</code> 開頭的（公開 CDN）→ 不算，那是單檔 OK 的。<strong>不用看懂程式碼，看到 <code>./</code> 就動手。</strong>
+</p></section><p data-kind="眉標">(03)</p><h2>核心：<em>整合單檔提示詞拆解</em> + 現場示範（30 分鐘）</h2><p>這段是本單元核心。講師現場示範一次，學員現場跟做一次。</p><p data-kind="導言">整合單檔提示詞範本</p><p data-kind="導言">課程素材包有「複製」按鈕，按了就進剪貼簿。</p><pre data-kind="複製">整合單檔提示詞範本（直接複製貼給 AI）請把你剛剛做的這個網站，重新整理成單一 HTML 檔的版本：
 - 所有 CSS 寫進 &lt;style&gt; 標籤
 - 所有 JavaScript 寫進 &lt;script&gt; 標籤
 - 圖片用 https://placehold.co/ 或 https://picsum.photos/ 連結代替本地檔案
@@ -898,7 +902,9 @@ figure[data-kind="示意"] .sdot.active,figure[data-kind="互動"] .sdot.active{
 <p class="body-text" style="margin-top:8px">當你想保留多檔結構，回 AI 丟這句：</p>
 <div class="dialog-box"><div class="dialog-label">貼給 AI 的指令</div>請列出這個專案的所有檔案，每個檔案前面用 markdown ``` 包住檔名、後面接整段內容。我會一個一個建檔貼上去。</div>
 <div style="font-size:.85rem;color:var(--c-muted);line-height:1.75;margin-top:8px">拿到後在 github.dev 按「+」一個一個建檔貼進去（沿用 CH5-5 Step 3 的建檔手法）。</div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>鐵律（沿用 CH5-5）：</strong>任何卡關超過 5 分鐘 → 不要 debug、直接走備援 A 拖拉 ZIP。把東西弄上線比弄漂亮重要。</p></section></section><p>三個常見整合失敗 + 一句話修法
+</div></figure><section data-kind="重點"><p>⚠
+<strong>鐵律（沿用 CH5-5）：</strong>任何卡關超過 5 分鐘 → 不要 debug、直接走備援 A 拖拉 ZIP。把東西弄上線比弄漂亮重要。
+</p></section><p>三個常見整合失敗 + 一句話修法
 </p><figure data-kind="示意"><div class="error-list">
 <div class="error-item">
 <div class="error-num">失敗 01</div>
@@ -983,7 +989,9 @@ figure[data-kind="示意"] .sdot.active,figure[data-kind="互動"] .sdot.active{
         故意叫 AI「用 style.css 分開寫」做一個網站，再用整合提示詞救回單檔，體會前後差別。
       </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>自學遇到卡關：</strong>套「除錯回貼三段式」（CH5-5 教過）貼回 AI。不要 Google（Google 出來都是給工程師的 git 教學，會更亂）。</p></section></section></main>
+</div></figure><section data-kind="重點"><p>💡
+<strong>自學遇到卡關：</strong>套「除錯回貼三段式」（CH5-5 教過）貼回 AI。不要 Google（Google 出來都是給工程師的 git 教學，會更亂）。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part5/CH5-5.html">← 上一節：AI Canvas 純拖拉部署 SOP</a><a class="primary" href="../part5/PRAC5-1.html">下一節：單頁工具 v2 改版任務 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · 生成式AI職訓實務應用班</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div><div class="sdot"></div><div id="sdots"></div><div class="reveal"></div></div>

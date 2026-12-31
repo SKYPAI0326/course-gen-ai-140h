@@ -798,7 +798,9 @@ content-type: application/json
     { <span class="code-str">"role"</span>: <span class="code-str">"user"</span>, <span class="code-str">"content"</span>: <span class="code-str">"你好，請介紹自己"</span> }
   ]
 }</pre>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>ℹ️</p></section><section data-kind="重點"><p><strong>為什麼後端代理是必要的？</strong>因為 <code>x-api-key</code> 這個 header 必須放在 request 裡。如果前端直接呼叫 API，任何人打開 DevTools 的 Network tab 就能看到你的金鑰。後端代理的作用是把這個 header 藏在伺服器端。</p></section></section><p data-kind="眉標">(02) · Token Cost</p><h2>Token 成本意識：<br/><em>每個字都在計費</em></h2><p>AI API 不是按「次」計費，而是按「token」計費。Token 是模型處理文字的基本單位——大約 1 個英文單字 = 1.3 個 token，1 個中文字 = 1.5 ~ 2 個 token。</p><figure data-kind="示意"><div class="big-quote">你付費的不只是輸出的回應，<span>輸入的 prompt 也計費</span>。一個包含長 System Prompt 的工具，每次呼叫的成本可能比你想的高三倍。</div></figure><figure data-kind="示意"><div class="token-calc">
+</div></figure><section data-kind="重點"><p>ℹ️
+<strong>為什麼後端代理是必要的？</strong>因為 <code>x-api-key</code> 這個 header 必須放在 request 裡。如果前端直接呼叫 API，任何人打開 DevTools 的 Network tab 就能看到你的金鑰。後端代理的作用是把這個 header 藏在伺服器端。
+</p></section><p data-kind="眉標">(02) · Token Cost</p><h2>Token 成本意識：<br/><em>每個字都在計費</em></h2><p>AI API 不是按「次」計費，而是按「token」計費。Token 是模型處理文字的基本單位——大約 1 個英文單字 = 1.3 個 token，1 個中文字 = 1.5 ~ 2 個 token。</p><figure data-kind="示意"><div class="big-quote">你付費的不只是輸出的回應，<span>輸入的 prompt 也計費</span>。一個包含長 System Prompt 的工具，每次呼叫的成本可能比你想的高三倍。</div></figure><figure data-kind="示意"><div class="token-calc">
 <div class="token-row"><span class="token-label">System Prompt（300 tokens）</span><span class="token-val">× $0.0008 / 1K = $0.00024</span></div>
 <div class="token-row"><span class="token-label">User Message（50 tokens）</span><span class="token-val">× $0.0008 / 1K = $0.00004</span></div>
 <div class="token-row"><span class="token-label">Model Response（200 tokens）</span><span class="token-val">× $0.004 / 1K = $0.00080</span></div>
@@ -911,7 +913,9 @@ content-type: application/json
     }
   }
 }</pre>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>🔑</p></section><section data-kind="重點"><p><strong>Response Headers 裡藏著剩餘配額：</strong>Anthropic 的回應 headers 包含 <code>anthropic-ratelimit-requests-remaining</code> 和 <code>anthropic-ratelimit-tokens-remaining</code>。在高流量工具裡可以主動監控這些數值，在接近上限前就減速。</p></section></section><figure data-kind="互動" data-value="part6/CH6-1.html#3"><div class="mini-prac" data-mp="ch6-1-mp2">
+</div></figure><section data-kind="重點"><p>🔑
+<strong>Response Headers 裡藏著剩餘配額：</strong>Anthropic 的回應 headers 包含 <code>anthropic-ratelimit-requests-remaining</code> 和 <code>anthropic-ratelimit-tokens-remaining</code>。在高流量工具裡可以主動監控這些數值，在接近上限前就減速。
+</p></section><figure data-kind="互動" data-value="part6/CH6-1.html#3"><div class="mini-prac" data-mp="ch6-1-mp2">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 2</span>
 <span class="mini-prac-time">約 20 分鐘</span>
@@ -1005,7 +1009,11 @@ app.listen(3000);</div>
 <tr><td>500</td><td>API 伺服器內部錯誤</td><td>「AI 服務暫時無法使用，請稍後再試」</td><td>重試 1~2 次後放棄，記錄 log</td></tr>
 <tr><td>529</td><td>API 過載（Anthropic 特有）</td><td>「AI 服務目前負載較高，請稍後再試」</td><td>等待 30 秒後重試</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>UX 原則：永遠給使用者一個「下一步」。</strong>不要只顯示「發生錯誤」。是可重試的就說「請稍後再試」；是使用者可以修正的就說「請縮短輸入」；是需要等待的就顯示 loading 狀態，讓使用者知道你沒有卡住。</p></section></section><p data-kind="眉標">(05) · Hands-on Lab</p><h2>實戰演練：<br/><em>第一次打 API，再比對模型差異</em></h2><p>看再多文件不如自己打一次。這一節用兩個情境把前面的概念全部串起來：有 API key 的學員先用 curl 打通 ChatGPT API，再寫一小段程式碼把同一個 prompt 丟進三個不同模型，比對它們的輸出差異；沒有 key 的學員停在上方 API 診斷卡即可。</p><section data-kind="重點"><section data-kind="重點"><p>ℹ️</p></section><section data-kind="重點"><p><strong>本段是第二層任務：</strong>curl 實戰只給已經有 API key、可用終端機與網路環境的學員做。最低完成線仍是上方「一張 API 診斷卡 + 一句下一步」，不要把 curl 失敗視為本頁未完成。</p></section></section><details><summary>
+</table><section data-kind="重點"><p>💡
+<strong>UX 原則：永遠給使用者一個「下一步」。</strong>不要只顯示「發生錯誤」。是可重試的就說「請稍後再試」；是使用者可以修正的就說「請縮短輸入」；是需要等待的就顯示 loading 狀態，讓使用者知道你沒有卡住。
+</p></section><p data-kind="眉標">(05) · Hands-on Lab</p><h2>實戰演練：<br/><em>第一次打 API，再比對模型差異</em></h2><p>看再多文件不如自己打一次。這一節用兩個情境把前面的概念全部串起來：有 API key 的學員先用 curl 打通 ChatGPT API，再寫一小段程式碼把同一個 prompt 丟進三個不同模型，比對它們的輸出差異；沒有 key 的學員停在上方 API 診斷卡即可。</p><section data-kind="重點"><p>ℹ️
+<strong>本段是第二層任務：</strong>curl 實戰只給已經有 API key、可用終端機與網路環境的學員做。最低完成線仍是上方「一張 API 診斷卡 + 一句下一步」，不要把 curl 失敗視為本頁未完成。
+</p></section><details><summary>
 情境 A · 有 API key 的學員做
 第一次用 curl 打 ChatGPT API — API key、headers、body、status code 一次看懂
 </summary><figure data-kind="示意"><div class="ps-block">
@@ -1116,12 +1124,13 @@ def call_gemini():
 rows = [call_openai(), call_claude(), call_gemini()]
 print(f"{'model':&lt;10}{'pt':&gt;6}{'ct':&gt;6}{'lat':&gt;7}  preview")
 for r in rows:
-    print(f"{r['model']:&lt;10}{r['pt']:&gt;6}{r['ct']:&gt;6}{r['lat']:&gt;7}  {r['text'][:60]}")</pre><p data-kind="看到"><strong>預期輸出（console 片段）</strong><br/>model        pt    ct    lat  preview<br/>ChatGPT      32    88   1.42  1. 訓練資料不完整 2. 模型只學分布不學真偽 3. 推論時沒即時查核…<br/>Claude       34    96   1.78  1. 缺乏事實查核能力 2. 模式匹配優先於真實性 3. 訓練資料有偏誤…<br/>Gemini       30    82   0.98  1. 機率最佳非事實最佳 2. 知識有截止日 3. 對模糊題傾向編造細節…<br/>觀察：三個模型都抓到同一個核心概念，延遲落差 1.5 倍，token 落差 20%。挑預設模型要同時看品質、延遲與成本，不能只看「誰寫得順」。</p></details><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>延伸挑戰（挑 1–2 條，約 30 分鐘）</strong>
+    print(f"{r['model']:&lt;10}{r['pt']:&gt;6}{r['ct']:&gt;6}{r['lat']:&gt;7}  {r['text'][:60]}")</pre><p data-kind="看到"><strong>預期輸出（console 片段）</strong><br/>model        pt    ct    lat  preview<br/>ChatGPT      32    88   1.42  1. 訓練資料不完整 2. 模型只學分布不學真偽 3. 推論時沒即時查核…<br/>Claude       34    96   1.78  1. 缺乏事實查核能力 2. 模式匹配優先於真實性 3. 訓練資料有偏誤…<br/>Gemini       30    82   0.98  1. 機率最佳非事實最佳 2. 知識有截止日 3. 對模糊題傾向編造細節…<br/>觀察：三個模型都抓到同一個核心概念，延遲落差 1.5 倍，token 落差 20%。挑預設模型要同時看品質、延遲與成本，不能只看「誰寫得順」。</p></details><section data-kind="重點"><p>💡
+<strong>延伸挑戰（挑 1–2 條，約 30 分鐘）</strong>
 </p><ul>
 <li><strong>同題 × 三溫度</strong>：拿情境 A 的 curl，把 temperature 依序設 0、0.7、1.2 各打一次，比對輸出風格與 usage tokens。寫一句結論：「哪個 temperature 最適合我的客服工具？」</li>
 <li><strong>故意打壞</strong>：把 API key 後 3 碼改掉、把 model 名稱寫錯、把 messages 欄位刪掉，分別觀察 401 / 404 / 400 的錯誤訊息差在哪，為將來除錯建索引。</li>
 <li><strong>加計成本欄</strong>：把情境 B 的腳本加一欄 cost，依三個模型的公開單價把 pt / ct 換算成單次成本，並推算「每天 1000 次要多少錢」。</li>
-</ul></section></section><figure data-kind="互動" data-value="part6/CH6-1.html#4"><div class="quiz-grid" id="ch61-quiz">
+</ul></section><figure data-kind="互動" data-value="part6/CH6-1.html#4"><div class="quiz-grid" id="ch61-quiz">
 <div class="quiz-item" data-correct="c">
 <div class="quiz-q"><span class="quiz-q-num">1</span>API key 最安全的存放方式是？</div>
 <div class="quiz-options">

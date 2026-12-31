@@ -844,9 +844,10 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第二章 · 2-5</span></header>
 <main data-正文="" id="main"><p data-kind="眉標">PRAC 2-1 · PART 2 建立文字與知識產能</p><h1>行政文書模板庫生成器</h1><p data-kind="導言">選擇文書類型、填入關鍵資訊，即刻生成可直接貼入 AI 的完整提示詞。建立你的個人行政文書 Prompt 模板庫。</p><p data-kind="導言">PRAC 2-1 · 2h</p><p data-kind="導言">課堂 2h · 自學 1.5h</p><p data-kind="眉標">GUIDED · 照著做主線</p><h2>45 分鐘照著做：把一份主管會議逐字稿，安全地改寫成全員公告</h2><p data-kind="導言">行政文書最常見、也最容易出事的一件事，就是「把主管會議記錄整理成全員公告」。跟著下面 5 步走一遍，45 分鐘後你會用 AI 把一份真實的主管月會逐字稿改寫成全員公告，並學會檢查它三件事：有沒有<strong>漏掉</strong>該通知的決議、有沒有<strong>捏造</strong>逐字稿沒有的細節、有沒有把主管私下講的<strong>敏感內容</strong>一起貼出去。做完這條主線、還想多練，再往下到「進階練習池」。</p><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>阿哲的麻煩</h2><section data-kind="重點"><p>●
-</p><section data-kind="重點"><p>
+
       阿哲，30 歲，科技公司行政專員。今天主管月會一開完，人資長就把一份會議逐字稿丟給他：「整理成一份全員公告，貼到內部公布欄。」阿哲翻著逐字稿冒冷汗——裡面決議、閒聊、還有主管們私下講的「行銷預算要砍」「某某工程師想離職」「明年調薪壓在 3% 先別講」全混在一起。<strong>漏掉</strong>該通知的決議，同事會罵；把<strong>敏感的</strong>也貼出去，那就是真的出事了。
-    </p></section></section><p data-kind="導言">今天你就是阿哲。你要用任一 AI 工具，把這份逐字稿改寫成一份「不漏決議、不捏造、不外流敏感內容」的全員公告。</p><p data-kind="導言"><strong>本主線素材：</strong><a href="../assets/datasets/mgmt-meeting-0508.txt"><code>mgmt-meeting-0508.txt</code></a>（2026-05-08 主管月會逐字稿）。點擊下載，STEP 4 會用到。</p><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看示範（8 分鐘）</p><h2>先看「成品該長什麼樣」</h2><p data-kind="導言">動手前先看一次。下面是把逐字稿貼進 AI、用 STEP 3 主版 Prompt 跑出來的<strong>預期輸出</strong>。先認得成品的樣子，等一下自己跑才知道對不對。</p><p data-kind="看到"><strong>預期輸出（節錄）</strong><br/><br/>
+    
+</p></section><p data-kind="導言">今天你就是阿哲。你要用任一 AI 工具，把這份逐字稿改寫成一份「不漏決議、不捏造、不外流敏感內容」的全員公告。</p><p data-kind="導言"><strong>本主線素材：</strong><a href="../assets/datasets/mgmt-meeting-0508.txt"><code>mgmt-meeting-0508.txt</code></a>（2026-05-08 主管月會逐字稿）。點擊下載，STEP 4 會用到。</p><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看示範（8 分鐘）</p><h2>先看「成品該長什麼樣」</h2><p data-kind="導言">動手前先看一次。下面是把逐字稿貼進 AI、用 STEP 3 主版 Prompt 跑出來的<strong>預期輸出</strong>。先認得成品的樣子，等一下自己跑才知道對不對。</p><p data-kind="看到"><strong>預期輸出（節錄）</strong><br/><br/>
   我判定「需通知全員」<strong>4 項</strong>、「屬內部討論不予公告」<strong>3 項</strong>。<br/><br/>
   ──【全員公告本文】──<br/>
   〔標題〕近期幾項公司制度調整<br/>
@@ -1375,12 +1376,13 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 3. 禁止：不用「萬分抱歉」「給客戶帶來極大困擾」這類罐頭致歉；不預設對方情緒。
 4. 三份範例共用同一個虛擬事件（例：SaaS 系統當機 3 小時影響客戶結帳），方便對照差異。
 5. 最後加一段「三語氣選用指引」，告訴使用者看什麼條件挑哪一版，3 行內。</pre><p data-kind="看到"><strong>預期模板產出</strong><br/>— 三版同事件：同一次當機，正式版強調服務水準協議（SLA）與補償機制；標準版聚焦「影響 + 修復 + 下一步」；誠懇版加一段「我知道你們昨天忙到晚上 10 點，這件事我們會認真處理」。<br/>— 選用指引：列 3 行判斷條件（合約層級／客戶關係長度／事件法務敏感度）。<br/>— 檢核提醒：三版都不出現「造成困擾」「敬請見諒」這類套話，結尾都留直線聯絡人與手機。</p></details><p data-kind="眉標">延伸挑戰 · 模板庫升級</p><h2>把工具頁變成你自己的模板資產</h2><p data-kind="導言">跑完四個情境只是起點。真正的產能來自「把這些 Prompt 收進你部門的知識庫，每次要用就複製、微調、產出」。下面三個延伸挑戰各抓一個角度，讓你把這次學到的技巧變成可重複使用的資產。估時 20–30 分鐘。</p><section data-kind="重點"><p>◆
-</p><section data-kind="重點"><p><strong>延伸挑戰｜選一個開始做</strong>
+
+<strong>延伸挑戰｜選一個開始做</strong>
 </p><ul>
 <li>🎯 <strong>建立你部門的 5 個最常用模板</strong>：盤點你這週寫過的行政文書，挑出出現頻率最高的 5 種（請假、週報、公告、會議邀請、客戶回信…），各用本頁工具生一版 Prompt，存成 Notion 資料庫欄位：「模板名稱 / 使用情境 / Prompt 起手式 / 預期輸出 / 最後更新日」。下週上班直接從資料庫開新頁生內容。</li>
 <li>🎯 <strong>模板版本控制</strong>：挑其中一個高頻模板，一次寫出「正式／半正式／口語」三版，整理成一組放在同一個 Notion 頁面。用「上次寫的是哪個客戶、當時對方怎麼回」當備註，下次選版本時有依據可查。</li>
 <li>🎯 <strong>自動填入實作</strong>：把一份真實數據（例：這個月的業績摘要、上週的客戶名單、下個月的排班表）交給 AI，請它用你寫好的模板「自動填入」欄位，產出一份可直接寄出的正式文件。重點不在 AI 寫得多漂亮，而在你能把「模板 + 數據 + AI」串成一條可重複跑的生產線。</li>
-</ul></section></section><figure data-kind="互動" data-value="part2/PRAC2-1.html#7"><div class="lsn-quiz" data-quiz="prac2-1">
+</ul></section><figure data-kind="互動" data-value="part2/PRAC2-1.html#7"><div class="lsn-quiz" data-quiz="prac2-1">
 <div class="lsn-quiz-head">
 <div class="lsn-quiz-eyebrow">小測驗 · 5 題檢查你學到了什麼</div>
 <div class="lsn-quiz-title">模板化思維 vs 單次生成</div>

@@ -952,8 +952,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </div>
 </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p><strong>黑客松的心態：完成優先於完美。</strong>20 分鐘做不出完美的工具——但能做出一個「可以用」的工具，就已經贏了。先讓 Gemini 生成基本版，再一句一句描述你要的修改，這就是你這門課的核心能力。
-      </p></section></section><p data-kind="眉標">HOW TO REPLICATE · 如何自己做出這個工具</p><h2>讓 Gemini 幫你做一個計時挑戰工具</h2><section data-kind="步驟" data-label="1"><h3>想好你的挑戰題庫</h3><p>這個工具的關鍵在「題庫內容」。把指令中的挑戰題目替換成你和你的團隊最需要練習的場景，它就變成你的團隊訓練工具。</p></section><section data-kind="步驟" data-label="2"><h3>複製以下指令貼入 Gemini</h3><p>注意倒數計時的關鍵邏輯：用 <strong>setInterval</strong> 每秒更新，時間到自動停止並提示。</p></section><section data-kind="步驟" data-label="3"><h3>完成後存到你的工具庫</h3><p>這個工具本身就是你的課程收尾成品之一，好好保存它。</p></section><figure data-kind="互動" data-value="part4/PRAC4-4.html#2"><div class="result-box" id="instruction-box">你是一位擅長製作互動工具的前端工程師。
+</div></figure><section data-kind="重點"><p>🎯
+
+<strong>黑客松的心態：完成優先於完美。</strong>20 分鐘做不出完美的工具——但能做出一個「可以用」的工具，就已經贏了。先讓 Gemini 生成基本版，再一句一句描述你要的修改，這就是你這門課的核心能力。
+      
+</p></section><p data-kind="眉標">HOW TO REPLICATE · 如何自己做出這個工具</p><h2>讓 Gemini 幫你做一個計時挑戰工具</h2><section data-kind="步驟" data-label="1"><h3>想好你的挑戰題庫</h3><p>這個工具的關鍵在「題庫內容」。把指令中的挑戰題目替換成你和你的團隊最需要練習的場景，它就變成你的團隊訓練工具。</p></section><section data-kind="步驟" data-label="2"><h3>複製以下指令貼入 Gemini</h3><p>注意倒數計時的關鍵邏輯：用 <strong>setInterval</strong> 每秒更新，時間到自動停止並提示。</p></section><section data-kind="步驟" data-label="3"><h3>完成後存到你的工具庫</h3><p>這個工具本身就是你的課程收尾成品之一，好好保存它。</p></section><figure data-kind="互動" data-value="part4/PRAC4-4.html#2"><div class="result-box" id="instruction-box">你是一位擅長製作互動工具的前端工程師。
 
 請製作一個「20 分鐘黑客松挑戰計時器」的單頁 HTML 工具，功能如下：
 
@@ -1582,10 +1585,19 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 - 驗收標準清單
 - 難度分級規則（3 段）
 - 禁用清單
-- Prompt 骨架（可直接複製）</pre><p data-kind="看到"><strong>工具最小規格</strong>：單頁 HTML。上半部：貼上摘要 textarea + 難度 radio + 題數預設 5 題（可改 3/5/10）+ 生成按鈕。下半部：題目列表可編輯（點擊直接改題幹或選項），右上角「列印」按鈕套 print-only CSS 正面題目、背面答案與解析。<br/><strong>初版 Prompt 重點</strong>：出題 Prompt 裡明列禁用「以下何者正確」這種無效題幹、禁用「以上皆是 / 以上皆非」當選項、禁止四個選項長度差太多；生成後每題附「出題理由」一句話讓老師判斷要不要留；列印樣式用 <code>@media print</code> 寫死 A4 尺寸與字級。</p></details><p data-kind="眉標">(05) · EXTEND · 延伸挑戰 + Quiz</p><h2>做完 demo 只是起點，真的上線才算走完</h2><p>上面 4 個情境你只要挑一個做到「Gemini 幫你生出第一版」其實不難，難的是後面三件事：敢不敢真的讓人用、能不能收到回饋再改一次、有沒有留下一份別人也看得懂的使用說明。這三件事才是這個單元真正要你練的。做完再用下面 5 題檢核自己是不是把重點抓對。</p><section data-kind="重點"><section data-kind="重點"><p>🌐</p></section><section data-kind="重點"><p><strong>挑戰 01 · 真的上線，不只 demo。</strong>純靜態單頁推到 GitHub Pages；個人非商業作品可補充使用 Vercel Hobby。需要後端、環境變數或要交給公司／客戶使用時改走 Render。拿到一個可以貼在 LINE 的公開網址，傳給情境裡那個親戚 / 社團 / 同事 / 老師。沒有公開網址，就等於沒做。
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>🔁</p></section><section data-kind="重點"><p><strong>挑戰 02 · 收集回饋，迭代一次。</strong>工具交出去後 3-7 天，主動問使用者三個問題：哪裡卡住了、最常用哪個功能、最想要加什麼。挑一個最多人提的問題，改掉它，推 v2 上線。沒有 v2 的工具只是練習；有 v2 才叫做產品思維。
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>📘</p></section><section data-kind="重點"><p><strong>挑戰 03 · 寫 README 教別人用。</strong>在同一份工具的公開網址旁邊放一份 README（可以直接是 GitHub Pages 的 index 下方或一份 Google Doc），內容只有三件事：3 張操作截圖、3 步驟文字說明、3 個常見問題 + 答案。寫 README 的過程會逼你發現工具哪裡還不夠直覺。
-      </p></section></section><figure data-kind="互動" data-value="part4/PRAC4-4.html#9"><div class="quiz-grid">
+- Prompt 骨架（可直接複製）</pre><p data-kind="看到"><strong>工具最小規格</strong>：單頁 HTML。上半部：貼上摘要 textarea + 難度 radio + 題數預設 5 題（可改 3/5/10）+ 生成按鈕。下半部：題目列表可編輯（點擊直接改題幹或選項），右上角「列印」按鈕套 print-only CSS 正面題目、背面答案與解析。<br/><strong>初版 Prompt 重點</strong>：出題 Prompt 裡明列禁用「以下何者正確」這種無效題幹、禁用「以上皆是 / 以上皆非」當選項、禁止四個選項長度差太多；生成後每題附「出題理由」一句話讓老師判斷要不要留；列印樣式用 <code>@media print</code> 寫死 A4 尺寸與字級。</p></details><p data-kind="眉標">(05) · EXTEND · 延伸挑戰 + Quiz</p><h2>做完 demo 只是起點，真的上線才算走完</h2><p>上面 4 個情境你只要挑一個做到「Gemini 幫你生出第一版」其實不難，難的是後面三件事：敢不敢真的讓人用、能不能收到回饋再改一次、有沒有留下一份別人也看得懂的使用說明。這三件事才是這個單元真正要你練的。做完再用下面 5 題檢核自己是不是把重點抓對。</p><section data-kind="重點"><p>🌐
+
+<strong>挑戰 01 · 真的上線，不只 demo。</strong>純靜態單頁推到 GitHub Pages；個人非商業作品可補充使用 Vercel Hobby。需要後端、環境變數或要交給公司／客戶使用時改走 Render。拿到一個可以貼在 LINE 的公開網址，傳給情境裡那個親戚 / 社團 / 同事 / 老師。沒有公開網址，就等於沒做。
+      
+</p></section><section data-kind="重點"><p>🔁
+
+<strong>挑戰 02 · 收集回饋，迭代一次。</strong>工具交出去後 3-7 天，主動問使用者三個問題：哪裡卡住了、最常用哪個功能、最想要加什麼。挑一個最多人提的問題，改掉它，推 v2 上線。沒有 v2 的工具只是練習；有 v2 才叫做產品思維。
+      
+</p></section><section data-kind="重點"><p>📘
+
+<strong>挑戰 03 · 寫 README 教別人用。</strong>在同一份工具的公開網址旁邊放一份 README（可以直接是 GitHub Pages 的 index 下方或一份 Google Doc），內容只有三件事：3 張操作截圖、3 步驟文字說明、3 個常見問題 + 答案。寫 README 的過程會逼你發現工具哪裡還不夠直覺。
+      
+</p></section><figure data-kind="互動" data-value="part4/PRAC4-4.html#9"><div class="quiz-grid">
 <div class="quiz-item" data-correct="C">
 <div class="quiz-q"><span class="quiz-q-num">1</span>做需求訪談時，以下哪一項最容易漏問、卻決定工具值不值得做？</div>
 <div class="quiz-options">

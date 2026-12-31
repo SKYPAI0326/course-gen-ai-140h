@@ -710,7 +710,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div><span>辨識並修正四個常見 UX 問題</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>知道如何讓非技術朋友試用並給出有效反饋</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>設計有意義的錯誤訊息，不讓使用者看到 undefined</span></div>
-</div></figure><p data-kind="眉標">TODAY</p><h2>今天交付：<em>3 條測試紀錄 + 1 個修正</em></h2><section data-kind="重點"><section data-kind="重點"><p>✓</p></section><section data-kind="重點"><p><strong>最低完成線：下課前帶走一張測試修正卡。</strong>至少 3 條實測紀錄、1 個使用者回饋重點、1 個已排入或已完成的優先修正；若還沒修完，需寫明下一步與負責時間。</p></section></section><figure data-kind="互動" data-value="part7/CH7-3.html#1"><div class="mini-prac" data-mp="ch7-3-cycle1">
+</div></figure><p data-kind="眉標">TODAY</p><h2>今天交付：<em>3 條測試紀錄 + 1 個修正</em></h2><section data-kind="重點"><p>✓
+<strong>最低完成線：下課前帶走一張測試修正卡。</strong>至少 3 條實測紀錄、1 個使用者回饋重點、1 個已排入或已完成的優先修正；若還沒修完，需寫明下一步與負責時間。
+</p></section><figure data-kind="互動" data-value="part7/CH7-3.html#1"><div class="mini-prac" data-mp="ch7-3-cycle1">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">Micro-cycle 1</span>
 <span class="mini-prac-time">約 8 分鐘</span>
@@ -807,7 +809,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="test-case">空白輸入（或只有空格）：應顯示提示，不應送 API</div>
 <div class="test-case">超長輸入（故意超出你設的上限）：應截斷或提示，不應讓 API 超出 token 限制</div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>把測試結果記下來。</strong>PRAC7-4 的部署驗收需要提交測試記錄。不需要正式的測試框架，一個表格（輸入 → 預期輸出 → 實際輸出 → 通過/失敗）就夠了。</p></section></section><figure data-kind="互動" data-value="part7/CH7-3.html#4"><div class="mini-prac" data-mp="ch7-3-mp1">
+</div></figure><section data-kind="重點"><p>💡
+<strong>把測試結果記下來。</strong>PRAC7-4 的部署驗收需要提交測試記錄。不需要正式的測試框架，一個表格（輸入 → 預期輸出 → 實際輸出 → 通過/失敗）就夠了。
+</p></section><figure data-kind="互動" data-value="part7/CH7-3.html#4"><div class="mini-prac" data-mp="ch7-3-mp1">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 1</span>
 <span class="mini-prac-time">約 20 分鐘</span>
@@ -924,7 +928,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </div>
 <div class="ux-bad">API 呼叫失敗時顯示技術錯誤訊息（如 <code>Error: 429 Too Many Requests</code>），使用者不知道該怎麼辦。</div>
 <div class="ux-fix">修正：把錯誤碼轉為人話——<code>429 <span aria-hidden="true">→</span> 「請稍等一下再試」</code>，<code>500 <span aria-hidden="true">→</span> 「系統忙碌，請重新整理後再試」</code>，<code>401 <span aria-hidden="true">→</span> 「服務暫時無法使用」</code>。</div>
-</div></figure><p data-kind="眉標">(03)</p><h2>讓非技術朋友試用：<em>如何收到有效反饋</em></h2><p>你自己測試找不到問題，因為你太熟悉這個工具了。讓完全不了解你開發過程的人試用，是找出最真實 UX 問題的唯一方法。</p><section data-kind="步驟" data-label="1"><h3>只給 URL，不給說明</h3><p>把網址傳給朋友，說「這是一個工具，你覺得它是做什麼的？」——如果他們猜不出來，你的頁面說明需要改。</p></section><section data-kind="步驟" data-label="2"><h3>請他們邊用邊說出想法（放聲思考）</h3><p>「你正在想什麼？」「這個按鈕你預期它做什麼？」「你現在感到困惑嗎？」——不要解釋，只聽。</p></section><section data-kind="步驟" data-label="3"><h3>最後問三個問題</h3><p>① 這個工具最有用的地方是什麼？② 你最困惑的一個地方是哪裡？③ 如果要改一件事，你希望改什麼？</p></section><section data-kind="步驟" data-label="4"><h3>把問題列表排優先順序</h3><p>不是每個問題都要修，先修「影響核心使用路徑的問題」，次要美觀和進階功能。PRAC7-3 的第二輪衝刺就從這份清單開始。</p></section><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>不要在試用時幫使用者解釋。</strong>如果他們做不到某件事，你的第一反應是解釋「你應該先點這個」——這個解釋本身就是 UX 問題。把解釋寫進介面，不要靠口頭說明。</p></section></section><figure data-kind="互動" data-value="part7/CH7-3.html#5"><div class="mini-prac" data-mp="ch7-3-mp2">
+</div></figure><p data-kind="眉標">(03)</p><h2>讓非技術朋友試用：<em>如何收到有效反饋</em></h2><p>你自己測試找不到問題，因為你太熟悉這個工具了。讓完全不了解你開發過程的人試用，是找出最真實 UX 問題的唯一方法。</p><section data-kind="步驟" data-label="1"><h3>只給 URL，不給說明</h3><p>把網址傳給朋友，說「這是一個工具，你覺得它是做什麼的？」——如果他們猜不出來，你的頁面說明需要改。</p></section><section data-kind="步驟" data-label="2"><h3>請他們邊用邊說出想法（放聲思考）</h3><p>「你正在想什麼？」「這個按鈕你預期它做什麼？」「你現在感到困惑嗎？」——不要解釋，只聽。</p></section><section data-kind="步驟" data-label="3"><h3>最後問三個問題</h3><p>① 這個工具最有用的地方是什麼？② 你最困惑的一個地方是哪裡？③ 如果要改一件事，你希望改什麼？</p></section><section data-kind="步驟" data-label="4"><h3>把問題列表排優先順序</h3><p>不是每個問題都要修，先修「影響核心使用路徑的問題」，次要美觀和進階功能。PRAC7-3 的第二輪衝刺就從這份清單開始。</p></section><section data-kind="重點"><p>⚠️
+<strong>不要在試用時幫使用者解釋。</strong>如果他們做不到某件事，你的第一反應是解釋「你應該先點這個」——這個解釋本身就是 UX 問題。把解釋寫進介面，不要靠口頭說明。
+</p></section><figure data-kind="互動" data-value="part7/CH7-3.html#5"><div class="mini-prac" data-mp="ch7-3-mp2">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 2</span>
 <span class="mini-prac-time">約 20 分鐘</span>

@@ -853,9 +853,10 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
 <div class="mission-val">Part 3</div>
 </div>
 </div></figure><p data-kind="眉標">GUIDED · 照著做主線</p><h2>45 分鐘照著做：把 60 則客戶意見分成四類</h2><p data-kind="導言">第一次用 AI 做意見分類，不用先懂原理。跟著下面 5 步走一遍，45 分鐘後你會把一份 60 則的客戶意見，按「主題」與「情緒」分好類，並學會怎麼確認 AI 有沒有分錯。先把這條主線走完；做完還想多練，再往下到「進階練習池」。</p><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>阿哲的麻煩</h2><section data-kind="重點"><p>●
-</p><section data-kind="重點"><p>
+
       阿哲，31 歲，網購生活用品店的客服專員。主管要他在週會前交一份「上月客戶意見總覽」，告訴大家客戶最常抱怨什麼。意見從<strong>官網表單、客服信箱、App 評論、Google 評論</strong>四個管道收進來，共 60 則，東一句西一句混在一起——有講產品的、講物流的、講客服的、講價格的，還夾雜「好」「+1」「呵呵」這種看不出在說什麼的留言。阿哲想用肉眼一則一則讀完再歸類，讀到第 20 則就頭昏了，何況還要算每一類各幾則。
-    </p></section></section><p data-kind="導言">今天你就是阿哲。你要用任一 AI 工具，把這 60 則意見按「主題」和「情緒」分類，並確認 AI 沒有亂分、沒有把無意義留言硬塞進去。</p><p data-kind="導言"><strong>本主線素材：</strong><a href="../assets/datasets/customer-feedback-60.csv"><code>customer-feedback-60.csv</code></a>（60 則客戶意見，欄位：編號、來源管道、客戶意見）。點擊下載，待會 STEP 4 會用到。</p><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看示範（10 分鐘）</p><h2>先看跑一次，認得「成品長什麼樣」</h2><p data-kind="導言">動手前先看一次。下面是把 <code>customer-feedback-60.csv</code> 貼進 AI、用待會 STEP 3 的主版 Prompt 跑出來的<strong>預期輸出</strong>。先認得成品的樣子，等一下自己跑才知道對不對。</p><p data-kind="看到"><strong>預期輸出（節錄示意，各平台略有差異）</strong><br/><br/>
+    
+</p></section><p data-kind="導言">今天你就是阿哲。你要用任一 AI 工具，把這 60 則意見按「主題」和「情緒」分類，並確認 AI 沒有亂分、沒有把無意義留言硬塞進去。</p><p data-kind="導言"><strong>本主線素材：</strong><a href="../assets/datasets/customer-feedback-60.csv"><code>customer-feedback-60.csv</code></a>（60 則客戶意見，欄位：編號、來源管道、客戶意見）。點擊下載，待會 STEP 4 會用到。</p><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看示範（10 分鐘）</p><h2>先看跑一次，認得「成品長什麼樣」</h2><p data-kind="導言">動手前先看一次。下面是把 <code>customer-feedback-60.csv</code> 貼進 AI、用待會 STEP 3 的主版 Prompt 跑出來的<strong>預期輸出</strong>。先認得成品的樣子，等一下自己跑才知道對不對。</p><p data-kind="看到"><strong>預期輸出（節錄示意，各平台略有差異）</strong><br/><br/>
   原始 60 則 → <strong>有效 53 則</strong>，另有 <strong>無意義／語意模糊 7 則</strong>（單獨列出，不計入分類）<br/><br/>
 <strong>主題分布（有效 53 則）</strong>
 </p><table>
@@ -868,9 +869,10 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
   我判定「無意義／語意模糊」共 <strong>7 則</strong>（F06 好、F11 讚、F23 +1、F42 沒意見、F18 還沒拆封、F54 呵呵、F60 整體還可以），已單獨列出未併入主題。<br/>
   我另標出「同時涉及兩個主題」的邊界案例共 <strong>7 則</strong>（F08、F10、F37、F39、F50、F52、F56），各取最主要訴求歸單一主題。
 </p><section data-kind="重點"><p>★
-</p><section data-kind="重點"><p>
+
       注意第一行「<strong>有效 53 則、無意義 7 則</strong>」——這是 Prompt 強制 AI 自己報的數字。等一下你自己跑完，第一眼就看這行：如果四大主題加起來不是 53、或無意義不是 7，代表 AI 把「好」「+1」這種留言硬塞進主題了，要回去重跑。（那 7 則無意義與 7 則多主題邊界案例都是故意設計的，見 STEP 5。）
-    </p></section></section><p data-kind="眉標">照著做主線 · STEP 3 / 5 · 認識主版 Prompt（5 分鐘）</p><h2>主版分類 Prompt（直接複製，不用改）</h2><p data-kind="導言">這套 Prompt 由 5 個骨架組成：角色、資料、任務、例外、驗證。你不用改它，直接按「複製」就能用。先看完整版，再看下方「為何這樣寫」。</p><pre data-kind="複製">【角色】你是客戶意見分析師，專長把多管道收進來的零散意見做結構化分類。
+    
+</p></section><p data-kind="眉標">照著做主線 · STEP 3 / 5 · 認識主版 Prompt（5 分鐘）</p><h2>主版分類 Prompt（直接複製，不用改）</h2><p data-kind="導言">這套 Prompt 由 5 個骨架組成：角色、資料、任務、例外、驗證。你不用改它，直接按「複製」就能用。先看完整版，再看下方「為何這樣寫」。</p><pre data-kind="複製">【角色】你是客戶意見分析師，專長把多管道收進來的零散意見做結構化分類。
 
 【資料】以下是一份從官網表單、客服信箱、App 評論、Google 評論四個管道收進來的客戶意見，共 60 則，欄位為 編號、來源管道、客戶意見：
 
@@ -891,11 +893,13 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
 再輸出兩張統計表：主題分布（四類各幾則）、情緒分布（正/負/中各幾則）
 
 【驗證要求】最後補一行：我判定「無意義／語意模糊」共 ? 則、判定「同時涉及兩個主題」的邊界案例共 ? 則，並列出這兩組各自的編號。</pre><section data-kind="重點"><p>●
-</p><section data-kind="重點"><p><strong>為何這樣寫：</strong><br/>
+
+<strong>為何這樣寫：</strong><br/>
       · <strong>角色</strong>：讓 AI 進入「分析師」視角，比直接說「幫我分類」更會照規則走、少自由發揮。<br/>
       · <strong>例外三條是關鍵</strong>：少了這三條，AI 會把「好」「+1」硬分進「產品」、把同時講產品又講物流的意見重複算兩次，主題加總就會超過實際筆數。<br/>
       · <strong>驗證要求</strong>：強制 AI 自報數字（有效幾則、無意義幾則、邊界幾則），你才能一眼檢查它有沒有做對。
-    </p></section></section><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>下載並複製意見清單</h3><p>下載 STEP 1 的 <code>customer-feedback-60.csv</code>，用記事本或 Excel 打開，全選、複製。</p></section><section data-kind="步驟" data-label="2"><h3>打開 AI 工具開新對話</h3><p>ChatGPT、Gemini、Copilot、Claude.ai 的免費版都可以，開一個新對話視窗。</p></section><section data-kind="步驟" data-label="3"><h3>貼上主版 Prompt 與意見清單</h3><p>複製 STEP 3 的主版 Prompt 貼進 AI，把 Prompt 裡的 <code>[貼上 customer-feedback-60.csv 全文]</code> 換成你剛剛複製的清單內容，送出。</p></section><section data-kind="步驟" data-label="4"><h3>看輸出的第一行</h3><p>AI 應該說「有效 53 則、無意義／語意模糊 7 則」。如果四大主題加起來不是 53、或無意義不是 7，先別急，到 STEP 5 用驗證卡找出問題再重跑。</p></section><section data-kind="步驟" data-label="5"><h3>存下分類結果</h3><p>把 AI 給的分類 CSV 與兩張統計表複製到記事本或 Excel 存起來。這就是你今天的成品——上月客戶意見總覽。</p></section><p data-kind="導言"><strong>免費版提醒：</strong>60 則意見約 1,500 字，所有主流免費版 AI 都放得下，全程貼文字、不用上傳檔案。若 AI 回覆說輸入太長，分兩次貼上清單也可以。</p><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</p><h2>離開前用這張卡打 4 個勾</h2><p data-kind="導言">AI 的分類看起來再整齊，都要驗。下面 4 項全部確認過，今天的主線才算完成。對不上的，回 STEP 4 重跑一次。</p><figure data-kind="示意"><div class="case-check">
+    
+</p></section><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>下載並複製意見清單</h3><p>下載 STEP 1 的 <code>customer-feedback-60.csv</code>，用記事本或 Excel 打開，全選、複製。</p></section><section data-kind="步驟" data-label="2"><h3>打開 AI 工具開新對話</h3><p>ChatGPT、Gemini、Copilot、Claude.ai 的免費版都可以，開一個新對話視窗。</p></section><section data-kind="步驟" data-label="3"><h3>貼上主版 Prompt 與意見清單</h3><p>複製 STEP 3 的主版 Prompt 貼進 AI，把 Prompt 裡的 <code>[貼上 customer-feedback-60.csv 全文]</code> 換成你剛剛複製的清單內容，送出。</p></section><section data-kind="步驟" data-label="4"><h3>看輸出的第一行</h3><p>AI 應該說「有效 53 則、無意義／語意模糊 7 則」。如果四大主題加起來不是 53、或無意義不是 7，先別急，到 STEP 5 用驗證卡找出問題再重跑。</p></section><section data-kind="步驟" data-label="5"><h3>存下分類結果</h3><p>把 AI 給的分類 CSV 與兩張統計表複製到記事本或 Excel 存起來。這就是你今天的成品——上月客戶意見總覽。</p></section><p data-kind="導言"><strong>免費版提醒：</strong>60 則意見約 1,500 字，所有主流免費版 AI 都放得下，全程貼文字、不用上傳檔案。若 AI 回覆說輸入太長，分兩次貼上清單也可以。</p><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</p><h2>離開前用這張卡打 4 個勾</h2><p data-kind="導言">AI 的分類看起來再整齊，都要驗。下面 4 項全部確認過，今天的主線才算完成。對不上的，回 STEP 4 重跑一次。</p><figure data-kind="示意"><div class="case-check">
 <span class="case-check-label">結果驗證卡</span>
 <label><input type="checkbox"/><span><strong>總筆數</strong>：AI 有沒有說它讀進 60 則？有效 53 則 ＋ 無意義 7 則，加起來要等於 60。少於 60 代表它漏看了清單。</span></label>
 <label><input type="checkbox"/><span><strong>主題加總</strong>：四大主題（服務 18、物流 14、產品 11、價格 10）加起來要剛好 53——也就是有效則數。如果加總變成 60，代表 AI 把無意義留言硬塞進主題了。</span></label>
@@ -1641,12 +1645,13 @@ biz_collab 2（D01, D12）／kol_request 2（D09, D10）／complaint 3（D03, D0
 <strong>高急迫</strong>：D03 未收到、D07 客服三天未回、D15 付款失敗<br/>
 <strong>要謹慎處理</strong>：D04 抄襲指控 → troll 不正面回應，但存證；D11「超爛」語氣激烈但沒具體內容 → 判 troll 而非客訴；D09 KOL 要樣品 → 要先要求作品集與數據，不要直接寄<br/>
 <strong>易漏點</strong>：D12「客製化公司 50 人團購」表面像 inquiry，但 50 人量級應走 biz_collab 路線；D10 學生訪談若回錯對象會浪費主管時間，走 recruit/公關制式回；D11 不是客訴是情緒性攻擊，不要當客訴進 SLA。</p></details><p data-kind="眉標">(B) · Extend &amp; Quiz</p><h2>延伸挑戰與<em>五題自我檢核</em></h2><p data-kind="導言">四題情境做完，把分類手法帶回你真實手邊的資料。延伸挑戰挑 1–2 項做，合計約 30 分鐘，Quiz 5 題每題 1–2 分鐘。整頁情境演練 + 延伸 + Quiz 合計約 92 分鐘。</p><section data-kind="重點"><p>●
-</p><section data-kind="重點"><p><strong>延伸挑戰（挑 1–2 項做，30 分鐘）</strong>
+
+<strong>延伸挑戰（挑 1–2 項做，30 分鐘）</strong>
 </p><ul>
 <li>🎯 <strong>實戰</strong>：抓一份你手邊真實的非結構化資料（最近一月的客戶 email、客服工單、FB 留言、NPS 開放題回答），至少 50 筆，用自己設計的維度跑一次分類。做完對照：AI 給的主題分布是否符合你的直覺？若不符合，是你維度設計錯還是資料跟你想像不一樣？</li>
 <li>🎯 <strong>跨維度交叉</strong>：把「情緒 × 主題」做成二維矩陣（ex. 正面×服務 / 負面×價格 / 中立×物流…）。找出資料的「熱區」與「冷區」——通常熱區是你該優先處理的訊號，冷區是你以為重要但其實客戶不在意的地方。</li>
 <li>🎯 <strong>反向驗證</strong>：從 AI 分類結果隨機抽 5 則，自己重新人工分類一次，比對差異。目標不是找 AI 的錯，而是找你跟 AI 對「這則算正面還是負面」的標準差異——差異本身就是你 Prompt 需要補的規則。</li>
-</ul></section></section><figure data-kind="互動" data-value="part3/PRAC3-2.html#8"><div class="quiz-grid" id="prac32-quiz">
+</ul></section><figure data-kind="互動" data-value="part3/PRAC3-2.html#8"><div class="quiz-grid" id="prac32-quiz">
 <div class="quiz-item" data-correct="c">
 <div class="quiz-q"><span class="quiz-q-num">1</span>設計分類維度的首要原則是？</div>
 <div class="quiz-options">

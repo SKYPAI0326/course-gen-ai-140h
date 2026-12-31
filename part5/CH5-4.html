@@ -808,7 +808,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <label><input type="checkbox"/><span>API 金鑰已從前端移到後端，能說出為什麼前端放金鑰是漏洞。</span></label>
 <label><input type="checkbox"/><span>一份部署檢核表：環境變數設好沒、後端有回應、前端能呼叫。</span></label>
 </div></figure><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>怡君的麻煩</h2><p><strong>怡君，34 歲，社群小編。</strong>她在 Part 4 用 AI 做了一個「貼文標題產生器」單頁工具，輸入主題就呼叫 AI 寫出幾個標題。問題是：呼叫 AI 的 API 金鑰直接寫在 <code>index.html</code> 的 JavaScript 裡。她想把工具放上網給同事用，但只要任何人按右鍵開 DevTools，兩秒就看到她的金鑰——別人可以拿去亂用，帳單算她的。她需要的，是把「呼叫 AI」這件事搬到一個藏在伺服器端的後端，金鑰只放在後端、永遠不進前端。今天她要學會：加一層最小後端，把金鑰收進環境變數，再把整個應用部署到雲端。
-</p><p>今天你就是怡君。你要拿一個「前端 + 最小後端」的小專案，照著下面的指令走一次，把它部署到雲端，拿到公開網址，而且確認金鑰不外洩。</p><p><strong>動手前先準備好三樣東西：</strong>（1）一個免費 GitHub 帳號——到 <a href="https://github.com">github.com</a> 註冊，Render 要靠它讀程式碼。（2）一個免費 Render 帳號——到 <a href="https://render.com">render.com</a> 用 GitHub 帳號登入即可，不需要先綁信用卡。（3）一組 AI API 金鑰（OpenAI 或 Anthropic 都行）——這是要被「藏起來」的那個東西，先準備好、先別貼進任何檔案。</p><section data-kind="重點"><section data-kind="重點"><p>ℹ️</p></section><section data-kind="重點"><p><strong>Render Free 的教學邊界：</strong>服務閒置 15 分鐘會休眠，下一次開啟可能等待約一分鐘；未綁付款方式而超出免費用量時，服務會暫停而不是自動扣款。它適合課堂練習、作品原型與低流量展示，不適合要求正式 production SLA 的服務。</p></section></section><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看成品（10 分鐘）</p><h2>先認得「部署成功長什麼樣」</h2><p>動手前先看一次成功的樣子。等一下你照著做完，就拿這三個徵兆對照——三個都對得上才算過關。</p><p><strong>成功徵兆 1 · 公開網址打得開。</strong>部署完成後，Render 會給你一個網址，長得像 <code>https://你的專案-production.onrender.com</code>。把它貼到瀏覽器（甚至用手機開），工具的前端畫面要正常顯示，不是服務錯誤頁或一片空白。
+</p><p>今天你就是怡君。你要拿一個「前端 + 最小後端」的小專案，照著下面的指令走一次，把它部署到雲端，拿到公開網址，而且確認金鑰不外洩。</p><p><strong>動手前先準備好三樣東西：</strong>（1）一個免費 GitHub 帳號——到 <a href="https://github.com">github.com</a> 註冊，Render 要靠它讀程式碼。（2）一個免費 Render 帳號——到 <a href="https://render.com">render.com</a> 用 GitHub 帳號登入即可，不需要先綁信用卡。（3）一組 AI API 金鑰（OpenAI 或 Anthropic 都行）——這是要被「藏起來」的那個東西，先準備好、先別貼進任何檔案。</p><section data-kind="重點"><p>ℹ️<strong>Render Free 的教學邊界：</strong>服務閒置 15 分鐘會休眠，下一次開啟可能等待約一分鐘；未綁付款方式而超出免費用量時，服務會暫停而不是自動扣款。它適合課堂練習、作品原型與低流量展示，不適合要求正式 production SLA 的服務。</p></section><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看成品（10 分鐘）</p><h2>先認得「部署成功長什麼樣」</h2><p>動手前先看一次成功的樣子。等一下你照著做完，就拿這三個徵兆對照——三個都對得上才算過關。</p><p><strong>成功徵兆 1 · 公開網址打得開。</strong>部署完成後，Render 會給你一個網址，長得像 <code>https://你的專案-production.onrender.com</code>。把它貼到瀏覽器（甚至用手機開），工具的前端畫面要正常顯示，不是服務錯誤頁或一片空白。
     
 
 <strong>成功徵兆 2 · 後端 API 回得了資料。</strong>在工具頁面輸入一個主題、按下產生，畫面要真的跳出 AI 寫的標題。這代表前端成功呼叫了後端的 <code>/api/ask</code> 端點、後端拿著金鑰呼叫了 AI、再把結果送回前端——整條鏈路通了。
@@ -921,7 +921,9 @@ git push -u origin main</pre>
 <td>中，需要設定環境變數與啟動指令</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>ℹ️</p></section><section data-kind="重點"><p><strong>Vercel Hobby 的補充角色：</strong>它也支援 Next.js API Routes 或 Vercel Functions，可以保護金鑰，但 Hobby 限個人、非商業使用。公司內部工具、受薪工作、接案交付或商品服務宣傳不走 Hobby；本節以 Render 獨立後端作主線，架構也更容易遷移。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch5-4-mp1">
+</table><section data-kind="重點"><p>ℹ️
+<strong>Vercel Hobby 的補充角色：</strong>它也支援 Next.js API Routes 或 Vercel Functions，可以保護金鑰，但 Hobby 限個人、非商業使用。公司內部工具、受薪工作、接案交付或商品服務宣傳不走 Hobby；本節以 Render 獨立後端作主線，架構也更容易遷移。
+</p></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch5-4-mp1">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 1</span>
 <span class="mini-prac-time">約 8 分鐘</span>
@@ -1031,7 +1033,9 @@ PORT=<span class="code-num">3000</span>
 .env
 node_modules/
 __pycache__/</pre>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>已經不小心推上去了怎麼辦？</strong>立刻去 Anthropic Console / OpenAI 後台把那把金鑰 revoke 掉，然後產生一把新的。不要只刪程式碼後重新 commit——git 歷史裡的紀錄永遠都在，那把金鑰已經不能再用了。</p></section></section><p>一個好的習慣是同時維護一個 <code>.env.example</code> 檔案——列出所有需要的環境變數名稱，但不填入實際值。這個檔案可以進 git，讓其他人或未來的自己知道需要設定哪些金鑰。</p><figure data-kind="示意"><div class="code-block">
+</div></figure><section data-kind="重點"><p>⚠️
+<strong>已經不小心推上去了怎麼辦？</strong>立刻去 Anthropic Console / OpenAI 後台把那把金鑰 revoke 掉，然後產生一把新的。不要只刪程式碼後重新 commit——git 歷史裡的紀錄永遠都在，那把金鑰已經不能再用了。
+</p></section><p>一個好的習慣是同時維護一個 <code>.env.example</code> 檔案——列出所有需要的環境變數名稱，但不填入實際值。這個檔案可以進 git，讓其他人或未來的自己知道需要設定哪些金鑰。</p><figure data-kind="示意"><div class="code-block">
 <div class="code-block-header">
 <span class="code-block-lang">BASH</span>
 <span class="code-block-label">.env.example（可以進 git 的範本）</span>
@@ -1197,7 +1201,9 @@ app.listen(PORT, () =&gt; console.log(<span class="code-str">`伺服器啟動在
   <span class="code-keyword">const</span> data = <span class="code-keyword">await</span> res.json();
   <span class="code-keyword">return</span> data.result;
 }</pre>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>Python 版本（Flask）：</strong>如果你更熟悉 Python，用 Flask 做同樣的事只需要約 20 行。核心邏輯完全相同：讀取 <code>os.environ["ANTHROPIC_API_KEY"]</code>，建立一個 POST 路由，呼叫 API 後回傳結果。選 Node.js 還是 Python 不重要，架構概念一樣。</p></section></section><p>在本機測試的步驟：</p><section data-kind="步驟" data-label="1"><h3>安裝依賴套件</h3><p><br/>
+</div></figure><section data-kind="重點"><p>💡
+<strong>Python 版本（Flask）：</strong>如果你更熟悉 Python，用 Flask 做同樣的事只需要約 20 行。核心邏輯完全相同：讀取 <code>os.environ["ANTHROPIC_API_KEY"]</code>，建立一個 POST 路由，呼叫 API 後回傳結果。選 Node.js 還是 Python 不重要，架構概念一樣。
+</p></section><p>在本機測試的步驟：</p><section data-kind="步驟" data-label="1"><h3>安裝依賴套件</h3><p><br/>
 <code>npm install express @anthropic-ai/sdk dotenv</code>
 </p></section><section data-kind="步驟" data-label="2"><h3>建立 .env 並填入金鑰</h3><p><br/>
 <code>ANTHROPIC_API_KEY=sk-ant-...</code>
@@ -1258,7 +1264,9 @@ app.listen(PORT, () =&gt; console.log(<span class="code-str">`伺服器啟動在
     <span class="code-str">"dotenv"</span>: <span class="code-str">"^16.0.0"</span>
   }
 }</pre>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>🔑</p></section><section data-kind="重點"><p><strong>後續每次更新：</strong>本機改好 → <code>git commit</code> → <code>git push</code>。Render 的 GitHub 自動部署會偵測新 push 並重新建置；到 Events／Logs 確認新版本已變成 Live。</p></section></section><p>Part 5 到這裡，你已經能夠：讀懂前端程式碼、用 AI 協作改頁面、用 Git 保留每一步、把含後端的工具完整部署上網。下一段是 Part 5 的四個實作演練，把這些能力組合起來用在你自己的專案上。</p><figure data-kind="示意"><div class="preview-grid">
+</div></figure><section data-kind="重點"><p>🔑
+<strong>後續每次更新：</strong>本機改好 → <code>git commit</code> → <code>git push</code>。Render 的 GitHub 自動部署會偵測新 push 並重新建置；到 Events／Logs 確認新版本已變成 Live。
+</p></section><p>Part 5 到這裡，你已經能夠：讀懂前端程式碼、用 AI 協作改頁面、用 Git 保留每一步、把含後端的工具完整部署上網。下一段是 Part 5 的四個實作演練，把這些能力組合起來用在你自己的專案上。</p><figure data-kind="示意"><div class="preview-grid">
 <div class="preview-card">
 <div class="preview-icon">🛠️</div>
 <div>

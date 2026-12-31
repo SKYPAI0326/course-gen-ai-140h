@@ -805,7 +805,8 @@ figure[data-kind="示意"] .quiz-item.answered .quiz-explain,figure[data-kind="�
 <label><input type="checkbox"/><span><strong>需後續聯繫筆數</strong>：應為 <strong>2 筆，分別是吳家蓉、張曉雯</strong>。和預期範例一致才算對。多標、少標都代表判定規則跑掉了。</span></label>
 <label><input type="checkbox"/><span><strong>沒有捏造</strong>：對照預期範例，AI 有沒有冒出表單沒寫的細節（補課的具體安排、補償的金額、聯絡時間）？「最有收穫的部分」欄為空的兩筆（吳家蓉、張曉雯）有沒有被硬填內容？表單沒寫的就不該出現。</span></label>
 </div></figure><p>4 個勾全打完，你已經把自動化鏈裡最核心的「AI 處理」段練會了。想再多練——往下走「進階練習池」：那裡有表單的資料結構、Make / n8n 的三段流程邏輯、Webhook 概念與除錯、兩個情境演練和一份課堂作業，把這段「AI 處理」接上觸發與輸出，組成一條真正的自動化鏈。</p><p data-kind="眉標">PRACTICE POOL · 進階練習池</p><h2>完成主線後的自選加練區</h2><p>下面是這個單元的完整講解與練習：表單的資料結構、Make / n8n 的流程邏輯、Webhook 的工作原理與除錯、兩個 Webhook 情境演練，以及迷你練習與一份課堂作業。主線只帶你練「AI 處理」這一段，這裡讓你把觸發、處理、輸出三段串成完整的自動化鏈。挑有興趣的做，不必全做。</p><p data-kind="眉標">(01) · Form Data</p><h2>Google 表單的資料結構：<em>自動化的起點</em></h2><p>Google 表單是自動化流程最常見的觸發起點——免費、熟悉、不需要寫程式。理解表單怎麼存資料，才能知道自動化工具怎麼接它。</p><h3>結構 01 表單 → 試算表</h3><p>每次提交在 Google Sheets 新增一列，欄位名稱就是表單的題目。這是自動化工具讀取資料的標準入口。</p><h3>結構 02 時間戳記</h3><p>每筆紀錄都有自動生成的提交時間，是觸發自動化的判斷依據——「新資料出現」就從這裡判斷。</p><h3>結構 03 欄位格式</h3><p>短答案 → 文字；選擇題 → 固定選項值（注意 AI 清理時的一致性）；評分 → 數字。格式決定後續處理方式。</p><h3>結構 04 觸發時機</h3><p>「收到新提交」是最常用的觸發條件；也可以用「試算表有新列」觸發，彈性更高。</p><section data-kind="重點"><p>◆
-</p><section data-kind="重點"><p><strong>選擇自動化入口的原則：</strong>用你最常用、最熟悉的格式當輸入。Google Sheets 是絕大多數零代碼自動化的最佳起點。</p></section></section><p data-kind="眉標">(02) · Make and n8n</p><h2>Make / n8n 的流程邏輯：<em>三步驟就能理解</em></h2><p>Make 和 n8n 這類工具的核心邏輯非常一致——無論介面怎麼設計，所有流程都可以用同一個框架理解。掌握這個框架，任何自動化工具都能快速上手。</p><section data-kind="步驟" data-label="6"><h3>觸發 · TRIGGER</h3><p>什麼事件讓流程開始？每條流程都從一個觸發事件開始，沒有觸發就不會執行。Google 表單新提交 / 定時排程 / Webhook 收到資料 / Email 收到信</p></section><section data-kind="步驟" data-label="7"><h3>處理 · ACTION</h3><p>要做什麼動作？觸發後執行的一個或多個動作，可以串接、可以加條件判斷。呼叫 AI API / 讀取試算表 / 發送 Email / 格式轉換 / 條件判斷</p></section><section data-kind="步驟" data-label="8"><h3>輸出 · OUTPUT</h3><p>結果放哪？處理完成後，把結果送到目的地或觸發下一個動作。寫回試算表 / 發送 Slack / 寄 Email / 觸發另一條流程</p></section><section data-kind="重點"><p>Make.com 特色</p><p>適合初學者的視覺化工具</p><figure data-kind="示意"><div class="cc-list">
+<strong>選擇自動化入口的原則：</strong>用你最常用、最熟悉的格式當輸入。Google Sheets 是絕大多數零代碼自動化的最佳起點。
+</p></section><p data-kind="眉標">(02) · Make and n8n</p><h2>Make / n8n 的流程邏輯：<em>三步驟就能理解</em></h2><p>Make 和 n8n 這類工具的核心邏輯非常一致——無論介面怎麼設計，所有流程都可以用同一個框架理解。掌握這個框架，任何自動化工具都能快速上手。</p><section data-kind="步驟" data-label="6"><h3>觸發 · TRIGGER</h3><p>什麼事件讓流程開始？每條流程都從一個觸發事件開始，沒有觸發就不會執行。Google 表單新提交 / 定時排程 / Webhook 收到資料 / Email 收到信</p></section><section data-kind="步驟" data-label="7"><h3>處理 · ACTION</h3><p>要做什麼動作？觸發後執行的一個或多個動作，可以串接、可以加條件判斷。呼叫 AI API / 讀取試算表 / 發送 Email / 格式轉換 / 條件判斷</p></section><section data-kind="步驟" data-label="8"><h3>輸出 · OUTPUT</h3><p>結果放哪？處理完成後，把結果送到目的地或觸發下一個動作。寫回試算表 / 發送 Slack / 寄 Email / 觸發另一條流程</p></section><section data-kind="重點"><p>Make.com 特色</p><p>適合初學者的視覺化工具</p><figure data-kind="示意"><div class="cc-list">
 <div class="cc-item">視覺化模組連接，直覺易懂</div>
 <div class="cc-item">適合無程式基礎的初學者</div>
 <div class="cc-item">有豐富的 app 連接器（1000+）</div>
@@ -820,7 +821,8 @@ figure[data-kind="示意"] .quiz-item.answered .quiz-explain,figure[data-kind="�
 <div class="cc-item">社群模板豐富</div>
 </div>
 </div></figure><section data-kind="重點"><p>✦
-</p><section data-kind="重點"><p><strong>初學者建議先用 Make.com，</strong>因為視覺化拖拉比較直觀。有 IT 基礎或想自架的人考慮 n8n。兩者的流程邏輯幾乎一樣，學會一個就很容易轉換。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch3-3-mp1">
+<strong>初學者建議先用 Make.com，</strong>因為視覺化拖拉比較直觀。有 IT 基礎或想自架的人考慮 n8n。兩者的流程邏輯幾乎一樣，學會一個就很容易轉換。
+</p></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch3-3-mp1">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 1</span>
 <span class="mini-prac-time">約 10 分鐘</span>
@@ -905,7 +907,8 @@ figure[data-kind="示意"] .quiz-item.answered .quiz-explain,figure[data-kind="�
 <button class="ir-export">匯出我的反思 .md</button>
 </div>
 </div></figure><p data-kind="眉標">(03) · Webhook</p><h2>Webhook：<em>讓外部事件直接通知你的流程</em></h2><p>Webhook 是自動化工具裡最重要、也最容易讓人困惑的概念。先從一個類比開始理解它：</p><p>Webhook 就像快遞的「到貨簡訊」。你不需要一直打電話問「快遞到了嗎」——而是告訴快遞公司一個手機號碼（Webhook URL），包裹一到就自動傳訊息給你。Webhook URL 就是你的手機號碼，外部事件發生就是包裹到達。</p><h3>概念 01 Webhook URL</h3><p>Make / n8n 自動生成的唯一網址，是「接收資料」的入口。複製這個網址，貼到觸發來源。</p><h3>概念 02 誰來發送</h3><p>任何能發送 HTTP 請求的系統——表單、網站、另一個自動化工具、你自己的程式都可以。</p><h3>概念 03 資料格式</h3><p>通常是 JSON，包含事件的詳細資訊（觸發時間、資料內容等）。Make / n8n 會自動解析。</p><h3>概念 04 觸發即執行</h3><p>Webhook 收到資料的瞬間，流程就啟動，不需要排程。即時性是 Webhook 最大的優點。</p><section data-kind="重點"><p>ℹ
-</p><section data-kind="重點"><p><strong>在 Make / n8n 設定的第一步，</strong>就是複製 Webhook URL 貼到觸發來源（如 Google 表單的回覆通知、付款系統等）。之後這條路就會自動通了。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch3-3-mp2">
+<strong>在 Make / n8n 設定的第一步，</strong>就是複製 Webhook URL 貼到觸發來源（如 Google 表單的回覆通知、付款系統等）。之後這條路就會自動通了。
+</p></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch3-3-mp2">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 2</span>
 <span class="mini-prac-time">約 15 分鐘</span>
@@ -1086,10 +1089,11 @@ Google Form 送出 → AI 判斷需求類型 → 自動在 Notion 對應 Databas
 - 若 Notion 回 401：Integration 沒被邀進 Database（Notion Database → Share → 邀請你的 Integration）
 - 若 OpenAI 回 401：API key 過期或 Make 連接器要重新授權
 - 每次 401 都在錯誤處理節點記到 Sheet「錯誤紀錄」分頁，週末盤點</pre><p data-kind="看到"><strong>預期輸出格式（Notion 卡片供對照）</strong><br/>Title：20260420 某企業 合作提案 Podcast 冠名<br/>Assignee：Amy<br/>Status：New<br/>Category：合作提案（信心度 92）<br/>Source：Google Form 20260420 09:12<br/>Summary：Podcast 冠名合作 6 月檔期詢價</p></details><section data-kind="重點"><p>✦
-</p><section data-kind="重點"><p><strong>延伸挑戰 · 架一條真實 Webhook 鏈</strong>
+<strong>延伸挑戰 · 架一條真實 Webhook 鏈</strong>
 <br/>1. 挑你工作中一個「收到訊息就要手動做事」的情境（新報名、新客訴、新需求），用今天學的 Webhook 概念架出第一條真實鏈，24 小時內送出第一筆測試資料。
       <br/>2. 故意把 Webhook URL 改錯一個字元、把 API key 拿掉、把欄位格式塞錯資料，看看會跳什麼錯誤碼（401 / 404 / 500），把錯誤處理節點加進去。
-      <br/>3. 壓力測試：一次送 20 筆測試資料進 Webhook，看 Make / n8n 有沒有掉單、retry 有沒有生效、錯誤 log 有沒有留下來。</p></section></section><figure data-kind="互動" data-value="part3/CH3-3.html#2"><div class="quiz-grid">
+      <br/>3. 壓力測試：一次送 20 筆測試資料進 Webhook，看 Make / n8n 有沒有掉單、retry 有沒有生效、錯誤 log 有沒有留下來。
+</p></section><figure data-kind="互動" data-value="part3/CH3-3.html#2"><div class="quiz-grid">
 <div class="quiz-item" data-correct="c">
 <div class="quiz-q"><span class="quiz-q-num">1</span>Webhook 最核心的定位是？</div>
 <div class="quiz-options">
@@ -1141,7 +1145,8 @@ Google Form 送出 → AI 判斷需求類型 → 自動在 Notion 對應 Databas
 <div class="quiz-explain">正解 B。無限 retry 在對方 429（rate limit）時只會把自己封更久；不 retry 等於一小波網路抖動就掉單。實戰模板是「有限次數 + 指數退避 + 失敗通知 + 原始資料留底」，每個元素少一個都會在凌晨炸出問題。</div>
 </div>
 </div></figure><p data-kind="眉標">(04) · Debugging</p><h2>流程失敗時：<em>三種常見原因與除錯方式</em></h2><p>自動化流程第一次不成功很正常。好消息是失敗的模式通常就那幾種，學會識別就能快速修復。不要一看到失敗就全部重來——先定位問題在哪一段。</p><section data-kind="步驟" data-label="1"><h3>觸發沒有收到</h3><p>Webhook URL 貼錯、表單設定連結錯誤 → 在 Make / n8n 用「手動觸發」或「Send Test」確認是否收到資料。先確認資料有進來，再看後面的步驟。</p></section><section data-kind="步驟" data-label="2"><h3>AI 節點失敗</h3><p>API 金鑰錯誤、請求格式不對、回應解析失敗 → 先在 API 測試工具確認呼叫成功，再回來接流程。不要在流程裡 debug API，太費時。</p></section><section data-kind="步驟" data-label="3"><h3>輸出寫入失敗</h3><p>試算表欄位名稱不一致、權限未開放 → 確認試算表已授權工具存取，欄位對應用「動態欄位」而非手動輸入名稱。</p></section><section data-kind="重點"><p>✦
-</p><section data-kind="重點"><p><strong>除錯最重要的心態：</strong>一次只改一個地方，確認後再改下一個。同時改多個地方不知道是哪個修好了，下次遇到同樣問題還是不會。</p></section></section><figure data-kind="示意"><div class="peer-handoff">
+<strong>除錯最重要的心態：</strong>一次只改一個地方，確認後再改下一個。同時改多個地方不知道是哪個修好了，下次遇到同樣問題還是不會。
+</p></section><figure data-kind="示意"><div class="peer-handoff">
 <div class="ph-eyebrow">SOLO · 自我演練</div>
 <div class="ph-task">用下方 assignment 你已串好的「Eric CRM → 分群 → Email 通知」三節點自動化鏈，請 LLM 扮演「值班半夜接到告警電話的維運工程師」，針對每個節點刁鑽追問「這一步壞了我從哪裡知道？我要怎麼救回來？AI 回傳格式不對誰要負責？」把 AI 點出的最脆弱環節與補救方式補進你的設計。</div>
 <div class="ph-time">8 分鐘</div>

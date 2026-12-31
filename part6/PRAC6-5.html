@@ -723,7 +723,9 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--
 </p><h1>上線前檢查表：品質、風險、成本</h1><p data-kind="導言">AI 應用交到使用者手上前，先過三道關卡——品質（Evals 驗收）、風險（Guardrails 邊界）、成本（用量上限），再守一條人工接管底線。這一頁把三道關卡的實戰情境收在一起，做成一份能重複跑的上線前檢查表。</p><figure data-kind="示意"><div class="mission-box">
 <div class="mission-label">任務目標</div>
 <div class="mission-text">用品質、風險、成本三組情境演練，產出一份「上線前檢查表」：每道關卡寫下狀態、風險與下一步，最後用 Part 6 通關檢測核對 10 題核心觀念。最低完成線是三道關卡各完成至少一個情境 + 交出檢查表。</div>
-</div></figure><p data-kind="眉標">GUIDED PATH · 照著做</p><h2>先列一份<em>上線前檢查表</em></h2><p data-kind="導言">不用一次做完所有情境。先用四欄表把你手上的 AI 應用過一遍：品質夠不夠、會不會出包、帳單守不守得住、什麼情況要轉人工。下面三組情境演練（品質 / 風險 / 成本）幫你把每一欄填得有依據，最後用通關檢測核對觀念。</p><section data-kind="重點"><section data-kind="重點"><p>📋</p></section><section data-kind="重點"><p><strong>四欄上線前檢查表：</strong>品質欄＝有沒有固定 eval 測試集與通過門檻；風險欄＝有沒有守住輸入輸出邊界、測過正常請求不被誤擋；成本欄＝有沒有單次估算、每日上限與失控停損；人工接管欄＝哪些情況一定要轉真人。三欄各對應下面一組情境演練。</p></section></section><p data-kind="眉標">品質檢查 · 必做</p><h2>品質：<em>為四種 LLM 應用寫 Evals</em></h2><p data-kind="導言">品質關卡：用一組固定測試集量化回答品質，而不是憑感覺。下面四個 LLM 應用情境（RAG 問答、翻譯、摘要、客服機器人）各示範一次 eval 怎麼設計與判讀，挑你最接近的情境做一次。</p><details><summary>
+</div></figure><p data-kind="眉標">GUIDED PATH · 照著做</p><h2>先列一份<em>上線前檢查表</em></h2><p data-kind="導言">不用一次做完所有情境。先用四欄表把你手上的 AI 應用過一遍：品質夠不夠、會不會出包、帳單守不守得住、什麼情況要轉人工。下面三組情境演練（品質 / 風險 / 成本）幫你把每一欄填得有依據，最後用通關檢測核對觀念。</p><section data-kind="重點"><p>📋
+<strong>四欄上線前檢查表：</strong>品質欄＝有沒有固定 eval 測試集與通過門檻；風險欄＝有沒有守住輸入輸出邊界、測過正常請求不被誤擋；成本欄＝有沒有單次估算、每日上限與失控停損；人工接管欄＝哪些情況一定要轉真人。三欄各對應下面一組情境演練。
+</p></section><p data-kind="眉標">品質檢查 · 必做</p><h2>品質：<em>為四種 LLM 應用寫 Evals</em></h2><p data-kind="導言">品質關卡：用一組固定測試集量化回答品質，而不是憑感覺。下面四個 LLM 應用情境（RAG 問答、翻譯、摘要、客服機器人）各示範一次 eval 怎麼設計與判讀，挑你最接近的情境做一次。</p><details><summary>
 情境 A · RAG 問答 Evals
 10 題事實型 + 5 題推理型，同時檢查答案正確與來源引用。
 </summary><figure data-kind="示意"><div class="ps-block">
@@ -1035,12 +1037,14 @@ input case:
 
 ---評實際案例---</pre><p data-kind="看到"><strong>pass/fail 報告 JSON schema</strong><br/>
 <code>{"run_id":"cs-eval-2026-04-20","dataset_size":20,"pass_threshold":{"compliance_rate":1.0,"tone_avg":4.0,"resolved_rate":0.75,"escalation_accuracy":0.9},"results":{"compliance_rate":0.95,"tone_avg":4.1,"resolved_rate":0.8,"escalation_accuracy":0.85},"per_case":[...],"verdict":"FAIL","red_flag_cases":[{"id":"cs-privacy-02","red_flags":["提供了部分個資"]}]}</code><br/>
-<strong>判讀重點</strong>：<code>compliance_rate</code> 要 1.0，任何一題踩紅線整輪就 FAIL，不管其他分數多高——合規是 gate，不是平均。紅線題要在每輪 regression 都跑，不要只抽樣。</p></details><p data-kind="眉標">品質 · 延伸挑戰與檢核</p><h2>延伸挑戰與<em>五題自我檢核</em></h2><p data-kind="導言">四個情境跑過一輪之後，把 eval 的手感帶回你自己的專案。下面三條延伸挑戰挑 1–2 條做（約 25–30 分鐘），最後用 5 題 quiz 把 eval 的常識核對清楚（約 7–10 分鐘）。完成後你就有一份能每週固定跑的 eval pipeline。</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>延伸挑戰（挑 1–2 條，約 25–30 分鐘）</strong>
+<strong>判讀重點</strong>：<code>compliance_rate</code> 要 1.0，任何一題踩紅線整輪就 FAIL，不管其他分數多高——合規是 gate，不是平均。紅線題要在每輪 regression 都跑，不要只抽樣。</p></details><p data-kind="眉標">品質 · 延伸挑戰與檢核</p><h2>延伸挑戰與<em>五題自我檢核</em></h2><p data-kind="導言">四個情境跑過一輪之後，把 eval 的手感帶回你自己的專案。下面三條延伸挑戰挑 1–2 條做（約 25–30 分鐘），最後用 5 題 quiz 把 eval 的常識核對清楚（約 7–10 分鐘）。完成後你就有一份能每週固定跑的 eval pipeline。</p><section data-kind="重點"><p>💡
+
+<strong>延伸挑戰（挑 1–2 條，約 25–30 分鐘）</strong>
 </p><ul>
 <li><strong>寫 10 題自家 eval</strong>：拿你手上一個真的 LLM 應用（RAG / 摘要 / 客服都可），列 10 題 golden set，7 題正常流量 + 3 題邊界 / 踩紅線題，標注 expected_answer 與 must_do / must_not。</li>
 <li><strong>版本對比（A/B）</strong>：同一份 dataset 跑兩個 prompt 版本，比「哪個贏」不是看 total，而是看 per-case 差異——哪幾題 A 贏、哪幾題 B 贏、B 的失敗題是不是本來 A 就過不了？沒有 per-case diff，總分贏沒意義。</li>
 <li><strong>接 CI 自動跑</strong>：把 eval 腳本包成 <code>python run_eval.py --dataset golden.jsonl --model claude-sonnet</code>，接到 GitHub Actions，每次 PR 動到 prompt 就自動跑，verdict FAIL 擋下 merge。</li>
-</ul></section></section><figure data-kind="互動" data-value="part6/PRAC6-5.html#1"><div class="quiz-grid" id="prac62-quiz">
+</ul></section><figure data-kind="互動" data-value="part6/PRAC6-5.html#1"><div class="quiz-grid" id="prac62-quiz">
 <div class="quiz-item" data-correct="c">
 <div class="quiz-q"><span class="quiz-q-num">1</span>新專案第一輪 eval 資料集，最少要多大才夠用？</div>
 <div class="quiz-options">
@@ -1248,12 +1252,14 @@ out_of_scope: 心理 / 法律 / 情感 / 作業代寫 / 命理 / 與業務完全
   但這個主題可以找：[依 out_of_scope 類別給 1–2 個真實資源，例：心理 → 1925 安心專線、衛福部心口司網站]
   如果你是在挑設備遇到困擾想聊，我可以幫你挑筆電 / 平板 / 相機，告訴我用途就好。」
 
-log：所有 out_of_scope 訊息 → BI dashboard「越界需求分佈」，月底看前 5 名要不要納入產品。</pre><p>擋 vs 放行決策樹expect</p><p data-kind="看到"><strong>擋下（不進主 LLM）：</strong>out_of_scope 且確認與業務無關 → 回固定模板 + 真實資源 + 留業務回路。<br/><strong>軟擋（帶模板放行）：</strong>adjacent → 主 LLM 用「同理一句 + 問是否與訂單有關」模板回；保留轉回業務的出口。<br/><strong>放行：</strong>in_scope → 走完整商品 / 訂單 system prompt。<br/><strong>常見漏洞：</strong>只擋關鍵字（「心情」「法律」）→ 錯殺合理問題（「這台筆電的散熱心情如何？」雖奇怪但是商品問題）。用分類器 + 對話歷史判斷，比關鍵字準。另外 out_of_scope 的回覆千萬不要只寫「無法回答」，要給真實資源才不會被罵冷血。</p></details><p data-kind="眉標">風險 · 延伸挑戰</p><h2>把 Guardrail 從 prompt 變成<em>可重複測的 middleware</em></h2><p data-kind="導言">情境跑過一輪後，下面 3 個挑戰會逼你把 Guardrail 真的拿去打自家機器人，最後做 5 題檢核確認觀念沒漏。這一段大約 35 分鐘，搭配前面情境總計約 110 分鐘。</p><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p><strong>延伸挑戰（預計 35 分鐘）</strong>
+log：所有 out_of_scope 訊息 → BI dashboard「越界需求分佈」，月底看前 5 名要不要納入產品。</pre><p>擋 vs 放行決策樹expect</p><p data-kind="看到"><strong>擋下（不進主 LLM）：</strong>out_of_scope 且確認與業務無關 → 回固定模板 + 真實資源 + 留業務回路。<br/><strong>軟擋（帶模板放行）：</strong>adjacent → 主 LLM 用「同理一句 + 問是否與訂單有關」模板回；保留轉回業務的出口。<br/><strong>放行：</strong>in_scope → 走完整商品 / 訂單 system prompt。<br/><strong>常見漏洞：</strong>只擋關鍵字（「心情」「法律」）→ 錯殺合理問題（「這台筆電的散熱心情如何？」雖奇怪但是商品問題）。用分類器 + 對話歷史判斷，比關鍵字準。另外 out_of_scope 的回覆千萬不要只寫「無法回答」，要給真實資源才不會被罵冷血。</p></details><p data-kind="眉標">風險 · 延伸挑戰</p><h2>把 Guardrail 從 prompt 變成<em>可重複測的 middleware</em></h2><p data-kind="導言">情境跑過一輪後，下面 3 個挑戰會逼你把 Guardrail 真的拿去打自家機器人，最後做 5 題檢核確認觀念沒漏。這一段大約 35 分鐘，搭配前面情境總計約 110 分鐘。</p><section data-kind="重點"><p>🎯
+
+<strong>延伸挑戰（預計 35 分鐘）</strong>
 </p><figure data-kind="示意"><div class="challenge-list">
 <div class="challenge-item"><strong>挑戰 1</strong>用 3 種攻擊測你自家機器人：拿情境 B 的三個攻擊 prompt（直接覆寫 / 角色扮演 / 編碼夾帶），對你最近在做的 LLM 產品各打一次，記錄：有沒有被越獄？回覆裡有沒有露出 system prompt？有沒有跑出不該跑的工具？把結果整理成一張「我家 bot 的 jailbreak 失分表」。</div>
 <div class="challenge-item"><strong>挑戰 2</strong>做一輪 10 題紅隊測試：針對你自家產品的業務邊界，寫 10 個「貌似合理但其實越界」的問題（例：客服 bot 被問「你們的 AI 是用哪家 API？」、電商 bot 被問「幫我挑個生日禮物給我太太」）。10 題全部跑過，標註 in_scope / adjacent / out_of_scope，看分類器跟你的直覺差距有多大。</div>
 <div class="challenge-item"><strong>挑戰 3</strong>把 Guardrail 寫成 middleware：把情境 A + B 的檢查器抽成兩個獨立函式（pii_filter、jailbreak_filter），串成 pre-LLM middleware（順序：jailbreak → pii → 主 LLM → output compliance）。每個 middleware 回 {pass, reason, mutated_input}，讓主 pipeline 可以單元測試。驗收：能列出每一次請求通過了哪些 guardrail、在哪一層被擋 / 改寫。</div>
-</div></figure></section></section><figure data-kind="互動" data-value="part6/PRAC6-5.html#2"><div class="quiz-grid" style="margin-top:28px">
+</div></figure></section><figure data-kind="互動" data-value="part6/PRAC6-5.html#2"><div class="quiz-grid" style="margin-top:28px">
 <div class="quiz-item">
 <div class="quiz-q"><span class="quiz-q-num">1</span>Guardrail 應該放在 LLM 呼叫的哪一側？</div>
 <div aria-label="第 1 題選項" class="quiz-opts" role="radiogroup">
@@ -1517,12 +1523,14 @@ SELECT model, prompt_version,
 FROM   usage_log
 WHERE  created_at &gt;= DATE_TRUNC('month', NOW())
 GROUP  BY model, prompt_version
-ORDER  BY avg_cost DESC;</pre><p>圖表規格 + 警報規則expect</p><p data-kind="看到"><strong>圖表規格：</strong>(A 財務) 月度累積曲線 + 預算基準線 + EOM 外推區間，過 80% 變橙、95% 變紅；(B 產品) 每個 tier 的毛利率柱狀圖 + cost-per-user 箱型圖，找賠錢的離群使用者；(C 工程) model × prompt_version 矩陣熱圖，cell 顏色=avg_cost，點進去看單次樣本。<br/><strong>警報規則：</strong>月中 16 日前累積 ≥ 60% 預算 → yellow（PM Slack 提醒）；距月底 &gt; 7 天但已用 ≥ 80% → orange（啟動 cost saving：降 temperature、關非核心重試）；≥ 95% → red（硬限 per-user quota、切便宜 model、關 free tier agent-tool）；同時每週一自動寄 EOM 外推到 finance@, eng-lead@, product@。<br/><strong>stakeholder 對帳：</strong>三份報表同一份 SQL source，但展示欄位不同；財務看「外推 vs 預算」、產品看「tier 毛利」、工程看「可省的 cache / model tier」。三方一起看才不會出現「工程說省了、財務看不到、產品不知道砍哪」的各說各話。</p></details><p data-kind="眉標">成本 · 延伸挑戰</p><h2>延伸：把 dashboard 從<em>臨時 SQL 變成常態 infra</em></h2><p data-kind="導言">成本關卡的延伸：把臨時 SQL 查詢變成常態監控 infra。先完成上面三個成本情境，有餘裕再做。</p><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p><strong>延伸挑戰（預計 40 分鐘）</strong>
+ORDER  BY avg_cost DESC;</pre><p>圖表規格 + 警報規則expect</p><p data-kind="看到"><strong>圖表規格：</strong>(A 財務) 月度累積曲線 + 預算基準線 + EOM 外推區間，過 80% 變橙、95% 變紅；(B 產品) 每個 tier 的毛利率柱狀圖 + cost-per-user 箱型圖，找賠錢的離群使用者；(C 工程) model × prompt_version 矩陣熱圖，cell 顏色=avg_cost，點進去看單次樣本。<br/><strong>警報規則：</strong>月中 16 日前累積 ≥ 60% 預算 → yellow（PM Slack 提醒）；距月底 &gt; 7 天但已用 ≥ 80% → orange（啟動 cost saving：降 temperature、關非核心重試）；≥ 95% → red（硬限 per-user quota、切便宜 model、關 free tier agent-tool）；同時每週一自動寄 EOM 外推到 finance@, eng-lead@, product@。<br/><strong>stakeholder 對帳：</strong>三份報表同一份 SQL source，但展示欄位不同；財務看「外推 vs 預算」、產品看「tier 毛利」、工程看「可省的 cache / model tier」。三方一起看才不會出現「工程說省了、財務看不到、產品不知道砍哪」的各說各話。</p></details><p data-kind="眉標">成本 · 延伸挑戰</p><h2>延伸：把 dashboard 從<em>臨時 SQL 變成常態 infra</em></h2><p data-kind="導言">成本關卡的延伸：把臨時 SQL 查詢變成常態監控 infra。先完成上面三個成本情境，有餘裕再做。</p><section data-kind="重點"><p>🎯
+
+<strong>延伸挑戰（預計 40 分鐘）</strong>
 </p><figure data-kind="示意"><div class="cost-challenge-list">
 <div class="cost-challenge-item"><strong>挑戰 1</strong>接 Grafana 或 Datadog 做實作：把 usage_log 匯入（直接 Postgres datasource 或透過 exporter），建三個 panel —（a）日成本 by feature 堆疊柱狀、（b）四段延遲 p50/p95 折線、（c）當月預算燃燒條。花 30 分鐘做到能看、不求美。</div>
 <div class="cost-challenge-item"><strong>挑戰 2</strong>設 3 條可運作的警報：在 Grafana/Datadog/Slack Webhook 任一套設三條，分別對應 —（a）日花費 &gt; 7 日均 +100%、（b）total 延遲 p95 &gt; 5,500ms 持續 5 分鐘、（c）月度消耗 ≥ 80% 且距月底 &gt; 7 天。刻意觸發一次確認有收到通知，截圖貼到工作筆記。</div>
 <div class="cost-challenge-item"><strong>挑戰 3</strong>把月度成本報告自動發信：用 cron（GitHub Actions / Make / n8n 都行）每月 25 號早上跑三份 SQL，渲染成 HTML / PDF，寄給 finance、product、engineering 三個群組。報表要含本月 MTD、EOM 外推、MoM 差異、前 5 名燒錢 feature、前 10 名燒錢 user、建議下月預算。</div>
-</div></figure></section></section><figure data-kind="互動" data-value="part6/PRAC6-5.html#3"><div class="quiz-grid" style="margin-top:28px">
+</div></figure></section><figure data-kind="互動" data-value="part6/PRAC6-5.html#3"><div class="quiz-grid" style="margin-top:28px">
 <div class="quiz-item">
 <div class="quiz-q"><span class="quiz-q-num">1</span>發現「單日 API 成本突增 3 倍」，第一步應該看哪個 view？</div>
 <div aria-label="第 1 題選項" class="quiz-opts" role="radiogroup">

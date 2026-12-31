@@ -992,9 +992,15 @@ Google Analytics
 <div class="output-warn">⚠ 請核對段落中的公司名稱、職稱、年資等事實是否正確。這份草稿的結構由工具整理，內容的準確性需要你親自確認後再使用。</div>
 </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>「輸入驗證」是工具設計的基本素養。</strong>素材不足時，好工具會告訴使用者缺什麼，而不是硬生一份空洞的結果。設計工具時先問自己：「哪些欄位是生成的最低必要條件？空白時工具應該做什麼？」——把這個判斷邏輯寫進 Prompt，工具就會有這個能力。
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>工具的輸出是草稿，不是最終版。</strong>這個工具幫你把素材整理成段落結構，但裡面的數字、事實與說法，必須你自己確認是否正確。把 AI 的輸出當成「初稿」，而不是「可以直接送出的版本」。
-      </p></section></section><p data-kind="眉標">HOW TO REPLICATE · 如何自己做出這個工具</p><h2>讓 AI 建一個有「輸入驗證」的多版本生成工具</h2><p>這個工具的關鍵設計有兩點：<strong>輸入驗證</strong>（素材不足時報錯而不是亂生）和<strong>多版本輸出</strong>（同樣素材產出不同格式的段落）。把這兩個需求說清楚，AI 就能幫你建出完整的工具。</p><section data-kind="步驟" data-label="1"><h3>先列清楚：哪些欄位必填、哪些選填、輸出幾種版本</h3><p>寫 Prompt 之前，先在紙上整理工具的「輸入結構」和「輸出清單」。<strong>輸入結構想清楚了，Prompt 就只是把它說出來而已。</strong>不要在 Prompt 裡邊想邊說。</p></section><section data-kind="步驟" data-label="2"><h3>在 Prompt 中明確說明每個必填欄位的驗證條件</h3><p>不要只說「必填」，要說具體判斷標準：<strong>「工作經歷少於 10 個字就報錯」「技能少於 2 項就報錯」</strong>。條件越具體，工具的反應越準確，越不會有意外狀況。</p></section><section data-kind="步驟" data-label="3"><h3>說明每個輸出版本的差異（字數、語氣、用途）</h3><p>不同版本的差異要說清楚：履歷版要簡潔有力、面試版要口語自然、自傳版要完整有脈絡。<strong>說清楚差異，AI 才能做出真正不同的版本，而不是四個一樣的段落。</strong></p></section><section data-kind="步驟" data-label="4"><h3>把這個「驗證 + 多版本」框架換成你的題目</h3><p>把「履歷素材」換成你需要整理的任何內容：活動資訊（輸出 Email 版、公告版、IG 版）、產品特色（輸出官網版、簡報版、銷售話術版）。<strong>結構通用，換題目就能用。</strong></p></section><figure data-kind="互動" data-value="part4/PRAC4-3.html#2"><div class="result-box" id="prompt-box">你是一位擅長製作實用工具的前端工程師。
+</div></figure><section data-kind="重點"><p>💡
+
+<strong>「輸入驗證」是工具設計的基本素養。</strong>素材不足時，好工具會告訴使用者缺什麼，而不是硬生一份空洞的結果。設計工具時先問自己：「哪些欄位是生成的最低必要條件？空白時工具應該做什麼？」——把這個判斷邏輯寫進 Prompt，工具就會有這個能力。
+      
+</p></section><section data-kind="重點"><p>⚠
+
+<strong>工具的輸出是草稿，不是最終版。</strong>這個工具幫你把素材整理成段落結構，但裡面的數字、事實與說法，必須你自己確認是否正確。把 AI 的輸出當成「初稿」，而不是「可以直接送出的版本」。
+      
+</p></section><p data-kind="眉標">HOW TO REPLICATE · 如何自己做出這個工具</p><h2>讓 AI 建一個有「輸入驗證」的多版本生成工具</h2><p>這個工具的關鍵設計有兩點：<strong>輸入驗證</strong>（素材不足時報錯而不是亂生）和<strong>多版本輸出</strong>（同樣素材產出不同格式的段落）。把這兩個需求說清楚，AI 就能幫你建出完整的工具。</p><section data-kind="步驟" data-label="1"><h3>先列清楚：哪些欄位必填、哪些選填、輸出幾種版本</h3><p>寫 Prompt 之前，先在紙上整理工具的「輸入結構」和「輸出清單」。<strong>輸入結構想清楚了，Prompt 就只是把它說出來而已。</strong>不要在 Prompt 裡邊想邊說。</p></section><section data-kind="步驟" data-label="2"><h3>在 Prompt 中明確說明每個必填欄位的驗證條件</h3><p>不要只說「必填」，要說具體判斷標準：<strong>「工作經歷少於 10 個字就報錯」「技能少於 2 項就報錯」</strong>。條件越具體，工具的反應越準確，越不會有意外狀況。</p></section><section data-kind="步驟" data-label="3"><h3>說明每個輸出版本的差異（字數、語氣、用途）</h3><p>不同版本的差異要說清楚：履歷版要簡潔有力、面試版要口語自然、自傳版要完整有脈絡。<strong>說清楚差異，AI 才能做出真正不同的版本，而不是四個一樣的段落。</strong></p></section><section data-kind="步驟" data-label="4"><h3>把這個「驗證 + 多版本」框架換成你的題目</h3><p>把「履歷素材」換成你需要整理的任何內容：活動資訊（輸出 Email 版、公告版、IG 版）、產品特色（輸出官網版、簡報版、銷售話術版）。<strong>結構通用，換題目就能用。</strong></p></section><figure data-kind="互動" data-value="part4/PRAC4-3.html#2"><div class="result-box" id="prompt-box">你是一位擅長製作實用工具的前端工程師。
 
 請製作一個「履歷 / 自傳段落整理器」的單頁 HTML 工具。
 
@@ -1675,12 +1681,14 @@ Practitioners deploying long-context LLMs in production (legal review, customer-
 #半導體 #2nm #主權AI #AIAct #產業補助
 
 <strong>## 今日主軸</strong>
-各國用錢與法規把 AI 與晶片關進自己陣營。</p></details><p data-kind="眉標">EXTENSION + QUIZ · 延伸挑戰與檢核</p><h2>把工具推進一步，<em>再用 5 題自評鎖定觀念</em></h2><p>四個情境跑完，工具的骨架在你手上了。下面三個延伸挑戰會把它從「單次使用」推到「你可以天天用」的等級——公司週會、瀏覽器外掛、批次處理。最後用 5 題 quiz 自評核心觀念是否穩固，每題約 1 分鐘，全部做完約 10 分鐘。</p><section data-kind="重點"><section data-kind="重點"><p>●</p></section><section data-kind="重點"><p><strong>怎麼練最有效：</strong>挑一個你明天就能用上的場景動手。做過一次有人會用、有人給你回饋的工具，比做十個「示範用」工具進步快十倍。
+各國用錢與法規把 AI 與晶片關進自己陣營。</p></details><p data-kind="眉標">EXTENSION + QUIZ · 延伸挑戰與檢核</p><h2>把工具推進一步，<em>再用 5 題自評鎖定觀念</em></h2><p>四個情境跑完，工具的骨架在你手上了。下面三個延伸挑戰會把它從「單次使用」推到「你可以天天用」的等級——公司週會、瀏覽器外掛、批次處理。最後用 5 題 quiz 自評核心觀念是否穩固，每題約 1 分鐘，全部做完約 10 分鐘。</p><section data-kind="重點"><p>●
+
+<strong>怎麼練最有效：</strong>挑一個你明天就能用上的場景動手。做過一次有人會用、有人給你回饋的工具，比做十個「示範用」工具進步快十倍。
       </p><figure data-kind="示意"><div class="challenge-list">
 <div class="challenge-item"><strong>挑戰 1｜自動摘要公司週會。</strong>把情境 B 的 Prompt 包成 Google Apps Script：每週五早上自動抓 Google Meet 的會議逐字稿（或從 Drive 某個固定資料夾讀 .txt），跑摘要＋決策清單，自動寄到團隊信箱。驗收：連續跑三週不用人工介入、決策 miss 率 &lt; 1 條／週。</div>
 <div class="challenge-item"><strong>挑戰 2｜Chrome 擴充呼叫自家工具。</strong>把情境 A 的工具包成瀏覽器右鍵擴充：選取網頁文章、右鍵「送到我的摘要工具」，彈出三句摘要＋5 hashtag，一鍵複製到 Threads 草稿。驗收：任何 Medium／Substack 文章都能在 10 秒內拿到可貼出的版本。</div>
 <div class="challenge-item"><strong>挑戰 3｜批次處理 10 篇文章比較速度。</strong>用 Google Sheets + Apps Script 做批次版：A 欄貼 10 篇文章連結或全文、B 欄自動跑摘要、C 欄跑關鍵字、D 欄記錄 token 用量與耗時。比較單篇處理 vs 批次 10 篇的總耗時、成本、結果一致性。驗收：批次跑比 10 次單篇省 30% 以上時間，且 10 篇風格統一。</div>
-</div></figure></section></section><figure data-kind="互動" data-value="part4/PRAC4-3.html#8"><div class="quiz-grid">
+</div></figure></section><figure data-kind="互動" data-value="part4/PRAC4-3.html#8"><div class="quiz-grid">
 <div class="quiz-item" data-correct="C">
 <div class="quiz-q"><span class="quiz-q-num">1</span>做一個自動摘要工具，什麼叫「好的摘要」？</div>
 <div class="quiz-opts">

@@ -768,7 +768,9 @@ figure[data-kind="示意"] .sdot.active,figure[data-kind="互動"] .sdot.active{
 <td>不是（或修一下）</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>→</p></section><section data-kind="重點"><p><strong>是單檔</strong> → 直接走本單元的 5 步部署。<br/><strong>不是（有本地相對路徑）</strong> → 先去 CH5-6 學「請 AI 幫我整合成單檔」提示詞，再回來走本單元。</p></section></section><p><strong>灰色地帶：</strong>看到 <code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</code> 這種<strong>公開 CDN 連結</strong>，算單檔，可走本 SOP。CDN 是網路上的公開檔案，瀏覽器自己會去拿。</p><p>簡單判斷：<code>src=</code> 或 <code>href=</code> 後面是 <code>https://</code> 開頭 = OK；是 <code>./</code> 或 <code>photo.jpg</code> = 不 OK。</p><p data-kind="眉標">(03)</p><h2>4 種 AI 工具的複製按鈕<em>在哪</em></h2><p>不同 AI 工具產出程式碼的「複製按鈕」位置不同。記不住沒關係，這頁是隨時翻的查表。</p><table>
+</table><section data-kind="重點"><p>→
+<strong>是單檔</strong> → 直接走本單元的 5 步部署。<br/><strong>不是（有本地相對路徑）</strong> → 先去 CH5-6 學「請 AI 幫我整合成單檔」提示詞，再回來走本單元。
+</p></section><p><strong>灰色地帶：</strong>看到 <code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</code> 這種<strong>公開 CDN 連結</strong>，算單檔，可走本 SOP。CDN 是網路上的公開檔案，瀏覽器自己會去拿。</p><p>簡單判斷：<code>src=</code> 或 <code>href=</code> 後面是 <code>https://</code> 開頭 = OK；是 <code>./</code> 或 <code>photo.jpg</code> = 不 OK。</p><p data-kind="眉標">(03)</p><h2>4 種 AI 工具的複製按鈕<em>在哪</em></h2><p>不同 AI 工具產出程式碼的「複製按鈕」位置不同。記不住沒關係，這頁是隨時翻的查表。</p><table>
 <thead>
 <tr>
 <th>AI 工具</th>
@@ -798,7 +800,9 @@ figure[data-kind="示意"] .sdot.active,figure[data-kind="互動"] .sdot.active{
 <td>常常多檔，先跑 CH5-6</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p>Gemini 與 AI Studio 是多檔重災區。Canvas 視窗看起來只顯示一個主檔案，但內部還有 <code>style.css</code>、<code>script.js</code>，甚至 <code>assets/</code> 資料夾。<strong>Phase 1 先學單檔場景（Claude Artifacts、ChatGPT Canvas）</strong>，熟練後再回 CH5-6 解多檔。</p></section></section><p data-kind="眉標">(04)</p><h2>5 步部署動線：<em>核心示範</em></h2><p>這段是本單元的核心。跟著下面的步驟示範做一遍，走完就學會了。</p><p data-kind="導言">前置條件（開課前一週應已完成）</p><p data-kind="導言">學員已註冊 GitHub 帳號、已完成 2FA 設定（可裝 Google Authenticator 掃 QR Code）、已在課堂確認網路能通 GitHub Pages（部分學校網路會擋）。</p><p><strong>準備：</strong>從 Claude Artifacts 隨便產一個單檔 HTML（例如「請做一個顯示時鐘的單檔 HTML 頁」），複製整段程式碼放剪貼簿備用。</p><figure data-kind="示意"><div class="demo-flow">
+</table><section data-kind="重點"><p>⚠
+Gemini 與 AI Studio 是多檔重災區。Canvas 視窗看起來只顯示一個主檔案，但內部還有 <code>style.css</code>、<code>script.js</code>，甚至 <code>assets/</code> 資料夾。<strong>Phase 1 先學單檔場景（Claude Artifacts、ChatGPT Canvas）</strong>，熟練後再回 CH5-6 解多檔。
+</p></section><p data-kind="眉標">(04)</p><h2>5 步部署動線：<em>核心示範</em></h2><p>這段是本單元的核心。跟著下面的步驟示範做一遍，走完就學會了。</p><p data-kind="導言">前置條件（開課前一週應已完成）</p><p data-kind="導言">學員已註冊 GitHub 帳號、已完成 2FA 設定（可裝 Google Authenticator 掃 QR Code）、已在課堂確認網路能通 GitHub Pages（部分學校網路會擋）。</p><p><strong>準備：</strong>從 Claude Artifacts 隨便產一個單檔 HTML（例如「請做一個顯示時鐘的單檔 HTML 頁」），複製整段程式碼放剪貼簿備用。</p><figure data-kind="示意"><div class="demo-flow">
 <div class="demo-flow-label">講師示範 · 5 步從零到公開網址</div>
 <div class="demo-step">
 <div class="demo-step-title">步驟 1 — 開新 repo（1 分鐘）</div>
@@ -923,7 +927,8 @@ Add a README file：必須勾選（不然 repo 是空的進不去）
 <span>repo 沒了。回步驟 1 重做一遍，5 分鐘搞定。</span>
 </div>
 </div>
-</div></figure><section data-kind="讀完之後"><p><strong>為什麼這樣最快：</strong>GitHub 免費 repo 數量沒上限、做第二次只要 5 分鐘、這個 repo 你只有 1 個檔案 5 分鐘工作量。砍掉重練比修慢炸還快——這是工程智慧，不是放棄。</p></section><p data-kind="眉標">(07)</p><h2>除錯回貼三段式：<em>讓 AI 30 秒內診斷你的問題</em></h2><p>當你真的不知道怎麼辦——15 分鐘卡住——你會去找助教，或把錯誤丟回 AI 問。<strong>問題是：學員常常只貼一句「它壞了」「不能用」「怪怪的」——沒人能診斷。</strong></p><section data-kind="重點"><section data-kind="重點"><p>除錯回貼三段式格式</p></section><figure data-kind="示意"><div class="debug-block">
+</div></figure><section data-kind="讀完之後"><p><strong>為什麼這樣最快：</strong>GitHub 免費 repo 數量沒上限、做第二次只要 5 分鐘、這個 repo 你只有 1 個檔案 5 分鐘工作量。砍掉重練比修慢炸還快——這是工程智慧，不是放棄。</p></section><p data-kind="眉標">(07)</p><h2>除錯回貼三段式：<em>讓 AI 30 秒內診斷你的問題</em></h2><p>當你真的不知道怎麼辦——15 分鐘卡住——你會去找助教，或把錯誤丟回 AI 問。<strong>問題是：學員常常只貼一句「它壞了」「不能用」「怪怪的」——沒人能診斷。</strong></p><section data-kind="重點"><p>除錯回貼三段式格式
+</p><figure data-kind="示意"><div class="debug-block">
 <div class="debug-block-title">我做的事</div>
       剛剛點了什麼、貼了什麼、做了哪一步
     </div></figure><figure data-kind="示意"><div class="debug-block">
@@ -1010,7 +1015,9 @@ Pages 設定頁顯示「Your site is live at https://chen.github.io/my-clock/」
         請 ChatGPT Canvas 做一個「BMI 計算器」單檔 HTML，部署到 GitHub Pages。
       </div>
 </div>
-</div></figure><p><strong>完成標準：</strong>兩個各拿到一個 <code>https://...github.io/...</code> 網址。</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>自學遇到卡關：</strong>套用「除錯回貼三段式」貼回 ChatGPT / Claude / Gemini 問。不要自己 Google（你 Google 出來的答案 99% 是給工程師看的，會更亂）。</p></section></section></main>
+</div></figure><p><strong>完成標準：</strong>兩個各拿到一個 <code>https://...github.io/...</code> 網址。</p><section data-kind="重點"><p>💡
+<strong>自學遇到卡關：</strong>套用「除錯回貼三段式」貼回 ChatGPT / Claude / Gemini 問。不要自己 Google（你 Google 出來的答案 99% 是給工程師看的，會更亂）。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part5/CH5-4.html">← 上一節：含後端服務的完整部署：讓 API 金鑰不外洩</a><a class="primary" href="../part5/CH5-6.html">下一節：強迫多檔變單檔 —— 請 AI 幫我打包 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · 生成式AI職訓實務應用班</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div><div class="sdot"></div><div id="sdots"></div><div class="reveal"></div></div>

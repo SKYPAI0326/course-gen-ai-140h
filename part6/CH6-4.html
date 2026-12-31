@@ -756,7 +756,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
   }
 }
     
-</p><section data-kind="重點"><section data-kind="重點"><p>✍️</p></section><section data-kind="重點"><p><strong>description 欄位決定觸發精準度。</strong>模型靠 description 判斷「這個工具適不適合用」，寫得越清晰，觸發越準確。把它當成寫給模型看的說明文件，不是給人類看的注釋。</p></section></section><p data-kind="眉標">(02)</p><h2>ReAct Agent Loop：<em>觀察 → 思考 → 行動 → 觀察</em></h2><p>單次工具呼叫解決不了複雜任務。Agent Loop 讓模型在「思考與行動」之間循環，直到任務完成。ReAct（Reasoning + Acting）是目前最常見的架構。</p><section data-kind="步驟" data-label="1"><h3>→</h3><p>👁</p><p>Observe</p><p>接收環境狀態、工具回傳結果、使用者輸入</p></section><section data-kind="步驟" data-label="2"><h3>→</h3><p>💭</p><p>Think</p><p>模型推理下一步應該做什麼、呼叫哪個工具</p></section><section data-kind="步驟" data-label="3"><h3>→</h3><p>⚡</p><p>Act</p><p>輸出工具呼叫 JSON，程式執行並取得結果</p></section><section data-kind="步驟" data-label="4"><h3>🔄</h3><p>Observe</p><p>結果送回模型，進入下一輪循環直到完成</p></section><section data-kind="步驟" data-label="1"><h3>設定系統提示詞與工具清單</h3><p>告訴模型它的角色、可用工具，以及何時應該使用工具而非直接回答。</p></section><section data-kind="步驟" data-label="2"><h3>傳入使用者訊息，呼叫模型 API</h3><p>模型回傳 <code>stop_reason: "tool_use"</code>（Claude）或 <code>finish_reason: "tool_calls"</code>（OpenAI），代表它想用工具。</p></section><section data-kind="步驟" data-label="3"><h3>解析工具呼叫，執行對應函式</h3><p>從回應中取出 <code>tool_use</code> 區塊，把 <code>input</code> 傳入你的本地函式，取得結果。</p></section><section data-kind="步驟" data-label="4"><h3>把工具結果附回對話繼續</h3><p>以 <code>tool_result</code> 角色把執行結果送回模型，讓它繼續推理或輸出最終答案。</p></section><section data-kind="步驟" data-label="5"><h3>重複直到 stop_reason 為 end_turn</h3><p>只要模型還在要求工具就繼續循環。最終模型輸出文字答案，結束 Loop。</p></section><section data-kind="重點"><section data-kind="重點"><p>🔑</p></section><section data-kind="重點"><p><strong>Agent Loop 的本質是狀態機。</strong>你的程式負責維護對話歷史（messages array），模型每次都看到完整歷史，所以能「記住」前幾輪的工具結果繼續推理。</p></section></section><figure data-kind="互動" data-value="part6/CH6-4.html#2"><div class="mini-prac" data-mp="ch6-4-mp1">
+</p><section data-kind="重點"><p>✍️
+<strong>description 欄位決定觸發精準度。</strong>模型靠 description 判斷「這個工具適不適合用」，寫得越清晰，觸發越準確。把它當成寫給模型看的說明文件，不是給人類看的注釋。
+</p></section><p data-kind="眉標">(02)</p><h2>ReAct Agent Loop：<em>觀察 → 思考 → 行動 → 觀察</em></h2><p>單次工具呼叫解決不了複雜任務。Agent Loop 讓模型在「思考與行動」之間循環，直到任務完成。ReAct（Reasoning + Acting）是目前最常見的架構。</p><section data-kind="步驟" data-label="1"><h3>→</h3><p>👁</p><p>Observe</p><p>接收環境狀態、工具回傳結果、使用者輸入</p></section><section data-kind="步驟" data-label="2"><h3>→</h3><p>💭</p><p>Think</p><p>模型推理下一步應該做什麼、呼叫哪個工具</p></section><section data-kind="步驟" data-label="3"><h3>→</h3><p>⚡</p><p>Act</p><p>輸出工具呼叫 JSON，程式執行並取得結果</p></section><section data-kind="步驟" data-label="4"><h3>🔄</h3><p>Observe</p><p>結果送回模型，進入下一輪循環直到完成</p></section><section data-kind="步驟" data-label="1"><h3>設定系統提示詞與工具清單</h3><p>告訴模型它的角色、可用工具，以及何時應該使用工具而非直接回答。</p></section><section data-kind="步驟" data-label="2"><h3>傳入使用者訊息，呼叫模型 API</h3><p>模型回傳 <code>stop_reason: "tool_use"</code>（Claude）或 <code>finish_reason: "tool_calls"</code>（OpenAI），代表它想用工具。</p></section><section data-kind="步驟" data-label="3"><h3>解析工具呼叫，執行對應函式</h3><p>從回應中取出 <code>tool_use</code> 區塊，把 <code>input</code> 傳入你的本地函式，取得結果。</p></section><section data-kind="步驟" data-label="4"><h3>把工具結果附回對話繼續</h3><p>以 <code>tool_result</code> 角色把執行結果送回模型，讓它繼續推理或輸出最終答案。</p></section><section data-kind="步驟" data-label="5"><h3>重複直到 stop_reason 為 end_turn</h3><p>只要模型還在要求工具就繼續循環。最終模型輸出文字答案，結束 Loop。</p></section><section data-kind="重點"><p>🔑
+<strong>Agent Loop 的本質是狀態機。</strong>你的程式負責維護對話歷史（messages array），模型每次都看到完整歷史，所以能「記住」前幾輪的工具結果繼續推理。
+</p></section><figure data-kind="互動" data-value="part6/CH6-4.html#2"><div class="mini-prac" data-mp="ch6-4-mp1">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 1</span>
 <span class="mini-prac-time">約 20 分鐘</span>
@@ -876,7 +880,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </div>
 <div class="trap-cause">外部 API 返回錯誤、網路逾時、或資料庫查無結果，程式未正確處理就送回模型，模型在不完整資訊下繼續推理，輸出錯誤答案。</div>
 <div class="trap-fix">防禦：工具函式永遠回傳結構化結果（success: true/false + 錯誤說明），讓模型看到「查詢失敗，原因是…」而不是空值；善用 try/catch。</div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>不要讓工具有副作用的操作無限重試。</strong>寫入資料庫、發送郵件、扣款等不可逆操作，必須在工具實作層加冪等保護（idempotency key），避免重試時重複執行。</p></section></section><figure data-kind="互動" data-value="part6/CH6-4.html#3"><div class="mini-prac" data-mp="ch6-4-mp2">
+</div></figure><section data-kind="重點"><p>⚠️
+<strong>不要讓工具有副作用的操作無限重試。</strong>寫入資料庫、發送郵件、扣款等不可逆操作，必須在工具實作層加冪等保護（idempotency key），避免重試時重複執行。
+</p></section><figure data-kind="互動" data-value="part6/CH6-4.html#3"><div class="mini-prac" data-mp="ch6-4-mp2">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 2</span>
 <span class="mini-prac-time">約 15 分鐘</span>
@@ -1003,7 +1009,9 @@ get_weather 的 mock 改成 throw new Error('upstream 503')。
 <td>視覺化執行歷史，較直觀</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>建議路線：</strong>先用 n8n AI Agent 節點快速驗證工具鏈邏輯，確認流程可行後，再視需求用程式碼重實作高性能或需嵌入既有系統的部分。這樣可以節省大量試錯時間。</p></section></section></main>
+</table><section data-kind="重點"><p>💡
+<strong>建議路線：</strong>先用 n8n AI Agent 節點快速驗證工具鏈邏輯，確認流程可行後，再視需求用程式碼重實作高性能或需嵌入既有系統的部分。這樣可以節省大量試錯時間。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part6/CH6-3.html">← 上一節：RAG 實作與 品質調優</a><a class="primary" href="../part6/CH6-5.html">下一節：Streaming 與使用者體驗 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · 生成式AI職訓實務應用班</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="reveal"></div></div>

@@ -847,9 +847,10 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="mission-val">Part 3</div>
 </div>
 </div></figure><p data-kind="眉標">GUIDED · 照著做主線</p><h2>45 分鐘照著做：把 66 筆重複名單去到剩 30 位</h2><p data-kind="導言">第一次做資料清理，不用先懂原理。跟著下面 5 步走一遍，45 分鐘後你會用 AI 把一份重複的客戶名單去重完成，並學會怎麼確認它有沒有做對。先把這條主線走完；做完還想多練，再往下到「進階練習池」。</p><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>小婷的麻煩</h2><section data-kind="重點"><p>●
-</p><section data-kind="重點"><p>
+
       小婷，28 歲，貿易公司業務助理。主管今天丟給她一份客戶名單，要她寄春季電子報。這份名單是過去一年從<strong>官網表單、展場名片、電子報訂閱</strong>三個管道陸續匯進來的，共 66 筆。問題是：同一個客戶因為當初留資料的管道不同，名字打法、Email 大小寫、電話格式都不一樣，被系統當成不同人重複收錄。小婷怕直接寄出去，有些客戶會一次收到 3 封一模一樣的信。她想用肉眼一筆一筆比對，比了半小時還沒比完這 66 筆。
-    </p></section></section><p data-kind="導言">今天你就是小婷。你要用任一 AI 工具，把這 66 筆名單去重，並確認 AI 沒有做錯。</p><p data-kind="導言"><strong>本主線素材：</strong><a href="../assets/datasets/crm-customers-66.csv"><code>crm-customers-66.csv</code></a>（66 筆客戶名單，欄位：姓名、Email、手機、來源）。點擊下載，待會 STEP 4 會用到。</p><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看示範（10 分鐘）</p><h2>先看跑一次，認得「成品長什麼樣」</h2><p data-kind="導言">動手前先看一次。下面是把 <code>crm-customers-66.csv</code> 貼進 AI、用待會 STEP 3 的主版 Prompt 跑出來的<strong>預期輸出</strong>。先認得成品的樣子，等一下自己跑才知道對不對。</p><p data-kind="看到"><strong>預期輸出（節錄示意，各平台略有差異）</strong><br/><br/>
+    
+</p></section><p data-kind="導言">今天你就是小婷。你要用任一 AI 工具，把這 66 筆名單去重，並確認 AI 沒有做錯。</p><p data-kind="導言"><strong>本主線素材：</strong><a href="../assets/datasets/crm-customers-66.csv"><code>crm-customers-66.csv</code></a>（66 筆客戶名單，欄位：姓名、Email、手機、來源）。點擊下載，待會 STEP 4 會用到。</p><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看示範（10 分鐘）</p><h2>先看跑一次，認得「成品長什麼樣」</h2><p data-kind="導言">動手前先看一次。下面是把 <code>crm-customers-66.csv</code> 貼進 AI、用待會 STEP 3 的主版 Prompt 跑出來的<strong>預期輸出</strong>。先認得成品的樣子，等一下自己跑才知道對不對。</p><p data-kind="看到"><strong>預期輸出（節錄示意，各平台略有差異）</strong><br/><br/>
   原始 66 筆 → 去重後 <strong>30 位確定客戶</strong>，另有 <strong>1 筆待確認</strong>（去重後名單共 31 列）<br/><br/>
   王志明｜chihming.wang@gmail.com｜0912345678｜官網表單/LinkedIn/電子報訂閱｜併 3 筆<br/>
   李美華｜meihua.lee@yahoo.com.tw｜0923456789｜展場名片/轉介/線上活動報名｜併 3 筆<br/>
@@ -858,9 +859,10 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
   我判定「待確認」共 <strong>1 筆</strong>、「同名不同人」共 <strong>2 組</strong><br/>
   · 待確認：陳建鴻 — Email 與陳建宏相同，疑似姓名打錯字，需人工確認<br/>
   · 同名不同人：王志明、李美華 各有 2 位不同客戶（Email、手機皆不同），未合併</p><section data-kind="重點"><p>★
-</p><section data-kind="重點"><p>
+
       注意第一行「<strong>去重後 30 位確定客戶、另有 1 筆待確認</strong>」——這是 Prompt 強制 AI 自己報的數字。等一下你自己跑完，第一眼就看這行：如果確定客戶不是 30 位，代表 AI 多併或漏併了，要回去重跑。（那 1 筆待確認是故意設計的，見 STEP 5 第 4 項。）
-    </p></section></section><p data-kind="眉標">照著做主線 · STEP 3 / 5 · 認識主版 Prompt（5 分鐘）</p><h2>主版去重 Prompt（直接複製，不用改）</h2><p data-kind="導言">這套 Prompt 由 5 個骨架組成：角色、資料、任務、例外、驗證。你不用改它，直接按「複製」就能用。先看完整版，再看下方「為何這樣寫」。</p><pre data-kind="複製">【角色】你是 CRM 資料稽核助理，專長把多管道匯入的客戶名單去重。
+    
+</p></section><p data-kind="眉標">照著做主線 · STEP 3 / 5 · 認識主版 Prompt（5 分鐘）</p><h2>主版去重 Prompt（直接複製，不用改）</h2><p data-kind="導言">這套 Prompt 由 5 個骨架組成：角色、資料、任務、例外、驗證。你不用改它，直接按「複製」就能用。先看完整版，再看下方「為何這樣寫」。</p><pre data-kind="複製">【角色】你是 CRM 資料稽核助理，專長把多管道匯入的客戶名單去重。
 
 【資料】以下是一份從官網表單、展場名片、電子報訂閱等管道陸續匯入的客戶名單，共 66 筆，欄位為 姓名、Email、手機、來源：
 
@@ -884,11 +886,13 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 - 待確認的紀錄在「備註」欄寫明原因
 
 【驗證要求】最後補一行：我判定「待確認」共 ? 筆、判定「同名不同人」共 ? 組。</pre><section data-kind="重點"><p>●
-</p><section data-kind="重點"><p><strong>為何這樣寫：</strong><br/>
+
+<strong>為何這樣寫：</strong><br/>
       · <strong>角色</strong>：讓 AI 進入「稽核」視角，比直接說「幫我去重」更謹慎、更少自作主張。<br/>
       · <strong>例外兩條是關鍵</strong>：少了這兩條，AI 會把 2 位「同名不同人」誤併成 1 位、把打錯字的「陳建鴻」直接吃進「陳建宏」。<br/>
       · <strong>驗證要求</strong>：強制 AI 自報數字（去重後幾位、待確認幾筆），你才能一眼檢查它有沒有做對。
-    </p></section></section><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>下載並複製名單</h3><p>下載 STEP 1 的 <code>crm-customers-66.csv</code>，用記事本或 Excel 打開，全選、複製。</p></section><section data-kind="步驟" data-label="2"><h3>打開 AI 工具開新對話</h3><p>ChatGPT、Gemini、Copilot、Claude.ai 的免費版都可以，開一個新對話視窗。</p></section><section data-kind="步驟" data-label="3"><h3>貼上主版 Prompt 與名單</h3><p>複製 STEP 3 的主版 Prompt 貼進 AI，把 Prompt 裡的 <code>[貼上 crm-customers-66.csv 全文]</code> 換成你剛剛複製的名單內容，送出。</p></section><section data-kind="步驟" data-label="4"><h3>看輸出的第一行</h3><p>AI 應該說「去重後 30 位確定客戶、另有 1 筆待確認」。如果確定客戶不是 30 位，先別急，到 STEP 5 用驗證卡找出問題再重跑。</p></section><section data-kind="步驟" data-label="5"><h3>存下去重後名單</h3><p>把 AI 給的去重後 CSV 複製到記事本或 Excel 存起來。這就是你今天的成品。</p></section><p data-kind="導言"><strong>免費版提醒：</strong>66 筆名單約 2,000 字，所有主流免費版 AI 都放得下，全程貼文字、不用上傳檔案。若 AI 回覆說輸入太長，分兩次貼上名單也可以。</p><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</p><h2>離開前用這張卡打 4 個勾</h2><p data-kind="導言">AI 的輸出看起來再整齊，都要驗。下面 4 項全部確認過，今天的主線才算完成。對不上的，回 STEP 4 重跑一次。</p><figure data-kind="示意"><div class="case-check">
+    
+</p></section><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>下載並複製名單</h3><p>下載 STEP 1 的 <code>crm-customers-66.csv</code>，用記事本或 Excel 打開，全選、複製。</p></section><section data-kind="步驟" data-label="2"><h3>打開 AI 工具開新對話</h3><p>ChatGPT、Gemini、Copilot、Claude.ai 的免費版都可以，開一個新對話視窗。</p></section><section data-kind="步驟" data-label="3"><h3>貼上主版 Prompt 與名單</h3><p>複製 STEP 3 的主版 Prompt 貼進 AI，把 Prompt 裡的 <code>[貼上 crm-customers-66.csv 全文]</code> 換成你剛剛複製的名單內容，送出。</p></section><section data-kind="步驟" data-label="4"><h3>看輸出的第一行</h3><p>AI 應該說「去重後 30 位確定客戶、另有 1 筆待確認」。如果確定客戶不是 30 位，先別急，到 STEP 5 用驗證卡找出問題再重跑。</p></section><section data-kind="步驟" data-label="5"><h3>存下去重後名單</h3><p>把 AI 給的去重後 CSV 複製到記事本或 Excel 存起來。這就是你今天的成品。</p></section><p data-kind="導言"><strong>免費版提醒：</strong>66 筆名單約 2,000 字，所有主流免費版 AI 都放得下，全程貼文字、不用上傳檔案。若 AI 回覆說輸入太長，分兩次貼上名單也可以。</p><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</p><h2>離開前用這張卡打 4 個勾</h2><p data-kind="導言">AI 的輸出看起來再整齊，都要驗。下面 4 項全部確認過，今天的主線才算完成。對不上的，回 STEP 4 重跑一次。</p><figure data-kind="示意"><div class="case-check">
 <span class="case-check-label">結果驗證卡</span>
 <label><input type="checkbox"/><span><strong>總筆數</strong>：AI 有沒有說它讀進 66 筆？少於 66 代表它漏看了名單。</span></label>
 <label><input type="checkbox"/><span><strong>去重後人數</strong>：AI 說「去重後 30 位確定客戶、1 筆待確認」嗎？標準答案是 30 位確定客戶 ＋ 1 筆待確認（去重後名單含待確認列共 31 列）。</span></label>
@@ -1518,12 +1522,13 @@ substantive 6 筆：R01（ㄌ→了，全形空白→半形）、R03（!!!保留
 vague 2 筆：R08「還可以」、R12「NO」（保留原文，標 vague）<br/>
 invalid 4 筆：R02「沒意見」、R04「.」、R06「?」、R10「........」<br/>
 <strong>易漏點</strong>：注音文推錯字要留證據（清理備註必填），不然主管質疑時無法回溯；「NO」不是 invalid 是 vague——因為是明確表態「沒收穫」，不能跟純標點同類；無意義回答要保留原文（做資料品質指標用，不是直接刪），150 筆裡若 invalid 超過 20% 就代表題目設計有問題，不是單純清理。</p></details><p data-kind="眉標">(B) · Extend &amp; Quiz</p><h2>延伸挑戰與<em>五題自我檢核</em></h2><p data-kind="導言">三組情境做完，把清理手法帶回你真實手邊的資料。延伸挑戰挑 1–2 項做，合計約 30 分鐘；Quiz 5 題每題 1–2 分鐘。整頁情境演練 + 延伸 + Quiz 合計約 66 分鐘。</p><section data-kind="重點"><p>●
-</p><section data-kind="重點"><p><strong>延伸挑戰（挑 1–2 項做，30 分鐘）</strong>
+
+<strong>延伸挑戰（挑 1–2 項做，30 分鐘）</strong>
 </p><ul>
 <li>🎯 <strong>真槍實彈</strong>：跟同事要一份你公司最近在用的 CSV／Excel（銷售、客戶、庫存、工單都可），不要改過的乾淨版，就要最原始雜亂那份。跑一次清理 Prompt 後，把「清理前 vs 清理後」丟給資料原主人看——最有價值的回饋是他告訴你「這筆不應該被標成重複」「這個金額你算錯了」，這些就是你下一版 Prompt 的規則。</li>
 <li>🎯 <strong>自動化迴圈</strong>：挑一個你每週都要清理一次的固定格式資料（例如每週出貨明細、每月員工打卡紀錄）。把清理 Prompt 寫成可重用版本（不寫死日期、不寫死資料內容），嘗試透過 n8n／Make 或簡單的 Python 腳本，每週自動跑一次把 100 個檔案批次處理完，只回報需人工覆核的 3–5 筆。</li>
 <li>🎯 <strong>清理規則 SOP</strong>：把這次用到的清理規則整理成一份「資料清理 SOP 文件」：針對你部門最常遇到的 3–5 種髒資料型態（日期混亂、姓名去重、金額單位、分類標籤、空值處理），各寫出「偵測方式 + 處理規則 + 例外情況」三段。這份 SOP 日後可直接塞進 Prompt 當上下文，也能交接給新人。</li>
-</ul></section></section><figure data-kind="互動" data-value="part3/PRAC3-1.html#8"><div class="quiz-grid" id="prac31-quiz">
+</ul></section><figure data-kind="互動" data-value="part3/PRAC3-1.html#8"><div class="quiz-grid" id="prac31-quiz">
 <div class="quiz-item" data-correct="b">
 <div class="quiz-q"><span class="quiz-q-num">1</span>拿到一份要清理的髒資料，最該先做的第一步是？</div>
 <div class="quiz-options">

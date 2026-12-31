@@ -745,7 +745,9 @@ figure[data-kind="示意"] .quiz-item.answered .quiz-explain,figure[data-kind="�
 </div></figure><figure data-kind="示意"><div class="mini-prac-output">
 <div class="mini-prac-output-label">錯誤排查卡</div>
 <div class="mini-prac-output-text">查不到資料先確認文件是否真的已 add / upsert 進 collection；命中錯段落先看 chunk 是否混了太多主題與 metadata 是否可過濾；相似度門檻太寬時，先縮小 top_k 或提高分數門檻，避免把弱相關內容送進回答。</div>
-</div></figure><p data-kind="眉標">(01) · Semantic vs Keyword</p><h2>關鍵字搜尋 vs <em>語義搜尋</em></h2><p>傳統搜尋是字面匹配：你輸入「機器學習」，就只找包含這三個字的文件。如果文件裡寫的是「AI 訓練」，搜尋結果裡不會有它——即使它說的是同一件事。</p><p>語義搜尋解決這個問題。它的基礎是 Embedding：把文字轉換成數字向量，<strong>語義相近的文字在向量空間裡彼此靠近</strong>。</p><p data-kind="範例">關鍵字搜尋<br/>搜尋「貓」→ 只找到含「貓」字的文件<br/>「寵物」「貓咪」「虎斑」不會出現<br/>優點：速度快、結果可預測<br/>缺點：同義詞、換說法就找不到</p><p data-kind="範例">語義搜尋（向量搜尋）<br/>搜尋「貓」→ 找到所有語義相近的段落<br/>「寵物」「動物陪伴」「喵星人」都可能出現<br/>優點：理解語義，跨語言也能搜<br/>缺點：需要 Embedding 模型，速度稍慢</p><p data-kind="眉標">(02) · What is Embedding</p><h2>Embedding 的直覺：<br/>把文字變成<em>方向</em></h2><p>Embedding 就是把文字轉換成一串數字（向量），這串數字代表這段文字的「語義位置」。你不需要理解數學，只需要記住一個直覺：<strong>語義相近的文字，它們的向量方向也相近。</strong></p><figure data-kind="示意"><div class="big-quote">想像每段文字都是宇宙中的一個星球。<span>Embedding</span> 決定每個星球的座標。語義相似的文字是相鄰星球，搜尋就是找離你最近的那幾顆。</div></figure><p>實際操作時，你需要做兩件事：</p><section data-kind="步驟" data-label="1"><h3>把文件轉成向量（索引階段）</h3><p>把你的知識庫文件切成段落，用 Embedding 模型（例如 OpenAI text-embedding-3-small 或 Anthropic 的 Voyage）把每個段落轉成向量，存入向量資料庫。這個步驟只需要做一次。</p></section><section data-kind="步驟" data-label="2"><h3>把查詢問題也轉成向量（搜尋階段）</h3><p>使用者輸入問題時，用同一個 Embedding 模型把問題轉成向量，然後在資料庫裡找「向量最近」的幾個段落，把它們一起送給語言模型生成回答。</p></section><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>用來 index 和用來查詢的 Embedding 模型必須一樣。</strong>如果你用 text-embedding-3-small 建索引，查詢時也要用 text-embedding-3-small。不同模型的向量空間完全不同，混用結果會很差。</p></section></section><figure data-kind="示意"><div class="mini-prac-output">
+</div></figure><p data-kind="眉標">(01) · Semantic vs Keyword</p><h2>關鍵字搜尋 vs <em>語義搜尋</em></h2><p>傳統搜尋是字面匹配：你輸入「機器學習」，就只找包含這三個字的文件。如果文件裡寫的是「AI 訓練」，搜尋結果裡不會有它——即使它說的是同一件事。</p><p>語義搜尋解決這個問題。它的基礎是 Embedding：把文字轉換成數字向量，<strong>語義相近的文字在向量空間裡彼此靠近</strong>。</p><p data-kind="範例">關鍵字搜尋<br/>搜尋「貓」→ 只找到含「貓」字的文件<br/>「寵物」「貓咪」「虎斑」不會出現<br/>優點：速度快、結果可預測<br/>缺點：同義詞、換說法就找不到</p><p data-kind="範例">語義搜尋（向量搜尋）<br/>搜尋「貓」→ 找到所有語義相近的段落<br/>「寵物」「動物陪伴」「喵星人」都可能出現<br/>優點：理解語義，跨語言也能搜<br/>缺點：需要 Embedding 模型，速度稍慢</p><p data-kind="眉標">(02) · What is Embedding</p><h2>Embedding 的直覺：<br/>把文字變成<em>方向</em></h2><p>Embedding 就是把文字轉換成一串數字（向量），這串數字代表這段文字的「語義位置」。你不需要理解數學，只需要記住一個直覺：<strong>語義相近的文字，它們的向量方向也相近。</strong></p><figure data-kind="示意"><div class="big-quote">想像每段文字都是宇宙中的一個星球。<span>Embedding</span> 決定每個星球的座標。語義相似的文字是相鄰星球，搜尋就是找離你最近的那幾顆。</div></figure><p>實際操作時，你需要做兩件事：</p><section data-kind="步驟" data-label="1"><h3>把文件轉成向量（索引階段）</h3><p>把你的知識庫文件切成段落，用 Embedding 模型（例如 OpenAI text-embedding-3-small 或 Anthropic 的 Voyage）把每個段落轉成向量，存入向量資料庫。這個步驟只需要做一次。</p></section><section data-kind="步驟" data-label="2"><h3>把查詢問題也轉成向量（搜尋階段）</h3><p>使用者輸入問題時，用同一個 Embedding 模型把問題轉成向量，然後在資料庫裡找「向量最近」的幾個段落，把它們一起送給語言模型生成回答。</p></section><section data-kind="重點"><p>💡
+<strong>用來 index 和用來查詢的 Embedding 模型必須一樣。</strong>如果你用 text-embedding-3-small 建索引，查詢時也要用 text-embedding-3-small。不同模型的向量空間完全不同，混用結果會很差。
+</p></section><figure data-kind="示意"><div class="mini-prac-output">
 <div class="mini-prac-output-label">Level 1 / Level 2 完成線</div>
 <div class="mini-prac-output-text"><strong>Level 1 模擬成功：</strong>用本頁內建句子與假分數表完成流程卡，能判斷哪組語義相近、哪組應低分；這已達成本頁最低完成線。<br/><strong>Level 2 真實成功：</strong>才需要真的呼叫 embedding API，取得向量後用 Chroma 查出 top-3、distance / similarity 與模型名稱。模擬畫面不可當成真實 API 已接通。</div>
 </div></figure><figure data-kind="互動" data-value="part6/CH6-2.html#2"><div class="mini-prac" data-mp="ch6-2-mp1">
@@ -846,7 +848,9 @@ message: Rate limit reached for embeddings
 <tr><td><strong>Pinecone</strong></td><td>需要雲端託管、高可用</td><td>中（需要帳號）</td><td>有免費方案，最常被提到</td></tr>
 <tr><td><strong>Qdrant</strong></td><td>自建或雲端都需要</td><td>中</td><td>開源，效能好，支援 Rust</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>ℹ️</p></section><section data-kind="重點"><p><strong>初學者建議：</strong>從 Chroma 開始。它不需要任何帳號設定，一行 pip install 就能用，適合理解概念和建立原型。等你的應用需要雲端部署了，再考慮遷移到 Supabase 或 Pinecone。</p></section></section><figure data-kind="互動" data-value="part6/CH6-2.html#3"><div class="mini-prac" data-mp="ch6-2-mp2">
+</table><section data-kind="重點"><p>ℹ️
+<strong>初學者建議：</strong>從 Chroma 開始。它不需要任何帳號設定，一行 pip install 就能用，適合理解概念和建立原型。等你的應用需要雲端部署了，再考慮遷移到 Supabase 或 Pinecone。
+</p></section><figure data-kind="互動" data-value="part6/CH6-2.html#3"><div class="mini-prac" data-mp="ch6-2-mp2">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 2</span>
 <span class="mini-prac-time">約 20 分鐘</span>
@@ -931,7 +935,9 @@ Q6 今天午餐吃什麼（誘餌題，無相關資料）</div>
 <div class="decision-row"><div class="decision-cond">文件 &gt; 500 頁</div><div class="decision-action">RAG。長 context 成本太高，而且真的超過 context window 了。</div></div>
 <div class="decision-row"><div class="decision-cond">文件持續更新</div><div class="decision-action">RAG（有 incremental indexing）。長 context 每次都要重新載入所有內容。</div></div>
 <div class="decision-row"><div class="decision-cond">需要引用來源</div><div class="decision-action">RAG。可以在回答裡附上「來自第幾頁第幾段」的 metadata。</div></div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>🔑</p></section><section data-kind="重點"><p><strong>RAG 的代價是複雜度。</strong>你多了 Embedding 步驟、向量資料庫、Chunking 策略、Retrieval 品質調優。如果長 context 能解決問題，就不要加這些複雜度。</p></section></section><p data-kind="眉標">EXTENSION · 進階補充（非本頁最低完成線）</p><h2>延伸：<br/><em>Node.js 與 FastAPI 後端中介層</em></h2><p><strong>這一整段不是 CH6-2 的最低完成線。</strong>本頁主線已在 Embedding、向量搜尋流程卡與 Chroma 最小查詢完成；下方內容只供想回顧 API key、CORS、429 重試與後端代理的學員延伸閱讀，不需在本頁實作，也不取代 CH6-1 的後端中介層主題。</p><details><summary>
+</div></figure><section data-kind="重點"><p>🔑
+<strong>RAG 的代價是複雜度。</strong>你多了 Embedding 步驟、向量資料庫、Chunking 策略、Retrieval 品質調優。如果長 context 能解決問題，就不要加這些複雜度。
+</p></section><p data-kind="眉標">EXTENSION · 進階補充（非本頁最低完成線）</p><h2>延伸：<br/><em>Node.js 與 FastAPI 後端中介層</em></h2><p><strong>這一整段不是 CH6-2 的最低完成線。</strong>本頁主線已在 Embedding、向量搜尋流程卡與 Chroma 最小查詢完成；下方內容只供想回顧 API key、CORS、429 重試與後端代理的學員延伸閱讀，不需在本頁實作，也不取代 CH6-1 的後端中介層主題。</p><details><summary>
 情境 A
 Node.js Express 寫一個 /api/chat endpoint — 接前端請求、轉呼 ChatGPT、回傳結果
 </summary><figure data-kind="示意"><div class="ps-block">
@@ -1050,12 +1056,13 @@ async def chat(body: ChatIn):
         status = getattr(err, "status_code", 500)
         raise HTTPException(status_code=status, detail=str(err))
 
-# 跑法：uvicorn main:app --reload --port 8000</pre><p data-kind="看到"><strong>預期輸出（終端 + /docs）</strong><br/>$ uvicorn main:app --reload --port 8000<br/>INFO: Uvicorn running on http://127.0.0.1:8000<br/>[chat] {'prompt_tokens': 12, 'completion_tokens': 48, 'total_tokens': 60}<br/>$ curl -X POST http://localhost:8000/api/chat -H "Content-Type: application/json" -d '{"prompt":""}'<br/>HTTP/1.1 422 Unprocessable Entity<br/>{"detail":[{"type":"string_too_short","loc":["body","prompt"],"msg":"String should have at least 1 character"}]}<br/>瀏覽 http://localhost:8000/docs 可直接測呼叫，連 Postman 都省了。<br/>觀察差異：Node 版要自己 if 檢查 body；FastAPI 用 pydantic 型別自動擋，422 錯誤訊息也比較細。</p></details><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>延伸挑戰（挑 1–2 條，約 30 分鐘）</strong>
+# 跑法：uvicorn main:app --reload --port 8000</pre><p data-kind="看到"><strong>預期輸出（終端 + /docs）</strong><br/>$ uvicorn main:app --reload --port 8000<br/>INFO: Uvicorn running on http://127.0.0.1:8000<br/>[chat] {'prompt_tokens': 12, 'completion_tokens': 48, 'total_tokens': 60}<br/>$ curl -X POST http://localhost:8000/api/chat -H "Content-Type: application/json" -d '{"prompt":""}'<br/>HTTP/1.1 422 Unprocessable Entity<br/>{"detail":[{"type":"string_too_short","loc":["body","prompt"],"msg":"String should have at least 1 character"}]}<br/>瀏覽 http://localhost:8000/docs 可直接測呼叫，連 Postman 都省了。<br/>觀察差異：Node 版要自己 if 檢查 body；FastAPI 用 pydantic 型別自動擋，422 錯誤訊息也比較細。</p></details><section data-kind="重點"><p>💡
+<strong>延伸挑戰（挑 1–2 條，約 30 分鐘）</strong>
 </p><ul>
 <li><strong>接上你 Part 5 的前端</strong>：把你在 Part 5 做的前端聊天介面，fetch 網址從 OpenAI 官方端點改成 localhost:3000/api/chat（或 :8000），刪掉任何 VITE_OPENAI_API_KEY 之類的環境變數，確認金鑰完全沒進到 bundle。</li>
 <li><strong>加一層 log 計費</strong>：把 usage 寫進一個本地 SQLite（Node 用 better-sqlite3、Python 用 sqlite3 內建），欄位 ts / user_id / prompt_tokens / completion_tokens，未來好結算成本。</li>
 <li><strong>Node vs Python 選一個</strong>：寫一段自己的選型備忘錄（100 字內），回答「這個專案我選哪個？為什麼？」理由要具體（例：團隊熟 TypeScript / 想用 pydantic 驗資料 / 部署平台偏好）。</li>
-</ul></section></section><figure data-kind="示意"><div class="mini-prac-output">
+</ul></section><figure data-kind="示意"><div class="mini-prac-output">
 <div class="mini-prac-output-label">延伸 Quiz 使用方式</div>
 <div class="mini-prac-output-text">以下 API key / CORS / 429 題目只用來辨識錯誤原因與下一步處理，不列入本頁 Embedding / 向量搜尋最低完成線。</div>
 </div></figure><figure data-kind="互動" data-value="part6/CH6-2.html#4"><div class="quiz-grid" id="ch62-quiz">

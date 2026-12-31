@@ -872,7 +872,9 @@ git push -u origin main</pre>
 <div class="state-name">Repository</div>
 <div class="state-cmd">永久保存的快照紀錄</div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>暫存區（Staging Area）的用途：</strong>讓你在「commit 之前」先決定這次要包含哪些修改。你可以改了五個檔案，但只把其中三個加入這次的 commit——這讓每個 commit 的說明能更精確。</p></section></section><p data-kind="眉標">(02) · Basic Commands</p><h2>第一次使用 Git：<br/><em>init、add、commit</em> 三步驟</h2><p>打開終端機，切換到你的專案目錄。以下三個指令就是你 90% 的日常 Git 操作——先學熟這三個，其他的慢慢補。</p><section data-kind="步驟" data-label="1"><h3>初始化 Git 追蹤</h3><p>（只需做一次）<br/>
+</div></figure><section data-kind="重點"><p>💡
+<strong>暫存區（Staging Area）的用途：</strong>讓你在「commit 之前」先決定這次要包含哪些修改。你可以改了五個檔案，但只把其中三個加入這次的 commit——這讓每個 commit 的說明能更精確。
+</p></section><p data-kind="眉標">(02) · Basic Commands</p><h2>第一次使用 Git：<br/><em>init、add、commit</em> 三步驟</h2><p>打開終端機，切換到你的專案目錄。以下三個指令就是你 90% 的日常 Git 操作——先學熟這三個，其他的慢慢補。</p><section data-kind="步驟" data-label="1"><h3>初始化 Git 追蹤</h3><p>（只需做一次）<br/>
           在你的專案目錄下執行 <code>git init</code>。這會建立一個隱藏的 <code>.git</code> 資料夾，從此這個目錄的所有修改都能被追蹤。
         </p></section><section data-kind="步驟" data-label="2"><h3>把修改加入暫存區</h3><p><br/>
           執行 <code>git add 檔案名稱</code>，或用 <code>git add .</code> 一次加入所有修改。這是告訴 Git：「這些東西我要納入下一次的快照。」
@@ -937,7 +939,9 @@ git commit -m <span class="code-str">"初始版本：工具頁面基本架構完
 <td>需要找回特定版本時</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>commit 說明寫什麼？</strong>寫「改了什麼」沒那麼重要——Git 自己記得你改了哪些行。寫「為什麼改」才是關鍵。<br/>差別：<code>update button</code> vs <code>修正送出按鈕在 iOS Safari 無法點擊的問題</code>。三個月後翻紀錄，前者毫無幫助。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch5-3-mp1">
+</table><section data-kind="重點"><p>⚠️
+<strong>commit 說明寫什麼？</strong>寫「改了什麼」沒那麼重要——Git 自己記得你改了哪些行。寫「為什麼改」才是關鍵。<br/>差別：<code>update button</code> vs <code>修正送出按鈕在 iOS Safari 無法點擊的問題</code>。三個月後翻紀錄，前者毫無幫助。
+</p></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch5-3-mp1">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 1</span>
 <span class="mini-prac-time">約 10 分鐘</span>
@@ -1056,7 +1060,9 @@ git log --oneline
 <code>git checkout 4b1a034</code> — 你的工作目錄會暫時變成那個版本的狀態。看完後用 <code>git checkout main</code> 回到現在。
         </p></section><section data-kind="步驟" data-label="11"><h3>還</h3><p><strong>正式回到舊版本（產生一個新 commit）</strong><br/>
 <code>git revert a3f8c12</code> — 這會「反轉」指定的 commit，把它的修改撤銷，同時產生一筆新的紀錄。這是最安全的回溯方式，不會破壞歷史。
-        </p></section><section data-kind="重點"><section data-kind="重點"><p>🔑</p></section><section data-kind="重點"><p><strong>revert vs reset：</strong>初學者請優先使用 <code>git revert</code>——它在現有歷史上疊加「撤銷」，不破壞任何既有紀錄。<code>git reset --hard</code> 雖然「更徹底」，但會直接刪除歷史，操作錯誤的話真的回不來。</p></section></section><p>實際情境：你在 AI 協助下改了頁面，改到一半發現整個壞掉，但又不確定是哪步出錯。這時候的標準流程：</p><figure data-kind="示意"><div class="code-block">
+        </p></section><section data-kind="重點"><p>🔑
+<strong>revert vs reset：</strong>初學者請優先使用 <code>git revert</code>——它在現有歷史上疊加「撤銷」，不破壞任何既有紀錄。<code>git reset --hard</code> 雖然「更徹底」，但會直接刪除歷史，操作錯誤的話真的回不來。
+</p></section><p>實際情境：你在 AI 協助下改了頁面，改到一半發現整個壞掉，但又不確定是哪步出錯。這時候的標準流程：</p><figure data-kind="示意"><div class="code-block">
 <div class="code-block-header">
 <span class="code-block-lang">BASH</span>
 <span class="code-block-label">找出問題版本並回溯</span>
@@ -1074,7 +1080,9 @@ git checkout 7d2e901
 <span class="code-comment"># 確認是這個版本還好的？ 執行撤銷</span>
 git checkout main  <span class="code-comment"># 先回來</span>
 git revert b2c4d8e  <span class="code-comment"># 撤銷那個壞掉的 commit</span></pre>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>BEST PRACTICE · 提交頻率</p></section><section data-kind="重點"><p>不要等「全部完成」才提交。每完成一個小功能就 commit——改好了一個按鈕、加完了一段文字、測試通過了一個功能。<strong>commit 越小越具體，回溯就越精準。</strong>「改了一百個地方」的 commit 是 Git 最難利用的一種。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch5-3-mp2">
+</div></figure><section data-kind="重點"><p>BEST PRACTICE · 提交頻率
+不要等「全部完成」才提交。每完成一個小功能就 commit——改好了一個按鈕、加完了一段文字、測試通過了一個功能。<strong>commit 越小越具體，回溯就越精準。</strong>「改了一百個地方」的 commit 是 Git 最難利用的一種。
+</p></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch5-3-mp2">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 2</span>
 <span class="mini-prac-time">約 8 分鐘</span>
@@ -1213,7 +1221,9 @@ git push -u origin main
 git add .
 git commit -m <span class="code-str">"修正首頁 RWD 在手機橫向的顯示問題"</span>
 git push</pre>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>ℹ️</p></section><section data-kind="重點"><p><strong>GitHub 推送需要驗證：</strong>第一次推送時，GitHub 可能要求你輸入帳號密碼或設定 Personal Access Token（PAT）。2021 年後 GitHub 已停用密碼驗證——建議在 Settings → Developer settings → Personal access tokens 產生一個 token，用 token 代替密碼。</p></section></section><p>把程式碼推上 GitHub 之後，你同時得到了兩個額外好處：第一，下一節課（CH5-4）我們會從 GitHub 直接連接到部署平台，讓你的頁面有公開網址。第二，GitHub 本身就是你的作品集——面試、接案、展示，都可以直接分享 repo 連結。</p><figure data-kind="示意"><div class="preview-grid">
+</div></figure><section data-kind="重點"><p>ℹ️
+<strong>GitHub 推送需要驗證：</strong>第一次推送時，GitHub 可能要求你輸入帳號密碼或設定 Personal Access Token（PAT）。2021 年後 GitHub 已停用密碼驗證——建議在 Settings → Developer settings → Personal access tokens 產生一個 token，用 token 代替密碼。
+</p></section><p>把程式碼推上 GitHub 之後，你同時得到了兩個額外好處：第一，下一節課（CH5-4）我們會從 GitHub 直接連接到部署平台，讓你的頁面有公開網址。第二，GitHub 本身就是你的作品集——面試、接案、展示，都可以直接分享 repo 連結。</p><figure data-kind="示意"><div class="preview-grid">
 <div class="preview-card">
 <div class="preview-icon">🚀</div>
 <div>

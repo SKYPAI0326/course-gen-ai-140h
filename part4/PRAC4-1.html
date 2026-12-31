@@ -1661,12 +1661,14 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 - 急件勾選時顯示紅色小字「急件會影響品質請審慎評估」
 - 手機 375px 下輸入區在上、結果區在下（單欄）
 
-【輸出格式】直接輸出完整 HTML。</pre><p>預期輸出｜UI 欄位 + 輸出格式</p><p data-kind="看到"><strong>UI 欄位</strong>：頁數 number、功能 checkbox × 5、複雜度 select、交期 select、計算過程明細、價格區間、預估交期、複製 / 預約按鈕。<br/><strong>輸出格式</strong>：<code>{pages, addons:[], complexityMultiplier, rushMultiplier, base, addonTotal, subtotal, tax, totalMin, totalMax, estimatedDays}</code>；空值回傳 <code>{status:"incomplete"}</code>。</p></details><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>延伸挑戰 · 把報價試算器推到真的被用。</strong>
+【輸出格式】直接輸出完整 HTML。</pre><p>預期輸出｜UI 欄位 + 輸出格式</p><p data-kind="看到"><strong>UI 欄位</strong>：頁數 number、功能 checkbox × 5、複雜度 select、交期 select、計算過程明細、價格區間、預估交期、複製 / 預約按鈕。<br/><strong>輸出格式</strong>：<code>{pages, addons:[], complexityMultiplier, rushMultiplier, base, addonTotal, subtotal, tax, totalMin, totalMax, estimatedDays}</code>；空值回傳 <code>{status:"incomplete"}</code>。</p></details><section data-kind="重點"><p>💡
+
+<strong>延伸挑戰 · 把報價試算器推到真的被用。</strong>
 </p><ol>
 <li><strong>做你自家業務的版本。</strong>不要只做練習題裡的三個情境，把報價邏輯換成你真實在接的業務（甚至你家親戚的攤販也算）。AI 幫你把複雜收費邏輯可視化，比「做完留在桌面」有意義多了。</li>
 <li><strong>加報價備存 + email 通知。</strong>光複製純文字不夠。在 Prompt 裡加一句「點擊『寄估價』後用 EmailJS 寄給 email 輸入欄位的信箱（同時副本給自己）」，把工具從「估完就丟」升級成「估完有線索」。</li>
 <li><strong>產出 PDF 估價單。</strong>用 html2pdf.js 或 window.print() 把結果區轉成可列印 PDF，客戶收到正式文件的感受跟純文字差一個層級。報價單通過率通常會提升。</li>
-</ol></section></section><figure data-kind="互動" data-value="part4/PRAC4-1.html#8"><div class="quiz-grid">
+</ol></section><figure data-kind="互動" data-value="part4/PRAC4-1.html#8"><div class="quiz-grid">
 <div class="quiz-item" data-correct="C">
 <div class="quiz-q"><span class="quiz-q-num">1</span>一個可用的報價試算器，必備的三個要素是？</div>
 <div class="quiz-opts">

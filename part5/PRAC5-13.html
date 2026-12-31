@@ -716,7 +716,9 @@ figure[data-kind="示意"] .reveal.in,figure[data-kind="互動"] .reveal.in{opac
 <div class="outcome-item"><div class="outcome-dot"></div>用⑦提示詞一次讓 AI 產出單檔 HTML 個人介紹頁</div>
 <div class="outcome-item"><div class="outcome-dot"></div>照 CH5-5 五步把 HTML 部署到 GitHub Pages 取得公開網址</div>
 <div class="outcome-item"><div class="outcome-dot"></div>看懂 4 種常見卡關情境並獨立修復</div>
-</div></figure><p data-kind="眉標">(01) 破題</p><h2>行政小陳的 6 分鐘個人網站</h2><p>行政小陳要轉職找新工作了。下週要面試一家數位行銷公司。</p><p>履歷投出去後，她想到一件事：<strong>「面試官 Google 我的名字，會看到什麼？」</strong></p><p>答案是：LinkedIn 半成品、十年前的部落格、噗浪上的廢文、一張高中畢業照。</p><p>她想做一個「個人介紹單頁」放最新的自己——但她不會寫程式碼。</p><p>平常做 PowerPoint 沒問題，但 PowerPoint 不能變網頁；用免費 Notion 模板可以，但<strong>那不像「自己做的」</strong>；用 Wix / Webflow 又要學一套新介面。</p><p>她在課堂上學過一個提示詞——<strong>⑦ 一鍵生個人單頁網站</strong>。</p><p>3 分鐘把資料貼給 Gemini，3 分鐘走 CH5-5 五步上 GitHub Pages，<strong>6 分鐘她有了 <code>https://chen-hr.github.io/about-me/</code></strong>。</p><p>面試官打開來，看到一頁簡潔現代、米白底、手機打開也漂亮的個人介紹。<strong>她錄取了。</strong></p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>這 1 小時，我們把⑦這張提示詞卡做成你的第一個「60 分鐘交付成品」。</strong>你會帶著一個 <code>https://{你的帳號}.github.io/{repo}</code> 的網址離開教室。</p></section></section><p data-kind="眉標">(02) 提示詞卡</p><h2>⑦ 一鍵生個人單頁網站——原版提示詞</h2><p>這張卡來自 <code>fun-apps.html</code> ⑦，是課堂彩蛋中學員反應最好的一張。今天我們不只貼提示詞，還要走完整部署流程。</p><figure data-kind="示意"><div class="prompt-card">
+</div></figure><p data-kind="眉標">(01) 破題</p><h2>行政小陳的 6 分鐘個人網站</h2><p>行政小陳要轉職找新工作了。下週要面試一家數位行銷公司。</p><p>履歷投出去後，她想到一件事：<strong>「面試官 Google 我的名字，會看到什麼？」</strong></p><p>答案是：LinkedIn 半成品、十年前的部落格、噗浪上的廢文、一張高中畢業照。</p><p>她想做一個「個人介紹單頁」放最新的自己——但她不會寫程式碼。</p><p>平常做 PowerPoint 沒問題，但 PowerPoint 不能變網頁；用免費 Notion 模板可以，但<strong>那不像「自己做的」</strong>；用 Wix / Webflow 又要學一套新介面。</p><p>她在課堂上學過一個提示詞——<strong>⑦ 一鍵生個人單頁網站</strong>。</p><p>3 分鐘把資料貼給 Gemini，3 分鐘走 CH5-5 五步上 GitHub Pages，<strong>6 分鐘她有了 <code>https://chen-hr.github.io/about-me/</code></strong>。</p><p>面試官打開來，看到一頁簡潔現代、米白底、手機打開也漂亮的個人介紹。<strong>她錄取了。</strong></p><section data-kind="重點"><p>💡
+<strong>這 1 小時，我們把⑦這張提示詞卡做成你的第一個「60 分鐘交付成品」。</strong>你會帶著一個 <code>https://{你的帳號}.github.io/{repo}</code> 的網址離開教室。
+</p></section><p data-kind="眉標">(02) 提示詞卡</p><h2>⑦ 一鍵生個人單頁網站——原版提示詞</h2><p>這張卡來自 <code>fun-apps.html</code> ⑦，是課堂彩蛋中學員反應最好的一張。今天我們不只貼提示詞，還要走完整部署流程。</p><figure data-kind="示意"><div class="prompt-card">
 <div class="prompt-card-meta">
 <span class="prompt-card-tag">貼給 ChatGPT / Claude / Gemini Canvas</span>
 <span class="prompt-card-stars">★★★★</span>
@@ -806,7 +808,11 @@ Gemini
 <td>同樣米白底、單欄堆疊、字體放大、卡片變單列、聯絡按鈕全寬</td>
 </tr>
 </tbody>
-</table><p data-kind="看到">實際 AI 產出每次略有差異，重點是確認：① 米白底 ② 手機版不跑版 ③ 聯絡方式有出現</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>做到這步，記得點 Gemini Canvas 右上的「Preview」按鈕 → 預覽視窗跳出完整網頁 → 把瀏覽器拉窄，確認手機版字級正常、不跑版。這是判斷「AI 產出能不能直接用」的最快方式。</p></section></section><p data-kind="眉標">(04) 部署</p><h2>走 CH5-5 五步——把 HTML 變成可分享連結</h2><section data-kind="重點"><section data-kind="重點"><p>🔁</p></section><section data-kind="重點"><p><strong>這部分回頭走 CH5-5 五步</strong>，不重複教，只給你今天的對應動作。沒跑過 CH5-5？先回去看 CH5-5 教案再來。</p></section></section><table>
+</table><p data-kind="看到">實際 AI 產出每次略有差異，重點是確認：① 米白底 ② 手機版不跑版 ③ 聯絡方式有出現</p><section data-kind="重點"><p>💡
+做到這步，記得點 Gemini Canvas 右上的「Preview」按鈕 → 預覽視窗跳出完整網頁 → 把瀏覽器拉窄，確認手機版字級正常、不跑版。這是判斷「AI 產出能不能直接用」的最快方式。
+</p></section><p data-kind="眉標">(04) 部署</p><h2>走 CH5-5 五步——把 HTML 變成可分享連結</h2><section data-kind="重點"><p>🔁
+<strong>這部分回頭走 CH5-5 五步</strong>，不重複教，只給你今天的對應動作。沒跑過 CH5-5？先回去看 CH5-5 教案再來。
+</p></section><table>
 <thead>
 <tr>
 <th>Step</th>
@@ -866,20 +872,24 @@ Gemini
 <div class="error-symptom">症狀：在 github.dev 改完、commit 完，打開 Pages 網址還是舊版。<br/>原因：瀏覽器有快取，看到的是舊內容。</div>
 <div class="error-fix-label">修法：</div>
 <div class="error-fix"><strong>Cmd+Shift+R</strong>（Mac）/ <strong>Ctrl+Shift+R</strong>（Windows）強制重新整理。等 1–3 分鐘讓 GitHub Pages 部署完再刷。</div>
-</div></figure><p data-kind="眉標">(06) 動手做</p><h2>現在輪到你——15 分鐘做出自己的個人介紹頁</h2><p>用⑦提示詞 + 你自己的資料 + CH5-5 五步，做出一個你自己的個人介紹頁。</p><section data-kind="重點"><section data-kind="重點"><p>📝</p></section><section data-kind="重點"><p><strong>貼資料前先想 5 分鐘：</strong><br/>
+</div></figure><p data-kind="眉標">(06) 動手做</p><h2>現在輪到你——15 分鐘做出自己的個人介紹頁</h2><p>用⑦提示詞 + 你自己的資料 + CH5-5 五步，做出一個你自己的個人介紹頁。</p><section data-kind="重點"><p>📝
+<strong>貼資料前先想 5 分鐘：</strong><br/>
       1. 姓名 + 一句話定位（你是誰、做什麼、想去哪）<br/>
       2. 關於我（50–100 字）<br/>
       3. 3 項技能（每項 1 句話）<br/>
       4. 3 個作品（可填「待補 + 一句話」）<br/>
       5. 聯絡方式（Email 或 LinkedIn）<br/><br/>
-      資料越具體，AI 產出越好看。</p></section></section><figure data-kind="示意"><div class="challenge-box">
+      資料越具體，AI 產出越好看。
+</p></section><figure data-kind="示意"><div class="challenge-box">
 <div class="challenge-label">驗收門檻 · 要拿到 1 個成品</div>
 <div class="challenge-list">
 <div class="challenge-item"><div class="ci-num">✅</div><div>拿到 <code>https://{你的帳號}.github.io/{repo}/</code> 網址</div></div>
 <div class="challenge-item"><div class="ci-num">✅</div><div>手機打開字級正常、不跑版</div></div>
 <div class="challenge-item"><div class="ci-num">✅</div><div>把網址貼給旁邊同學或助教，他能打開看到你的頁面</div></div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>講師建議</strong>：學員若卡 5 分鐘，用 CH5-5 的「除錯回貼三段式」貼回 AI 問。助教 C（AI 程式碼問題）是本單元最忙的人——把「除錯回貼三段式」貼紙放在每個學員桌上。</p></section></section><p data-kind="眉標">(07) 收尾</p><h2>你剛剛 60 分鐘做了什麼</h2><p>你做到的
+</div></figure><section data-kind="重點"><p>💡
+<strong>講師建議</strong>：學員若卡 5 分鐘，用 CH5-5 的「除錯回貼三段式」貼回 AI 問。助教 C（AI 程式碼問題）是本單元最忙的人——把「除錯回貼三段式」貼紙放在每個學員桌上。
+</p></section><p data-kind="眉標">(07) 收尾</p><h2>你剛剛 60 分鐘做了什麼</h2><p>你做到的
 
 ✓用⑦提示詞讓 AI 產出單檔 HTML
 ✓走 CH5-5 五步部署到 GitHub Pages
@@ -899,7 +909,9 @@ Gemini
 <li>→放在 Email 簽名檔</li>
 <li>→投履歷時當「個人作品」連結</li>
 <li>→跟朋友炫耀「我做的網頁」</li>
-</ul><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>明天可以做的事</strong>：把網址換掉內容 → 變成「面試專用版」「客戶提案版」「同學會聯絡簿版」——同一個提示詞 + 不同資料，60 分鐘有新版本。</p></section></section><p data-kind="眉標">(08) 自學包 · 1 小時</p><h2>變化版練習——三選一或全做</h2><p>同一份個人資料、開三個 Gemini Canvas 分頁、各跑一個變化版、各部署一個 repo。</p><figure data-kind="示意"><div class="variant-cards">
+</ul><section data-kind="重點"><p>💡
+<strong>明天可以做的事</strong>：把網址換掉內容 → 變成「面試專用版」「客戶提案版」「同學會聯絡簿版」——同一個提示詞 + 不同資料，60 分鐘有新版本。
+</p></section><p data-kind="眉標">(08) 自學包 · 1 小時</p><h2>變化版練習——三選一或全做</h2><p>同一份個人資料、開三個 Gemini Canvas 分頁、各跑一個變化版、各部署一個 repo。</p><figure data-kind="示意"><div class="variant-cards">
 <!-- 變化版 A -->
 <div class="prompt-card">
 <div class="prompt-card-meta">

@@ -866,7 +866,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <li>載入狀態（等待時顯示什麼）</li>
 <li>錯誤狀態（出錯時顯示什麼）</li>
 </ul>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>◆</p></section><section data-kind="重點"><p><strong>告訴 AI 你想要的工具時，不需要說「用 flex 還是 grid」，而是說「我想要左邊輸入、右邊顯示結果」。</strong>描述你要的行為，讓 AI 決定怎麼實作。</p></section></section><p data-kind="眉標">(02) · From Requirement to Prompt</p><h2>怎麼把需求轉譯成工具生成指令</h2><p>工具生成指令和一般對話不同——你需要描述的是「行為」，不是「外觀」。精確的指令讓 AI 可以直接動手，模糊的指令只會讓 AI 猜來猜去。</p><p data-kind="範例">模糊需求（AI 猜來猜去）<br/>「做一個幫我算薪資的工具」</p><p data-kind="範例">精確指令（AI 可以直接做）<br/>「做一個 HTML 頁面工具，包含：<em>① 基本薪資輸入框（數字，預設28000）② 加班時數輸入框（數字，預設0）③ 加班費率下拉選單（1.34倍/1.67倍/2倍）④ 按下「計算」按鈕後，顯示：每小時工資（基本薪資÷240）和本月加班費（時薪×時數×費率）⑤ 輸出區要有複製到剪貼簿按鈕</em>」</p><section data-kind="重點"><section data-kind="重點"><p>◎</p></section><section data-kind="重點"><p><strong>精確指令的四個要素：</strong><br/>① 每個輸入欄位（類型 + 標籤 + 預設值）<br/>② 運算邏輯（公式或條件，用自然語言寫）<br/>③ 輸出格式（數字/文字/表格？需不需要複製按鈕？）<br/>④ 驗證規則（什麼情況不能送出？）</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch4-1-mp1">
+</div></figure><section data-kind="重點"><p>◆
+<strong>告訴 AI 你想要的工具時，不需要說「用 flex 還是 grid」，而是說「我想要左邊輸入、右邊顯示結果」。</strong>描述你要的行為，讓 AI 決定怎麼實作。
+</p></section><p data-kind="眉標">(02) · From Requirement to Prompt</p><h2>怎麼把需求轉譯成工具生成指令</h2><p>工具生成指令和一般對話不同——你需要描述的是「行為」，不是「外觀」。精確的指令讓 AI 可以直接動手，模糊的指令只會讓 AI 猜來猜去。</p><p data-kind="範例">模糊需求（AI 猜來猜去）<br/>「做一個幫我算薪資的工具」</p><p data-kind="範例">精確指令（AI 可以直接做）<br/>「做一個 HTML 頁面工具，包含：<em>① 基本薪資輸入框（數字，預設28000）② 加班時數輸入框（數字，預設0）③ 加班費率下拉選單（1.34倍/1.67倍/2倍）④ 按下「計算」按鈕後，顯示：每小時工資（基本薪資÷240）和本月加班費（時薪×時數×費率）⑤ 輸出區要有複製到剪貼簿按鈕</em>」</p><section data-kind="重點"><p>◎
+<strong>精確指令的四個要素：</strong><br/>① 每個輸入欄位（類型 + 標籤 + 預設值）<br/>② 運算邏輯（公式或條件，用自然語言寫）<br/>③ 輸出格式（數字/文字/表格？需不需要複製按鈕？）<br/>④ 驗證規則（什麼情況不能送出？）
+</p></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch4-1-mp1">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 1</span>
 <span class="mini-prac-time">約 10 分鐘</span>
@@ -952,7 +956,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <span class="ir-saved" hidden=""></span>
 <button class="ir-export">匯出我的反思 .md</button>
 </div>
-</div></figure><p data-kind="眉標">(03) · Error Design</p><h2>重設、驗證、錯誤訊息：讓工具不怕被亂用</h2><p>你只需要用中文說「當 XX 欄位是空的時，不要讓使用者送出，顯示『請先填寫 XX』」，AI 就會幫你加入驗證邏輯。</p><h3>輸入驗證</h3><p>「欄位不能是空的」「數字必須大於0」「日期必須是今天或以後」<br/><br/>告訴 AI 規則，它會寫 if 判斷。</p><h3>重設功能</h3><p>「加一個清除按鈕，點下去清空所有輸入和輸出」<br/><br/>最簡單的功能，AI 一行就能做到。</p><h3>錯誤訊息</h3><p>「輸入不合法時，用紅色文字提示，不要彈出 alert」<br/><br/>指定訊息位置和樣式，讓工具有好的 UX。</p><section data-kind="重點"><section data-kind="重點"><p>ℹ</p></section><section data-kind="重點"><p>不要讓工具在輸入空的時候輸出空白或錯誤。設計一個清楚的「必填但未填」提示，比事後解釋為什麼沒有結果更好用。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch4-1-mp2">
+</div></figure><p data-kind="眉標">(03) · Error Design</p><h2>重設、驗證、錯誤訊息：讓工具不怕被亂用</h2><p>你只需要用中文說「當 XX 欄位是空的時，不要讓使用者送出，顯示『請先填寫 XX』」，AI 就會幫你加入驗證邏輯。</p><h3>輸入驗證</h3><p>「欄位不能是空的」「數字必須大於0」「日期必須是今天或以後」<br/><br/>告訴 AI 規則，它會寫 if 判斷。</p><h3>重設功能</h3><p>「加一個清除按鈕，點下去清空所有輸入和輸出」<br/><br/>最簡單的功能，AI 一行就能做到。</p><h3>錯誤訊息</h3><p>「輸入不合法時，用紅色文字提示，不要彈出 alert」<br/><br/>指定訊息位置和樣式，讓工具有好的 UX。</p><section data-kind="重點"><p>ℹ
+不要讓工具在輸入空的時候輸出空白或錯誤。設計一個清楚的「必填但未填」提示，比事後解釋為什麼沒有結果更好用。
+</p></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch4-1-mp2">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 2</span>
 <span class="mini-prac-time">約 8 分鐘</span>

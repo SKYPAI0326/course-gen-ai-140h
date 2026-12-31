@@ -762,7 +762,9 @@ app.post('/api/stream', async (req, res) =&gt; {
   res.write('data: [DONE]\n\n');
   res.end();
 });
-    </pre><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>前端用 EventSource 接收。</strong>建立 <code>new EventSource('/api/stream?prompt=...')</code>，在 <code>onmessage</code> 事件中把每個 chunk 附加到 DOM，就能實現打字機效果。注意 EventSource 只支援 GET，若需 POST 改用 <code>fetch</code> 搭配 ReadableStream。</p></section></section><p data-kind="眉標">(02)</p><h2>實戰演練：<em>把 Streaming 變成會打字的聊天介面</em></h2><p>理論講完了，現在補一段完整可跑的路徑：先用假 stream log 判讀畫面是否逐段累積、能否取消、錯誤如何顯示；有環境者再把後端用 Server-Sent Events 把 AI 回覆一段段推給前端。模擬判讀是 Level 1，真跑 /api/stream 是 Level 2。</p><figure data-kind="示意"><div class="mini-prac-output">
+    </pre><section data-kind="重點"><p>💡
+<strong>前端用 EventSource 接收。</strong>建立 <code>new EventSource('/api/stream?prompt=...')</code>，在 <code>onmessage</code> 事件中把每個 chunk 附加到 DOM，就能實現打字機效果。注意 EventSource 只支援 GET，若需 POST 改用 <code>fetch</code> 搭配 ReadableStream。
+</p></section><p data-kind="眉標">(02)</p><h2>實戰演練：<em>把 Streaming 變成會打字的聊天介面</em></h2><p>理論講完了，現在補一段完整可跑的路徑：先用假 stream log 判讀畫面是否逐段累積、能否取消、錯誤如何顯示；有環境者再把後端用 Server-Sent Events 把 AI 回覆一段段推給前端。模擬判讀是 Level 1，真跑 /api/stream 是 Level 2。</p><figure data-kind="示意"><div class="mini-prac-output">
 <div class="mini-prac-output-label">Level 1 模擬成功 · 假 stream log</div>
 <div class="mini-prac-output-text">用下列 log 判斷三件事：文字是否逐段累積、Cancel 後是否停止、錯誤是否顯示給使用者。<br/><code>00:00 status=pending</code><br/><code>00:01 data: {"delta":"你好"}</code><br/><code>00:02 data: {"delta":"，這是逐段"}</code><br/><code>00:03 cancel clicked → request aborted</code><br/><code>error case: data: {"error":"429 rate_limit_error"}</code></div>
 </div></figure><figure data-kind="示意"><div class="mini-prac-output">
@@ -918,12 +920,13 @@ async function ask(prompt){
 
 sendBtn.onclick = () =&gt; ask('請用 3 點介紹台北的早餐文化，每點 60 字。');
 cancelBtn.onclick = () =&gt; controller?.abort();
-&lt;/script&gt;</pre><p data-kind="看到"><strong>預期輸出（畫面行為）</strong><br/>按送出：按鈕變灰、取消按鈕啟用、游標方塊在文字尾端一閃一閃。<br/>輸出累積：「台北的早餐文化可分為三個面向：1. 傳統……」邊收邊長、頁面不阻塞。<br/>中途按取消：0.3 秒內游標消失、按鈕狀態互換；DevTools Network 對應那個 request 狀態變 (canceled)。<br/>再按送出一次：清空舊內容重新開始收，不會接在舊文字後面。<br/>prefers-reduced-motion 開啟時游標變成半透明不閃，符合 a11y。</p></details><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>延伸挑戰（挑 1–2 條，約 30 分鐘）</strong>
+&lt;/script&gt;</pre><p data-kind="看到"><strong>預期輸出（畫面行為）</strong><br/>按送出：按鈕變灰、取消按鈕啟用、游標方塊在文字尾端一閃一閃。<br/>輸出累積：「台北的早餐文化可分為三個面向：1. 傳統……」邊收邊長、頁面不阻塞。<br/>中途按取消：0.3 秒內游標消失、按鈕狀態互換；DevTools Network 對應那個 request 狀態變 (canceled)。<br/>再按送出一次：清空舊內容重新開始收，不會接在舊文字後面。<br/>prefers-reduced-motion 開啟時游標變成半透明不閃，符合 a11y。</p></details><section data-kind="重點"><p>💡
+<strong>延伸挑戰（挑 1–2 條，約 30 分鐘）</strong>
 </p><ul>
 <li><strong>接上你 Part 5 的聊天介面</strong>：把原本的一次性 /api/chat 換成 /api/stream + 情境 B 的打字機邏輯。打開新舊版各跑一次長回答，錄一段 10 秒影片比對 UX 差異。</li>
 <li><strong>首 token 延遲量測</strong>：在情境 A 的前端加一個 calc，記錄「送出 → 收到第一個 delta」的毫秒數，連打 10 次取平均。寫成一張表比較 ChatGPT / Claude / Gemini 哪個首 token 最快。</li>
 <li><strong>網路壞掉時的 UI</strong>：用 DevTools 的 Network throttling 選 Offline，在 streaming 中途切掉，檢查你的前端會不會卡在 streaming 狀態、會不會顯示有意義的錯誤。補上 timeout + 重連提示。</li>
-</ul></section></section><figure data-kind="互動" data-value="part6/CH6-5.html#2"><div class="quiz-grid" id="ch65-quiz">
+</ul></section><figure data-kind="互動" data-value="part6/CH6-5.html#2"><div class="quiz-grid" id="ch65-quiz">
 <div class="quiz-item" data-correct="b">
 <div class="quiz-q"><span class="quiz-q-num">1</span>AI 聊天應用要串流輸出，SSE 跟 WebSocket 該選哪個？</div>
 <div class="quiz-options">

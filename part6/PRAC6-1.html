@@ -1342,12 +1342,14 @@ sources: [<br/>
   {"date":"2026-01-25","type":"週會","section":"decisions"}<br/>
 ]<br/>
 metadata_filter_used: date &gt;= 2026-01-01 AND date &lt;= 2026-03-31, section = decisions</code><br/>
-<strong>判讀重點</strong>：檢查 <code>metadata_filter_used</code>——若時間詞沒轉成 date filter，答案會把 Q2 / Q3 的決策也混進來。跨會議題要用清單不要混文；出現「團隊成員表示…」沒名字的敘述 = 幻覺，改 prompt 強化「無發言人時明寫未記錄」。</p></details><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>PRAC6-2 延伸挑戰預告</strong>
+<strong>判讀重點</strong>：檢查 <code>metadata_filter_used</code>——若時間詞沒轉成 date filter，答案會把 Q2 / Q3 的決策也混進來。跨會議題要用清單不要混文；出現「團隊成員表示…」沒名字的敘述 = 幻覺，改 prompt 強化「無發言人時明寫未記錄」。</p></details><section data-kind="重點"><p>💡
+
+<strong>PRAC6-2 延伸挑戰預告</strong>
 </p><ul>
 <li><strong>做一個你公司 20 份文件的 RAG</strong>：挑 20 份你真的每天會翻的文件（SOP、規格、合約模板、FAQ），走完 ingest → chunk → embed → retrieve → generate 全流程。</li>
 <li><strong>測 10 題準確率</strong>：列 10 題同事平常會問的題目（7 題資料內有、3 題資料外），跑完記 pass / fail，目標是資料內題 ≥ 8/7 準確、資料外題 3/3 正確拒答。</li>
 <li><strong>加「我不知道」fallback</strong>：檢索最高相似度低於 0.35（或你自己調出來的閾值）時，強制模型回「本 RAG 知識庫中未找到相關內容，建議聯絡 XX」——沒有這層 fallback 的 RAG 就是幻覺製造機。下方提供可直接貼上的 fallback prompt。</li>
-</ul></section></section><details><summary>
+</ul></section><details><summary>
 補充 · 「文件無答案」fallback prompt
 retrieval miss 或最高相似度低於閾值時觸發，強迫模型用標準格式回應而不是腦補。
 </summary><figure data-kind="示意"><div class="ps-block">

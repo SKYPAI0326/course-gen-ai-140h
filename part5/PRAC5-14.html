@@ -705,7 +705,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div><span>用提示詞讓 AI 產出單檔 HTML 互動小遊戲（Wordle / 記憶配對 / 打地鼠 三選一）</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>學會「請用 localStorage 存 [某物]」這招，讓任何工具記得最高分、偏好設定</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>走完 CH5-5 五步部署，拿到可分享的 GitHub Pages 網址</span></div>
-</div></figure><p data-kind="眉標">(01) · 破題</p><h2>6 分鐘讓新人記住 16 個同事名字</h2><p>下班時間 6 點半，行政小陳跟同事在茶水間聊天。</p><p>同事說：「上週你的個人單頁網站做超快，是怎麼弄的？」</p><p>她想到一個更好玩的點子：「<strong>新人到職這週，要不要我做一個『同事姓名記憶配對遊戲』，讓他用玩遊戲的方式背名字？</strong>」</p><p>3 分鐘她貼提示詞給 Claude Artifacts、3 分鐘走 CH5-5 五步、6 分鐘新人桌上多了一個網址 —— 點開是 16 張卡片配對遊戲、每張卡片背後是部門同事的名字和頭像、配對成功會發出叮咚聲。</p><p>新人邊玩邊笑，<strong>一週後她全部 16 個同事姓名都認得</strong>。</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>這 1 小時，我們把「<strong>遊戲也只是 HTML</strong>」這個觀念內化。你選任一種遊戲，跑完整流程，拿到可分享網址。</p></section></section><p data-kind="眉標">(02) · 概念</p><h2>三選一提示詞卡——先挑遊戲，再跑流程</h2><p>今天有 3 種遊戲，<strong>任挑一個</strong>跑完整流程。現場示範用選項 B 記憶配對，自學包三個都跑完。</p><figure data-kind="示意"><div class="prompt-cards">
+</div></figure><p data-kind="眉標">(01) · 破題</p><h2>6 分鐘讓新人記住 16 個同事名字</h2><p>下班時間 6 點半，行政小陳跟同事在茶水間聊天。</p><p>同事說：「上週你的個人單頁網站做超快，是怎麼弄的？」</p><p>她想到一個更好玩的點子：「<strong>新人到職這週，要不要我做一個『同事姓名記憶配對遊戲』，讓他用玩遊戲的方式背名字？</strong>」</p><p>3 分鐘她貼提示詞給 Claude Artifacts、3 分鐘走 CH5-5 五步、6 分鐘新人桌上多了一個網址 —— 點開是 16 張卡片配對遊戲、每張卡片背後是部門同事的名字和頭像、配對成功會發出叮咚聲。</p><p>新人邊玩邊笑，<strong>一週後她全部 16 個同事姓名都認得</strong>。</p><section data-kind="重點"><p>💡
+這 1 小時，我們把「<strong>遊戲也只是 HTML</strong>」這個觀念內化。你選任一種遊戲，跑完整流程，拿到可分享網址。
+</p></section><p data-kind="眉標">(02) · 概念</p><h2>三選一提示詞卡——先挑遊戲，再跑流程</h2><p>今天有 3 種遊戲，<strong>任挑一個</strong>跑完整流程。現場示範用選項 B 記憶配對，自學包三個都跑完。</p><figure data-kind="示意"><div class="prompt-cards">
 <!-- 選項 A — Wordle -->
 <div class="prompt-card">
 <div class="pc-header">
@@ -796,10 +798,17 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
       ・點兩張是同一對 → 配對成功 + 叮咚音效<br/>
       ・點兩張不同 → 1 秒後翻回去<br/>
       ・全部配完 → 跳出「恭喜！X 步、Y 秒」
-      </p><p data-kind="看到">你沒寫一個字程式碼——翻牌動畫、配對判斷、音效、計時、最高分紀錄，全部 Claude 寫好了。</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>主題換一換就是全新工具：</strong>課程術語（AI 名詞配解釋）、公司產品（產品配特色）、英文單字（單字配中文）—— 只要換 8 對內容，遊戲邏輯完全相同。</p></section></section><p data-kind="眉標">(04) · 元能力</p><h2>「遊戲要存最高分」這招要背起來</h2><p>這是本單元最值得帶走的「元能力」：你不需要懂 <code>localStorage</code> 是什麼，<strong>只要會在提示詞裡指名</strong>。</p><section data-kind="重點"><p data-kind="眉標">背起來這個句型</p><section data-kind="重點"><p>「請用 localStorage 存 [某個東西]，下次打開還在。」</p></section><section data-kind="重點"><p>凡是你做的小遊戲、小工具，只要結果想存下來（最高分、設定、上次填過的內容），在原提示詞末尾加一句就好。</p></section><p>範例：
+      </p><p data-kind="看到">你沒寫一個字程式碼——翻牌動畫、配對判斷、音效、計時、最高分紀錄，全部 Claude 寫好了。</p><section data-kind="重點"><p>💡
+<strong>主題換一換就是全新工具：</strong>課程術語（AI 名詞配解釋）、公司產品（產品配特色）、英文單字（單字配中文）—— 只要換 8 對內容，遊戲邏輯完全相同。
+</p></section><p data-kind="眉標">(04) · 元能力</p><h2>「遊戲要存最高分」這招要背起來</h2><p>這是本單元最值得帶走的「元能力」：你不需要懂 <code>localStorage</code> 是什麼，<strong>只要會在提示詞裡指名</strong>。</p><section data-kind="重點"><p data-kind="眉標">背起來這個句型</p><p>「請用 localStorage 存 [某個東西]，下次打開還在。」
+凡是你做的小遊戲、小工具，只要結果想存下來（最高分、設定、上次填過的內容），在原提示詞末尾加一句就好。
+
+範例：
 </p><pre data-kind="複製">「請用 localStorage 存玩家最高分，下次打開還在。」
 「請用 localStorage 存最後一次填過的姓名和 Email，下次打開自動填回去。」
-「請用 localStorage 存深色 / 淺色模式偏好，下次打開記得。」</pre></section><p>你不需要知道：localStorage 是什麼（瀏覽器內建的小資料庫）、它怎麼存（key-value 字串）、容量多大（5MB，遊戲分數綽綽有餘）。<strong>你只要會「指名」這個功能存在。AI 會自動把對應的 JS 程式碼補進去。</strong></p><p data-kind="眉標">(05) · 部署</p><h2>走 CH5-5 五步，拿到可分享網址</h2><section data-kind="重點"><section data-kind="重點"><p>↩</p></section><section data-kind="重點"><p>完整步驟在 <strong>CH5-5 節</strong>，這裡只列本單元對應的操作——不重複教，複習用。</p></section></section><table>
+「請用 localStorage 存深色 / 淺色模式偏好，下次打開記得。」</pre></section><p>你不需要知道：localStorage 是什麼（瀏覽器內建的小資料庫）、它怎麼存（key-value 字串）、容量多大（5MB，遊戲分數綽綽有餘）。<strong>你只要會「指名」這個功能存在。AI 會自動把對應的 JS 程式碼補進去。</strong></p><p data-kind="眉標">(05) · 部署</p><h2>走 CH5-5 五步，拿到可分享網址</h2><section data-kind="重點"><p>↩
+完整步驟在 <strong>CH5-5 節</strong>，這裡只列本單元對應的操作——不重複教，複習用。
+</p></section><table>
 <thead>
 <tr>
 <th>Step</th>
@@ -889,10 +898,13 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
           </div>
 </div>
 </div>
-</div></figure><p data-kind="眉標">(07) · 動手做</p><h2>三選一，跑完整流程，拿到可分享網址</h2><p><strong>選遊戲建議：</strong></p><section data-kind="重點"><section data-kind="重點"><p>→</p></section><section data-kind="重點"><p><strong>時間緊 / 想穩穩過關</strong>→ 選 C 打地鼠（提示詞最直接、不需 AI 先回問內容）<br/>
+</div></figure><p data-kind="眉標">(07) · 動手做</p><h2>三選一，跑完整流程，拿到可分享網址</h2><p><strong>選遊戲建議：</strong></p><section data-kind="重點"><p>→
+
+<strong>時間緊 / 想穩穩過關</strong>→ 選 C 打地鼠（提示詞最直接、不需 AI 先回問內容）<br/>
 <strong>想做有意義的東西</strong>→ 選 B 記憶配對（同事姓名、產品名、術語都行）<br/>
 <strong>想複習課程內容</strong>→ 選 A Wordle（用課程關鍵詞做題庫）
-      </p></section></section><figure data-kind="示意"><div class="task-box">
+      
+</p></section><figure data-kind="示意"><div class="task-box">
 <div class="task-box-eyebrow">驗收門檻 · 打完 4 個勾才算完成</div>
 <div class="task-checklist">
 <label class="task-check">

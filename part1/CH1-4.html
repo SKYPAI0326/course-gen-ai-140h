@@ -831,7 +831,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <label><input type="checkbox"/><span>一份 System Prompt 草稿。</span></label>
 <label><input type="checkbox"/><span>一段可貼到 AI 工具的角色與回覆規則。</span></label>
 <label><input type="checkbox"/><span>一條資訊不足或超出範圍時的拒答規則。</span></label>
-</div></figure><p data-kind="眉標">(01) · What Is System Prompt</p><h2>對話型 vs 應用型：<em>兩種完全不同的用法</em></h2><p>想像你每天上班都要重新跟同一位助理自我介紹「我是誰、我們公司在做什麼、我的工作風格是什麼」——一週後你會放棄。聊天框裡每句話只影響這次對話；System Prompt 是預先設定的「規則書」，定義 AI 在整個工作情境中的角色、行為規範和輸出格式。</p><p data-kind="範例">對話型 Prompt（你每次打的）<br/>每次對話需重新說明背景<br/>角色設定只維持一輪<br/>適合一次性、臨時性任務<br/>沒有持久記憶</p><p data-kind="範例">System Prompt（背後的設定）<br/>一次設定，所有對話都生效<br/>角色和規則跨輪持續<br/>適合固定工作場景的 AI 助手<br/>可儲存背景資訊、格式規範</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>類比：</strong>對話型 Prompt 是每次開工前的口頭交辦；System Prompt 是員工手冊——寫好了，每次新開的對話都知道規則。</p></section></section><p data-kind="眉標">(02) · Structure</p><h2>System Prompt 的<em>四個結構元素</em></h2><p>一個好的 System Prompt 不是一段自我介紹，而是一份清楚的工作說明書。以下四個元素缺一個都會讓 AI 表現打折。</p><figure data-kind="示意"><div class="sp-structure">
+</div></figure><p data-kind="眉標">(01) · What Is System Prompt</p><h2>對話型 vs 應用型：<em>兩種完全不同的用法</em></h2><p>想像你每天上班都要重新跟同一位助理自我介紹「我是誰、我們公司在做什麼、我的工作風格是什麼」——一週後你會放棄。聊天框裡每句話只影響這次對話；System Prompt 是預先設定的「規則書」，定義 AI 在整個工作情境中的角色、行為規範和輸出格式。</p><p data-kind="範例">對話型 Prompt（你每次打的）<br/>每次對話需重新說明背景<br/>角色設定只維持一輪<br/>適合一次性、臨時性任務<br/>沒有持久記憶</p><p data-kind="範例">System Prompt（背後的設定）<br/>一次設定，所有對話都生效<br/>角色和規則跨輪持續<br/>適合固定工作場景的 AI 助手<br/>可儲存背景資訊、格式規範</p><section data-kind="重點"><p>💡
+<strong>類比：</strong>對話型 Prompt 是每次開工前的口頭交辦；System Prompt 是員工手冊——寫好了，每次新開的對話都知道規則。
+</p></section><p data-kind="眉標">(02) · Structure</p><h2>System Prompt 的<em>四個結構元素</em></h2><p>一個好的 System Prompt 不是一段自我介紹，而是一份清楚的工作說明書。以下四個元素缺一個都會讓 AI 表現打折。</p><figure data-kind="示意"><div class="sp-structure">
 <div class="sp-block">
 <div class="sp-tag">Persona</div>
 <div class="sp-content">
@@ -864,7 +866,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="sp-example">如果問題超出行銷範疇，請說「建議諮詢相關專業人士」，不要硬給答案。</div>
 </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>✓</p></section><section data-kind="重點"><p><strong>四元素拼完後跑 1 輪驗收：</strong>把上述四個示範拼成完整 SP，貼到 ChatGPT 自訂指示 / Claude Projects，丟一個測試問題（例如「請幫我寫一段 LinkedIn 自介」），應同時看到三個語氣特徵：① 風格<strong>正式但不堆疊形容詞</strong>（不會出現「卓越非凡」「賦能創新」這類詞）；② 輸出<strong>繁體中文 ≤ 300 字</strong>且需要列點時用條列；③ 接著問「請推薦保險產品」應回<strong>「超出行銷範疇，建議諮詢相關專業人士」</strong>類話術，不會硬給答案。三點齊備代表 SP 配置成功；任一不符 → 對照該元素（Persona / Output Lock / Refusal）回頭調整。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch1-4-mp1">
+</div></figure><section data-kind="重點"><p>✓
+<strong>四元素拼完後跑 1 輪驗收：</strong>把上述四個示範拼成完整 SP，貼到 ChatGPT 自訂指示 / Claude Projects，丟一個測試問題（例如「請幫我寫一段 LinkedIn 自介」），應同時看到三個語氣特徵：① 風格<strong>正式但不堆疊形容詞</strong>（不會出現「卓越非凡」「賦能創新」這類詞）；② 輸出<strong>繁體中文 ≤ 300 字</strong>且需要列點時用條列；③ 接著問「請推薦保險產品」應回<strong>「超出行銷範疇，建議諮詢相關專業人士」</strong>類話術，不會硬給答案。三點齊備代表 SP 配置成功；任一不符 → 對照該元素（Persona / Output Lock / Refusal）回頭調整。
+</p></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch1-4-mp1">
 <div class="mini-prac-head">
 <div class="mini-prac-eyebrow">Mini Practice · 迷你練習 01</div>
 <div class="mini-prac-time">約 10 分鐘</div>
@@ -1056,11 +1060,17 @@ System Prompt：
 <summary style="cursor:pointer;font-size:.85rem;color:var(--c-muted);letter-spacing:.5px">進階選配 · 不計入課程時數（給想加練的學員）</summary>
 <div style="padding:8px 0;font-size:.85rem;line-height:1.75;color:var(--c-muted)">完整三輪挑戰：(1) 純閒聊岔題、(2) 突然改語言、(3) 叫 AI 跳出角色。記下 SP 在哪一輪撐不住，回去補強並再跑一次驗證。把破功對話與修補後對話兩份截圖都存到學習資料夾——這些痕跡在轉職投履歷時可作為作品集素材。</div>
 </details>
-</div></figure><p data-kind="眉標">(04) · Setup Guide</p><h2>在哪裡設定？<em>ChatGPT 與 Claude 的操作方法</em></h2><section data-kind="重點"><section data-kind="重點"><p>⚙️</p></section><section data-kind="重點"><p><strong>ChatGPT — Custom Instructions：</strong><br/>
+</div></figure><p data-kind="眉標">(04) · Setup Guide</p><h2>在哪裡設定？<em>ChatGPT 與 Claude 的操作方法</em></h2><section data-kind="重點"><p>⚙️
+
+<strong>ChatGPT — Custom Instructions：</strong><br/>
         右上角頭像 → Settings → Personalization → Custom Instructions。分兩個欄位：「About you」（你是誰）和「How should ChatGPT respond」（AI 怎麼回應）。合計約 1500 字元上限。
-      </p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚙️</p></section><section data-kind="重點"><p><strong>Claude — Projects：</strong><br/>
+      
+</p></section><section data-kind="重點"><p>⚙️
+
+<strong>Claude — Projects：</strong><br/>
         左側邊欄 → Projects → 建立新 Project → Project Instructions。可設定角色、規則、格式，還可上傳參考文件（風格指南、術語表）。這是 Claude 最強大的個人化功能。
-      </p></section></section><p>以下是可以直接複製的 System Prompt 範本，適合一般知識工作者：</p><pre data-kind="複製">## 角色
+      
+</p></section><p>以下是可以直接複製的 System Prompt 範本，適合一般知識工作者：</p><pre data-kind="複製">## 角色
 你是我的工作助理，專門協助文件寫作、資訊整理和任務分析。
 
 ## 輸出規範
@@ -1073,7 +1083,9 @@ System Prompt：
 我的職務是 [你的職稱]，主要處理 [你的主要工作類型]。
 
 ## 邊界
-如果問題超出工作輔助範圍，請直接說明而非硬給答案。</pre><section data-kind="重點"><section data-kind="重點"><p>✅</p></section><section data-kind="重點"><p><strong>本節帶走產出（PRAC 1.4 任務）：</strong>為你自己的工作角色設計一份 System Prompt，在 ChatGPT 和 Claude 各設定一次，測試邊界：試圖讓 AI 跳出設定，觀察並修正弱點。</p></section></section><figure data-kind="互動" data-value="part1/CH1-4.html#5"><div class="result-compare" data-rk="ch1-4-compare">
+如果問題超出工作輔助範圍，請直接說明而非硬給答案。</pre><section data-kind="重點"><p>✅
+<strong>本節帶走產出（PRAC 1.4 任務）：</strong>為你自己的工作角色設計一份 System Prompt，在 ChatGPT 和 Claude 各設定一次，測試邊界：試圖讓 AI 跳出設定，觀察並修正弱點。
+</p></section><figure data-kind="互動" data-value="part1/CH1-4.html#5"><div class="result-compare" data-rk="ch1-4-compare">
 <div class="rc-eyebrow">RESULT COMPARE · 三模型對打：System Prompt 的堅守程度</div>
 <div class="rc-prompt">先把以下 System Prompt 分別貼到 ChatGPT（自訂指示）、Claude（系統提示）、Gemini（新對話的第一則訊息）：
 

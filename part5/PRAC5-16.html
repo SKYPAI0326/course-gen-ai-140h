@@ -709,7 +709,9 @@ figure[data-kind="示意"] .reveal.in,figure[data-kind="互動"] .reveal.in{opac
 <div class="outcome-item"><div class="outcome-dot"></div>故意讓 Gemini 產出多檔網站，再用一段提示詞把它壓回單檔（CH5-6 的實戰）</div>
 <div class="outcome-item"><div class="outcome-dot"></div>把整合後的單檔走 CH5-5 五步部署成可分享網址</div>
 <div class="outcome-item"><div class="outcome-dot"></div>整合失敗時，冷靜改走備援 A（拖拉 ZIP）而不是卡在那硬修</div>
-</div></figure><p data-kind="眉標">(01) 破題</p><h2>先在練習裡製造麻煩，真實上線就不怕</h2><p>CH5-6 教了「整合單檔」提示詞，但你可能還沒真的拿一個<strong>多檔</strong>產出練過。這一頁就是要你<strong>故意製造多檔、再親手壓成單檔</strong>。</p><p>為什麼故意？因為 Gemini Canvas、AI Studio 在真實使用時<strong>很常</strong>給你多檔——與其上線時才踩雷，不如現在先在演練裡踩一次、把救援流程練熟。</p><section data-kind="重點"><section data-kind="重點"><p>📌</p></section><section data-kind="重點"><p><strong>這節口號：</strong>先在練習裡製造麻煩，真實上線就不怕。</p></section></section><p>這一頁是 CH5-5（部署）+ CH5-6（整合）的<strong>綜合演練</strong>。跑完你就有一條「AI 多檔產出 → 上線」的完整肌肉記憶。</p><p data-kind="眉標">(02) 提示詞卡</p><h2>兩張提示詞——一張製造多檔，一張壓回單檔</h2><p>今天的演練順序是：先貼①讓 Gemini 故意做出多檔，確認看到多檔後，再貼②把它整合成單一 HTML。</p><section data-kind="步驟" data-label="1"><h3>
+</div></figure><p data-kind="眉標">(01) 破題</p><h2>先在練習裡製造麻煩，真實上線就不怕</h2><p>CH5-6 教了「整合單檔」提示詞，但你可能還沒真的拿一個<strong>多檔</strong>產出練過。這一頁就是要你<strong>故意製造多檔、再親手壓成單檔</strong>。</p><p>為什麼故意？因為 Gemini Canvas、AI Studio 在真實使用時<strong>很常</strong>給你多檔——與其上線時才踩雷，不如現在先在演練裡踩一次、把救援流程練熟。</p><section data-kind="重點"><p>📌
+<strong>這節口號：</strong>先在練習裡製造麻煩，真實上線就不怕。
+</p></section><p>這一頁是 CH5-5（部署）+ CH5-6（整合）的<strong>綜合演練</strong>。跑完你就有一條「AI 多檔產出 → 上線」的完整肌肉記憶。</p><p data-kind="眉標">(02) 提示詞卡</p><h2>兩張提示詞——一張製造多檔，一張壓回單檔</h2><p>今天的演練順序是：先貼①讓 Gemini 故意做出多檔，確認看到多檔後，再貼②把它整合成單一 HTML。</p><section data-kind="步驟" data-label="1"><h3>
 步驟一 · 故意做多檔（貼給 Gemini Canvas）
 ★★★★
 </h3><p>① 故意做一個多檔網站</p><pre data-kind="複製">請用 Gemini Canvas 幫我做一個 3 頁個人作品集網站：
@@ -719,7 +721,9 @@ figure[data-kind="示意"] .reveal.in,figure[data-kind="互動"] .reveal.in{opac
 請開始製作。</pre><section data-kind="重點"><p>Gemini 很可能把它做成 index.html + style.css（+ 各頁）——這正是我們要的多檔。貼完後，仔細看有沒有 <code>&lt;link rel="stylesheet" href="./style.css"&gt;</code>，有的話就是多檔，繼續下一步。</p></section></section><section data-kind="步驟" data-label="2"><h3>
 步驟二 · 整合單檔（沿用 CH5-6）
 ★★★★★
-</h3><p>② 整合成單一 HTML 檔</p><pre data-kind="複製">請把你剛剛做的這個網站，重新整理成單一 HTML 檔的版本：所有 CSS 寫進 &lt;style&gt;、所有 JS 寫進 &lt;script&gt;、圖片用 https://picsum.photos/ 連結、字型用 Google Fonts CDN、多頁改成單頁錨點切換。我要複製整段就能存成 index.html 直接用的版本。請開始重做。</pre><section data-kind="重點"><p>這張卡來自 CH5-6 課程素材包。整合成功後，確認 HTML 裡沒有 <code>&lt;link rel="stylesheet" href=...&gt;</code>，CSS 全部在 <code>&lt;style&gt;</code> 裡面，才算真的整合乾淨。</p></section></section><p data-kind="眉標">(03) 操作示範</p><h2>觀察多檔 + 整合動線——完整 5 步</h2><p>講師現場示範一次、學員現場跟做一次。完整動線如下：</p><section data-kind="步驟" data-label="1"><h3>產出</h3><p>：貼提示詞① → Gemini Canvas 做出多檔作品集</p></section><section data-kind="步驟" data-label="2"><h3>觀察</h3><p>：打開看到 <code>&lt;link rel="stylesheet" href="./style.css"&gt;</code> 或分頁檔案 → 確認「這是多檔」</p></section><section data-kind="步驟" data-label="3"><h3>整合</h3><p>：貼提示詞② → Gemini 重做 → 給出一個全包的 <code>index.html</code></p></section><section data-kind="步驟" data-label="4"><h3>部署</h3><p>：複製整段 → 走 <strong>CH5-5 五步</strong>（開 repo → 按 <code>.</code> → 建 index.html 貼上 → commit &amp; push → 啟用 Pages）</p></section><section data-kind="步驟" data-label="5"><h3>驗證</h3><p>：打開 <code>https://{你}.github.io/{repo}/</code> → 三個區塊用錨點切換、CSS 正常、圖片不破</p></section><section data-kind="重點"><section data-kind="重點"><p>📌</p></section><section data-kind="重點"><p><strong>最低完成線（傻瓜路徑）：</strong>拿到整合後的單檔即算過；實際部署成功是加分；沒環境者交「多檔 vs 單檔」對照截圖。</p></section></section><p data-kind="眉標">(04) 備援演習</p><h2>「失敗就走備援」——這段刻意練</h2><p>這段刻意演練「整合不順」時怎麼辦，免得真實上線慌。<strong>就算整合成功了，每位學員也要主動走一次備援 A</strong>——把救援動作變肌肉記憶。</p><figure data-kind="示意"><div class="scenario-block">
+</h3><p>② 整合成單一 HTML 檔</p><pre data-kind="複製">請把你剛剛做的這個網站，重新整理成單一 HTML 檔的版本：所有 CSS 寫進 &lt;style&gt;、所有 JS 寫進 &lt;script&gt;、圖片用 https://picsum.photos/ 連結、字型用 Google Fonts CDN、多頁改成單頁錨點切換。我要複製整段就能存成 index.html 直接用的版本。請開始重做。</pre><section data-kind="重點"><p>這張卡來自 CH5-6 課程素材包。整合成功後，確認 HTML 裡沒有 <code>&lt;link rel="stylesheet" href=...&gt;</code>，CSS 全部在 <code>&lt;style&gt;</code> 裡面，才算真的整合乾淨。</p></section></section><p data-kind="眉標">(03) 操作示範</p><h2>觀察多檔 + 整合動線——完整 5 步</h2><p>講師現場示範一次、學員現場跟做一次。完整動線如下：</p><section data-kind="步驟" data-label="1"><h3>產出</h3><p>：貼提示詞① → Gemini Canvas 做出多檔作品集</p></section><section data-kind="步驟" data-label="2"><h3>觀察</h3><p>：打開看到 <code>&lt;link rel="stylesheet" href="./style.css"&gt;</code> 或分頁檔案 → 確認「這是多檔」</p></section><section data-kind="步驟" data-label="3"><h3>整合</h3><p>：貼提示詞② → Gemini 重做 → 給出一個全包的 <code>index.html</code></p></section><section data-kind="步驟" data-label="4"><h3>部署</h3><p>：複製整段 → 走 <strong>CH5-5 五步</strong>（開 repo → 按 <code>.</code> → 建 index.html 貼上 → commit &amp; push → 啟用 Pages）</p></section><section data-kind="步驟" data-label="5"><h3>驗證</h3><p>：打開 <code>https://{你}.github.io/{repo}/</code> → 三個區塊用錨點切換、CSS 正常、圖片不破</p></section><section data-kind="重點"><p>📌
+<strong>最低完成線（傻瓜路徑）：</strong>拿到整合後的單檔即算過；實際部署成功是加分；沒環境者交「多檔 vs 單檔」對照截圖。
+</p></section><p data-kind="眉標">(04) 備援演習</p><h2>「失敗就走備援」——這段刻意練</h2><p>這段刻意演練「整合不順」時怎麼辦，免得真實上線慌。<strong>就算整合成功了，每位學員也要主動走一次備援 A</strong>——把救援動作變肌肉記憶。</p><figure data-kind="示意"><div class="scenario-block">
 <div class="scenario-label">情境 A · 整合後檔案太大 / 整合反覆失敗</div>
 <div class="scenario-title">走 CH5-6 備援 A：拖拉 ZIP 上傳</div>
 <div class="scenario-body">把 Gemini 給的整個資料夾壓 ZIP → repo 頁「Add file → Upload files」→ 拖進去 → Commit。<strong>3 步上線，不碰 Terminal。</strong></div>
@@ -727,7 +731,9 @@ figure[data-kind="示意"] .reveal.in,figure[data-kind="互動"] .reveal.in{opac
 <div class="scenario-label">情境 B · 整合後樣式跑掉</div>
 <div class="scenario-title">用「描述現況 + 描述期望」讓 AI 自己改</div>
 <div class="scenario-body">回貼 AI：「目前畫面是 _____（描述你看到的），我預期是 _____（描述你要的），請修。」不要自己動 CSS，讓 AI 修。</div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>📝</p></section><section data-kind="重點"><p><strong>演習要求：</strong>每位學員至少<strong>主動走一次備援 A</strong>（就算整合成功了也練一次拖拉 ZIP），截圖為證。整合失敗走備援不是恥辱，是常態。</p></section></section><p data-kind="眉標">(05) 卡關地圖</p><h2>4 個最常見卡關 · 修法速查表</h2><table>
+</div></figure><section data-kind="重點"><p>📝
+<strong>演習要求：</strong>每位學員至少<strong>主動走一次備援 A</strong>（就算整合成功了也練一次拖拉 ZIP），截圖為證。整合失敗走備援不是恥辱，是常態。
+</p></section><p data-kind="眉標">(05) 卡關地圖</p><h2>4 個最常見卡關 · 修法速查表</h2><table>
 <thead>
 <tr>
 <th>卡關情境</th>
@@ -759,18 +765,22 @@ figure[data-kind="示意"] .reveal.in,figure[data-kind="互動"] .reveal.in{opac
 <div class="challenge-item"><div class="ci-num">✅</div><div><strong>加分：</strong>部署到 GitHub Pages、錨點切換 + 圖片 + CSS 都正常</div></div>
 <div class="challenge-item"><div class="ci-num">✅</div><div><strong>備援也算：</strong>至少示範一次備援 A 拖拉 ZIP（截圖為證）</div></div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>講師 / 助教 SOP：</strong><br/>
+</div></figure><section data-kind="重點"><p>💡
+<strong>講師 / 助教 SOP：</strong><br/>
       助教 A 守「Gemini 整合後仍外連 style.css」→ 教追問內嵌<br/>
       助教 B 守「部署破圖」→ 教換 picsum.photos<br/>
       助教 C 守備援 A 拖拉 ZIP 動作<br/>
-      講師處理「Gemini 怎麼弄都給多檔」的個案（直接判走備援 A）</p></section></section><p data-kind="眉標">(07) 收尾</p><h2>你現在掌握了一條完整動線</h2><p>跑完這頁你掌握了
+      講師處理「Gemini 怎麼弄都給多檔」的個案（直接判走備援 A）
+</p></section><p data-kind="眉標">(07) 收尾</p><h2>你現在掌握了一條完整動線</h2><p>跑完這頁你掌握了
 
 ✓整合得出來 → 走 CH5-5 部署
 ✓整合不出來 → 拖 ZIP 上線
 ✓你依然沒學 git，但任何 AI 產出都能變成可分享網址
 
 
-</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>記住：</strong>你練的不是 git，是「用提示詞改變 AI 產出形態」——這個能力換到任何 AI 工具都通用。<br/><br/>想做 KEY 不外洩的可分享版？PRAC5-17 會提供 Vercel Hobby proxy 範本，僅限個人非商業 Demo；公司或客戶使用改走 Render。</p></section></section><p data-kind="眉標">(08) 自學包 · 1.5 小時</p><h2>變化版練習——三選一或全做</h2><p>同一條「多檔 → 整合 → 部署」動線，換不同網站類型再跑一遍。</p><figure data-kind="示意"><div class="variant-cards">
+</p><section data-kind="重點"><p>💡
+<strong>記住：</strong>你練的不是 git，是「用提示詞改變 AI 產出形態」——這個能力換到任何 AI 工具都通用。<br/><br/>想做 KEY 不外洩的可分享版？PRAC5-17 會提供 Vercel Hobby proxy 範本，僅限個人非商業 Demo；公司或客戶使用改走 Render。
+</p></section><p data-kind="眉標">(08) 自學包 · 1.5 小時</p><h2>變化版練習——三選一或全做</h2><p>同一條「多檔 → 整合 → 部署」動線，換不同網站類型再跑一遍。</p><figure data-kind="示意"><div class="variant-cards">
 <!-- 變化版 1 -->
 <div class="prompt-card">
 <div class="prompt-card-meta">

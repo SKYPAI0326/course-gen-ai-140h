@@ -710,7 +710,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div><span>判斷你的專題是否需要後端，以及後端要做什麼</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>知道開始開發前必須確認的安全與成本決策</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>選定部署平台並知道為什麼</span></div>
-</div></figure><p data-kind="眉標">TODAY</p><h2>今天交付：<em>六格架構決策表</em></h2><section data-kind="重點"><section data-kind="重點"><p>✓</p></section><section data-kind="重點"><p><strong>最低完成線：下課前帶走一張六格架構決策表。</strong>前端、後端、AI、資料、部署、安全各有一個決定、一句理由，以及還沒決定的待查事項；若某格還不確定，必須寫成待查事項。</p></section></section><figure data-kind="互動" data-value="part7/CH7-2.html#1"><div class="mini-prac" data-mp="ch7-2-cycle1">
+</div></figure><p data-kind="眉標">TODAY</p><h2>今天交付：<em>六格架構決策表</em></h2><section data-kind="重點"><p>✓
+<strong>最低完成線：下課前帶走一張六格架構決策表。</strong>前端、後端、AI、資料、部署、安全各有一個決定、一句理由，以及還沒決定的待查事項；若某格還不確定，必須寫成待查事項。
+</p></section><figure data-kind="互動" data-value="part7/CH7-2.html#1"><div class="mini-prac" data-mp="ch7-2-cycle1">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">Micro-cycle 1</span>
 <span class="mini-prac-time">約 8 分鐘</span>
@@ -909,7 +911,9 @@ AI 處理方塊：模型 claude-haiku-4-5-20251001、temperature 0.3、System Pr
 <label><input type="checkbox"/><span>待決清單每項我都知道要去哪裡查答案</span></label>
 <label><input type="checkbox"/><span>我能說出「為什麼這樣選」而不是「感覺這樣比較好」</span></label>
 </div>
-</div></figure><p data-kind="眉標">(02)</p><h2>需不需要後端？<em>決策樹</em></h2><p>這是最常讓初學者卡關的決策。不是所有 AI 應用都需要後端，但有些情況不加後端會有安全風險。</p><figure data-kind="示意"><div class="dt-q">需要保護 API Key 不暴露在前端？</div></figure><figure data-kind="示意"><div class="dt-arrow"><span aria-hidden="true">→</span></div></figure><figure data-kind="示意"><div class="dt-a yes"><div class="dt-a-label">是</div>需要後端；本課主路徑用 Express + Render 把 API Key 放 Environment</div></figure><figure data-kind="示意"><div class="dt-arrow">|</div></figure><figure data-kind="示意"><div class="dt-a no"><div class="dt-a-label">否（內部工具/個人用）</div>可用前端直呼，但務必不要把含 Key 的程式碼推上 GitHub</div></figure><figure data-kind="示意"><div class="dt-q">需要處理資料庫、RAG 管線或複雜運算？</div></figure><figure data-kind="示意"><div class="dt-arrow"><span aria-hidden="true">→</span></div></figure><figure data-kind="示意"><div class="dt-a yes"><div class="dt-a-label">是</div>後端是必要的，前端不適合做重型資料處理</div></figure><figure data-kind="示意"><div class="dt-arrow">|</div></figure><figure data-kind="示意"><div class="dt-a no"><div class="dt-a-label">否</div>純靜態用 GitHub Pages；個人非商業 Demo 可補充用 Vercel Hobby</div></figure><figure data-kind="示意"><div class="dt-q">需要使用者上傳檔案並在伺服器端處理？</div></figure><figure data-kind="示意"><div class="dt-arrow"><span aria-hidden="true">→</span></div></figure><figure data-kind="示意"><div class="dt-a yes"><div class="dt-a-label">是</div>需要後端接收 multipart/form-data，處理後送 AI</div></figure><figure data-kind="示意"><div class="dt-arrow">|</div></figure><figure data-kind="示意"><div class="dt-a no"><div class="dt-a-label">否（純文字輸入）</div>無後端方案完全可行</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>MVP 建議：從靜態開始，有需要再加後端。</strong>很多人一開始就假設需要後端，結果花了大量時間在基礎設施上，核心功能反而做不完。先讓工具跑起來，再考慮安全與擴展。</p></section></section><p data-kind="眉標">(03)</p><h2>安全 Checklist：<em>開始開發前必須確認的四件事</em></h2><p>🔑
+</div></figure><p data-kind="眉標">(02)</p><h2>需不需要後端？<em>決策樹</em></h2><p>這是最常讓初學者卡關的決策。不是所有 AI 應用都需要後端，但有些情況不加後端會有安全風險。</p><figure data-kind="示意"><div class="dt-q">需要保護 API Key 不暴露在前端？</div></figure><figure data-kind="示意"><div class="dt-arrow"><span aria-hidden="true">→</span></div></figure><figure data-kind="示意"><div class="dt-a yes"><div class="dt-a-label">是</div>需要後端；本課主路徑用 Express + Render 把 API Key 放 Environment</div></figure><figure data-kind="示意"><div class="dt-arrow">|</div></figure><figure data-kind="示意"><div class="dt-a no"><div class="dt-a-label">否（內部工具/個人用）</div>可用前端直呼，但務必不要把含 Key 的程式碼推上 GitHub</div></figure><figure data-kind="示意"><div class="dt-q">需要處理資料庫、RAG 管線或複雜運算？</div></figure><figure data-kind="示意"><div class="dt-arrow"><span aria-hidden="true">→</span></div></figure><figure data-kind="示意"><div class="dt-a yes"><div class="dt-a-label">是</div>後端是必要的，前端不適合做重型資料處理</div></figure><figure data-kind="示意"><div class="dt-arrow">|</div></figure><figure data-kind="示意"><div class="dt-a no"><div class="dt-a-label">否</div>純靜態用 GitHub Pages；個人非商業 Demo 可補充用 Vercel Hobby</div></figure><figure data-kind="示意"><div class="dt-q">需要使用者上傳檔案並在伺服器端處理？</div></figure><figure data-kind="示意"><div class="dt-arrow"><span aria-hidden="true">→</span></div></figure><figure data-kind="示意"><div class="dt-a yes"><div class="dt-a-label">是</div>需要後端接收 multipart/form-data，處理後送 AI</div></figure><figure data-kind="示意"><div class="dt-arrow">|</div></figure><figure data-kind="示意"><div class="dt-a no"><div class="dt-a-label">否（純文字輸入）</div>無後端方案完全可行</div></figure><section data-kind="重點"><p>💡
+<strong>MVP 建議：從靜態開始，有需要再加後端。</strong>很多人一開始就假設需要後端，結果花了大量時間在基礎設施上，核心功能反而做不完。先讓工具跑起來，再考慮安全與擴展。
+</p></section><p data-kind="眉標">(03)</p><h2>安全 Checklist：<em>開始開發前必須確認的四件事</em></h2><p>🔑
 
 API Key 絕對不放前端
 不管多急，API Key 都不能出現在前端 JS 程式碼。一旦推上 GitHub 或被 DevTools 看到，就算馬上刪除也可能已被爬蟲抓走。用 <code>.env</code> 放後端，用 <code>.gitignore</code> 擋掉。
@@ -973,7 +977,9 @@ System Prompt 邊界設定
 <div class="arch-q">多個版本：讓模型輸出編號清單，前端切割顯示</div>
 </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>🔑</p></section><section data-kind="重點"><p><strong>架構設計完成的標誌：</strong>你能在 5 分鐘內向另一個人說清楚「這個工具的前端是什麼、後端做什麼、AI 的角色是什麼、部署在哪、API Key 怎麼保護」。說不清楚的地方就是架構還沒想清楚的地方。</p></section></section><figure data-kind="互動" data-value="part7/CH7-2.html#5"><div class="mini-prac" data-mp="ch7-2-mp2">
+</div></figure><section data-kind="重點"><p>🔑
+<strong>架構設計完成的標誌：</strong>你能在 5 分鐘內向另一個人說清楚「這個工具的前端是什麼、後端做什麼、AI 的角色是什麼、部署在哪、API Key 怎麼保護」。說不清楚的地方就是架構還沒想清楚的地方。
+</p></section><figure data-kind="互動" data-value="part7/CH7-2.html#5"><div class="mini-prac" data-mp="ch7-2-mp2">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 2</span>
 <span class="mini-prac-time">約 20 分鐘</span>

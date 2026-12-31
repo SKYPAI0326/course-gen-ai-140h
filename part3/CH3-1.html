@@ -761,7 +761,8 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <label><input type="checkbox"/><span>能說出表格資料三類常見髒法（缺失值／格式不一／重複），各帶一個 Prompt 範例。</span></label>
 <label><input type="checkbox"/><span>一個自家工作的 CSV 已被清理過一次，並記錄前後對照。</span></label>
 </div></figure><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>怡君的麻煩</h2><section data-kind="重點"><p>●
-</p><section data-kind="重點"><p><strong>怡君，27 歲，顧問公司的活動企劃專員。</strong>公司上週辦了一場跨三場次的 AI 研習活動，報名資料從 Google 表單、現場補登、Email 回報三個管道陸續匯進同一份 CSV，共 <strong>64 列</strong>。主管下午 4 點要她回報「實際幾人報名、報名費共收多少」。問題是這份表很髒：同一個人因為補登被重複收錄、報名費寫法五花八門（<code>NT$1200</code>、<code>1200元</code>、<code>1,200</code> 都有）、場次名稱也各寫各的。她想用肉眼一筆一筆數，數到第 20 列就亂了。</p></section></section><p>今天你就是怡君。你要用任一 AI 工具，把這 64 列報名表清成一份乾淨名單，並確認 AI 沒有算錯。</p><p><strong>本主線素材：</strong><a href="../assets/datasets/report-signups-64.csv"><code>report-signups-64.csv</code></a>（64 列研習報名表，欄位：報名編號、姓名、Email、場次、報名費、報名日期）。點擊下載，STEP 4 會用到。</p><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看示範（10 分鐘）</p><h2>先看跑一次，認得「成品長什麼樣」</h2><p>動手前先看一次。下面是把 <code>report-signups-64.csv</code> 貼進 AI、用 STEP 3 的主版 Prompt 跑出來的<strong>預期輸出</strong>。先認得成品該長什麼樣，等一下自己跑才知道對不對。</p><p data-kind="看到"><strong>預期輸出（節錄示意，各平台格式略有差異）</strong><br/><br/>
+<strong>怡君，27 歲，顧問公司的活動企劃專員。</strong>公司上週辦了一場跨三場次的 AI 研習活動，報名資料從 Google 表單、現場補登、Email 回報三個管道陸續匯進同一份 CSV，共 <strong>64 列</strong>。主管下午 4 點要她回報「實際幾人報名、報名費共收多少」。問題是這份表很髒：同一個人因為補登被重複收錄、報名費寫法五花八門（<code>NT$1200</code>、<code>1200元</code>、<code>1,200</code> 都有）、場次名稱也各寫各的。她想用肉眼一筆一筆數，數到第 20 列就亂了。
+</p></section><p>今天你就是怡君。你要用任一 AI 工具，把這 64 列報名表清成一份乾淨名單，並確認 AI 沒有算錯。</p><p><strong>本主線素材：</strong><a href="../assets/datasets/report-signups-64.csv"><code>report-signups-64.csv</code></a>（64 列研習報名表，欄位：報名編號、姓名、Email、場次、報名費、報名日期）。點擊下載，STEP 4 會用到。</p><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看示範（10 分鐘）</p><h2>先看跑一次，認得「成品長什麼樣」</h2><p>動手前先看一次。下面是把 <code>report-signups-64.csv</code> 貼進 AI、用 STEP 3 的主版 Prompt 跑出來的<strong>預期輸出</strong>。先認得成品該長什麼樣，等一下自己跑才知道對不對。</p><p data-kind="看到"><strong>預期輸出（節錄示意，各平台格式略有差異）</strong><br/><br/>
         原始 64 列 → 去重後 <strong>48 位報名者</strong>，其中 <strong>40 位確定、8 位待確認（報名費異常）</strong><br/><br/>
         確定名單報名費加總：<strong>NT$ 76,800</strong><br/>
         場次分布（確定名單）：AI 入門場 19 位 ｜ 進階應用場 13 位 ｜ 企業包班場 8 位<br/><br/>
@@ -811,7 +812,8 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="cc-item">格式標準化（日期、金額、分類）</div>
 <div class="cc-item">空值有明確標記（null / N/A 統一）</div>
 </div></figure></section><section data-kind="重點"><p>◆
-</p><section data-kind="重點"><p><strong>資料清理的第一步是先決定你要什麼結構，再打開 AI。</strong>欄位怎麼命名、每列代表什麼——這些問題 AI 不會幫你問，但你不問它就亂答。</p></section></section><p data-kind="眉標">(02) · Five Problems</p><h2>五大欄位問題，<em>你的表格中了幾個？</em></h2><p>真實工作中的表格很少是乾淨的。以下五種問題在 90% 的工作表格中都會出現，每一種都有對應的 AI 清理指令方向和人工確認要點。</p><table>
+<strong>資料清理的第一步是先決定你要什麼結構，再打開 AI。</strong>欄位怎麼命名、每列代表什麼——這些問題 AI 不會幫你問，但你不問它就亂答。
+</p></section><p data-kind="眉標">(02) · Five Problems</p><h2>五大欄位問題，<em>你的表格中了幾個？</em></h2><p>真實工作中的表格很少是乾淨的。以下五種問題在 90% 的工作表格中都會出現，每一種都有對應的 AI 清理指令方向和人工確認要點。</p><table>
 <thead>
 <tr>
 <th>問題類型</th>
@@ -923,7 +925,8 @@ Tom Ho,tom@example.com,N/A,E工作室,owner,2026/03/15 下午,1200,2026.03.05</d
 <label><input type="checkbox"/><span>我能說出清理後這份表要拿來做什麼（決定優先級）</span></label>
 </div>
 </div></figure><p data-kind="眉標">(03) · AI Prompt Design</p><h2>設計給 AI 的清理指令：<em>結構比創意更重要</em></h2><p>清理資料的 Prompt 和一般對話型 Prompt 不同——它需要高度精確，因為 AI 的任何「自由發揮」都可能在你的表格裡留下你不想要的資料。好的清理指令長得像規格書，不像聊天訊息。</p><section data-kind="重點"><p>ℹ
-</p><section data-kind="重點"><p><strong>清理指令的三個必填要素：</strong>① 輸入格式說明（欄位名稱與範例），② 輸出格式規範（包含例外情況的處理規則），③ 要求輸出 CSV 或 JSON（不要讓它輸出自然語言說明）。</p></section></section><figure data-kind="示意"><div class="code-block">
+<strong>清理指令的三個必填要素：</strong>① 輸入格式說明（欄位名稱與範例），② 輸出格式規範（包含例外情況的處理規則），③ 要求輸出 CSV 或 JSON（不要讓它輸出自然語言說明）。
+</p></section><figure data-kind="示意"><div class="code-block">
 <div class="cb-header"><span class="cb-badge">PROMPT TEMPLATE</span></div>
 <div class="cb-body"><pre>你是一個資料清理助手。請根據以下規則處理我提供的 CSV 資料：
 
@@ -1033,7 +1036,8 @@ Tom Ho,tom@example.com,N/A,E工作室,owner,2026/03/15 下午,1200,2026.03.05</d
 <button class="ir-export">匯出我的反思 .md</button>
 </div>
 </div></figure><p data-kind="眉標">(04) · Human Review</p><h2>人工覆核節點：<em>哪些地方不能完全信任 AI？</em></h2><p>AI 不會告訴你它不確定——它會選一個看起來合理的答案。設計「人工覆核節點」的目的，就是在流程中明確指定哪些地方需要人眼確認。以下四種情況是最常見的 AI 清理風險點。</p><h3>風險 01 數量異常</h3><p>AI 輸出的列數和輸入不一致，有遺漏。清理前後必須對比列數。</p><h3>風險 02 類別模糊</h3><p>相似但不同的標籤被合併，AI 猜錯分類而你沒發現。</p><h3>風險 03 格式錯誤</h3><p>少數資料不符合輸出規格，例如日期格式仍有例外沒被處理到。</p><h3>風險 04 靜默填補</h3><p>AI 自行補了空值，但你沒察覺，導致資料被污染。</p><section data-kind="重點"><p>✦
-</p><section data-kind="重點"><p><strong>最快的驗證方法：</strong>清理前後分別用 Excel 的 COUNTIF / COUNTBLANK 確認空值數量是否合理；對照清理前後的列數是否一致；隨機抽樣 10 筆人工比對。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch3-1-mp3">
+<strong>最快的驗證方法：</strong>清理前後分別用 Excel 的 COUNTIF / COUNTBLANK 確認空值數量是否合理；對照清理前後的列數是否一致；隨機抽樣 10 筆人工比對。
+</p></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch3-1-mp3">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 3</span>
 <span class="mini-prac-time">約 10 分鐘</span>

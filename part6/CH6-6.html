@@ -745,7 +745,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="eval-card-type">Level 4 · 最貴</div>
 <div class="eval-card-title">人工評估（Human Eval）</div>
 <div class="eval-card-desc">由領域專家手動評分。最準但最慢最貴，通常只用於驗收關鍵里程碑或校準 LLM-Judge。</div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>🔑</p></section><section data-kind="重點"><p><strong>實務建議：先建黃金測試集（Golden Set）。</strong>收集 20–50 個代表性的「輸入 → 預期輸出」配對，每次改動 Prompt 或換模型都跑一次 eval，確保不退步。這是 AI 應用品質管理的最小可行實踐。</p></section></section><figure data-kind="互動" data-value="part6/CH6-6.html#2"><div class="mini-prac" data-mp="ch6-6-mp1">
+</div></figure><section data-kind="重點"><p>🔑
+<strong>實務建議：先建黃金測試集（Golden Set）。</strong>收集 20–50 個代表性的「輸入 → 預期輸出」配對，每次改動 Prompt 或換模型都跑一次 eval，確保不退步。這是 AI 應用品質管理的最小可行實踐。
+</p></section><figure data-kind="互動" data-value="part6/CH6-6.html#2"><div class="mini-prac" data-mp="ch6-6-mp1">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 1</span>
 <span class="mini-prac-time">約 20 分鐘</span>
@@ -835,7 +837,9 @@ T6 input: "送給同事的生日卡片 150"
 <label><input type="checkbox"/><span>我的 eval 腳本能一鍵重跑，不需要手動對答</span></label>
 <label><input type="checkbox"/><span>我能明確說出「下次什麼分數算退步」的標準</span></label>
 </div>
-</div></figure><p data-kind="眉標">(02)</p><h2>Guardrails：<em>保護應用，但不過度限制</em></h2><p>Guardrails 是在模型輸入或輸出上加的防護層，用來攔截有害內容、防止越獄、確保輸出格式合規。但加太多會讓應用變得不好用。</p><section data-kind="步驟" data-label="1"><h3>輸入過濾（Input Guard）</h3><p>在送入模型前先掃描使用者輸入。可用關鍵字黑名單、另一個輕量模型分類，或 Anthropic Constitutional AI 等機制。攔截明顯惡意請求，減少不必要的 API 呼叫。</p></section><section data-kind="步驟" data-label="2"><h3>系統提示詞約束（System Prompt Constraint）</h3><p>在 system prompt 中明確定義「這個 AI 只做什麼、不做什麼」。比硬編碼過濾更靈活，也讓模型理解邊界而不只是被阻擋。例如：<code>你只回答與台灣稅務相關的問題，其他問題請禮貌拒絕。</code></p></section><section data-kind="步驟" data-label="3"><h3>輸出驗證（Output Validation）</h3><p>對模型輸出做格式或內容驗證，確保符合預期結構（如要求 JSON 就驗證 JSON 格式）。若驗證失敗，可重試或回傳降級結果，而非直接崩潰。</p></section><section data-kind="步驟" data-label="4"><h3>速率限制（Rate Limiting）</h3><p>對每個使用者設定每分鐘/每日呼叫上限，防止單一使用者濫用或惡意探測。搭配 API Gateway 或自行用 Redis 實作計數器。</p></section><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>Guardrails 的黃金原則：少即是多。</strong>過度防護會讓正常請求也被攔截，使用者體驗下降，你反而要花更多時間處理誤判申訴。先從系統提示詞約束開始，只在有明確需要時才加額外層。</p></section></section><p data-kind="眉標">(03)</p><h2>成本控管：<em>五個策略讓帳單可預測</em></h2><p>API 費用按 token 計算，input token + output token 各有單價。應用上線後，成本很容易在不知不覺中放大。以下五個策略可系統性降低費用。</p><table>
+</div></figure><p data-kind="眉標">(02)</p><h2>Guardrails：<em>保護應用，但不過度限制</em></h2><p>Guardrails 是在模型輸入或輸出上加的防護層，用來攔截有害內容、防止越獄、確保輸出格式合規。但加太多會讓應用變得不好用。</p><section data-kind="步驟" data-label="1"><h3>輸入過濾（Input Guard）</h3><p>在送入模型前先掃描使用者輸入。可用關鍵字黑名單、另一個輕量模型分類，或 Anthropic Constitutional AI 等機制。攔截明顯惡意請求，減少不必要的 API 呼叫。</p></section><section data-kind="步驟" data-label="2"><h3>系統提示詞約束（System Prompt Constraint）</h3><p>在 system prompt 中明確定義「這個 AI 只做什麼、不做什麼」。比硬編碼過濾更靈活，也讓模型理解邊界而不只是被阻擋。例如：<code>你只回答與台灣稅務相關的問題，其他問題請禮貌拒絕。</code></p></section><section data-kind="步驟" data-label="3"><h3>輸出驗證（Output Validation）</h3><p>對模型輸出做格式或內容驗證，確保符合預期結構（如要求 JSON 就驗證 JSON 格式）。若驗證失敗，可重試或回傳降級結果，而非直接崩潰。</p></section><section data-kind="步驟" data-label="4"><h3>速率限制（Rate Limiting）</h3><p>對每個使用者設定每分鐘/每日呼叫上限，防止單一使用者濫用或惡意探測。搭配 API Gateway 或自行用 Redis 實作計數器。</p></section><section data-kind="重點"><p>💡
+<strong>Guardrails 的黃金原則：少即是多。</strong>過度防護會讓正常請求也被攔截，使用者體驗下降，你反而要花更多時間處理誤判申訴。先從系統提示詞約束開始，只在有明確需要時才加額外層。
+</p></section><p data-kind="眉標">(03)</p><h2>成本控管：<em>五個策略讓帳單可預測</em></h2><p>API 費用按 token 計算，input token + output token 各有單價。應用上線後，成本很容易在不知不覺中放大。以下五個策略可系統性降低費用。</p><table>
 <thead>
 <tr><th>策略</th><th>做法</th><th>節省潛力</th></tr>
 </thead>
@@ -866,7 +870,9 @@ T6 input: "送給同事的生日卡片 150"
 <td>風險控管</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>帳單爆炸最常見原因：Agent Loop 沒有 max_turns 限制。</strong>一個失控的 Agent 可以在幾分鐘內消耗數百美元的 token。上線前一定要確認 Loop 有退出條件，並在 API 後台設好預算警示。</p></section></section><figure data-kind="互動" data-value="part6/CH6-6.html#3"><div class="mini-prac" data-mp="ch6-6-mp2">
+</table><section data-kind="重點"><p>⚠️
+<strong>帳單爆炸最常見原因：Agent Loop 沒有 max_turns 限制。</strong>一個失控的 Agent 可以在幾分鐘內消耗數百美元的 token。上線前一定要確認 Loop 有退出條件，並在 API 後台設好預算警示。
+</p></section><figure data-kind="互動" data-value="part6/CH6-6.html#3"><div class="mini-prac" data-mp="ch6-6-mp2">
 <div class="mini-prac-head">
 <span class="mini-prac-eyebrow">迷你練習 2</span>
 <span class="mini-prac-time">約 15 分鐘</span>
