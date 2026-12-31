@@ -824,7 +824,7 @@
     var lead = main.querySelector('[data-kind="導言"]') || h1;
     lead.insertAdjacentElement('afterend', filterRow);
     filterRow.insertAdjacentElement('afterend', pills);
-    autoLinkReferences(main, PAGE.ch, -1, null);
+    if (feat('autoLink')) autoLinkReferences(main, PAGE.ch, -1, null);  // 附錄頁也照開關（原本沒看開關，關不掉）
   }
 
   // ── 講義頁增強 ──
