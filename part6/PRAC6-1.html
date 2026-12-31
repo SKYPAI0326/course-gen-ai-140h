@@ -1,211 +1,775 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PRAC6-1 API 呼叫測試頁｜生成式AI職訓實務應用班</title>
 <meta name="description" content="親手送出 API 請求，觀察 token 消耗、比較模型差異、驗證錯誤處理。這是 AI 開發的基本功日記。">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="弄一下工作室">
-<meta property="og:title" content="PRAC6-1 API 呼叫測試頁｜生成式AI職訓實務應用班">
-<meta property="og:description" content="親手送出 API 請求，觀察 token 消耗、比較模型差異、驗證錯誤處理。這是 AI 開發的基本功日記。">
-<meta property="og:url" content="https://skypai0326.github.io/course-gen-ai-140h/part6/PRAC6-1.html">
-<meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PRAC6-1 API 呼叫測試頁｜生成式AI職訓實務應用班">
-<meta name="twitter:description" content="親手送出 API 請求，觀察 token 消耗、比較模型差異、驗證錯誤處理。這是 AI 開發的基本功日記。">
-<meta name="twitter:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <link rel="canonical" href="https://skypai0326.github.io/course-gen-ai-140h/part6/PRAC6-1.html">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a1:#37528c;--c-a2:#37528c;--c-a3:#2a6b5e;--c-a4:#435378;--c-accent:#37528c;--radius:4px;--radius-sm:3px;--content-w:780px}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
-.logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
-.topbar-divider{width:1px;height:18px;background:var(--c-border)}.topbar-sub{font-size:.8rem;color:var(--c-muted)}.spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-accent);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.07);padding:3px 12px;border-radius:99px;font-weight:500}
-.prac-hero{max-width:var(--content-w);margin:0 auto;padding:72px 48px 56px}
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);text-decoration:none;margin-bottom:32px}.back-link:hover{color:var(--c-accent)}
-.hero-meta{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.hero-part{font-size:.73rem;color:var(--c-muted);letter-spacing:.08em;font-weight:500;font-variant-numeric:tabular-nums}.hero-divider-v{width:1px;height:14px;background:var(--c-border)}
-.hero-badge{font-size:.73rem;color:var(--c-accent);letter-spacing:1px;font-weight:500}
-.prac-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:20px}
-.prac-tagline{font-size:1rem;color:var(--c-muted);line-height:1.9;max-width:580px;margin-bottom:36px}
-.mission-box{padding:22px 28px;background:var(--c-card);border:1px solid var(--c-border);border-left:3px solid var(--c-accent);border-radius:var(--radius)}
-.mission-label{font-size:.7rem;color:var(--c-accent);letter-spacing:1.5px;font-weight:500;margin-bottom:8px;text-transform:uppercase}
-.mission-text{font-size:.92rem;line-height:1.85;color:var(--c-text)}
-.prac-body{max-width:var(--content-w);margin:0 auto;padding:0 48px 48px}
-.steps-list{display:flex;flex-direction:column;gap:0;margin-bottom:48px}
-.step-item{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--c-border);position:relative}
-.step-item:last-child{border-bottom:none}
-.step-left{display:flex;flex-direction:column;align-items:center;gap:0;flex-shrink:0;width:36px}
-.step-num{width:36px;height:36px;border-radius:50%;background:var(--c-card);border:2px solid var(--c-accent);display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif;font-weight:700;font-size:.92rem;color:var(--c-accent);flex-shrink:0}
-.step-line{flex:1;width:1px;background:var(--c-border);margin-top:8px}
-.step-item:last-child .step-line{display:none}
-.step-content{flex:1;padding-top:6px}
-.step-title{font-size:1rem;font-weight:700;color:var(--c-text);margin-bottom:8px}
-.step-desc{font-size:.9rem;color:var(--c-muted);line-height:1.8;margin-bottom:12px}
-.step-desc strong{color:var(--c-text);font-weight:700}
-.step-desc code{font-family:'Courier New',monospace;font-size:.8rem;background:rgba(55,82,140,.1);color:#8a4a1a;padding:1px 5px;border-radius:3px}
-.step-note{font-size:.8rem;padding:12px 16px;background:rgba(55,82,140,.05);border:1px solid rgba(55,82,140,.2);border-radius:var(--radius);color:var(--c-text);line-height:1.7}
-.tool-wrap{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin-bottom:48px}
-.tool-toolbar{display:flex;align-items:center;padding:10px 16px;background:var(--c-surface);border-bottom:1px solid var(--c-border);gap:8px}
-.dot{width:11px;height:11px;border-radius:50%}.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
-.tool-toolbar-title{font-size:.78rem;color:var(--c-muted);margin-left:8px;font-weight:500}
-.tool-body{padding:28px 32px}
-.field-row{margin-bottom:20px}
-.field-label{font-size:.78rem;font-weight:700;color:var(--c-text);margin-bottom:6px;display:block}
-.field-sub{font-size:.73rem;color:var(--c-muted);margin-bottom:8px}
-select,input[type="text"],textarea{width:100%;font-family:'Noto Sans TC',sans-serif;font-size:.9rem;padding:10px 14px;border:1px solid var(--c-border);border-radius:var(--radius);background:#fff;color:var(--c-text);outline:none;transition:border-color .2s}
-select:focus,input[type="text"]:focus,textarea:focus{border-color:var(--c-accent)}
-textarea{resize:vertical;min-height:80px;line-height:1.7}
-.row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.action-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;background:var(--c-accent);color:#fff;border:none;border-radius:var(--radius);font-family:'Noto Sans TC',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;transition:opacity .2s}
-.action-btn:hover{opacity:.88}.action-btn:disabled{opacity:.5;cursor:not-allowed}
-.result-box{margin-top:20px;padding:18px 22px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);font-size:.9rem;line-height:1.8;min-height:80px;white-space:pre-wrap;font-family:'Courier New',monospace}
-.result-box.error{border-color:rgba(181,60,60,.3);background:rgba(181,60,60,.04);color:#b03030}
-.result-meta{display:flex;gap:20px;margin-top:10px}
-.result-meta-item{font-size:.75rem;color:var(--c-muted)}
-.result-meta-item span{color:var(--c-text);font-weight:600}
-.challenge-wrap{padding:0 48px 80px;max-width:var(--content-w);margin:0 auto}
-.challenge-title{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;color:var(--c-text);margin-bottom:16px}
-.challenge-list{display:flex;flex-direction:column;gap:10px}
-.challenge-item{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);cursor:pointer;transition:border-color .2s}
-.challenge-item:hover{border-color:var(--c-accent)}
-.challenge-item input[type="checkbox"]{width:16px;height:16px;accent-color:var(--c-accent);flex-shrink:0;margin-top:3px}
-.challenge-item-text{font-size:.9rem;line-height:1.7;color:var(--c-text)}
-.challenge-item.done .challenge-item-text{color:var(--c-muted);text-decoration:line-through}
-.progress-bar-wrap{height:6px;background:var(--c-surface);border-radius:99px;margin-bottom:20px;overflow:hidden}
-.progress-bar-fill{height:100%;background:var(--c-accent);border-radius:99px;transition:width .4s}
-.progress-label{font-size:.78rem;color:var(--c-muted);margin-bottom:8px}
-.lesson-nav{max-width:var(--content-w);margin:0 auto;padding:0 48px 80px;display:flex;gap:16px}
-.nav-btn{display:flex;align-items:center;gap:10px;padding:14px 22px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);text-decoration:none;color:var(--c-text);font-size:.85rem;transition:border-color .2s;flex:1}
-.nav-btn:hover{border-color:var(--c-accent)}.nav-btn.next{justify-content:flex-end;text-align:right}
-.nav-btn-label{font-size:.7rem;color:var(--c-muted);margin-bottom:2px}.nav-btn-title{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
-.footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}.footer-note{font-size:.75rem;color:var(--c-muted)}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:translateY(0)}
-.real-api-box{border:1px solid rgba(55,82,140,.35);border-left:4px solid var(--c-a3);border-radius:var(--radius);background:rgba(55,82,140,.04);padding:28px 32px;margin-bottom:32px}
-.real-api-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
-.real-api-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
-.real-api-label{font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;color:var(--c-a3);margin-bottom:4px}
-.real-api-sub{font-size:.85rem;color:var(--c-muted);line-height:1.7}
-.real-api-prereq{font-size:.85rem;color:var(--c-text);padding:10px 14px;background:rgba(55,82,140,.06);border-radius:var(--radius-sm);margin-bottom:20px;line-height:1.7}
-.real-api-link{color:var(--c-a3);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(55,82,140,.4)}
-.real-api-link:hover{border-bottom-color:var(--c-a3)}
-.real-api-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.real-api-step{display:flex;align-items:flex-start;gap:12px;font-size:.85rem;line-height:1.7;color:var(--c-text)}
-.real-api-step-num{width:22px;height:22px;border-radius:50%;background:var(--c-a3);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;margin-top:2px}
-.real-api-step code{font-family:'Courier New',monospace;font-size:.8rem;background:rgba(55,82,140,.12);color:#3a6040;padding:1px 6px;border-radius:3px}
-.real-api-code{background:#1e1e1e;border-radius:var(--radius-sm);overflow:hidden}
-.real-api-code-header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#2a2a2a;border-bottom:1px solid #333}
-.real-api-code-lang{font-size:.68rem;color:#888;letter-spacing:1px}
-.real-api-code pre{padding:16px 14px;font-family:'Courier New',monospace;font-size:.78rem;line-height:1.75;color:#d4d4d4;overflow-x:auto}
-@media(prefers-reduced-motion:reduce){.reveal,.section-rule{opacity:1!important;transform:none!important;transition:none!important}*{animation:none!important}}
-@media(max-width:1024px){.topbar{padding:0 32px}.step-hero{padding:40px 32px 32px}.step-body{padding:0 32px 32px}.step-nav{padding:0 32px 48px}}
-@media(max-width:768px){.topbar{padding:0 16px}.topbar-sub,.topbar-divider{display:none}.prac-hero{padding:40px 20px 36px}.prac-title{font-size:1.45rem}.prac-body{padding:0 20px 48px}.tool-body{padding:20px}.row-2{grid-template-columns:1fr}.challenge-wrap{padding:0 20px 60px}.lesson-nav{padding:0 20px 60px;flex-direction:column}.nav-btn{flex:none}.footer{padding:20px}}
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>/* UI/UX 共學講義外殼：冷色系編輯風格，支援亮色／柔和暖白／深色主題與閱讀操作增強。
+   只管頁面外觀；講義示意圖畫的是學員在 Figma 做的設計，顏色由各頁自己的 CSS 決定，不在這裡改。
+   規範：無 box-shadow、無 gradient、無 repeat(auto-fit)、圓角上限 8px（膠囊 99px / 圓 50% 除外）。 */
 
-/* 延伸案例組件 · case-study */
-.case-study{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-a1);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
-.case-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
-.case-eyebrow{font-size:.7rem;letter-spacing:2px;color:var(--c-a1);font-weight:500;text-transform:uppercase}
-.case-meta{display:flex;gap:8px}
-.case-tag{font-size:.7rem;color:var(--c-muted);border:1px solid var(--c-border);padding:2px 10px;border-radius:99px;background:var(--c-card)}
-.case-title{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;color:var(--c-text);line-height:1.5;margin-bottom:8px}
-.case-lede{font-size:.9rem;color:var(--c-muted);line-height:1.85;margin-bottom:22px}
-.case-sec{margin-bottom:20px}
-.case-sec-label{font-size:.7rem;color:var(--c-a1);letter-spacing:1.5px;font-weight:600;margin-bottom:8px;text-transform:uppercase}
-.case-sec-body{font-size:.9rem;line-height:1.85;color:var(--c-text)}
-.case-material{background:var(--c-card);border:1px dashed var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);white-space:pre-wrap;font-family:'Noto Sans TC',sans-serif}
-.case-task-list{margin:0;padding-left:20px}
-.case-task-list li{margin-bottom:6px;font-size:.9rem;line-height:1.8}
-.case-rubric{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(max-width:560px){.case-rubric{grid-template-columns:1fr}}
-.case-rubric-item{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:12px 14px}
-.case-rubric-item-title{font-size:.78rem;font-weight:600;color:var(--c-text);margin-bottom:4px}
-.case-rubric-item-desc{font-size:.78rem;color:var(--c-muted);line-height:1.7}
-.case-reference{border:1px solid var(--c-border);border-radius:var(--radius-sm);margin-top:6px}
-.case-reference summary{cursor:pointer;padding:12px 16px;font-size:.85rem;color:var(--c-a1);font-weight:500;background:var(--c-card);border-radius:var(--radius-sm);list-style:none;position:relative}
-.case-reference summary::-webkit-details-marker{display:none}
-.case-reference summary::after{content:'▼';font-size:.7rem;position:absolute;right:16px;top:50%;transform:translateY(-50%);transition:transform .2s}
-.case-reference[open] summary::after{transform:translateY(-50%) rotate(180deg)}
-.case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fcfdfe;white-space:pre-wrap}
-.case-variants{display:flex;flex-direction:column;gap:8px}
-.case-variant{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.8;padding:10px 14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
-.case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a1);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
-.case-check{display:flex;flex-direction:column;gap:8px;padding-top:18px;margin-top:6px;border-top:1px dashed var(--c-border)}
-.case-check-label{font-size:.73rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:4px;font-weight:500}
-.case-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
-.case-check input{margin-top:5px;accent-color:var(--c-a1);flex-shrink:0;cursor:pointer}
-.case-check input:checked ~ span{color:var(--c-muted);text-decoration:line-through}
-@media(max-width:600px){.case-study{padding:24px 22px}}
+:root{
+  --bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;
+  --ink:#344552;--muted:#52667A;--faint:#5B6E82;
+  --accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;
+  --tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);
+  --bad:#B42318;
+  --warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;
+  --ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;
+  --kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;
+  --topbar-bg:rgba(247,250,252,.97);
+  --overlay-bg:rgba(15,23,32,.84);
+  --topbar-h:56px;
+  --w:780px;
+  --serif:'Shippori Mincho',serif;
+  --sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 講義原始 CSS 用的變數名稱，對到色票，讓各頁示意圖的 var(--line) 等照常運作 */
+  --text:var(--ink);--primary:var(--accent);--soft:var(--surface);
+}
+html[data-theme="warm"]{
+  --bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;
+  --ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;
+  --accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;
+  --tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);
+  --warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;
+  --ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;
+  --kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;
+  --topbar-bg:rgba(250,247,241,.97);
+}
+html[data-theme="dark"]{
+  --bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;
+  --ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;
+  --accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;
+  --tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);
+  --bad:#F87171;
+  --warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;
+  --ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;
+  --kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;
+  --topbar-bg:rgba(19,25,32,.97);
+  --overlay-bg:rgba(7,11,16,.9);
+}
 
-/* a11y: focus-visible ring */
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 6px 0;font-size:.85rem;text-decoration:none}.skip-link:focus{left:0}
-/* 自己演練活動組件 · solo-activity（沿用 .peer-* class 名以保留 CSS）*/
-.peer-activity{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid #37528c;border-radius:var(--radius);padding:32px 36px;margin:40px 0}
-.peer-head{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
-.peer-eyebrow{font-size:.7rem;letter-spacing:2px;color:#37528c;font-weight:600;text-transform:uppercase;margin-bottom:6px}
-.peer-title{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;color:var(--c-text);line-height:1.4}
-.peer-meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.peer-tag{font-size:.7rem;color:var(--c-muted);border:1px solid var(--c-border);padding:2px 10px;border-radius:99px;background:var(--c-card)}
-.peer-lede{font-size:.9rem;color:var(--c-muted);line-height:1.85;margin-bottom:22px}
-.peer-roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
-@media(max-width:560px){.peer-roles{grid-template-columns:1fr}}
-.peer-role{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:16px 18px}
-.peer-role-name{font-family:'Shippori Mincho',serif;font-size:.92rem;font-weight:700;color:#37528c;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.peer-role-badge{width:24px;height:24px;border-radius:50%;background:rgba(55,82,140,.14);color:#37528c;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif}
-.peer-role-task{font-size:.85rem;line-height:1.85;color:var(--c-text)}
-.peer-flow{margin-bottom:22px}
-.peer-flow-label{font-size:.73rem;color:#37528c;letter-spacing:1.5px;font-weight:600;margin-bottom:12px;text-transform:uppercase}
-.peer-step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:.85rem;line-height:1.8;color:var(--c-text)}
-.peer-step-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:#37528c;font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Shippori Mincho',serif}
-.peer-step-time{font-size:.73rem;color:var(--c-muted);margin-left:4px}
-.peer-rubric{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:22px}
-.peer-rubric-label{font-size:.73rem;color:#37528c;letter-spacing:1.5px;font-weight:600;margin-bottom:10px;text-transform:uppercase}
-.peer-rubric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-@media(max-width:560px){.peer-rubric-grid{grid-template-columns:1fr}}
-.peer-rubric-row{font-size:.8rem;color:var(--c-text);line-height:1.7;display:flex;gap:8px;align-items:flex-start}
-.peer-rubric-row b{color:#37528c;font-weight:600;flex-shrink:0;min-width:60px}
-.peer-check{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px dashed var(--c-border)}
-.peer-check-label{font-size:.73rem;color:var(--c-muted);letter-spacing:1px;font-weight:500;margin-bottom:4px}
-.peer-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
-.peer-check input{margin-top:5px;accent-color:#37528c;flex-shrink:0;cursor:pointer}
-.peer-check input:checked ~ span{color:var(--c-muted);text-decoration:line-through}
-@media(max-width:600px){.peer-activity{padding:24px 22px}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:106.25%}
+html[data-font="sm"]{font-size:97%}
+html[data-font="lg"]{font-size:116%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}
+a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}
+a:where(:visited){color:var(--visited)}
+a:where(:hover,:active){color:var(--accent-dark)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}
 
-/* lesson-section · 對齊 CH6-X */
-.lesson-section{max-width:var(--content-w);margin:0 auto 48px;padding:0 48px}
-.section-eyebrow{font-family:'Shippori Mincho',serif;font-size:.8rem;color:var(--c-muted);letter-spacing:.1em;font-weight:500;margin-bottom:10px;font-variant-numeric:tabular-nums}
-.section-heading{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:20px;line-height:1.4;letter-spacing:-.005em}
-.section-heading em{font-style:normal;color:inherit}
-.section-lede{font-size:.9rem;color:var(--c-muted);line-height:1.85;margin-bottom:24px}
-@media(max-width:600px){.lesson-section{padding:0 24px}}
+/* 頂部列 */
+.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}
+.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}
+.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}
+.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}
+button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}
+button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}
+.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ux-top-tools .tag{margin-left:0}
+.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}
+.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}
 
-/* callout · info/tip/key 三階 */
-.callout{display:flex;gap:16px;padding:18px 22px;border-radius:var(--radius);margin:24px 0;background:var(--c-surface);border-left:2px solid var(--c-text)}
-.callout.info,.callout.tip,.callout.key{background:var(--c-surface);border-left:2px solid var(--c-a2)}
-.callout-icon{font-size:1.05rem;flex-shrink:0;margin-top:2px}
-.callout-body{font-size:.9rem;line-height:1.8;color:var(--c-text)}
-.callout-body strong{font-weight:700}
-.ext-list{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-.ext-list li{font-size:.85rem;line-height:1.8;color:var(--c-text)}
+/* 內容欄 */
+main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}
+main>.cap:first-child{margin:0 0 22px}
+main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}
+main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}
+h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}
+.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}
+h2.sub{margin-top:52px}
+h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}
+p{margin:0 0 1.2em}
+ul,ol{padding-left:1.45rem;margin:14px 0 18px}
+li{margin:8px 0}
+.cap{font-size:.85rem;color:var(--muted);line-height:1.7}
 
-/* quiz-grid · 5 題 4 選 1 */
-.quiz-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:20px}
-.quiz-item{background:#fcfdfe;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:16px 18px}
-.quiz-q{font-size:.9rem;font-weight:700;color:var(--c-text);line-height:1.7;margin-bottom:12px}
-.quiz-q-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a2);font-size:.72rem;font-weight:700;line-height:22px;text-align:center;margin-right:8px;font-family:'Shippori Mincho',serif}
-.quiz-options{display:flex;flex-direction:column;gap:8px;margin-left:30px}
-.quiz-options label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer;padding:6px 10px;border-radius:var(--radius-sm);transition:background .15s}
-.quiz-options label:hover{background:rgba(55,82,140,.06)}
-.quiz-options input{margin-top:4px;accent-color:var(--c-a2);flex-shrink:0;cursor:pointer}
-.quiz-item.answered label[data-pick="correct"]{background:rgba(55,82,140,.12);color:#3a5a3a;font-weight:500}
-.quiz-item.answered label[data-pick="wrong"]{background:rgba(180,80,60,.08);color:#b44040;text-decoration:line-through}
-.quiz-explain{margin-top:10px;margin-left:30px;padding:10px 14px;background:rgba(55,82,140,.06);border-left:2px solid var(--c-a2);border-radius:var(--radius-sm);font-size:.8rem;line-height:1.75;color:var(--c-text);display:none}
-.quiz-item.answered .quiz-explain{display:block}</style>
-<link rel="stylesheet" href="../_assets/prac-sample.css">
+/* 段落標籤：開始前／跟著做／做完之後／第一段… */
+.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}
+.part[style*="margin-top:0"]{border-top:0;padding-top:0}
+
+/* 資訊框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+
+/* 故事、比喻 */
+.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+.eg p:last-child{margin-bottom:0}
+
+/* 步驟卡（第一章 .step） */
+.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}
+.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}
+
+/* 做完會看到 */
+.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+.see b{color:var(--accent-dark)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}
+th{background:var(--surface);color:var(--ink);font-weight:700}
+@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}
+/* 決定 41-2：正文元件樣式原本只寫給 main[data-正文]（講義、附錄）；舊課首頁、章目錄頁也放了原內容，
+   所以改成每個 main 都套。寫成 main:is([data-正文],:not([data-正文])) 是為了權重和原本的 main[data-正文] 一樣 */
+/* 舊課轉來的頁：正文裡的圖片不超出版面（原課 CSS 多寫全域 img{max-width:100%}，轉換後不帶）；
+   整塊照原樣保留的示意、互動在手機寬太寬時在區塊內左右捲動，不撐寬整頁（同上面表格的做法） */
+main img:not(figure[data-kind] img){max-width:100%;height:auto}
+@media (max-width:620px){figure[data-kind="示意"],figure[data-kind="互動"]{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}
+
+/* 複製框 */
+main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+
+/* 常見問題 */
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}
+details:hover{border-color:var(--line-strong)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}
+details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+details[open] summary::after{content:"−"}
+details p:last-child{margin-bottom:0}
+
+/* 按鈕式連結 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{background:var(--visited)}
+.btn::after{content:"↗";font-weight:400}
+.btn.go::after{content:"→"}
+
+/* 章目錄 */
+.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}
+.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}
+.toc li{margin:0;border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}
+.toc a:hover{background:var(--card)}
+.toc a:hover .t{color:var(--accent-dark)}
+.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}
+.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}
+.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
+
+/* 對比檢查器 */
+.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}
+.checker .row{display:flex;flex-wrap:wrap;gap:12px}
+.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}
+.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+.checker input:hover{border-color:var(--faint)}
+.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}
+.checker .preview .p1{font-size:16px;line-height:24px}
+.checker .preview .p2{font-size:14px;line-height:22px}
+.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}
+.checker .pass{background:var(--accent)}
+.checker .fail{background:var(--bad);color:#fff}
+.checker .err{color:var(--bad);font-size:1rem}
+
+/* 上一節／下一節 */
+.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}
+.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}
+.nav .nav-right a.primary{margin-left:0}
+.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+/* 頁尾 */
+.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}
+.footer small{margin-left:auto;color:var(--faint)}
+
+/* 課程首頁 */
+.home{max-width:980px;padding-top:0}
+.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}
+.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}
+.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}
+.home .section{padding:48px 0;border-bottom:1px solid var(--line)}
+.home .section:last-child{border-bottom:0}
+.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}
+.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}
+.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}
+.start-copy{max-width:720px;color:var(--muted);margin:0}
+.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
+.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}
+.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}
+.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}
+.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}
+.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}
+.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}
+.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}
+.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}
+.overview-table td{color:var(--muted);line-height:1.7}
+.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}
+.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}
+.overview-table .unit-status{width:16%;white-space:nowrap}
+.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}
+.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}
+.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}
+.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}
+.unit-parts li{margin:0 0 4px;break-inside:avoid}
+.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}
+.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}
+.status-open{border-color:var(--accent);color:var(--accent-dark)}
+.status-soon{color:var(--muted);background:var(--surface)}
+.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}
+
+/* 講義示意圖 */
+.pair figure{flex:1 1 0;min-width:0}
+.pair img{max-width:100%;height:auto}
+@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}
+
+/* ── 定稿頁（第二章起，main 帶 data-正文） ── */
+main:is([data-正文],:not([data-正文])) [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}
+main:is([data-正文],:not([data-正文])) [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}
+main:is([data-正文],:not([data-正文])) [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}
+main:is([data-正文],:not([data-正文])) [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+main:is([data-正文],:not([data-正文])) blockquote p:last-of-type{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="圖說"],main:is([data-正文],:not([data-正文])) [data-kind="註"],main:is([data-正文],:not([data-正文])) figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}
+main:is([data-正文],:not([data-正文])) figure{margin:16px 0}
+main:is([data-正文],:not([data-正文])) figure>img,main:is([data-正文],:not([data-正文])) figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+main:is([data-正文],:not([data-正文])) figcaption{margin-top:6px}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:hover{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:active{background:var(--visited)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]::after{content:"↗";font-weight:400}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}
+main:is([data-正文],:not([data-正文])) span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}
+main pre[data-kind="複製"],main code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+main pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}
+
+/* 定稿頁的示意圖 */
+figure[data-kind="示意"]{margin:20px 0}
+figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}
+figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}
+figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}
+figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}
+
+/* ── 語意區塊視覺分化（由 course-ux.js 加上 class，不動靜態正文） ── */
+main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}
+main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}
+/* 概念段與步驟對照（concept-map.json）、回來時收合概念段 */
+.ux-uses{display:block;margin-top:4px;font-family:var(--sans);font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.ux-uses a,.ux-why a{color:var(--accent-dark);text-underline-offset:3px}
+.ux-why{margin:-2px 0 14px;font-size:.84rem;line-height:1.7;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-sec-handson{border-top:2px solid var(--accent)}
+.ux-concept-toggle{margin-left:10px;vertical-align:middle;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-concept-toggle:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-concept-note{margin:40px 0 0;padding:10px 14px;border:1px dashed var(--line-strong);border-radius:6px;font-size:.86rem;color:var(--muted)}
+.ux-concept-body[hidden]{display:none}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-folded{margin:18px 0 0;padding-top:14px}
+
+main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}
+main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}
+main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}
+
+/* ── 外殼互動增強（course-ux.js 執行時繪製） ── */
+.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}
+.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}
+.ux-meta-item{font-variant-numeric:tabular-nums}
+.ux-meta-prog{color:var(--accent-dark);font-weight:700}
+.ux-meta-time{color:var(--muted)}
+.ux-meta-sep{color:var(--faint)}
+.ux-resume-step{background:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:700;color:var(--on-accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-resume-step:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.ux-resume-step[hidden]{display:none}
+.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}
+.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}
+.ux-jump-group-title:first-child{margin-top:0}
+.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.ux-jump-list li{margin:0}
+.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}
+.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}
+.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}
+.ux-jump-link.is-done .ux-jt{color:var(--muted)}
+.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}
+.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}
+.ux-jump-break{color:var(--accent-dark);font-weight:500}
+.ux-jump-rescue{color:var(--warn-ink);font-weight:700}
+
+/* 頂部列工具（步驟快跳＋顯示設定） */
+.ux-pop-wrap{position:relative}
+.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}
+.ux-popover .ux-jump-list{grid-template-columns:1fr}
+.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}
+.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}
+
+/* 顯示設定彈窗（主題／字級／作業系統快捷鍵） */
+.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}
+.ux-pref-group{margin-bottom:12px}
+.ux-pref-group:last-child{margin-bottom:0}
+.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}
+.ux-seg button:hover{border-color:var(--accent)}
+.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+
+/* 寬螢幕可展開收合側邊大綱（≥1240px，預設收合避免影響閱讀） */
+.ux-side-rail{display:none}
+@media (min-width:1240px){
+  .ux-side-rail{display:flex;flex-direction:column;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;z-index:10}
+  .ux-side-rail.is-collapsed{width:auto;max-width:calc(50vw - 428px);background:transparent;border:0;border-radius:99px;overflow:visible}
+  .ux-side-toggle{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);padding:10px 14px;min-height:36px;font:inherit;color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;flex:none}
+  .ux-side-toggle:hover{background:var(--tint);color:var(--accent-dark)}
+  .ux-side-rail:not(.is-collapsed) .ux-side-toggle:focus-visible{outline-offset:-3px}
+  .ux-side-rail.is-collapsed .ux-side-toggle{width:auto;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:6px 14px;min-height:34px;color:var(--muted)}
+  .ux-side-rail.is-collapsed .ux-side-toggle:hover{border-color:var(--accent);background:var(--card);color:var(--accent-dark)}
+  .ux-side-title{font-family:var(--serif);font-size:.85rem;font-weight:700;white-space:nowrap}
+  .ux-side-rail.is-collapsed .ux-side-title{font-family:var(--sans);font-size:.8rem;font-weight:500}
+  .ux-side-chevron{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .ux-side-toggle:hover .ux-side-chevron{color:var(--accent-dark)}
+  .ux-side-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 16px}
+  .ux-side-body[hidden]{display:none}
+  .ux-side-rail .ux-jump-list{grid-template-columns:1fr}
+  .ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}
+  .ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
+  .ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+}
+
+/* 步驟卡：進行中焦點、勾選、收合、底部動作列 */
+.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.ux-step-now[hidden]{display:none}
+.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}
+.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}
+.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}
+.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* 步驟內子項目可點擊打勾 & 檢查清單可勾選 */
+.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}
+.ux-sub-li:hover{background:var(--tint)}
+.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}
+.ux-sub-li.is-checked{color:var(--muted)}
+.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
+.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
+.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+
+/* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
+kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
+html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}
+html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}
+
+/* 截圖放大檢視（Lightbox） */
+.ux-zoom-wrap{position:relative;margin:14px 0}
+.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}
+.ux-zoom-img{cursor:zoom-in}
+.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}
+.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ux-lightbox[hidden]{display:none}
+.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}
+.ux-lb-actions{display:flex;align-items:center;gap:8px}
+.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}
+.ux-lb-btn:hover{background:rgba(255,255,255,.26)}
+.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}
+.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}
+.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}
+.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}
+
+/* 中場暫停點 */
+.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}
+.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}
+
+/* 一鍵複製與緊湊複製盤 */
+.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}
+.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}
+.ux-copy-p{align-items:center}
+.ux-copy-p>code{padding:6px 10px}
+.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}
+.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}
+.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}
+.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}
+code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}
+code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 跨章節引用連結 */
+a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
+a.ux-ref:hover{color:var(--accent)}
+a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline-block}
+
+/* 常見問題全部展開列 */
+.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 頁尾完成切換列 */
+.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}
+.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+
+/* 目錄與首頁進度標籤、篩選與速查 */
+.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}
+.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}
+.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}
+
+.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}
+.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}
+.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}
+.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}
+.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}
+.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ux-filter-count{font-size:.82rem;color:var(--muted)}
+.ux-hidden{display:none !important}
+.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}
+.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}
+.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 全課程章節切換抽屜 */
+.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}
+.ux-drawer-backdrop[hidden]{display:none}
+.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}
+.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}
+.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
+.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}
+.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}
+.ux-drawer-lessons{list-style:none;margin:0;padding:0}
+.ux-drawer-lessons li{margin:2px 0}
+.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}
+.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}
+.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+
+/* 進度匯出／匯入彈窗 */
+.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.ux-modal-backdrop[hidden]{display:none}
+.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}
+.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}
+.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}
+.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+
+/* 浮動返回原步驟膠囊 & 複製提示 Toast */
+.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-return-pill:hover{background:var(--accent-dark)}
+.ux-return-pill[hidden]{display:none}
+.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.ux-toast.is-show{opacity:1}
+
+@media (max-width:720px){
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{padding:18px 16px 8px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}
+  main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{padding:16px 18px}
+  .footer{display:block;padding:22px 20px}
+  .footer small{display:block;margin:6px 0 0}
+  h1{font-size:1.7rem;max-width:none}
+  h2{font-size:1.3rem}
+  .step{padding:18px 16px 8px}
+  .step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}
+  .step .num{width:28px;height:28px;font-size:.88rem}
+  .box{padding:16px 18px}
+  .toc a{grid-template-columns:64px 1fr;padding:12px 4px}
+  .home .hero{padding:40px 0 34px}
+  .home .hero h1{font-size:1.95rem}
+  .home .section{padding:40px 0}
+  .start-panel{padding:22px 18px}
+  .unit-parts{columns:1}
+  .overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}
+  .overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .overview-table tr{border-top:1px solid var(--line);padding:12px 0}
+  .overview-table td{border:0;padding:3px 12px;width:auto !important}
+  .overview-table tr:has(.phase-heading){border-top:0;padding:0}
+  .overview-table .phase-heading{border-top:2px solid var(--accent)}
+  .ux-jump-list{grid-template-columns:1fr}
+  .ux-top-tools{margin-left:0;width:100%}
+  .ux-return-pill{right:14px;bottom:14px}
+}
+@media (pointer:coarse){
+  .ux-step-done,.ux-step-fold,.ux-concept-toggle,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,.ux-side-toggle,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}
+  .ux-copy-inline{min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+@media print{
+  .topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}
+  body{background:#fff;color:#000}
+  .ux-concept-body[hidden]{display:block !important}.ux-concept-toggle,.ux-concept-note{display:none !important}main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}
+}
+
+figure[data-kind="示意"] .inline-reflection,figure[data-kind="互動"] .inline-reflection{background:var(--c-card);border:1px solid var(--c-border);border-left:2px solid var(--c-text);border-radius:var(--radius);padding:18px 22px;margin:24px 0}
+figure[data-kind="示意"] .ir-input,figure[data-kind="互動"] .ir-input{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:12px 14px;font-family:'Noto Sans TC',sans-serif;font-size:.9rem;color:var(--c-text);line-height:1.75;resize:vertical;min-height:60px;outline:none;transition:border-color .2s}
+figure[data-kind="示意"] .ir-input:focus,figure[data-kind="互動"] .ir-input:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .ir-saved,figure[data-kind="互動"] .ir-saved{font-size:.75rem;color:var(--c-muted);font-style:italic}
+figure[data-kind="示意"] .ir-export,figure[data-kind="互動"] .ir-export{font-size:.78rem;color:var(--c-main);background:transparent;border:1px solid var(--c-main);padding:5px 12px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif}
+figure[data-kind="示意"] .ir-export:hover,figure[data-kind="互動"] .ir-export:hover{background:rgba(0,0,0,.04)}
+figure[data-kind="示意"] .artifact-save,figure[data-kind="互動"] .artifact-save{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);margin:24px 0;flex-wrap:wrap}
+figure[data-kind="示意"] .as-btn,figure[data-kind="互動"] .as-btn{font-size:.82rem;color:#fff;background:var(--c-main);border:1px solid var(--c-main);padding:7px 16px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:filter .15s}
+figure[data-kind="示意"] .as-btn:hover,figure[data-kind="互動"] .as-btn:hover{filter:brightness(.92)}
+figure[data-kind="示意"] .as-btn.saved,figure[data-kind="互動"] .as-btn.saved{background:transparent;color:var(--c-main)}
+figure[data-kind="示意"] .peer-handoff,figure[data-kind="互動"] .peer-handoff{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-main);border-radius:var(--radius);padding:18px 22px;margin:24px 0}
+figure[data-kind="示意"] .instructor-check,figure[data-kind="互動"] .instructor-check{background:var(--c-card);border:1px solid var(--c-border);border-top:3px solid var(--c-main);border-radius:var(--radius);padding:20px 24px;margin:32px 0}
+figure[data-kind="示意"] .ic-feedback,figure[data-kind="互動"] .ic-feedback{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:10px 12px;font-family:'Noto Sans TC',sans-serif;font-size:.88rem;min-height:50px;resize:vertical;margin-bottom:12px}
+figure[data-kind="示意"] .ic-feedback:focus,figure[data-kind="互動"] .ic-feedback:focus{border-color:var(--c-text);background:#fff;outline:none}
+figure[data-kind="示意"] .real-task-rewrite,figure[data-kind="互動"] .real-task-rewrite{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:24px 0}
+figure[data-kind="示意"] .rt-input,figure[data-kind="互動"] .rt-input{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:12px 14px;font-family:'Noto Sans TC',sans-serif;font-size:.9rem;line-height:1.75;resize:vertical;min-height:120px;outline:none}
+figure[data-kind="示意"] .rt-input:focus,figure[data-kind="互動"] .rt-input:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .rt-saved,figure[data-kind="互動"] .rt-saved{font-size:.75rem;color:var(--c-muted);font-style:italic;margin-right:auto}
+figure[data-kind="示意"] .ai-recycler,figure[data-kind="互動"] .ai-recycler{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:24px 0}
+figure[data-kind="示意"] .ar-deeplink,figure[data-kind="互動"] .ar-deeplink{display:inline-block;font-size:.85rem;color:var(--c-main);text-decoration:underline;margin-right:12px}
+figure[data-kind="示意"] .ar-copy,figure[data-kind="互動"] .ar-copy{font-size:.78rem;color:var(--c-main);background:transparent;border:1px solid var(--c-main);padding:4px 12px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif}
+figure[data-kind="示意"] .ar-paste,figure[data-kind="互動"] .ar-paste,figure[data-kind="示意"] .ar-reflect,figure[data-kind="互動"] .ar-reflect{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:10px 12px;font-family:'Noto Sans TC',sans-serif;font-size:.88rem;line-height:1.75;resize:vertical;outline:none;margin-top:6px}
+figure[data-kind="示意"] .ar-paste,figure[data-kind="互動"] .ar-paste{min-height:100px}
+figure[data-kind="示意"] .ar-reflect,figure[data-kind="互動"] .ar-reflect{min-height:50px}
+figure[data-kind="示意"] .ar-paste:focus,figure[data-kind="互動"] .ar-paste:focus,figure[data-kind="示意"] .ar-reflect:focus,figure[data-kind="互動"] .ar-reflect:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .ar-save,figure[data-kind="互動"] .ar-save{margin-top:12px}
+figure[data-kind="示意"] .case-rubric,figure[data-kind="互動"] .case-rubric{display:block;margin-top:18px;padding:14px 18px;background:var(--c-bg);border:1px dashed var(--c-border);border-radius:var(--radius-sm)}
+figure[data-kind="示意"] .evidence-submit,figure[data-kind="互動"] .evidence-submit{background:var(--c-card);border:1px solid var(--c-border);border-left:3px solid var(--c-main);border-radius:var(--radius);padding:20px 24px;margin:24px 0}
+figure[data-kind="示意"] .debug-loop,figure[data-kind="互動"] .debug-loop{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:24px 0}
+figure[data-kind="示意"] .dl-input,figure[data-kind="互動"] .dl-input{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:10px 12px;font-family:'Courier New',monospace;font-size:.85rem;line-height:1.7;resize:vertical;min-height:100px;outline:none}
+figure[data-kind="示意"] .dl-input:focus,figure[data-kind="互動"] .dl-input:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .result-compare,figure[data-kind="互動"] .result-compare{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:24px 0}
+figure[data-kind="示意"] .rc-col,figure[data-kind="互動"] .rc-col{display:flex;flex-direction:column;gap:6px}
+figure[data-kind="示意"] .rc-col label,figure[data-kind="互動"] .rc-col label{font-size:.78rem;color:var(--c-text);font-weight:500;font-family:'Shippori Mincho',serif}
+figure[data-kind="示意"] .rc-col textarea,figure[data-kind="互動"] .rc-col textarea{border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:10px 12px;font-family:'Noto Sans TC',sans-serif;font-size:.82rem;line-height:1.7;resize:vertical;min-height:100px;outline:none}
+figure[data-kind="示意"] .rc-col textarea:focus,figure[data-kind="互動"] .rc-col textarea:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .rc-pick,figure[data-kind="互動"] .rc-pick{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:10px 12px;font-family:'Noto Sans TC',sans-serif;font-size:.88rem;line-height:1.75;resize:vertical;min-height:60px;outline:none}
+figure[data-kind="示意"] .rc-pick:focus,figure[data-kind="互動"] .rc-pick:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .gallery-walk,figure[data-kind="互動"] .gallery-walk{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-main);border-radius:var(--radius);padding:20px 24px;margin:32px 0}
+figure[data-kind="示意"] [data-track="140h-skip"],figure[data-kind="互動"] [data-track="140h-skip"]{position:relative;background:linear-gradient(transparent 96%, var(--c-faint) 96%) 0 0/100% 12px no-repeat;padding-bottom:8px}
+figure[data-kind="示意"] [data-track="140h-skip"]::before,figure[data-kind="互動"] [data-track="140h-skip"]::before{content:"140h 可跳過";display:inline-block;font-size:.7rem;color:var(--c-muted);background:var(--c-surface);border:1px solid var(--c-border);padding:2px 8px;border-radius:99px;margin-bottom:8px;letter-spacing:.05em}
+figure[data-kind="示意"] [data-track="180h-extra"],figure[data-kind="互動"] [data-track="180h-extra"]{position:relative;border-left:3px dashed var(--c-faint);padding-left:14px;margin-left:-17px}
+figure[data-kind="示意"] [data-track="180h-extra"]::before,figure[data-kind="互動"] [data-track="180h-extra"]::before{content:"180h 班補充";display:inline-block;font-size:.7rem;color:var(--c-faint);background:transparent;border:1px dashed var(--c-faint);padding:2px 8px;border-radius:99px;margin-bottom:8px;letter-spacing:.05em;font-style:italic}
+figure[data-kind="示意"] [data-track="140h-core"],figure[data-kind="互動"] [data-track="140h-core"]{}
+figure[data-kind="示意"] details:not([class]) > summary,figure[data-kind="互動"] details:not([class]) > summary{list-style:none;cursor:pointer;user-select:none;position:relative;padding-left:18px;display:inline-block;transition:color .2s}
+figure[data-kind="示意"] details:not([class]) > summary::-webkit-details-marker,figure[data-kind="互動"] details:not([class]) > summary::-webkit-details-marker{display:none}
+figure[data-kind="示意"] details:not([class]) > summary::before,figure[data-kind="互動"] details:not([class]) > summary::before{content:'＋';position:absolute;left:0;top:50%;transform:translateY(-50%);font-family:'Noto Sans TC',sans-serif;font-weight:400;font-size:.95em;color:var(--c-muted);width:14px;text-align:center;line-height:1;transition:color .2s}
+figure[data-kind="示意"] details:not([class])[open] > summary::before,figure[data-kind="互動"] details:not([class])[open] > summary::before{content:'−'}
+figure[data-kind="示意"] details:not([class]) > summary:hover,figure[data-kind="互動"] details:not([class]) > summary:hover,figure[data-kind="示意"] details:not([class]) > summary:hover::before,figure[data-kind="互動"] details:not([class]) > summary:hover::before{color:var(--c-text)}
+figure[data-kind="示意"] .peer-handoff > details:not([class]),figure[data-kind="互動"] .peer-handoff > details:not([class]){margin-top:14px !important;padding-top:12px;border-top:1px dashed var(--c-border)}
+figure[data-kind="示意"] .peer-handoff > details:not([class])[open],figure[data-kind="互動"] .peer-handoff > details:not([class])[open]{padding-bottom:4px}
+figure[data-kind="示意"],figure[data-kind="互動"]{--w-page: 960px; --w-content: var(--content-w); --w-content-pad-x: 48px; --w-content-inner: calc(var(--w-content) - (var(--w-content-pad-x) * 2)); --w-reading: var(--w-content-inner); --w-compare: var(--w-content); --w-nav: 624px}
+figure[data-kind="示意"] .instructor-check,figure[data-kind="互動"] .instructor-check,figure[data-kind="示意"] .artifact-save,figure[data-kind="互動"] .artifact-save,figure[data-kind="示意"] .real-task-rewrite,figure[data-kind="互動"] .real-task-rewrite,figure[data-kind="示意"] .evidence-submit,figure[data-kind="互動"] .evidence-submit,figure[data-kind="示意"] .debug-loop,figure[data-kind="互動"] .debug-loop,figure[data-kind="示意"] .result-compare,figure[data-kind="互動"] .result-compare{max-width:var(--w-reading);margin-left:auto;margin-right:auto}
+figure[data-kind="示意"] .rc-col textarea,figure[data-kind="互動"] .rc-col textarea{box-sizing:border-box;width:100%;min-width:0}
+figure[data-kind="示意"] .prac-sample,figure[data-kind="互動"] .prac-sample{background:#fcfdfe;border:1px dashed var(--c-border);border-radius:var(--radius);padding:18px 20px;margin:0 0 18px}
+figure[data-kind="示意"] .ps-head,figure[data-kind="互動"] .ps-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+figure[data-kind="示意"] summary.ps-head,figure[data-kind="互動"] summary.ps-head{cursor:pointer;user-select:none;list-style:none;position:relative;padding-right:28px}
+figure[data-kind="示意"] summary.ps-head::-webkit-details-marker,figure[data-kind="互動"] summary.ps-head::-webkit-details-marker{display:none}
+figure[data-kind="示意"] summary.ps-head::after,figure[data-kind="互動"] summary.ps-head::after{content:'▾';position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:.85rem;color:var(--c-muted);transition:transform .2s}
+figure[data-kind="示意"] details.prac-sample[open] > summary.ps-head::after,figure[data-kind="互動"] details.prac-sample[open] > summary.ps-head::after{transform:translateY(-50%) rotate(180deg)}
+figure[data-kind="示意"] details.prac-sample:not([open]) > summary.ps-head,figure[data-kind="互動"] details.prac-sample:not([open]) > summary.ps-head{margin-bottom:0}
+figure[data-kind="示意"] details.prac-sample > summary.ps-head:hover::after,figure[data-kind="互動"] details.prac-sample > summary.ps-head:hover::after{color:var(--c-a2)}
+figure[data-kind="示意"] .ps-eyebrow,figure[data-kind="互動"] .ps-eyebrow{font-size:.7rem;letter-spacing:1.5px;color:var(--c-a2);font-weight:500;text-transform:uppercase}
+figure[data-kind="示意"] .ps-hint,figure[data-kind="互動"] .ps-hint{font-size:.72rem;color:var(--c-muted);line-height:1.6}
+figure[data-kind="示意"] .ps-block,figure[data-kind="互動"] .ps-block{margin-bottom:12px}
+figure[data-kind="示意"] .ps-block:last-child,figure[data-kind="互動"] .ps-block:last-child{margin-bottom:0}
+figure[data-kind="示意"] .ps-label,figure[data-kind="互動"] .ps-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.72rem;color:var(--c-text);font-weight:500;letter-spacing:.5px;margin-bottom:6px}
+figure[data-kind="示意"] .ps-label-tag,figure[data-kind="互動"] .ps-label-tag{font-size:.7rem;color:var(--c-muted);border:1px solid var(--c-border);padding:1px 8px;border-radius:99px;font-weight:400;letter-spacing:.5px}
+figure[data-kind="示意"] .ps-material,figure[data-kind="互動"] .ps-material{background:var(--c-surface);border-radius:var(--radius-sm);padding:12px 14px;font-size:.8rem;line-height:1.75;color:var(--c-text);white-space:pre-wrap}
+figure[data-kind="示意"] .ps-prompt,figure[data-kind="互動"] .ps-prompt{background:#344552;color:#eef3f9;font-family:ui-monospace,'SF Mono',Menlo,monospace;padding:14px 72px 14px 16px;border-radius:var(--radius-sm);font-size:.8rem;line-height:1.7;white-space:pre-wrap;overflow-x:auto;position:relative}
+figure[data-kind="示意"] .copy-btn,figure[data-kind="互動"] .copy-btn{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.08);color:#eef3f9;border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:3px 10px;font-size:.7rem;letter-spacing:.5px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .15s}
+figure[data-kind="示意"] .copy-btn:hover,figure[data-kind="互動"] .copy-btn:hover{background:rgba(255,255,255,.15)}
+figure[data-kind="示意"] .copy-btn.copied,figure[data-kind="互動"] .copy-btn.copied{background:var(--c-a2);color:#fff;border-color:var(--c-a2)}
+figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--c-text);font-weight:500}
+figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a1:#37528c;--c-a2:#37528c;--c-a3:#2a6b5e;--c-a4:#435378;--c-accent:#37528c;--radius:4px;--radius-sm:3px;--content-w:780px}
+figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
+figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8;word-break:break-word}
+figure[data-kind="示意"] .mission-box,figure[data-kind="互動"] .mission-box{padding:22px 28px;background:var(--c-card);border:1px solid var(--c-border);border-left:3px solid var(--c-accent);border-radius:var(--radius)}
+figure[data-kind="示意"] .mission-label,figure[data-kind="互動"] .mission-label{font-size:.7rem;color:var(--c-accent);letter-spacing:1.5px;font-weight:500;margin-bottom:8px;text-transform:uppercase}
+figure[data-kind="示意"] .mission-text,figure[data-kind="互動"] .mission-text{font-size:.92rem;line-height:1.85;color:var(--c-text)}
+figure[data-kind="示意"] .prac-body,figure[data-kind="互動"] .prac-body{max-width:var(--content-w);margin:0 auto;padding:0 48px 48px}
+figure[data-kind="示意"] .steps-list,figure[data-kind="互動"] .steps-list{display:flex;flex-direction:column;gap:0;margin-bottom:48px}
+figure[data-kind="示意"] .step-item,figure[data-kind="互動"] .step-item{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--c-border);position:relative}
+figure[data-kind="示意"] .step-item:last-child,figure[data-kind="互動"] .step-item:last-child{border-bottom:none}
+figure[data-kind="示意"] .step-left,figure[data-kind="互動"] .step-left{display:flex;flex-direction:column;align-items:center;gap:0;flex-shrink:0;width:36px}
+figure[data-kind="示意"] .step-num,figure[data-kind="互動"] .step-num{width:36px;height:36px;border-radius:50%;background:var(--c-card);border:2px solid var(--c-accent);display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif;font-weight:700;font-size:.92rem;color:var(--c-accent);flex-shrink:0}
+figure[data-kind="示意"] .step-line,figure[data-kind="互動"] .step-line{flex:1;width:1px;background:var(--c-border);margin-top:8px}
+figure[data-kind="示意"] .step-item:last-child .step-line,figure[data-kind="互動"] .step-item:last-child .step-line{display:none}
+figure[data-kind="示意"] .step-content,figure[data-kind="互動"] .step-content{flex:1;padding-top:6px}
+figure[data-kind="示意"] .step-title,figure[data-kind="互動"] .step-title{font-size:1rem;font-weight:700;color:var(--c-text);margin-bottom:8px}
+figure[data-kind="示意"] .step-desc,figure[data-kind="互動"] .step-desc{font-size:.9rem;color:var(--c-muted);line-height:1.8;margin-bottom:12px}
+figure[data-kind="示意"] .step-desc strong,figure[data-kind="互動"] .step-desc strong{color:var(--c-text);font-weight:700}
+figure[data-kind="示意"] .step-desc code,figure[data-kind="互動"] .step-desc code{font-family:'Courier New',monospace;font-size:.8rem;background:rgba(55,82,140,.1);color:#8a4a1a;padding:1px 5px;border-radius:3px}
+figure[data-kind="示意"] .step-note,figure[data-kind="互動"] .step-note{font-size:.8rem;padding:12px 16px;background:rgba(55,82,140,.05);border:1px solid rgba(55,82,140,.2);border-radius:var(--radius);color:var(--c-text);line-height:1.7}
+figure[data-kind="示意"] .tool-wrap,figure[data-kind="互動"] .tool-wrap{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin-bottom:48px}
+figure[data-kind="示意"] .tool-toolbar,figure[data-kind="互動"] .tool-toolbar{display:flex;align-items:center;padding:10px 16px;background:var(--c-surface);border-bottom:1px solid var(--c-border);gap:8px}
+figure[data-kind="示意"] .dot,figure[data-kind="互動"] .dot{width:11px;height:11px;border-radius:50%}
+figure[data-kind="示意"] .dot.r,figure[data-kind="互動"] .dot.r{background:#ff5f57}
+figure[data-kind="示意"] .dot.y,figure[data-kind="互動"] .dot.y{background:#febc2e}
+figure[data-kind="示意"] .dot.g,figure[data-kind="互動"] .dot.g{background:#28c840}
+figure[data-kind="示意"] .tool-body,figure[data-kind="互動"] .tool-body{padding:28px 32px}
+figure[data-kind="示意"] .field-row,figure[data-kind="互動"] .field-row{margin-bottom:20px}
+figure[data-kind="示意"] .field-label,figure[data-kind="互動"] .field-label{font-size:.78rem;font-weight:700;color:var(--c-text);margin-bottom:6px;display:block}
+figure[data-kind="示意"] .field-sub,figure[data-kind="互動"] .field-sub{font-size:.73rem;color:var(--c-muted);margin-bottom:8px}
+figure[data-kind="示意"] select,figure[data-kind="互動"] select,figure[data-kind="示意"] input[type="text"],figure[data-kind="互動"] input[type="text"],figure[data-kind="示意"] textarea,figure[data-kind="互動"] textarea{width:100%;font-family:'Noto Sans TC',sans-serif;font-size:.9rem;padding:10px 14px;border:1px solid var(--c-border);border-radius:var(--radius);background:#fff;color:var(--c-text);outline:none;transition:border-color .2s}
+figure[data-kind="示意"] select:focus,figure[data-kind="互動"] select:focus,figure[data-kind="示意"] input[type="text"]:focus,figure[data-kind="互動"] input[type="text"]:focus,figure[data-kind="示意"] textarea:focus,figure[data-kind="互動"] textarea:focus{border-color:var(--c-accent)}
+figure[data-kind="示意"] textarea,figure[data-kind="互動"] textarea{resize:vertical;min-height:80px;line-height:1.7}
+figure[data-kind="示意"] .row-2,figure[data-kind="互動"] .row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure[data-kind="示意"] .action-btn,figure[data-kind="互動"] .action-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;background:var(--c-accent);color:#fff;border:none;border-radius:var(--radius);font-family:'Noto Sans TC',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;transition:opacity .2s}
+figure[data-kind="示意"] .action-btn:hover,figure[data-kind="互動"] .action-btn:hover{opacity:.88}
+figure[data-kind="示意"] .action-btn:disabled,figure[data-kind="互動"] .action-btn:disabled{opacity:.5;cursor:not-allowed}
+figure[data-kind="示意"] .result-box,figure[data-kind="互動"] .result-box{margin-top:20px;padding:18px 22px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);font-size:.9rem;line-height:1.8;min-height:80px;white-space:pre-wrap;font-family:'Courier New',monospace}
+figure[data-kind="示意"] .result-meta,figure[data-kind="互動"] .result-meta{display:flex;gap:20px;margin-top:10px}
+figure[data-kind="示意"] .result-meta-item,figure[data-kind="互動"] .result-meta-item{font-size:.75rem;color:var(--c-muted)}
+figure[data-kind="示意"] .result-meta-item span,figure[data-kind="互動"] .result-meta-item span{color:var(--c-text);font-weight:600}
+figure[data-kind="示意"] .challenge-title,figure[data-kind="互動"] .challenge-title{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;color:var(--c-text);margin-bottom:16px}
+figure[data-kind="示意"] .challenge-list,figure[data-kind="互動"] .challenge-list{display:flex;flex-direction:column;gap:10px}
+figure[data-kind="示意"] .challenge-item,figure[data-kind="互動"] .challenge-item{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);cursor:pointer;transition:border-color .2s}
+figure[data-kind="示意"] .challenge-item:hover,figure[data-kind="互動"] .challenge-item:hover{border-color:var(--c-accent)}
+figure[data-kind="示意"] .challenge-item input[type="checkbox"],figure[data-kind="互動"] .challenge-item input[type="checkbox"]{width:16px;height:16px;accent-color:var(--c-accent);flex-shrink:0;margin-top:3px}
+figure[data-kind="示意"] .challenge-item-text,figure[data-kind="互動"] .challenge-item-text{font-size:.9rem;line-height:1.7;color:var(--c-text)}
+figure[data-kind="示意"] .challenge-item.done .challenge-item-text,figure[data-kind="互動"] .challenge-item.done .challenge-item-text{color:var(--c-muted);text-decoration:line-through}
+figure[data-kind="示意"] .progress-bar-wrap,figure[data-kind="互動"] .progress-bar-wrap{height:6px;background:var(--c-surface);border-radius:99px;margin-bottom:20px;overflow:hidden}
+figure[data-kind="示意"] .progress-bar-fill,figure[data-kind="互動"] .progress-bar-fill{height:100%;background:var(--c-accent);border-radius:99px;transition:width .4s}
+figure[data-kind="示意"] .progress-label,figure[data-kind="互動"] .progress-label{font-size:.78rem;color:var(--c-muted);margin-bottom:8px}
+figure[data-kind="示意"] .reveal,figure[data-kind="互動"] .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+figure[data-kind="示意"] .reveal.in,figure[data-kind="互動"] .reveal.in{opacity:1;transform:translateY(0)}
+figure[data-kind="示意"] .real-api-header,figure[data-kind="互動"] .real-api-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+figure[data-kind="示意"] .real-api-icon,figure[data-kind="互動"] .real-api-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+figure[data-kind="示意"] .real-api-label,figure[data-kind="互動"] .real-api-label{font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;color:var(--c-a3);margin-bottom:4px}
+figure[data-kind="示意"] .real-api-sub,figure[data-kind="互動"] .real-api-sub{font-size:.85rem;color:var(--c-muted);line-height:1.7}
+figure[data-kind="示意"] .real-api-prereq,figure[data-kind="互動"] .real-api-prereq{font-size:.85rem;color:var(--c-text);padding:10px 14px;background:rgba(55,82,140,.06);border-radius:var(--radius-sm);margin-bottom:20px;line-height:1.7}
+figure[data-kind="示意"] .real-api-link,figure[data-kind="互動"] .real-api-link{color:var(--c-a3);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(55,82,140,.4)}
+figure[data-kind="示意"] .real-api-link:hover,figure[data-kind="互動"] .real-api-link:hover{border-bottom-color:var(--c-a3)}
+figure[data-kind="示意"] code,figure[data-kind="互動"] code{font-family:'Courier New',monospace;font-size:.8rem;background:rgba(55,82,140,.12);color:#3a6040;padding:1px 6px;border-radius:3px}
+figure[data-kind="示意"] .real-api-code,figure[data-kind="互動"] .real-api-code{background:#1e1e1e;border-radius:var(--radius-sm);overflow:hidden}
+figure[data-kind="示意"] .real-api-code-header,figure[data-kind="互動"] .real-api-code-header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#2a2a2a;border-bottom:1px solid #333}
+figure[data-kind="示意"] .real-api-code-lang,figure[data-kind="互動"] .real-api-code-lang{font-size:.68rem;color:#888;letter-spacing:1px}
+figure[data-kind="示意"] .real-api-code pre,figure[data-kind="互動"] .real-api-code pre{padding:16px 14px;font-family:'Courier New',monospace;font-size:.78rem;line-height:1.75;color:#d4d4d4;overflow-x:auto}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] .reveal,figure[data-kind="互動"] .reveal,figure[data-kind="示意"] .section-rule,figure[data-kind="互動"] .section-rule{opacity:1!important;transform:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
+@media(max-width:768px){figure[data-kind="示意"] .prac-body,figure[data-kind="互動"] .prac-body{padding:0 20px 48px}}
+@media(max-width:768px){figure[data-kind="示意"] .tool-body,figure[data-kind="互動"] .tool-body{padding:20px}}
+@media(max-width:768px){figure[data-kind="示意"] .row-2,figure[data-kind="互動"] .row-2{grid-template-columns:1fr}}
+figure[data-kind="示意"] .case-study,figure[data-kind="互動"] .case-study{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-a1);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
+figure[data-kind="示意"] .case-head,figure[data-kind="互動"] .case-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
+figure[data-kind="示意"] .case-eyebrow,figure[data-kind="互動"] .case-eyebrow{font-size:.7rem;letter-spacing:2px;color:var(--c-a1);font-weight:500;text-transform:uppercase}
+figure[data-kind="示意"] .case-meta,figure[data-kind="互動"] .case-meta{display:flex;gap:8px}
+figure[data-kind="示意"] .case-tag,figure[data-kind="互動"] .case-tag{font-size:.7rem;color:var(--c-muted);border:1px solid var(--c-border);padding:2px 10px;border-radius:99px;background:var(--c-card)}
+figure[data-kind="示意"] .case-title,figure[data-kind="互動"] .case-title{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;color:var(--c-text);line-height:1.5;margin-bottom:8px}
+figure[data-kind="示意"] .case-lede,figure[data-kind="互動"] .case-lede{font-size:.9rem;color:var(--c-muted);line-height:1.85;margin-bottom:22px}
+figure[data-kind="示意"] .case-sec,figure[data-kind="互動"] .case-sec{margin-bottom:20px}
+figure[data-kind="示意"] .case-sec-label,figure[data-kind="互動"] .case-sec-label{font-size:.7rem;color:var(--c-a1);letter-spacing:1.5px;font-weight:600;margin-bottom:8px;text-transform:uppercase}
+figure[data-kind="示意"] .case-material,figure[data-kind="互動"] .case-material{background:var(--c-card);border:1px dashed var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);white-space:pre-wrap;font-family:'Noto Sans TC',sans-serif}
+figure[data-kind="示意"] .case-task-list,figure[data-kind="互動"] .case-task-list{margin:0;padding-left:20px}
+figure[data-kind="示意"] .case-task-list li,figure[data-kind="互動"] .case-task-list li{margin-bottom:6px;font-size:.9rem;line-height:1.8}
+figure[data-kind="示意"] .case-rubric,figure[data-kind="互動"] .case-rubric{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:560px){figure[data-kind="示意"] .case-rubric,figure[data-kind="互動"] .case-rubric{grid-template-columns:1fr}}
+figure[data-kind="示意"] .case-rubric-item,figure[data-kind="互動"] .case-rubric-item{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:12px 14px}
+figure[data-kind="示意"] .case-rubric-item-title,figure[data-kind="互動"] .case-rubric-item-title{font-size:.78rem;font-weight:600;color:var(--c-text);margin-bottom:4px}
+figure[data-kind="示意"] .case-rubric-item-desc,figure[data-kind="互動"] .case-rubric-item-desc{font-size:.78rem;color:var(--c-muted);line-height:1.7}
+figure[data-kind="示意"] .case-reference,figure[data-kind="互動"] .case-reference{border:1px solid var(--c-border);border-radius:var(--radius-sm);margin-top:6px}
+figure[data-kind="示意"] .case-reference summary,figure[data-kind="互動"] .case-reference summary{cursor:pointer;padding:12px 16px;font-size:.85rem;color:var(--c-a1);font-weight:500;background:var(--c-card);border-radius:var(--radius-sm);list-style:none;position:relative}
+figure[data-kind="示意"] .case-reference summary::-webkit-details-marker,figure[data-kind="互動"] .case-reference summary::-webkit-details-marker{display:none}
+figure[data-kind="示意"] .case-reference summary::after,figure[data-kind="互動"] .case-reference summary::after{content:'▼';font-size:.7rem;position:absolute;right:16px;top:50%;transform:translateY(-50%);transition:transform .2s}
+figure[data-kind="示意"] .case-reference[open] summary::after,figure[data-kind="互動"] .case-reference[open] summary::after{transform:translateY(-50%) rotate(180deg)}
+figure[data-kind="示意"] .case-reference-body,figure[data-kind="互動"] .case-reference-body{padding:16px 18px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-top:1px solid var(--c-border);background:#fcfdfe;white-space:pre-wrap}
+figure[data-kind="示意"] .case-variants,figure[data-kind="互動"] .case-variants{display:flex;flex-direction:column;gap:8px}
+figure[data-kind="示意"] .case-variant,figure[data-kind="互動"] .case-variant{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.8;padding:10px 14px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
+figure[data-kind="示意"] .case-variant-num,figure[data-kind="互動"] .case-variant-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a1);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Shippori Mincho',serif}
+figure[data-kind="示意"] .case-check,figure[data-kind="互動"] .case-check{display:flex;flex-direction:column;gap:8px;padding-top:18px;margin-top:6px;border-top:1px dashed var(--c-border)}
+figure[data-kind="示意"] .case-check-label,figure[data-kind="互動"] .case-check-label{font-size:.73rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:4px;font-weight:500}
+figure[data-kind="示意"] .case-check label,figure[data-kind="互動"] .case-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
+figure[data-kind="示意"] .case-check input,figure[data-kind="互動"] .case-check input{margin-top:5px;accent-color:var(--c-a1);flex-shrink:0;cursor:pointer}
+figure[data-kind="示意"] .case-check input:checked ~ span,figure[data-kind="互動"] .case-check input:checked ~ span{color:var(--c-muted);text-decoration:line-through}
+@media(max-width:600px){figure[data-kind="示意"] .case-study,figure[data-kind="互動"] .case-study{padding:24px 22px}}
+figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
+figure[data-kind="示意"] .peer-activity,figure[data-kind="互動"] .peer-activity{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid #37528c;border-radius:var(--radius);padding:32px 36px;margin:40px 0}
+figure[data-kind="示意"] .peer-head,figure[data-kind="互動"] .peer-head{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--c-border)}
+figure[data-kind="示意"] .peer-eyebrow,figure[data-kind="互動"] .peer-eyebrow{font-size:.7rem;letter-spacing:2px;color:#37528c;font-weight:600;text-transform:uppercase;margin-bottom:6px}
+figure[data-kind="示意"] .peer-title,figure[data-kind="互動"] .peer-title{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;color:var(--c-text);line-height:1.4}
+figure[data-kind="示意"] .peer-meta,figure[data-kind="互動"] .peer-meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+figure[data-kind="示意"] .peer-tag,figure[data-kind="互動"] .peer-tag{font-size:.7rem;color:var(--c-muted);border:1px solid var(--c-border);padding:2px 10px;border-radius:99px;background:var(--c-card)}
+figure[data-kind="示意"] .peer-lede,figure[data-kind="互動"] .peer-lede{font-size:.9rem;color:var(--c-muted);line-height:1.85;margin-bottom:22px}
+figure[data-kind="示意"] .peer-roles,figure[data-kind="互動"] .peer-roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+@media(max-width:560px){figure[data-kind="示意"] .peer-roles,figure[data-kind="互動"] .peer-roles{grid-template-columns:1fr}}
+figure[data-kind="示意"] .peer-role,figure[data-kind="互動"] .peer-role{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:16px 18px}
+figure[data-kind="示意"] .peer-role-name,figure[data-kind="互動"] .peer-role-name{font-family:'Shippori Mincho',serif;font-size:.92rem;font-weight:700;color:#37528c;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+figure[data-kind="示意"] .peer-role-badge,figure[data-kind="互動"] .peer-role-badge{width:24px;height:24px;border-radius:50%;background:rgba(55,82,140,.14);color:#37528c;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif}
+figure[data-kind="示意"] .peer-role-task,figure[data-kind="互動"] .peer-role-task{font-size:.85rem;line-height:1.85;color:var(--c-text)}
+figure[data-kind="示意"] .peer-flow,figure[data-kind="互動"] .peer-flow{margin-bottom:22px}
+figure[data-kind="示意"] .peer-flow-label,figure[data-kind="互動"] .peer-flow-label{font-size:.73rem;color:#37528c;letter-spacing:1.5px;font-weight:600;margin-bottom:12px;text-transform:uppercase}
+figure[data-kind="示意"] .peer-step,figure[data-kind="互動"] .peer-step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:.85rem;line-height:1.8;color:var(--c-text)}
+figure[data-kind="示意"] .peer-step-num,figure[data-kind="互動"] .peer-step-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:#37528c;font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Shippori Mincho',serif}
+figure[data-kind="示意"] .peer-step-time,figure[data-kind="互動"] .peer-step-time{font-size:.73rem;color:var(--c-muted);margin-left:4px}
+figure[data-kind="示意"] .peer-rubric,figure[data-kind="互動"] .peer-rubric{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:22px}
+figure[data-kind="示意"] .peer-rubric-label,figure[data-kind="互動"] .peer-rubric-label{font-size:.73rem;color:#37528c;letter-spacing:1.5px;font-weight:600;margin-bottom:10px;text-transform:uppercase}
+figure[data-kind="示意"] .peer-rubric-grid,figure[data-kind="互動"] .peer-rubric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:560px){figure[data-kind="示意"] .peer-rubric-grid,figure[data-kind="互動"] .peer-rubric-grid{grid-template-columns:1fr}}
+figure[data-kind="示意"] .peer-rubric-row,figure[data-kind="互動"] .peer-rubric-row{font-size:.8rem;color:var(--c-text);line-height:1.7;display:flex;gap:8px;align-items:flex-start}
+figure[data-kind="示意"] .peer-rubric-row b,figure[data-kind="互動"] .peer-rubric-row b{color:#37528c;font-weight:600;flex-shrink:0;min-width:60px}
+figure[data-kind="示意"] .peer-check,figure[data-kind="互動"] .peer-check{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px dashed var(--c-border)}
+figure[data-kind="示意"] .peer-check-label,figure[data-kind="互動"] .peer-check-label{font-size:.73rem;color:var(--c-muted);letter-spacing:1px;font-weight:500;margin-bottom:4px}
+figure[data-kind="示意"] .peer-check label,figure[data-kind="互動"] .peer-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
+figure[data-kind="示意"] .peer-check input,figure[data-kind="互動"] .peer-check input{margin-top:5px;accent-color:#37528c;flex-shrink:0;cursor:pointer}
+figure[data-kind="示意"] .peer-check input:checked ~ span,figure[data-kind="互動"] .peer-check input:checked ~ span{color:var(--c-muted);text-decoration:line-through}
+@media(max-width:600px){figure[data-kind="示意"] .peer-activity,figure[data-kind="互動"] .peer-activity{padding:24px 22px}}
+figure[data-kind="示意"] .section-eyebrow,figure[data-kind="互動"] .section-eyebrow{font-family:'Shippori Mincho',serif;font-size:.8rem;color:var(--c-muted);letter-spacing:.1em;font-weight:500;margin-bottom:10px;font-variant-numeric:tabular-nums}
+figure[data-kind="示意"] em,figure[data-kind="互動"] em{font-style:normal;color:inherit}
+figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{font-weight:700}
+figure[data-kind="示意"] li,figure[data-kind="互動"] li{font-size:.85rem;line-height:1.8;color:var(--c-text)}
+figure[data-kind="示意"] .quiz-grid,figure[data-kind="互動"] .quiz-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:20px}
+figure[data-kind="示意"] .quiz-item,figure[data-kind="互動"] .quiz-item{background:#fcfdfe;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:16px 18px}
+figure[data-kind="示意"] .quiz-q,figure[data-kind="互動"] .quiz-q{font-size:.9rem;font-weight:700;color:var(--c-text);line-height:1.7;margin-bottom:12px}
+figure[data-kind="示意"] .quiz-q-num,figure[data-kind="互動"] .quiz-q-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a2);font-size:.72rem;font-weight:700;line-height:22px;text-align:center;margin-right:8px;font-family:'Shippori Mincho',serif}
+figure[data-kind="示意"] .quiz-options,figure[data-kind="互動"] .quiz-options{display:flex;flex-direction:column;gap:8px;margin-left:30px}
+figure[data-kind="示意"] .quiz-options label,figure[data-kind="互動"] .quiz-options label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer;padding:6px 10px;border-radius:var(--radius-sm);transition:background .15s}
+figure[data-kind="示意"] .quiz-options label:hover,figure[data-kind="互動"] .quiz-options label:hover{background:rgba(55,82,140,.06)}
+figure[data-kind="示意"] .quiz-options input,figure[data-kind="互動"] .quiz-options input{margin-top:4px;accent-color:var(--c-a2);flex-shrink:0;cursor:pointer}
+figure[data-kind="示意"] .quiz-item.answered label[data-pick="correct"],figure[data-kind="互動"] .quiz-item.answered label[data-pick="correct"]{background:rgba(55,82,140,.12);color:#3a5a3a;font-weight:500}
+figure[data-kind="示意"] .quiz-item.answered label[data-pick="wrong"],figure[data-kind="互動"] .quiz-item.answered label[data-pick="wrong"]{background:rgba(180,80,60,.08);color:#b44040;text-decoration:line-through}
+figure[data-kind="示意"] .quiz-explain,figure[data-kind="互動"] .quiz-explain{margin-top:10px;margin-left:30px;padding:10px 14px;background:rgba(55,82,140,.06);border-left:2px solid var(--c-a2);border-radius:var(--radius-sm);font-size:.8rem;line-height:1.75;color:var(--c-text);display:none}
+figure[data-kind="示意"] .quiz-item.answered .quiz-explain,figure[data-kind="互動"] .quiz-item.answered .quiz-explain{display:block}</style>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('gen-ai-140h_prefs_v1')||'{}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}catch(e){}})()</script>
 </head>
 <body>
 <style id="_gs">
@@ -230,66 +794,49 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </div>
 <script>
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
-
 <a href="#main" class="skip-link">跳至主要內容</a>
-<header class="topbar">
-  <a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a>
-  <div class="topbar-divider"></div>
-  <div class="topbar-sub">生成式AI職訓實務應用班</div>
-  <div class="spacer"></div>
-  <div class="topbar-tag">PRAC 6.1 · Part 6</div>
-</header>
+<header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第六章 · 6-7</span></header>
+<main data-正文="" id="main"><p data-kind="導言">PART 6 · AI 應用開發進階
+</p><p data-kind="導言">PRAC 6.1 · 2 小時
 
-<div class="prac-hero" id="main">
-  <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 返回課程總覽</a>
-  <div class="hero-meta">
-    <span class="hero-part">PART 6 · AI 應用開發進階</span>
-    <div class="hero-divider-v"></div>
-    <span class="hero-badge">PRAC 6.1 · 2 小時</span>
-  </div>
-  <h1 class="prac-title">API 呼叫測試頁</h1>
-  <p class="prac-tagline">親手送出 API 請求，觀察 token 消耗、比較模型差異、驗證錯誤處理。這是 AI 開發的基本功日記。</p>
-  <div class="mission-box">
-    <div class="mission-label">任務目標</div>
-    <div class="mission-text">建立一個可以調整模型、溫度、max_tokens 的 API 測試介面，觀察不同參數組合對輸出的影響，並學會解讀 token 使用量與錯誤回應。</div>
-  </div>
+</p><h1>API 呼叫測試頁</h1><p data-kind="導言">親手送出 API 請求，觀察 token 消耗、比較模型差異、驗證錯誤處理。這是 AI 開發的基本功日記。</p><figure data-kind="示意"><div class="mission-box">
+<div class="mission-label">任務目標</div>
+<div class="mission-text">建立一個可以調整模型、溫度、max_tokens 的 API 測試介面，觀察不同參數組合對輸出的影響，並學會解讀 token 使用量與錯誤回應。</div>
+</div></figure><figure data-kind="示意"><div class="prac-body">
+<div class="case-study reveal">
+<div class="case-head">
+<div>
+<div class="section-eyebrow">GUIDED PATH · 先完成最小成功畫面</div>
+<div class="case-title">先跑通一個 API 回覆，再做參數實驗</div>
 </div>
-
-<div class="prac-body">
-  <div class="case-study reveal">
-    <div class="case-head">
-      <div>
-        <div class="section-eyebrow">GUIDED PATH · 先完成最小成功畫面</div>
-        <div class="case-title">先跑通一個 API 回覆，再做參數實驗</div>
-      </div>
-      <div class="case-meta">
-        <span class="case-tag">主線 20 分鐘</span>
-        <span class="case-tag">Level 1 / Level 2</span>
-      </div>
-    </div>
-    <p class="case-lede">這一頁先不要急著比較模型。第一輪只做一件事：在下方測試工具輸入一題，按「送出請求（模擬）」，畫面出現一段模型回覆或 mock 回覆，並看得到 input tokens、output tokens、模型與 stop reason。<strong>最低完成線是 Level 1 + 一句流程說明</strong>；真正打到 API、拿到 200 OK 與 usage tokens，才是 <strong>Level 2</strong>。</p>
-    <div class="case-sec">
-      <div class="case-sec-label">最小成功畫面 · Level 1 模擬成功</div>
-      <div class="case-material">User Message：請用三點說明 API 回覆通常包含哪些欄位。
+<div class="case-meta">
+<span class="case-tag">主線 20 分鐘</span>
+<span class="case-tag">Level 1 / Level 2</span>
+</div>
+</div>
+<p class="case-lede">這一頁先不要急著比較模型。第一輪只做一件事：在下方測試工具輸入一題，按「送出請求（模擬）」，畫面出現一段模型回覆或 mock 回覆，並看得到 input tokens、output tokens、模型與 stop reason。<strong>最低完成線是 Level 1 + 一句流程說明</strong>；真正打到 API、拿到 200 OK 與 usage tokens，才是 <strong>Level 2</strong>。</p>
+<div class="case-sec">
+<div class="case-sec-label">最小成功畫面 · Level 1 模擬成功</div>
+<div class="case-material">User Message：請用三點說明 API 回覆通常包含哪些欄位。
 
 畫面至少要出現：
 1. 一段可讀的回覆文字
 2. Input tokens 與 Output tokens 數字
 3. 目前選到的模型名稱
 4. Stop reason 顯示完成或截斷狀態</div>
-    </div>
-    <div class="case-sec">
-      <div class="case-sec-label">最小成功畫面 · Level 2 真實 API 成功</div>
-      <div class="case-material">完成環境建置的學員，再補一張真實 API 成功截圖。截圖需同時看得到：
+</div>
+<div class="case-sec">
+<div class="case-sec-label">最小成功畫面 · Level 2 真實 API 成功</div>
+<div class="case-material">完成環境建置的學員，再補一張真實 API 成功截圖。截圖需同時看得到：
 1. 輸入框文字與送出後的 loading / 完成狀態
 2. HTTP status：200 OK
 3. Response text 至少一段完整句子
 4. usage tokens 或等價 token 統計
 5. 若失敗，需截錯誤訊息與 status code，不可只截空白畫面</div>
-    </div>
-    <div class="case-sec">
-      <div class="case-sec-label">老師檢查證據與失敗保底</div>
-      <div class="case-material">老師先看哪個輸出：
+</div>
+<div class="case-sec">
+<div class="case-sec-label">老師檢查證據與失敗保底</div>
+<div class="case-material">老師先看哪個輸出：
 1. Level 1：result 區塊是否有 response text、input/output tokens、model、stop reason
 2. Level 2：Network 或後端 log 是否有 HTTP 200、usage tokens、response text
 
@@ -297,140 +844,121 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 1. 沒 API key：交 Level 1 模擬截圖，並標註「尚未接後端」
 2. 有 key 但失敗：交 status code、錯誤訊息、最後一次輸入與下一步排查
 3. 不可只交空白畫面或口頭說「應該可以」</div>
-    </div>
-    <div class="case-sec">
-      <div class="case-sec-label">結果驗證卡</div>
-      <div class="case-rubric">
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">Level 1 模擬成功</div>
-          <div class="case-rubric-item-desc">送出後 result 區塊展開，回覆文字不是空白，且 token / model / stop reason 都有值。</div>
-        </div>
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">輸入可替換</div>
-          <div class="case-rubric-item-desc">換一題後重新送出，回覆內容有跟著改變。</div>
-        </div>
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">Level 2 真實 API 證據</div>
-          <div class="case-rubric-item-desc">有 API key 的學員需補 200 OK + response text + usage tokens 截圖；沒有環境者需保留 Level 1 成果並標註「尚未接後端」。</div>
-        </div>
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">一句話說明流程</div>
-          <div class="case-rubric-item-desc">能說出「前端收輸入，送給 mock 或後端代理，畫面顯示回覆、狀態與 token 統計」。</div>
-        </div>
-      </div>
-    </div>
-    <div class="case-check">
-      <span class="case-check-label">最低完成線與卡住排查</span>
-      <label><input type="checkbox"><span>我已完成 Level 1：送出模擬請求，畫面有回覆文字、token、model、stop reason。</span></label>
-      <label><input type="checkbox"><span>我能用一句話說明流程：前端收輸入，送到 mock 或後端代理，再顯示回覆、狀態與 token。</span></label>
-      <label><input type="checkbox"><span>第一步：確認 User Message 有內容，先不要同時調整 model、temperature、max_tokens。</span></label>
-      <label><input type="checkbox"><span>第二步：確認錯誤訊息是設定、格式還是額度問題；若是本頁模擬模式，先看 result 區塊是否被展開。</span></label>
-      <label><input type="checkbox"><span>第三步：用上方最小範例重跑一次，成功後再回到完整 API 或進階實驗。</span></label>
-    </div>
-  </div>
-
-  <div class="steps-list reveal">
-    <div class="step-item">
-      <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
-      <div class="step-content">
-        <div class="step-title">理解三個關鍵參數</div>
-        <div class="step-desc"><strong>model</strong> 決定能力與成本；<strong>temperature</strong>（0–1）控制創意度，0 最確定，1 最多變；<strong>max_tokens</strong> 限制輸出長度，直接影響費用。三個參數的組合決定你拿到什麼。</div>
-        <div class="step-note">建議先用 <code>claude-haiku-4-5-20251001</code>：速度最快、成本最低，測試邏輯時不需要用最貴的模型。</div>
-      </div>
-    </div>
-    <div class="step-item">
-      <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
-      <div class="step-content">
-        <div class="step-title">在下方測試工具送出你的第一個請求</div>
-        <div class="step-desc">填入 System Prompt 和 User Message，選擇模型與參數，點擊「送出請求」。<strong>注意：這是模擬介面，需搭配後端代理才能實際呼叫 API。</strong>觀察輸出格式與 token 統計。</div>
-      </div>
-    </div>
-    <div class="step-item">
-      <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
-      <div class="step-content">
-        <div class="step-title">做三組對比實驗</div>
-        <div class="step-desc">① <strong>相同 prompt，溫度 0 vs 1</strong>：觀察輸出一致性的差異<br>② <strong>相同 prompt，Haiku vs Sonnet</strong>：比較品質與 token 消耗<br>③ <strong>max_tokens 50 vs 500</strong>：理解截斷行為對輸出的影響</div>
-      </div>
-    </div>
-    <div class="step-item">
-      <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
-      <div class="step-content">
-        <div class="step-title">故意觸發一個 4xx 錯誤</div>
-        <div class="step-desc">把 max_tokens 設成 0 或傳入空的 prompt，觀察錯誤訊息格式。記住：<strong>好的錯誤訊息是你的除錯盟友</strong>，學會讀懂它比看文件更快。</div>
-        <div class="step-note">常見錯誤：<code>invalid_request_error</code>（參數錯誤）、<code>authentication_error</code>（API Key 問題）、<code>overloaded_error</code>（服務忙碌，適合重試）</div>
-      </div>
-    </div>
-  </div>
 </div>
-
-<div style="max-width:var(--content-w);margin:0 auto;padding:0 48px 32px;">
-  <div class="tool-wrap reveal">
-    <div class="tool-toolbar">
-      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-      <div class="tool-toolbar-title">API 呼叫測試工具</div>
-    </div>
-    <div class="tool-body">
-      <div class="row-2">
-        <div class="field-row">
-          <label class="field-label">模型</label>
-          <select id="model-sel">
-            <option value="claude-haiku-4-5-20251001">claude-haiku-4-5-20251001（最快／最便宜）</option>
-            <option value="claude-sonnet-4-6">claude-sonnet-4-6（平衡）</option>
-            <option value="claude-opus-4-6">claude-opus-4-6（最強）</option>
-          </select>
-        </div>
-        <div class="field-row">
-          <label class="field-label">Temperature：<span id="temp-val">0.7</span></label>
-          <div class="field-sub">0 = 確定性，1 = 創意性</div>
-          <input type="range" id="temp-range" min="0" max="1" step="0.1" value="0.7" style="width:100%;accent-color:var(--c-accent);">
-        </div>
-      </div>
-      <div class="field-row">
-        <label class="field-label">Max Tokens：<span id="maxtok-val">300</span></label>
-        <input type="range" id="maxtok-range" min="50" max="2000" step="50" value="300" style="width:100%;accent-color:var(--c-accent);">
-      </div>
-      <div class="field-row">
-        <label class="field-label">System Prompt（可選）</label>
-        <textarea id="system-input" rows="2" placeholder="例如：你是研讀過清代與日治時期台灣史料的歷史研究助手，以條列方式回答問題。"></textarea>
-      </div>
-      <div class="field-row">
-        <label class="field-label">User Message</label>
-        <textarea id="user-input" rows="3" placeholder="輸入你的問題或指令…"></textarea>
-      </div>
-      <button class="action-btn" id="send-btn" onclick="simulateCall()">送出請求（模擬）</button>
-      <div id="result-area" style="display:none;">
-        <div class="result-box" id="result-text"></div>
-        <div class="result-meta">
-          <div class="result-meta-item">Input tokens：<span id="meta-in">—</span></div>
-          <div class="result-meta-item">Output tokens：<span id="meta-out">—</span></div>
-          <div class="result-meta-item">模型：<span id="meta-model">—</span></div>
-          <div class="result-meta-item">Stop reason：<span id="meta-stop">—</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="case-sec">
+<div class="case-sec-label">結果驗證卡</div>
+<div class="case-rubric">
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">Level 1 模擬成功</div>
+<div class="case-rubric-item-desc">送出後 result 區塊展開，回覆文字不是空白，且 token / model / stop reason 都有值。</div>
 </div>
-
-<div style="max-width:var(--content-w);margin:0 auto;padding:0 48px 32px;">
-  <div class="real-api-box reveal">
-    <div class="real-api-header">
-      <div class="real-api-icon">⚙️</div>
-      <div>
-        <div class="real-api-label">進階：從模擬到真實 API 呼叫</div>
-        <div class="real-api-sub">上方是 Level 1 模擬成功，幫助你理解參數與回應格式。如果你已完成開發環境建置，以下是 Level 2 真實 API 成功路徑。</div>
-      </div>
-    </div>
-    <div class="real-api-prereq">前提條件：已完成 <a href="../ENV-SETUP.html" class="real-api-link">開發環境建置指引</a>（安裝 Node.js、建立 .env 檔案、跑通 Hello World）</div>
-    <div class="real-api-prereq">Level 2 截圖規格：輸入框文字、loading 或完成狀態、HTTP 200 OK、response text、usage tokens 必須同時入鏡；若失敗，保留 status code 與錯誤訊息作為排查證據。</div>
-    <div class="real-api-steps">
-      <div class="real-api-step"><span class="real-api-step-num">1</span><div>在專案目錄建立 <code>.env</code> 檔案，加入一行：<code>ANTHROPIC_API_KEY=sk-ant-api03-...</code>（你的真實金鑰）</div></div>
-      <div class="real-api-step"><span class="real-api-step-num">2</span><div>建立 <code>server.js</code>（參考 CH6-1 的 Express 後端範例），在終端機執行 <code>node server.js</code> 啟動本機後端</div></div>
-      <div class="real-api-step"><span class="real-api-step-num">3</span><div>把下方的 <code>fetch</code> 代碼貼到你的 HTML 工具頁，取代模擬函式，調整 prompt 欄位名稱後即可真實呼叫</div></div>
-      <div class="real-api-step"><span class="real-api-step-num">4</span><div>開啟 <code>http://localhost:3000</code>，填入 prompt 按送出——你的第一個真實 API 呼叫就完成了</div></div>
-    </div>
-    <div class="real-api-code">
-      <div class="real-api-code-header"><span class="real-api-code-lang">JAVASCRIPT · 真實呼叫（替換模擬函式）</span></div>
-      <pre><span style="color:#c586c0">async function</span> <span style="color:#dcdcaa">sendRealRequest</span>() {
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">輸入可替換</div>
+<div class="case-rubric-item-desc">換一題後重新送出，回覆內容有跟著改變。</div>
+</div>
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">Level 2 真實 API 證據</div>
+<div class="case-rubric-item-desc">有 API key 的學員需補 200 OK + response text + usage tokens 截圖；沒有環境者需保留 Level 1 成果並標註「尚未接後端」。</div>
+</div>
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">一句話說明流程</div>
+<div class="case-rubric-item-desc">能說出「前端收輸入，送給 mock 或後端代理，畫面顯示回覆、狀態與 token 統計」。</div>
+</div>
+</div>
+</div>
+<div class="case-check">
+<span class="case-check-label">最低完成線與卡住排查</span>
+<label><input type="checkbox"/><span>我已完成 Level 1：送出模擬請求，畫面有回覆文字、token、model、stop reason。</span></label>
+<label><input type="checkbox"/><span>我能用一句話說明流程：前端收輸入，送到 mock 或後端代理，再顯示回覆、狀態與 token。</span></label>
+<label><input type="checkbox"/><span>第一步：確認 User Message 有內容，先不要同時調整 model、temperature、max_tokens。</span></label>
+<label><input type="checkbox"/><span>第二步：確認錯誤訊息是設定、格式還是額度問題；若是本頁模擬模式，先看 result 區塊是否被展開。</span></label>
+<label><input type="checkbox"/><span>第三步：用上方最小範例重跑一次，成功後再回到完整 API 或進階實驗。</span></label>
+</div>
+</div>
+<div class="steps-list reveal">
+<div class="step-item">
+<div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+<div class="step-content">
+<div class="step-title">理解三個關鍵參數</div>
+<div class="step-desc"><strong>model</strong> 決定能力與成本；<strong>temperature</strong>（0–1）控制創意度，0 最確定，1 最多變；<strong>max_tokens</strong> 限制輸出長度，直接影響費用。三個參數的組合決定你拿到什麼。</div>
+<div class="step-note">建議先用 <code>claude-haiku-4-5-20251001</code>：速度最快、成本最低，測試邏輯時不需要用最貴的模型。</div>
+</div>
+</div>
+<div class="step-item">
+<div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+<div class="step-content">
+<div class="step-title">在下方測試工具送出你的第一個請求</div>
+<div class="step-desc">填入 System Prompt 和 User Message，選擇模型與參數，點擊「送出請求」。<strong>注意：這是模擬介面，需搭配後端代理才能實際呼叫 API。</strong>觀察輸出格式與 token 統計。</div>
+</div>
+</div>
+<div class="step-item">
+<div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+<div class="step-content">
+<div class="step-title">做三組對比實驗</div>
+<div class="step-desc">① <strong>相同 prompt，溫度 0 vs 1</strong>：觀察輸出一致性的差異<br/>② <strong>相同 prompt，Haiku vs Sonnet</strong>：比較品質與 token 消耗<br/>③ <strong>max_tokens 50 vs 500</strong>：理解截斷行為對輸出的影響</div>
+</div>
+</div>
+<div class="step-item">
+<div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+<div class="step-content">
+<div class="step-title">故意觸發一個 4xx 錯誤</div>
+<div class="step-desc">把 max_tokens 設成 0 或傳入空的 prompt，觀察錯誤訊息格式。記住：<strong>好的錯誤訊息是你的除錯盟友</strong>，學會讀懂它比看文件更快。</div>
+<div class="step-note">常見錯誤：<code>invalid_request_error</code>（參數錯誤）、<code>authentication_error</code>（API Key 問題）、<code>overloaded_error</code>（服務忙碌，適合重試）</div>
+</div>
+</div>
+</div>
+</div></figure><figure data-kind="互動" data-value="part6/PRAC6-1.html#1"><div class="tool-wrap reveal">
+<div class="tool-toolbar">
+<div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+</div>
+<div class="tool-body">
+<div class="row-2">
+<div class="field-row">
+<label class="field-label">模型</label>
+<select id="model-sel">
+<option value="claude-haiku-4-5-20251001">claude-haiku-4-5-20251001（最快／最便宜）</option>
+<option value="claude-sonnet-4-6">claude-sonnet-4-6（平衡）</option>
+<option value="claude-opus-4-6">claude-opus-4-6（最強）</option>
+</select>
+</div>
+<div class="field-row">
+<label class="field-label">Temperature：<span id="temp-val">0.7</span></label>
+<div class="field-sub">0 = 確定性，1 = 創意性</div>
+<input id="temp-range" max="1" min="0" step="0.1" style="width:100%;accent-color:var(--c-accent);" type="range" value="0.7"/>
+</div>
+</div>
+<div class="field-row">
+<label class="field-label">Max Tokens：<span id="maxtok-val">300</span></label>
+<input id="maxtok-range" max="2000" min="50" step="50" style="width:100%;accent-color:var(--c-accent);" type="range" value="300"/>
+</div>
+<div class="field-row">
+<label class="field-label">System Prompt（可選）</label>
+<textarea id="system-input" placeholder="例如：你是研讀過清代與日治時期台灣史料的歷史研究助手，以條列方式回答問題。" rows="2"></textarea>
+</div>
+<div class="field-row">
+<label class="field-label">User Message</label>
+<textarea id="user-input" placeholder="輸入你的問題或指令…" rows="3"></textarea>
+</div>
+<button class="action-btn" id="send-btn" onclick="simulateCall()">送出請求（模擬）</button>
+<div id="result-area" style="display:none;">
+<div class="result-box" id="result-text"></div>
+<div class="result-meta">
+<div class="result-meta-item">Input tokens：<span id="meta-in">—</span></div>
+<div class="result-meta-item">Output tokens：<span id="meta-out">—</span></div>
+<div class="result-meta-item">模型：<span id="meta-model">—</span></div>
+<div class="result-meta-item">Stop reason：<span id="meta-stop">—</span></div>
+</div>
+</div>
+</div>
+</div></figure><figure data-kind="示意"><div class="real-api-header">
+<div class="real-api-icon">⚙️</div>
+<div>
+<div class="real-api-label">進階：從模擬到真實 API 呼叫</div>
+<div class="real-api-sub">上方是 Level 1 模擬成功，幫助你理解參數與回應格式。如果你已完成開發環境建置，以下是 Level 2 真實 API 成功路徑。</div>
+</div>
+</div></figure><figure data-kind="示意"><div class="real-api-prereq">前提條件：已完成 <a class="real-api-link" href="../ENV-SETUP.html">開發環境建置指引</a>（安裝 Node.js、建立 .env 檔案、跑通 Hello World）</div></figure><figure data-kind="示意"><div class="real-api-prereq">Level 2 截圖規格：輸入框文字、loading 或完成狀態、HTTP 200 OK、response text、usage tokens 必須同時入鏡；若失敗，保留 status code 與錯誤訊息作為排查證據。</div></figure><section data-kind="步驟" data-label="1"><h3>在專案目錄建立 <code>.env</code> 檔案，加入一行：<code>ANTHROPIC_API_KEY=sk-ant-api03-...</code>（你的真實金鑰）</h3></section><section data-kind="步驟" data-label="2"><h3>建立 <code>server.js</code>（參考 CH6-1 的 Express 後端範例），在終端機執行 <code>node server.js</code> 啟動本機後端</h3></section><section data-kind="步驟" data-label="3"><h3>把下方的 <code>fetch</code> 代碼貼到你的 HTML 工具頁，取代模擬函式，調整 prompt 欄位名稱後即可真實呼叫</h3></section><section data-kind="步驟" data-label="4"><h3>開啟 <code>http://localhost:3000</code>，填入 prompt 按送出——你的第一個真實 API 呼叫就完成了</h3></section><figure data-kind="示意"><div class="real-api-code">
+<div class="real-api-code-header"><span class="real-api-code-lang">JAVASCRIPT · 真實呼叫（替換模擬函式）</span></div>
+<pre><span style="color:#c586c0">async function</span> <span style="color:#dcdcaa">sendRealRequest</span>() {
   <span style="color:#c586c0">const</span> userMsg = document.getElementById(<span style="color:#ce9178">'user-input'</span>).value.trim();
   <span style="color:#c586c0">if</span> (!userMsg) { alert(<span style="color:#ce9178">'請輸入訊息'</span>); <span style="color:#c586c0">return</span>; }
 
@@ -448,89 +976,72 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   <span style="color:#c586c0">const</span> data = <span style="color:#c586c0">await</span> res.json();
   document.getElementById(<span style="color:#ce9178">'result-text'</span>).textContent = data.content[<span style="color:#b5cea8">0</span>].text;
 }</pre>
-    </div>
-  </div>
+</div></figure><figure data-kind="互動" data-value="part6/PRAC6-1.html#2"><div class="reveal">
+<div class="progress-label" id="prog-label">完成進度：0 / 5</div>
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar" style="width:0%"></div></div>
+<div class="challenge-title">實戰驗收清單</div>
+<div class="challenge-list" id="check-list">
+<label class="challenge-item" id="ci-0"><input onchange="updateProgress()" type="checkbox"/><span class="challenge-item-text">完成 Level 1 模擬請求，畫面有回覆文字、token、model、stop reason</span></label>
+<label class="challenge-item" id="ci-1"><input onchange="updateProgress()" type="checkbox"/><span class="challenge-item-text">比較 temperature 0 和 1 的輸出，記下你觀察到的差異</span></label>
+<label class="challenge-item" id="ci-2"><input onchange="updateProgress()" type="checkbox"/><span class="challenge-item-text">比較 Haiku 和 Sonnet 對同一 prompt 的回答品質</span></label>
+<label class="challenge-item" id="ci-3"><input onchange="updateProgress()" type="checkbox"/><span class="challenge-item-text">觀察 max_tokens 截斷效果，理解輸出被截短時 stop_reason 是什麼</span></label>
+<label class="challenge-item" id="ci-4"><input onchange="updateProgress()" type="checkbox"/><span class="challenge-item-text">計算：如果每天呼叫 100 次 Haiku（平均 500 token/次），月費大約是多少？</span></label>
 </div>
-
-<div class="challenge-wrap">
-  <div class="reveal">
-    <div class="progress-label" id="prog-label">完成進度：0 / 5</div>
-    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar" style="width:0%"></div></div>
-    <div class="challenge-title">實戰驗收清單</div>
-    <div class="challenge-list" id="check-list">
-      <label class="challenge-item" id="ci-0"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">完成 Level 1 模擬請求，畫面有回覆文字、token、model、stop reason</span></label>
-      <label class="challenge-item" id="ci-1"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">比較 temperature 0 和 1 的輸出，記下你觀察到的差異</span></label>
-      <label class="challenge-item" id="ci-2"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">比較 Haiku 和 Sonnet 對同一 prompt 的回答品質</span></label>
-      <label class="challenge-item" id="ci-3"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">觀察 max_tokens 截斷效果，理解輸出被截短時 stop_reason 是什麼</span></label>
-      <label class="challenge-item" id="ci-4"><input type="checkbox" onchange="updateProgress()"><span class="challenge-item-text">計算：如果每天呼叫 100 次 Haiku（平均 500 token/次），月費大約是多少？</span></label>
-    </div>
-  </div>
+</div></figure><h2>延伸案例</h2><p>API 測試頁練熟後，用兩個貼近工程實務的情境把 temperature、model 選型、max_tokens、cost 全部跑一次。先讀情境與原始資料、設計實驗、寫測試 prompt，再用評估指標自我檢核。每個案例約 45 分鐘。</p><figure data-kind="示意"><div class="case-study" data-case="prac6-1-c1">
+<div class="case-head">
+<div>
+<div class="case-eyebrow">案例 01 · 法律科技</div>
+<div class="case-title">律所建立判決書摘要 API 基線的第一次壓測</div>
 </div>
-
-<!-- 延伸案例 · Extended Case Studies -->
-<div class="prac-body" style="padding-top:0">
-  <h2 style="font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:8px;letter-spacing:.5px">延伸案例</h2>
-  <p style="font-size:.9rem;color:var(--c-muted);line-height:1.85;margin-bottom:32px">API 測試頁練熟後，用兩個貼近工程實務的情境把 temperature、model 選型、max_tokens、cost 全部跑一次。先讀情境與原始資料、設計實驗、寫測試 prompt，再用評估指標自我檢核。每個案例約 45 分鐘。</p>
-
-  <div class="case-study" data-case="prac6-1-c1">
-    <div class="case-head">
-      <div>
-        <div class="case-eyebrow">案例 01 · 法律科技</div>
-        <div class="case-title">律所建立判決書摘要 API 基線的第一次壓測</div>
-      </div>
-      <div class="case-meta">
-        <span class="case-tag">難度 ★★☆</span>
-        <span class="case-tag">約 45 分鐘</span>
-      </div>
-    </div>
-    <p class="case-lede">你是中型商務律所新成立的 AI 小組工程師。合夥人要求先做一個「判決書三段摘要」API 原型（事實 / 爭點 / 判決結果），之後會嵌進內部檢索系統。你需要選模型、定 temperature、估成本，給合夥人一份可決策的基線報告。</p>
-
-    <div class="case-sec">
-      <div class="case-sec-label">原始資料｜單筆判決書樣本（節錄）</div>
-      <div class="case-material">【案號】臺灣臺北地方法院 113 年度訴字第 01234 號
+<div class="case-meta">
+<span class="case-tag">難度 ★★☆</span>
+<span class="case-tag">約 45 分鐘</span>
+</div>
+</div>
+<p class="case-lede">你是中型商務律所新成立的 AI 小組工程師。合夥人要求先做一個「判決書三段摘要」API 原型（事實 / 爭點 / 判決結果），之後會嵌進內部檢索系統。你需要選模型、定 temperature、估成本，給合夥人一份可決策的基線報告。</p>
+<div class="case-sec">
+<div class="case-sec-label">原始資料｜單筆判決書樣本（節錄）</div>
+<div class="case-material">【案號】臺灣臺北地方法院 113 年度訴字第 01234 號
 【當事人】原告 A 股份有限公司 / 被告 B 有限公司
 【事實】兩造於 112 年 3 月簽訂 OEM 代工合約，約定被告按月交付 1,000 組電子零件，單價新台幣 580 元，交付期限為次月 15 日前。112 年 9 月起被告連續三個月延遲交付並出現瑕疵品比率達 12%，原告依合約第 7 條終止契約並請求違約金 180 萬元。
 【爭點】（1）延遲與瑕疵是否構成重大違約；（2）原告終止權行使是否逾除斥期間；（3）違約金是否過高應酌減。
 【判決】被告應給付原告 120 萬元及自起訴狀繕本送達翌日起之法定遲延利息。訴訟費用由被告負擔五分之四。
 （全文約 4,800 字，input tokens 約 6,200）</div>
-    </div>
-
-    <div class="case-sec">
-      <div class="case-sec-label">你的任務</div>
-      <ol class="case-task-list">
-        <li>用 API 測試頁跑同一份判決書三次：Haiku temp=0 / Sonnet temp=0 / Sonnet temp=0.7，記下 output tokens、stop_reason、語氣差異</li>
-        <li>用四要素寫一版 v1 system prompt（角色＝資深法務助理、任務＝三段摘要、限制＝不得臆測未載事實、輸出＝JSON {facts,issues,ruling}）</li>
-        <li>推估 1,000 筆判決書批次跑 Haiku vs Sonnet 的月成本差，寫進給合夥人的決策表</li>
-      </ol>
-    </div>
-
-    <div class="case-sec">
-      <div class="case-sec-label">評估指標</div>
-      <div class="case-rubric">
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">事實零臆測</div>
-          <div class="case-rubric-item-desc">摘要出現的金額、日期、比率必須能在原文對應，不得推論</div>
-        </div>
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">結構穩定</div>
-          <div class="case-rubric-item-desc">JSON 三鍵齊全、能 parse，連跑 10 次格式不崩</div>
-        </div>
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">成本可接受</div>
-          <div class="case-rubric-item-desc">單筆平均成本算得出來，跟合夥人預算對得上</div>
-        </div>
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">選型有依據</div>
-          <div class="case-rubric-item-desc">Haiku 或 Sonnet 的選擇有具體 benchmark 數據，不是感覺</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="case-sec">
-      <div class="case-sec-label">參考 system prompt（建議先自己寫再看）</div>
-      <details class="case-reference">
-        <summary>點擊展開參考答案</summary>
-        <div class="case-reference-body">你是資深法務助理，協助律師快速理解民事判決書。遵守以下原則：
+</div>
+<div class="case-sec">
+<div class="case-sec-label">你的任務</div>
+<ol class="case-task-list">
+<li>用 API 測試頁跑同一份判決書三次：Haiku temp=0 / Sonnet temp=0 / Sonnet temp=0.7，記下 output tokens、stop_reason、語氣差異</li>
+<li>用四要素寫一版 v1 system prompt（角色＝資深法務助理、任務＝三段摘要、限制＝不得臆測未載事實、輸出＝JSON {facts,issues,ruling}）</li>
+<li>推估 1,000 筆判決書批次跑 Haiku vs Sonnet 的月成本差，寫進給合夥人的決策表</li>
+</ol>
+</div>
+<div class="case-sec">
+<div class="case-sec-label">評估指標</div>
+<div class="case-rubric">
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">事實零臆測</div>
+<div class="case-rubric-item-desc">摘要出現的金額、日期、比率必須能在原文對應，不得推論</div>
+</div>
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">結構穩定</div>
+<div class="case-rubric-item-desc">JSON 三鍵齊全、能 parse，連跑 10 次格式不崩</div>
+</div>
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">成本可接受</div>
+<div class="case-rubric-item-desc">單筆平均成本算得出來，跟合夥人預算對得上</div>
+</div>
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">選型有依據</div>
+<div class="case-rubric-item-desc">Haiku 或 Sonnet 的選擇有具體 benchmark 數據，不是感覺</div>
+</div>
+</div>
+</div>
+<div class="case-sec">
+<div class="case-sec-label">參考 system prompt（建議先自己寫再看）</div>
+<details class="case-reference">
+<summary>點擊展開參考答案</summary>
+<div class="case-reference-body">你是資深法務助理，協助律師快速理解民事判決書。遵守以下原則：
 
 【任務】讀入單筆判決書全文，輸出三段摘要。
 
@@ -550,12 +1061,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 }
 
 【溫度建議】temperature 設 0 或 0.1，確保同一份判決書重跑結果穩定。</div>
-      </details>
-    </div>
-
-    <div class="case-sec">
-      <div class="case-sec-label">成本推估｜給合夥人的決策表</div>
-      <div class="case-material">假設：單筆 input ≈ 6,200 tokens、output ≈ 450 tokens，月批次 1,000 筆
+</details>
+</div>
+<div class="case-sec">
+<div class="case-sec-label">成本推估｜給合夥人的決策表</div>
+<div class="case-material">假設：單筆 input ≈ 6,200 tokens、output ≈ 450 tokens，月批次 1,000 筆
 
           模型          | 單筆 in+out 成本  | 月成本（1,000 筆） | 事實正確率樣本測試
 Claude Haiku 3.5     | 約 US$0.0072     | 約 US$7.2         | 92%（10 筆人工校）
@@ -565,42 +1075,37 @@ Claude Sonnet 4.5    | 約 US$0.0254     | 約 US$25.4        | 99%（10 筆人�
 - 若摘要會直接給客戶看 <span aria-hidden="true">→</span> Sonnet，每月多 18 美金買 7 個百分點的正確率值得
 - 若只是內部檢索索引 <span aria-hidden="true">→</span> Haiku，並設 confidence=low 時自動 fallback Sonnet
 * 以上為示意數據，實際跑過再填你的結果</div>
-    </div>
-
-    <div class="case-sec">
-      <div class="case-sec-label">變體挑戰</div>
-      <div class="case-variants">
-        <div class="case-variant"><span class="case-variant-num">A</span><span>把 temperature 從 0 調到 1，觀察同一份判決書的 JSON 是否還能穩定 parse，寫下你看到的第一個 schema 崩掉的症狀</span></div>
-        <div class="case-variant"><span class="case-variant-num">B</span><span>把 max_tokens 設到 300，看 stop_reason 變成 max_tokens 時 JSON 是否被截斷，設計一個「截斷自動重試加大 token」的降級策略</span></div>
-        <div class="case-variant"><span class="case-variant-num">C</span><span>加入 prompt caching（把 system prompt cache 住），估算當這個 API 每天被呼叫 500 次時，一個月可以省多少錢</span></div>
-      </div>
-    </div>
-
-    <div class="case-check">
-      <span class="case-check-label">自我檢核</span>
-      <label><input type="checkbox"><span>三組設定都實際跑過並記錄 tokens 與語氣差異</span></label>
-      <label><input type="checkbox"><span>v1 system prompt 有寫且 JSON 能穩定 parse</span></label>
-      <label><input type="checkbox"><span>月成本估算表兩個模型都填完</span></label>
-      <label><input type="checkbox"><span>完成至少 1 個變體挑戰並寫下觀察</span></label>
-    </div>
-  </div>
-
-  <div class="case-study" data-case="prac6-1-c2">
-    <div class="case-head">
-      <div>
-        <div class="case-eyebrow">案例 02 · 電商客服</div>
-        <div class="case-title">SaaS 客服要把舊便宜模型換成 Claude，先做模型選型 A/B</div>
-      </div>
-      <div class="case-meta">
-        <span class="case-tag">難度 ★★☆</span>
-        <span class="case-tag">約 45 分鐘</span>
-      </div>
-    </div>
-    <p class="case-lede">你是一家年 GMV 3 億、月客服量 8,000 通的跨境電商內部 AI 工程師。目前客服 bot 用便宜的舊模型跑得便宜但答錯率高。主管問「能不能換掉？小模型或大模型哪個划算？」你需要設計一個最小 A/B 實驗，不是拍腦袋。</p>
-
-    <div class="case-sec">
-      <div class="case-sec-label">原始資料｜過去一週真實客服問題分布（匿名化樣本）</div>
-      <div class="case-material">問題類型          | 週出現數 | 樣本問題
+</div>
+<div class="case-sec">
+<div class="case-sec-label">變體挑戰</div>
+<div class="case-variants">
+<div class="case-variant"><span class="case-variant-num">A</span><span>把 temperature 從 0 調到 1，觀察同一份判決書的 JSON 是否還能穩定 parse，寫下你看到的第一個 schema 崩掉的症狀</span></div>
+<div class="case-variant"><span class="case-variant-num">B</span><span>把 max_tokens 設到 300，看 stop_reason 變成 max_tokens 時 JSON 是否被截斷，設計一個「截斷自動重試加大 token」的降級策略</span></div>
+<div class="case-variant"><span class="case-variant-num">C</span><span>加入 prompt caching（把 system prompt cache 住），估算當這個 API 每天被呼叫 500 次時，一個月可以省多少錢</span></div>
+</div>
+</div>
+<div class="case-check">
+<span class="case-check-label">自我檢核</span>
+<label><input type="checkbox"/><span>三組設定都實際跑過並記錄 tokens 與語氣差異</span></label>
+<label><input type="checkbox"/><span>v1 system prompt 有寫且 JSON 能穩定 parse</span></label>
+<label><input type="checkbox"/><span>月成本估算表兩個模型都填完</span></label>
+<label><input type="checkbox"/><span>完成至少 1 個變體挑戰並寫下觀察</span></label>
+</div>
+</div></figure><figure data-kind="示意"><div class="case-study" data-case="prac6-1-c2">
+<div class="case-head">
+<div>
+<div class="case-eyebrow">案例 02 · 電商客服</div>
+<div class="case-title">SaaS 客服要把舊便宜模型換成 Claude，先做模型選型 A/B</div>
+</div>
+<div class="case-meta">
+<span class="case-tag">難度 ★★☆</span>
+<span class="case-tag">約 45 分鐘</span>
+</div>
+</div>
+<p class="case-lede">你是一家年 GMV 3 億、月客服量 8,000 通的跨境電商內部 AI 工程師。目前客服 bot 用便宜的舊模型跑得便宜但答錯率高。主管問「能不能換掉？小模型或大模型哪個划算？」你需要設計一個最小 A/B 實驗，不是拍腦袋。</p>
+<div class="case-sec">
+<div class="case-sec-label">原始資料｜過去一週真實客服問題分布（匿名化樣本）</div>
+<div class="case-material">問題類型          | 週出現數 | 樣本問題
 查訂單狀態        | 2,100  | 「我訂單 #A10234 到哪了？」
 退換貨規則        | 1,450  | 「買錯尺寸 7 天內可以換嗎？要自付運費？」
 商品規格比較      | 980    | 「這兩款行動電源差在哪？出國能帶嗎？」
@@ -610,44 +1115,41 @@ Claude Sonnet 4.5    | 約 US$0.0254     | 約 US$25.4        | 99%（10 筆人�
 
 * 前五類佔 70%，屬於高價值可自動回覆區間
 * 目前舊模型在「退換貨規則」類答錯率約 18%（客服人員複審判定）</div>
-    </div>
-
-    <div class="case-sec">
-      <div class="case-sec-label">你的任務</div>
-      <ol class="case-task-list">
-        <li>從五大類各挑 4 題組成 20 題 golden set，寫下每題「正確答案應該包含哪些要素」（作為評估依據）</li>
-        <li>用 API 測試頁對同一份 system prompt 跑 Haiku / Sonnet 兩個模型，temperature 都設 0.2，記錄回答品質</li>
-        <li>產出一份給主管的建議書：要不要換、換成哪個、預期月成本與品質提升</li>
-      </ol>
-    </div>
-
-    <div class="case-sec">
-      <div class="case-sec-label">評估指標</div>
-      <div class="case-rubric">
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">Golden set 覆蓋</div>
-          <div class="case-rubric-item-desc">20 題涵蓋真實高頻問題，不是你憑空想的測試</div>
-        </div>
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">正確率可量化</div>
-          <div class="case-rubric-item-desc">每題有 pass / fail 判定依據，不是「看起來還 OK」</div>
-        </div>
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">成本落地</div>
-          <div class="case-rubric-item-desc">月預估以真實 8,000 通量計算，含 input/output tokens</div>
-        </div>
-        <div class="case-rubric-item">
-          <div class="case-rubric-item-title">風險意識</div>
-          <div class="case-rubric-item-desc">提到退換貨這類高風險題是否需要人工覆核機制</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="case-sec">
-      <div class="case-sec-label">參考 A/B 報告骨架（建議先自己寫再看）</div>
-      <details class="case-reference">
-        <summary>點擊展開參考答案</summary>
-        <div class="case-reference-body">【結論先行】建議分層：Haiku 處理查單/折扣碼/閒聊（約 60% 流量），Sonnet 處理退換貨/物流異常（約 10% 流量），其餘 30% 繼續人工。預估月成本 US$180，品質從 82% <span aria-hidden="true">→</span> 94%。
+</div>
+<div class="case-sec">
+<div class="case-sec-label">你的任務</div>
+<ol class="case-task-list">
+<li>從五大類各挑 4 題組成 20 題 golden set，寫下每題「正確答案應該包含哪些要素」（作為評估依據）</li>
+<li>用 API 測試頁對同一份 system prompt 跑 Haiku / Sonnet 兩個模型，temperature 都設 0.2，記錄回答品質</li>
+<li>產出一份給主管的建議書：要不要換、換成哪個、預期月成本與品質提升</li>
+</ol>
+</div>
+<div class="case-sec">
+<div class="case-sec-label">評估指標</div>
+<div class="case-rubric">
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">Golden set 覆蓋</div>
+<div class="case-rubric-item-desc">20 題涵蓋真實高頻問題，不是你憑空想的測試</div>
+</div>
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">正確率可量化</div>
+<div class="case-rubric-item-desc">每題有 pass / fail 判定依據，不是「看起來還 OK」</div>
+</div>
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">成本落地</div>
+<div class="case-rubric-item-desc">月預估以真實 8,000 通量計算，含 input/output tokens</div>
+</div>
+<div class="case-rubric-item">
+<div class="case-rubric-item-title">風險意識</div>
+<div class="case-rubric-item-desc">提到退換貨這類高風險題是否需要人工覆核機制</div>
+</div>
+</div>
+</div>
+<div class="case-sec">
+<div class="case-sec-label">參考 A/B 報告骨架（建議先自己寫再看）</div>
+<details class="case-reference">
+<summary>點擊展開參考答案</summary>
+<div class="case-reference-body">【結論先行】建議分層：Haiku 處理查單/折扣碼/閒聊（約 60% 流量），Sonnet 處理退換貨/物流異常（約 10% 流量），其餘 30% 繼續人工。預估月成本 US$180，品質從 82% <span aria-hidden="true">→</span> 94%。
 
 【數據】
 Golden set 20 題 pass 率：
@@ -663,120 +1165,90 @@ Golden set 20 題 pass 率：
 - 舊模型：約 US$32/月
 
 【風險】
-- 退換貨類必須接 human-in-the-loop，confidence < 0.8 時轉客服
+- 退換貨類必須接 human-in-the-loop，confidence &lt; 0.8 時轉客服
 - 折扣碼疊加邏輯建議寫死在 system prompt 當成 constraint 給模型，不讓模型自由推論
 - 上線前先影子模式跑 3 天（bot 回答但不發給用戶），人工抽驗 200 題再切流量
 
 【決策建議】
 換。多花 43 美金/月買 12 個百分點正確率，以每單客訴潛在損失 NT$500 計算，只要少 3 件客訴就回本。</div>
-      </details>
-    </div>
-
-    <div class="case-sec">
-      <div class="case-sec-label">變體挑戰</div>
-      <div class="case-variants">
-        <div class="case-variant"><span class="case-variant-num">A</span><span>改用 Sonnet + extended thinking（reasoning_effort），看退換貨類正確率能否推到 100%、成本多多少，評估是否值得</span></div>
-        <div class="case-variant"><span class="case-variant-num">B</span><span>加 prompt caching 把退換貨規則條款 cache 住（長度約 3,000 tokens），算每天 800 通呼叫 Sonnet 時省多少</span></div>
-        <div class="case-variant"><span class="case-variant-num">C</span><span>設計一個「confidence 自評」機制：要模型每次回答附上 0-1 的 confidence，低於 0.7 自動轉人工，觀察對品質與成本的影響</span></div>
-      </div>
-    </div>
-
-    <div class="case-check">
-      <span class="case-check-label">自我檢核</span>
-      <label><input type="checkbox"><span>Golden set 20 題真的從五大類抽樣</span></label>
-      <label><input type="checkbox"><span>Haiku 與 Sonnet 都跑完並記錄 pass 率</span></label>
-      <label><input type="checkbox"><span>月成本估算含所有分層情境</span></label>
-      <label><input type="checkbox"><span>建議書含風險與人工覆核機制</span></label>
-    </div>
-  </div>
+</details>
 </div>
-<!-- /延伸案例 -->
-
-<!-- 跨頁預告 · Solo Activity（三件組：留檔／隔離／LLM 刁鑽追問）-->
-<div class="tool-wrap" style="max-width:var(--content-w);margin:0 auto;padding:0 48px 48px">
-  <h2 style="font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:8px;letter-spacing:.5px">PRAC6-2 跨頁預告</h2>
-  <p style="font-size:.9rem;color:var(--c-muted);line-height:1.85;margin-bottom:32px">以下內容不計入 PRAC6-1 的最低完成線。PRAC6-1 只要求完成 API 呼叫測試；RAG 幻覺檢查會在 PRAC6-2「最小文件問答器」正式處理。</p>
-
-  <div class="peer-activity" data-peer="prac6-1-s1">
-    <div class="peer-head">
-      <div class="peer-eyebrow">Preview · RAG 幻覺獵人（PRAC6-2）</div>
-      <div class="peer-title">先知道下一頁要檢查什麼，不在本頁實作</div>
-      <div class="peer-meta">
-        <span class="peer-tag">跨頁預告</span>
-        <span class="peer-tag">不計入本頁時數</span>
-        <span class="peer-tag">下一頁再做</span>
-      </div>
-    </div>
-    <p class="peer-lede">如果你已完成本頁 Level 1 或 Level 2，可以先看這段預告。正式練習會在 PRAC6-2 要求你用文件、chunk、來源引用與 fallback 檢查 RAG 幻覺；本頁先不要把它當成交付任務。</p>
-
-    <div style="background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;margin:14px 0">
-      <div style="font-size:.73rem;color:var(--c-muted);letter-spacing:1px;font-weight:500;margin-bottom:8px">本頁只需記住</div>
-      <div style="font-size:.88rem;line-height:1.85;color:var(--c-text);margin-bottom:10px">RAG 的檢查重點是每一句能否對回來源 chunk。下一頁會把這件事拆成正式任務。</div>
-      <label style="display:flex;align-items:flex-start;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox"><span>我知道 RAG 實作會移到 PRAC6-2，不把它算進本頁交付。</span></label>
-    </div>
-
-    <details style="margin-top:16px;border-top:1px solid var(--c-border);padding-top:14px">
-      <summary style="cursor:pointer;font-size:.85rem;font-weight:500;color:var(--c-text)">預告內容 · PRAC6-2 才正式操作</summary>
-      <p style="font-size:.82rem;color:var(--c-muted);line-height:1.85;margin:10px 0">完整三件組：留 RAG v1 截圖 + 24h 後重看找漏洞 + LLM 三人格幻覺獵人對照。為實戰部署 RAG 前的壓力測試做準備。</p>
-
-      <div class="peer-roles">
-        <div class="peer-role">
-          <div class="peer-role-name"><span class="peer-role-badge">1</span>留檔：RAG v1 截圖</div>
-          <div class="peer-role-task">選一份企業文件（HR 政策、產品規格、SOP 任一），用自己的 RAG 原型（或手貼 chunk 進 Claude / GPT）跑 <b>5 個邊界查詢</b>（數字、日期、例外條款各占一題），把 5 個 query + 5 個答案 + 引用的 chunk 全部截圖存檔，命名 <code>rag-v1-YYYYMMDD.png</code>。這是後面對照的 baseline，不可重跑。</div>
-        </div>
-        <div class="peer-role">
-          <div class="peer-role-name"><span class="peer-role-badge">2</span>隔離：24h 後重看</div>
-          <div class="peer-role-task">放著等 24 小時（最少隔夜）。隔天打開截圖前，先閉著眼回想「自己做過哪些 RAG 設計決策、覺得哪題最容易翻車」，寫下 3 個預期漏洞。再打開截圖逐句對照，看實際漏洞和自己預期的差幾條。冷卻會讓你變回半個陌生人。</div>
-        </div>
-      </div>
-
-      <div class="peer-flow">
-        <div class="peer-flow-label">三件組節奏</div>
-        <div class="peer-step"><span class="peer-step-num">1</span><span>選文件、設計 5 個邊界查詢、跑 RAG 產 5 則完整答案<span class="peer-step-time">· 12 分鐘</span></span></div>
-        <div class="peer-step"><span class="peer-step-num">2</span><span>截圖存檔 <code>rag-v1-YYYYMMDD.png</code>（query + 答案 + chunk 都入鏡）<span class="peer-step-time">· 3 分鐘</span></span></div>
-        <div class="peer-step"><span class="peer-step-num">3</span><span><b>隔離 24h</b>，期間不重看（強制冷卻）<span class="peer-step-time">· 隔夜</span></span></div>
-        <div class="peer-step"><span class="peer-step-num">4</span><span>隔天先閉眼寫 3 個預期漏洞，再對照截圖找實際漏洞<span class="peer-step-time">· 5 分鐘</span></span></div>
-        <div class="peer-step"><span class="peer-step-num">5</span><span><b>LLM 扮 3 種幻覺獵人</b>各跑一輪：(a) 嚴格知識編輯——逐句檢查事實是否能對回 chunk；(b) 客戶律師——挑出可能造成法律風險的編造；(c) 不懂技術的素人——指出語意不清或假設讀者懂行話的地方。每輪輸出存檔。<span class="peer-step-time">· 8 分鐘</span></span></div>
-        <div class="peer-step"><span class="peer-step-num">6</span><span>合併三輪 + 自己抓的漏洞，挑 1 處改版重跑驗證<span class="peer-step-time">· 2 分鐘</span></span></div>
-      </div>
-
-      <div class="peer-rubric">
-        <div class="peer-rubric-label">自評指標（1-5 分）</div>
-        <div class="peer-rubric-grid">
-          <div class="peer-rubric-row"><b>題目挑戰</b><span>5 題都打在容易編造的邊界（數字、例外、跨段）</span></div>
-          <div class="peer-rubric-row"><b>留檔完整</b><span>v1 截圖含 query + 答案 + chunk，可日後比對</span></div>
-          <div class="peer-rubric-row"><b>三獵人分歧</b><span>三種角色各自抓到不同類別的漏洞，不重複</span></div>
-          <div class="peer-rubric-row"><b>修正可行</b><span>改版方向具體到改哪段 prompt 或 chunk size</span></div>
-        </div>
-      </div>
-
-      <div class="peer-check">
-        <span class="peer-check-label">活動檢核</span>
-        <label><input type="checkbox"><span>RAG screenshot：v1 截圖檔已存檔（5 query + 5 答案 + chunk）</span></label>
-        <label><input type="checkbox"><span>隔離 24h 後寫下 3 個預期漏洞，再對照截圖</span></label>
-        <label><input type="checkbox"><span>LLM judgement output：三種獵人（知識編輯／客戶律師／素人）各一輪結果存檔</span></label>
-        <label><input type="checkbox"><span>合併出至少 1 處 chunking 或 prompt 結構性漏洞並改版重跑</span></label>
-      </div>
-    </details>
-  </div>
+<div class="case-sec">
+<div class="case-sec-label">變體挑戰</div>
+<div class="case-variants">
+<div class="case-variant"><span class="case-variant-num">A</span><span>改用 Sonnet + extended thinking（reasoning_effort），看退換貨類正確率能否推到 100%、成本多多少，評估是否值得</span></div>
+<div class="case-variant"><span class="case-variant-num">B</span><span>加 prompt caching 把退換貨規則條款 cache 住（長度約 3,000 tokens），算每天 800 通呼叫 Sonnet 時省多少</span></div>
+<div class="case-variant"><span class="case-variant-num">C</span><span>設計一個「confidence 自評」機制：要模型每次回答附上 0-1 的 confidence，低於 0.7 自動轉人工，觀察對品質與成本的影響</span></div>
 </div>
-<!-- /自己演練 -->
-
-<!-- Section · PRAC6-2 預告：RAG 文件問答系統實戰 + Quiz -->
-<section class="lesson-section" id="sec-rag-doc-qa">
-  <div class="section-eyebrow">Preview · PRAC6-2</div>
-  <h2 class="section-heading">RAG 文件問答系統：<em>下一頁再正式實作</em></h2>
-  <p class="section-lede">這段是 PRAC6-2 的預告與備查素材，不計入 PRAC6-1 完成線。PRAC6-1 請先完成 API 呼叫測試；如果課堂時間有餘，再展開下方情境先看 RAG pipeline 的資料結構。</p>
-
-  <details class="prac-sample">
-    <summary class="ps-head">
-      <span class="ps-eyebrow">情境 A · 公司 FAQ RAG</span>
-      <span class="ps-hint">30 篇 FAQ MD 檔 <span aria-hidden="true">→</span> chunk <span aria-hidden="true">→</span> embedding <span aria-hidden="true">→</span> 問答，取代「每次問 HR」的內耗。</span>
-    </summary>
-
-    <div class="ps-block">
-      <div class="ps-label">資料來源｜資料量｜query 範例<span class="ps-label-tag">FAQ · RAG</span></div>
-      <div class="ps-material">【資料來源】公司內部 Notion / Confluence 匯出的 30 篇 FAQ Markdown（HR 政策、IT 帳號、差旅、報銷、合約流程），單篇 400–1,500 字，合計約 28,000 字 / 約 42,000 tokens。
+</div>
+<div class="case-check">
+<span class="case-check-label">自我檢核</span>
+<label><input type="checkbox"/><span>Golden set 20 題真的從五大類抽樣</span></label>
+<label><input type="checkbox"/><span>Haiku 與 Sonnet 都跑完並記錄 pass 率</span></label>
+<label><input type="checkbox"/><span>月成本估算含所有分層情境</span></label>
+<label><input type="checkbox"/><span>建議書含風險與人工覆核機制</span></label>
+</div>
+</div></figure><h2>PRAC6-2 跨頁預告</h2><p>以下內容不計入 PRAC6-1 的最低完成線。PRAC6-1 只要求完成 API 呼叫測試；RAG 幻覺檢查會在 PRAC6-2「最小文件問答器」正式處理。</p><figure data-kind="示意"><div class="peer-activity" data-peer="prac6-1-s1">
+<div class="peer-head">
+<div class="peer-eyebrow">Preview · RAG 幻覺獵人（PRAC6-2）</div>
+<div class="peer-title">先知道下一頁要檢查什麼，不在本頁實作</div>
+<div class="peer-meta">
+<span class="peer-tag">跨頁預告</span>
+<span class="peer-tag">不計入本頁時數</span>
+<span class="peer-tag">下一頁再做</span>
+</div>
+</div>
+<p class="peer-lede">如果你已完成本頁 Level 1 或 Level 2，可以先看這段預告。正式練習會在 PRAC6-2 要求你用文件、chunk、來源引用與 fallback 檢查 RAG 幻覺；本頁先不要把它當成交付任務。</p>
+<div style="background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 18px;margin:14px 0">
+<div style="font-size:.73rem;color:var(--c-muted);letter-spacing:1px;font-weight:500;margin-bottom:8px">本頁只需記住</div>
+<div style="font-size:.88rem;line-height:1.85;color:var(--c-text);margin-bottom:10px">RAG 的檢查重點是每一句能否對回來源 chunk。下一頁會把這件事拆成正式任務。</div>
+<label style="display:flex;align-items:flex-start;gap:8px;font-size:.85rem;cursor:pointer"><input type="checkbox"/><span>我知道 RAG 實作會移到 PRAC6-2，不把它算進本頁交付。</span></label>
+</div>
+<details style="margin-top:16px;border-top:1px solid var(--c-border);padding-top:14px">
+<summary style="cursor:pointer;font-size:.85rem;font-weight:500;color:var(--c-text)">預告內容 · PRAC6-2 才正式操作</summary>
+<p style="font-size:.82rem;color:var(--c-muted);line-height:1.85;margin:10px 0">完整三件組：留 RAG v1 截圖 + 24h 後重看找漏洞 + LLM 三人格幻覺獵人對照。為實戰部署 RAG 前的壓力測試做準備。</p>
+<div class="peer-roles">
+<div class="peer-role">
+<div class="peer-role-name"><span class="peer-role-badge">1</span>留檔：RAG v1 截圖</div>
+<div class="peer-role-task">選一份企業文件（HR 政策、產品規格、SOP 任一），用自己的 RAG 原型（或手貼 chunk 進 Claude / GPT）跑 <b>5 個邊界查詢</b>（數字、日期、例外條款各占一題），把 5 個 query + 5 個答案 + 引用的 chunk 全部截圖存檔，命名 <code>rag-v1-YYYYMMDD.png</code>。這是後面對照的 baseline，不可重跑。</div>
+</div>
+<div class="peer-role">
+<div class="peer-role-name"><span class="peer-role-badge">2</span>隔離：24h 後重看</div>
+<div class="peer-role-task">放著等 24 小時（最少隔夜）。隔天打開截圖前，先閉著眼回想「自己做過哪些 RAG 設計決策、覺得哪題最容易翻車」，寫下 3 個預期漏洞。再打開截圖逐句對照，看實際漏洞和自己預期的差幾條。冷卻會讓你變回半個陌生人。</div>
+</div>
+</div>
+<div class="peer-flow">
+<div class="peer-flow-label">三件組節奏</div>
+<div class="peer-step"><span class="peer-step-num">1</span><span>選文件、設計 5 個邊界查詢、跑 RAG 產 5 則完整答案<span class="peer-step-time">· 12 分鐘</span></span></div>
+<div class="peer-step"><span class="peer-step-num">2</span><span>截圖存檔 <code>rag-v1-YYYYMMDD.png</code>（query + 答案 + chunk 都入鏡）<span class="peer-step-time">· 3 分鐘</span></span></div>
+<div class="peer-step"><span class="peer-step-num">3</span><span><b>隔離 24h</b>，期間不重看（強制冷卻）<span class="peer-step-time">· 隔夜</span></span></div>
+<div class="peer-step"><span class="peer-step-num">4</span><span>隔天先閉眼寫 3 個預期漏洞，再對照截圖找實際漏洞<span class="peer-step-time">· 5 分鐘</span></span></div>
+<div class="peer-step"><span class="peer-step-num">5</span><span><b>LLM 扮 3 種幻覺獵人</b>各跑一輪：(a) 嚴格知識編輯——逐句檢查事實是否能對回 chunk；(b) 客戶律師——挑出可能造成法律風險的編造；(c) 不懂技術的素人——指出語意不清或假設讀者懂行話的地方。每輪輸出存檔。<span class="peer-step-time">· 8 分鐘</span></span></div>
+<div class="peer-step"><span class="peer-step-num">6</span><span>合併三輪 + 自己抓的漏洞，挑 1 處改版重跑驗證<span class="peer-step-time">· 2 分鐘</span></span></div>
+</div>
+<div class="peer-rubric">
+<div class="peer-rubric-label">自評指標（1-5 分）</div>
+<div class="peer-rubric-grid">
+<div class="peer-rubric-row"><b>題目挑戰</b><span>5 題都打在容易編造的邊界（數字、例外、跨段）</span></div>
+<div class="peer-rubric-row"><b>留檔完整</b><span>v1 截圖含 query + 答案 + chunk，可日後比對</span></div>
+<div class="peer-rubric-row"><b>三獵人分歧</b><span>三種角色各自抓到不同類別的漏洞，不重複</span></div>
+<div class="peer-rubric-row"><b>修正可行</b><span>改版方向具體到改哪段 prompt 或 chunk size</span></div>
+</div>
+</div>
+<div class="peer-check">
+<span class="peer-check-label">活動檢核</span>
+<label><input type="checkbox"/><span>RAG screenshot：v1 截圖檔已存檔（5 query + 5 答案 + chunk）</span></label>
+<label><input type="checkbox"/><span>隔離 24h 後寫下 3 個預期漏洞，再對照截圖</span></label>
+<label><input type="checkbox"/><span>LLM judgement output：三種獵人（知識編輯／客戶律師／素人）各一輪結果存檔</span></label>
+<label><input type="checkbox"/><span>合併出至少 1 處 chunking 或 prompt 結構性漏洞並改版重跑</span></label>
+</div>
+</details>
+</div></figure><p data-kind="眉標">Preview · PRAC6-2</p><h2>RAG 文件問答系統：<em>下一頁再正式實作</em></h2><p data-kind="導言">這段是 PRAC6-2 的預告與備查素材，不計入 PRAC6-1 完成線。PRAC6-1 請先完成 API 呼叫測試；如果課堂時間有餘，再展開下方情境先看 RAG pipeline 的資料結構。</p><details><summary>
+情境 A · 公司 FAQ RAG
+30 篇 FAQ MD 檔 → chunk → embedding → 問答，取代「每次問 HR」的內耗。
+</summary><figure data-kind="示意"><div class="ps-block">
+<div class="ps-label">資料來源｜資料量｜query 範例<span class="ps-label-tag">FAQ · RAG</span></div>
+<div class="ps-material">【資料來源】公司內部 Notion / Confluence 匯出的 30 篇 FAQ Markdown（HR 政策、IT 帳號、差旅、報銷、合約流程），單篇 400–1,500 字，合計約 28,000 字 / 約 42,000 tokens。
 
 【資料量】
 - 30 篇原始檔，切 chunk 後約 180–240 個 chunk（每 chunk 180–220 字，overlap 40 字）
@@ -790,11 +1262,7 @@ Q3「合約金額超過 30 萬要走誰核可？」（需要抓金額門檻）
 Q4「公司有沒有寵物假？」（資料沒有，要會拒答）
 
 【成功標準】前 3 題命中正確 FAQ 且 answer 有引用來源；Q4 要答「FAQ 中沒有相關規定」而不是硬掰。</div>
-    </div>
-
-    <div class="ps-block">
-      <div class="ps-label">RAG pipeline 步驟 + 關鍵 Prompt</div>
-      <div class="ps-prompt">【Pipeline 步驟】
+</div></figure><p>RAG pipeline 步驟 + 關鍵 Prompt</p><pre data-kind="複製">【Pipeline 步驟】
 1. Ingest：讀 30 個 .md 檔，保留 filename、section_heading 當 metadata
 2. Chunk：按 H2 標題先切大段，每段再按 200 字 + 40 overlap 切小塊，保留 { doc_id, heading, chunk_id } metadata
 3. Embed：每個 chunk 丟 embedding model，存向量 + metadata 到 Chroma
@@ -815,25 +1283,17 @@ Q4「公司有沒有寵物假？」（資料沒有，要會拒答）
 {{ retrieved_chunks_with_metadata }}
 
 【使用者問題】
-{{ user_question }}<button class="copy-btn" type="button">複製</button></div>
-      <div class="ps-expect"><strong>預期 answer + 來源引用格式</strong><br>
-<code>Q:「新人到職第一週要辦哪些帳號？」<br>
-A: 第一週需辦三組帳號：① Google Workspace（到職當日由 IT 建立）[onboarding.md#帳號開通]；② VPN 與內網 AD（到職第二日至 IT 櫃台領卡）[onboarding.md#帳號開通]；③ 人資系統 HRMS（到職第三日由 HR 發連結自行設密碼）[hr-system.md#新進流程]。超過三日未收到請聯絡 it@company.com。<br>
-sources: ["onboarding.md#帳號開通", "hr-system.md#新進流程"]<br>
-retrieved_top_k: 5, used: 2, similarity_range: [0.78, 0.62]</code><br>
-<strong>判讀重點</strong>：答案每句都能對回 <code>[檔名#段落]</code>；Q4「寵物假」應回拒答版本且 <code>retrieved_top_k</code> 最高相似度低於 0.35。若出現沒有 source 標記的句子 = 幻覺，立刻回去改 prompt 加強「每句必附來源」指令。</div>
-    </div>
-  </details>
-
-  <details class="prac-sample">
-    <summary class="ps-head">
-      <span class="ps-eyebrow">情境 B · 會議紀錄問答機器人</span>
-      <span class="ps-hint">一年會議檔案按日期檢索，答「Q1 decisions 有哪些」「上次 pricing 討論誰反對」。</span>
-    </summary>
-
-    <div class="ps-block">
-      <div class="ps-label">資料來源｜資料量｜query 範例<span class="ps-label-tag">Meeting Notes · RAG</span></div>
-      <div class="ps-material">【資料來源】過去 12 個月的產品團隊會議紀錄，包含週會、雙週 roadmap review、季度 OKR 檢討，格式為 Markdown，每篇含 frontmatter（date、attendees、meeting_type）＋ 正文（agenda、discussion、decisions、action_items）。
+{{ user_question }}</pre><p data-kind="看到"><strong>預期 answer + 來源引用格式</strong><br/>
+<code>Q:「新人到職第一週要辦哪些帳號？」<br/>
+A: 第一週需辦三組帳號：① Google Workspace（到職當日由 IT 建立）[onboarding.md#帳號開通]；② VPN 與內網 AD（到職第二日至 IT 櫃台領卡）[onboarding.md#帳號開通]；③ 人資系統 HRMS（到職第三日由 HR 發連結自行設密碼）[hr-system.md#新進流程]。超過三日未收到請聯絡 it@company.com。<br/>
+sources: ["onboarding.md#帳號開通", "hr-system.md#新進流程"]<br/>
+retrieved_top_k: 5, used: 2, similarity_range: [0.78, 0.62]</code><br/>
+<strong>判讀重點</strong>：答案每句都能對回 <code>[檔名#段落]</code>；Q4「寵物假」應回拒答版本且 <code>retrieved_top_k</code> 最高相似度低於 0.35。若出現沒有 source 標記的句子 = 幻覺，立刻回去改 prompt 加強「每句必附來源」指令。</p></details><details><summary>
+情境 B · 會議紀錄問答機器人
+一年會議檔案按日期檢索，答「Q1 decisions 有哪些」「上次 pricing 討論誰反對」。
+</summary><figure data-kind="示意"><div class="ps-block">
+<div class="ps-label">資料來源｜資料量｜query 範例<span class="ps-label-tag">Meeting Notes · RAG</span></div>
+<div class="ps-material">【資料來源】過去 12 個月的產品團隊會議紀錄，包含週會、雙週 roadmap review、季度 OKR 檢討，格式為 Markdown，每篇含 frontmatter（date、attendees、meeting_type）＋ 正文（agenda、discussion、decisions、action_items）。
 
 【資料量】
 - 約 120 篇會議紀錄（週會 48 + 雙週 26 + 月會 12 + 季度 4 + 臨時 30），平均 600 字 / 篇，合計約 72,000 字 / 110,000 tokens
@@ -847,11 +1307,7 @@ Q3「這季 action items 還有哪些沒做完？」（要交叉比對多場會�
 Q4「agile 導入相關會議有幾場？分別討論了什麼？」（跨月份 aggregation）
 
 【成功標準】每則回答附「日期 + 會議類型 + 發言人（如有）」三元組；跨會議彙整題要列清單不要混成一段。</div>
-    </div>
-
-    <div class="ps-block">
-      <div class="ps-label">RAG pipeline 步驟 + 關鍵 Prompt</div>
-      <div class="ps-prompt">【Pipeline 步驟】
+</div></figure><p>RAG pipeline 步驟 + 關鍵 Prompt</p><pre data-kind="複製">【Pipeline 步驟】
 1. Ingest：parse frontmatter 抽 date / type / attendees，正文按 section 切（## Discussion / ## Decisions / ## Action Items）
 2. Chunk：decisions 整段保留不切；discussion 按 200 字切；action_items 按 item 切，每筆一個 chunk
 3. Embed：chunk 前面 prepend「[日期 meeting_type section_type]」讓日期與類型進向量空間
@@ -872,46 +1328,31 @@ Q4「agile 導入相關會議有幾場？分別討論了什麼？」（跨月份
 {{ retrieved_chunks_sorted_by_date }}
 
 【使用者問題】
-{{ user_question }}<button class="copy-btn" type="button">複製</button></div>
-      <div class="ps-expect"><strong>預期 answer + 來源引用格式</strong><br>
-<code>Q:「Q1 有哪些產品決策？」<br>
-A: 2026 Q1（01/01–03/31）共 4 項主要產品決策：<br>
-1. 採用 usage-based pricing 模型，2026/04 上線（2026-03-14 · 季度 OKR 檢討）<br>
-2. 凍結新功能開發兩週，優先修穩定性 bug（2026-02-20 · 雙週 roadmap）<br>
-3. 行動端 App 改走 PWA 而非 native（2026-02-06 · 月會）<br>
-4. Onboarding 流程縮短到 3 步（2026-01-25 · 週會）<br>
-sources: [<br>
-  {"date":"2026-03-14","type":"季度 OKR 檢討","section":"decisions"},<br>
-  {"date":"2026-02-20","type":"雙週 roadmap","section":"decisions"},<br>
-  {"date":"2026-02-06","type":"月會","section":"decisions"},<br>
-  {"date":"2026-01-25","type":"週會","section":"decisions"}<br>
-]<br>
-metadata_filter_used: date &gt;= 2026-01-01 AND date &lt;= 2026-03-31, section = decisions</code><br>
-<strong>判讀重點</strong>：檢查 <code>metadata_filter_used</code>——若時間詞沒轉成 date filter，答案會把 Q2 / Q3 的決策也混進來。跨會議題要用清單不要混文；出現「團隊成員表示…」沒名字的敘述 = 幻覺，改 prompt 強化「無發言人時明寫未記錄」。</div>
-    </div>
-  </details>
-
-  <div class="callout tip">
-    <div class="callout-icon" aria-hidden="true">💡</div>
-    <div class="callout-body">
-      <strong>PRAC6-2 延伸挑戰預告</strong>
-      <ul class="ext-list">
-        <li><strong>做一個你公司 20 份文件的 RAG</strong>：挑 20 份你真的每天會翻的文件（SOP、規格、合約模板、FAQ），走完 ingest <span aria-hidden="true">→</span> chunk <span aria-hidden="true">→</span> embed <span aria-hidden="true">→</span> retrieve <span aria-hidden="true">→</span> generate 全流程。</li>
-        <li><strong>測 10 題準確率</strong>：列 10 題同事平常會問的題目（7 題資料內有、3 題資料外），跑完記 pass / fail，目標是資料內題 ≥ 8/7 準確、資料外題 3/3 正確拒答。</li>
-        <li><strong>加「我不知道」fallback</strong>：檢索最高相似度低於 0.35（或你自己調出來的閾值）時，強制模型回「本 RAG 知識庫中未找到相關內容，建議聯絡 XX」——沒有這層 fallback 的 RAG 就是幻覺製造機。下方提供可直接貼上的 fallback prompt。</li>
-      </ul>
-    </div>
-  </div>
-
-  <details class="prac-sample">
-    <summary class="ps-head">
-      <span class="ps-eyebrow">補充 · 「文件無答案」fallback prompt</span>
-      <span class="ps-hint">retrieval miss 或最高相似度低於閾值時觸發，強迫模型用標準格式回應而不是腦補。</span>
-    </summary>
-
-    <div class="ps-block">
-      <div class="ps-label">使用情境｜觸發條件｜資料來源<span class="ps-label-tag">RAG · Fallback</span></div>
-      <div class="ps-material">【觸發條件】retrieval 階段任一條成立即進 fallback：
+{{ user_question }}</pre><p data-kind="看到"><strong>預期 answer + 來源引用格式</strong><br/>
+<code>Q:「Q1 有哪些產品決策？」<br/>
+A: 2026 Q1（01/01–03/31）共 4 項主要產品決策：<br/>
+1. 採用 usage-based pricing 模型，2026/04 上線（2026-03-14 · 季度 OKR 檢討）<br/>
+2. 凍結新功能開發兩週，優先修穩定性 bug（2026-02-20 · 雙週 roadmap）<br/>
+3. 行動端 App 改走 PWA 而非 native（2026-02-06 · 月會）<br/>
+4. Onboarding 流程縮短到 3 步（2026-01-25 · 週會）<br/>
+sources: [<br/>
+  {"date":"2026-03-14","type":"季度 OKR 檢討","section":"decisions"},<br/>
+  {"date":"2026-02-20","type":"雙週 roadmap","section":"decisions"},<br/>
+  {"date":"2026-02-06","type":"月會","section":"decisions"},<br/>
+  {"date":"2026-01-25","type":"週會","section":"decisions"}<br/>
+]<br/>
+metadata_filter_used: date &gt;= 2026-01-01 AND date &lt;= 2026-03-31, section = decisions</code><br/>
+<strong>判讀重點</strong>：檢查 <code>metadata_filter_used</code>——若時間詞沒轉成 date filter，答案會把 Q2 / Q3 的決策也混進來。跨會議題要用清單不要混文；出現「團隊成員表示…」沒名字的敘述 = 幻覺，改 prompt 強化「無發言人時明寫未記錄」。</p></details><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>PRAC6-2 延伸挑戰預告</strong>
+</p><ul>
+<li><strong>做一個你公司 20 份文件的 RAG</strong>：挑 20 份你真的每天會翻的文件（SOP、規格、合約模板、FAQ），走完 ingest → chunk → embed → retrieve → generate 全流程。</li>
+<li><strong>測 10 題準確率</strong>：列 10 題同事平常會問的題目（7 題資料內有、3 題資料外），跑完記 pass / fail，目標是資料內題 ≥ 8/7 準確、資料外題 3/3 正確拒答。</li>
+<li><strong>加「我不知道」fallback</strong>：檢索最高相似度低於 0.35（或你自己調出來的閾值）時，強制模型回「本 RAG 知識庫中未找到相關內容，建議聯絡 XX」——沒有這層 fallback 的 RAG 就是幻覺製造機。下方提供可直接貼上的 fallback prompt。</li>
+</ul></section></section><details><summary>
+補充 · 「文件無答案」fallback prompt
+retrieval miss 或最高相似度低於閾值時觸發，強迫模型用標準格式回應而不是腦補。
+</summary><figure data-kind="示意"><div class="ps-block">
+<div class="ps-label">使用情境｜觸發條件｜資料來源<span class="ps-label-tag">RAG · Fallback</span></div>
+<div class="ps-material">【觸發條件】retrieval 階段任一條成立即進 fallback：
 - top_k 全部 chunks 的最高 similarity 低於 0.35（或你校正過的閾值）
 - top_k 為空（向量庫沒有對應 doc_type 或 metadata filter 過嚴）
 - top_k 雖有結果但 LLM 自評「這些 chunks 都答不到問題」（在 main prompt 加 self-check 步驟）
@@ -925,11 +1366,7 @@ metadata_filter_used: date &gt;= 2026-01-01 AND date &lt;= 2026-03-31, section =
 {{ retrieved_top_score }}：top-1 chunk 的相似度（用於說明信心）
 {{ doc_type_filter }}：query 已套的 metadata filter（讓回答可以建議「換個檢索範圍」）
 {{ knowledge_scope }}：本 RAG 知識庫涵蓋範圍的一句話描述（例：「公司 HR 政策、IT 帳號、差旅報銷三類 FAQ」）</div>
-    </div>
-
-    <div class="ps-block">
-      <div class="ps-label">Fallback Prompt（可直接貼到 system / 拼接在 retrieval 結果為空時）<span class="ps-label-tag">可直接貼 ChatGPT / Claude / Gemini</span></div>
-      <div class="ps-prompt">你是公司內部 RAG 助理。本次檢索沒有找到能回答使用者問題的內容（最高相似度 {{ retrieved_top_score }}，低於 0.35 閾值；或 top_k 為空）。
+</div></figure><p>Fallback Prompt（可直接貼到 system / 拼接在 retrieval 結果為空時）可直接貼 ChatGPT / Claude / Gemini</p><pre data-kind="複製">你是公司內部 RAG 助理。本次檢索沒有找到能回答使用者問題的內容（最高相似度 {{ retrieved_top_score }}，低於 0.35 閾值；或 top_k 為空）。
 
 【硬規則】
 - 嚴禁使用「根據一般常識」「通常來說」「業界普遍」「我猜可能」等任何來自訓練資料的補充
@@ -956,111 +1393,82 @@ retrieved_top_score: {{ retrieved_top_score }}
 doc_type_filter: {{ doc_type_filter }}
 knowledge_scope: {{ knowledge_scope }}
 
-只輸出上述固定格式的回應，不附加任何前言、結語、emoji 或 markdown code fence。<button class="copy-btn" type="button" aria-label="複製此範例 Prompt 到剪貼簿">複製</button></div>
-      <div class="ps-expect"><strong>標準回覆樣本（好 fallback）</strong><br>
-<code>使用者問：「公司有沒有寵物假？」<br>
-retrieved_top_score: 0.21（低於閾值）<br>
-回應：<br>
-我在【知識庫範圍】中找不到「寵物假」的相關規定。<br><br>
-可能的原因：<br>
-A. 這個主題不在本 RAG 知識庫的涵蓋範圍（目前涵蓋：HR 政策、IT 帳號、差旅報銷三類 FAQ）<br>
-B. 文件中有相關內容，但你的問法與文件用詞落差較大（例：寵物假 → 個人特殊事假）<br>
-C. 這份規定可能在更新中或被歸檔，向量庫尚未同步<br><br>
-建議你補充：<br>
-D. 把「寵物假」改成「個人特殊事假」「家庭照顧假」等正式說法<br>
-E. 限定範圍：「2026 年 HR 假勤政策中關於 ___」<br>
-F. 直接聯絡 hr@company.com 確認</code><br><br>
-<strong>反例（爛 fallback，會洩漏訓練資料）</strong><br>
-<code>❌「根據一般常識，多數公司並未提供寵物假，但部分外商如 Salesforce 有 pet bereavement leave。建議您可以參考勞基法的家庭照顧假規定，每年最多 7 天⋯」</code><br>
-<strong>為什麼這是爛 fallback：</strong>① 引用「Salesforce」「勞基法 7 天」是訓練資料洩漏，不是公司知識庫的內容；② 用「根據一般常識」「建議您可以參考」軟化口氣，使用者會誤以為是公司規定；③ 沒提示使用者「可能是用詞不對」「該聯絡誰」，問題沒被導向正確窗口。<br><br>
-<strong>判讀重點</strong>：合格 fallback 的兩個必要條件——（1）整段沒有任何具體外部數字、條號、人名、公司名；（2）一定有「建議補充 D / 聯絡 F」的下一步出口。少一個都是幻覺孵化器。</div>
-    </div>
-  </details>
-
-  <details class="prac-sample">
-    <summary class="ps-head">
-      <span class="ps-eyebrow">預告測驗 · PRAC6-2</span>
-      <span class="ps-hint">這 5 題是下一頁 RAG 主題的暖身，不是 PRAC6-1 必做測驗。</span>
-    </summary>
-    <div class="quiz-grid" id="prac61-rag-quiz">
-      <div class="quiz-item" data-correct="c">
-        <div class="quiz-q"><span class="quiz-q-num">1</span>RAG chunk 大小要怎麼選？</div>
-        <div class="quiz-options">
-          <label><input type="radio" name="rq1" value="a"><span>越大越好，把整份文件當成一個 chunk 最完整</span></label>
-          <label><input type="radio" name="rq1" value="b"><span>越小越好，切到單句才能精準檢索</span></label>
-          <label><input type="radio" name="rq1" value="c"><span>在「語意完整」與「檢索精確」之間取平衡：一般 150–300 字，搭配 10–20% overlap，關鍵段落（如決議、條款）整段不切</span></label>
-          <label><input type="radio" name="rq1" value="d"><span>固定切 512 tokens 就好，不用看內容</span></label>
-        </div>
-        <div class="quiz-explain">chunk 太大會把不相關資訊一起檢索出來、稀釋 top_k 相關度；chunk 太小會把一個完整論點切碎、檢索到片段但答不出來。實務做法是主體 150–300 字 + overlap 避免切在論點中間，再針對「必須完整」的段（合約條款、會議決議）特別處理整段不切。</div>
-      </div>
-
-      <div class="quiz-item" data-correct="b">
-        <div class="quiz-q"><span class="quiz-q-num">2</span>檢索出來的 chunk 相關性很差（similarity 都很低），該怎麼處理？</div>
-        <div class="quiz-options">
-          <label><input type="radio" name="rq2" value="a"><span>把 top_k 從 5 調到 20，多抓一點總會對</span></label>
-          <label><input type="radio" name="rq2" value="b"><span>設 similarity 閾值（例如 0.35），低於閾值的 chunk 直接丟掉、觸發 fallback 回「沒有相關資訊」</span></label>
-          <label><input type="radio" name="rq2" value="c"><span>還是把 chunks 丟給 LLM，讓它自己判斷要不要用</span></label>
-          <label><input type="radio" name="rq2" value="d"><span>直接換一個更強的 LLM 來補救</span></label>
-        </div>
-        <div class="quiz-explain">把爛 chunks 丟給 LLM，LLM 會基於不相關的片段硬湊答案——這就是 RAG 的典型幻覺源頭。正確做法是設 similarity 閾值（每個 embedding 模型要自己跑一輪校正閾值）＋觸發明確的「沒有相關資訊」fallback。加大 top_k 只會讓雜訊更多。</div>
-      </div>
-
-      <div class="quiz-item" data-correct="a">
-        <div class="quiz-q"><span class="quiz-q-num">3</span>RAG 系統要怎麼避免 hallucination？</div>
-        <div class="quiz-options">
-          <label><input type="radio" name="rq3" value="a"><span>system prompt 強制每句話必附來源標註；檢索失敗或相似度過低時明確回「我不知道」，不准模型自行補充</span></label>
-          <label><input type="radio" name="rq3" value="b"><span>用 temperature=0 就不會有幻覺</span></label>
-          <label><input type="radio" name="rq3" value="c"><span>只要 chunks 相關度夠高就不會有幻覺，不需特別處理</span></label>
-          <label><input type="radio" name="rq3" value="d"><span>換最貴的模型自然就沒幻覺</span></label>
-        </div>
-        <div class="quiz-explain">RAG 幻覺的兩大來源：① 檢索對但模型仍加油添醋；② 檢索不到但模型不肯說不知道。兩者都要靠 prompt 硬約束——強制來源引用讓加油添醋的句子無法產生（因為沒來源可標）；強制 fallback 讓「我不知道」變成合法答案。temperature 0 不會解決語意層幻覺。</div>
-      </div>
-
-      <div class="quiz-item" data-correct="d">
-        <div class="quiz-q"><span class="quiz-q-num">4</span>embedding 向量該什麼時候重跑？</div>
-        <div class="quiz-options">
-          <label><input type="radio" name="rq4" value="a"><span>每天重跑一次最保險</span></label>
-          <label><input type="radio" name="rq4" value="b"><span>跑完一次就不用管了，embedding 是永久的</span></label>
-          <label><input type="radio" name="rq4" value="c"><span>只有使用者抱怨結果不準時才跑</span></label>
-          <label><input type="radio" name="rq4" value="d"><span>兩種時機：① 底層資料大量更新（例如新增一批文件、舊文件大改）；② embedding 模型升級換版（舊向量跟新 query 在不同向量空間，必須全量重建）</span></label>
-        </div>
-        <div class="quiz-explain">embedding 是有「版本」的——換模型（text-embedding-3-small <span aria-hidden="true">→</span> large，或換 voyage-3）等於換向量空間，舊向量跟新 query 不能比。增量更新要補新 chunk 的 embedding，大改 / 模型升級要全量重建。每天跑是浪費成本，不跑又會踩舊向量。</div>
-      </div>
-
-      <div class="quiz-item" data-correct="d">
-        <div class="quiz-q"><span class="quiz-q-num">5</span>RAG 系統最常見的失敗模式是哪一類？</div>
-        <div class="quiz-options">
-          <label><input type="radio" name="rq5" value="a"><span>只有「檢索不到」一種，加大 top_k 就能解決</span></label>
-          <label><input type="radio" name="rq5" value="b"><span>只有 LLM 不夠強，換 Opus 就沒事</span></label>
-          <label><input type="radio" name="rq5" value="c"><span>只有 chunk 太大，切小一點就好</span></label>
-          <label><input type="radio" name="rq5" value="d"><span>三種都會：① 檢索不到正確 chunk（retrieval miss）；② 檢索到但 LLM 在 generation 時忽略 / 誤讀；③ LLM 過度依賴檢索結果反而忽略通識（例：檢索到 2022 舊資料，LLM 不知道要說「可能過時」）</span></label>
-        </div>
-        <div class="quiz-explain">RAG 的 debug 要分三段看：retrieval（有沒有拿到對的 chunk）、grounding（拿到後有沒有真的用它）、generation（有沒有適當平衡檢索內容與常識）。只看最終答案錯就歸因於「LLM 笨」會走錯方向——要先看 retrieved chunks，再對照 answer 判斷是哪一段出問題。</div>
-      </div>
-    </div>
-  </details>
-</section>
-<!-- /Section RAG Doc QA -->
-
-<nav class="lesson-nav">
-  <a class="nav-btn nav-prev" href="CH6-6.html" aria-label="上一單元" data-nav-role="prev">
-    <span><span aria-hidden="true">←</span></span>
-    <div><div class="nav-btn-label">上一章</div><div class="nav-btn-title">CH6-6 AI 應用上線前檢查：品質、風險、成本</div></div>
-  </a>
-  <a class="nav-btn next nav-next" href="PRAC6-2.html" aria-label="下一單元" data-nav-role="next">
-    <div><div class="nav-btn-label">下一個</div><div class="nav-btn-title">PRAC6-2 最小文件問答器</div></div>
-    <span><span aria-hidden="true">→</span></span>
-  </a>
-</nav>
-
-<footer class="footer" data-platform-version="2026-04-v3">
-  <div class="footer-logo">弄一下工作室</div>
-  <div class="topbar-divider"></div>
-  <div class="footer-note">生成式AI職訓實務應用班 · Part 6 AI 應用開發進階</div>
-  <div class="spacer"></div>
-  <div class="footer-note">PRAC 6.1</div>
-</footer>
-
+只輸出上述固定格式的回應，不附加任何前言、結語、emoji 或 markdown code fence。</pre><p data-kind="看到"><strong>標準回覆樣本（好 fallback）</strong><br/>
+<code>使用者問：「公司有沒有寵物假？」<br/>
+retrieved_top_score: 0.21（低於閾值）<br/>
+回應：<br/>
+我在【知識庫範圍】中找不到「寵物假」的相關規定。<br/><br/>
+可能的原因：<br/>
+A. 這個主題不在本 RAG 知識庫的涵蓋範圍（目前涵蓋：HR 政策、IT 帳號、差旅報銷三類 FAQ）<br/>
+B. 文件中有相關內容，但你的問法與文件用詞落差較大（例：寵物假 → 個人特殊事假）<br/>
+C. 這份規定可能在更新中或被歸檔，向量庫尚未同步<br/><br/>
+建議你補充：<br/>
+D. 把「寵物假」改成「個人特殊事假」「家庭照顧假」等正式說法<br/>
+E. 限定範圍：「2026 年 HR 假勤政策中關於 ___」<br/>
+F. 直接聯絡 hr@company.com 確認</code><br/><br/>
+<strong>反例（爛 fallback，會洩漏訓練資料）</strong><br/>
+<code>❌「根據一般常識，多數公司並未提供寵物假，但部分外商如 Salesforce 有 pet bereavement leave。建議您可以參考勞基法的家庭照顧假規定，每年最多 7 天⋯」</code><br/>
+<strong>為什麼這是爛 fallback：</strong>① 引用「Salesforce」「勞基法 7 天」是訓練資料洩漏，不是公司知識庫的內容；② 用「根據一般常識」「建議您可以參考」軟化口氣，使用者會誤以為是公司規定；③ 沒提示使用者「可能是用詞不對」「該聯絡誰」，問題沒被導向正確窗口。<br/><br/>
+<strong>判讀重點</strong>：合格 fallback 的兩個必要條件——（1）整段沒有任何具體外部數字、條號、人名、公司名；（2）一定有「建議補充 D / 聯絡 F」的下一步出口。少一個都是幻覺孵化器。</p></details><figure data-kind="互動" data-value="part6/PRAC6-1.html#3"><details class="prac-sample">
+<summary class="ps-head">
+<span class="ps-eyebrow">預告測驗 · PRAC6-2</span>
+<span class="ps-hint">這 5 題是下一頁 RAG 主題的暖身，不是 PRAC6-1 必做測驗。</span>
+</summary>
+<div class="quiz-grid" id="prac61-rag-quiz">
+<div class="quiz-item" data-correct="c">
+<div class="quiz-q"><span class="quiz-q-num">1</span>RAG chunk 大小要怎麼選？</div>
+<div class="quiz-options">
+<label><input name="rq1" type="radio" value="a"/><span>越大越好，把整份文件當成一個 chunk 最完整</span></label>
+<label><input name="rq1" type="radio" value="b"/><span>越小越好，切到單句才能精準檢索</span></label>
+<label><input name="rq1" type="radio" value="c"/><span>在「語意完整」與「檢索精確」之間取平衡：一般 150–300 字，搭配 10–20% overlap，關鍵段落（如決議、條款）整段不切</span></label>
+<label><input name="rq1" type="radio" value="d"/><span>固定切 512 tokens 就好，不用看內容</span></label>
+</div>
+<div class="quiz-explain">chunk 太大會把不相關資訊一起檢索出來、稀釋 top_k 相關度；chunk 太小會把一個完整論點切碎、檢索到片段但答不出來。實務做法是主體 150–300 字 + overlap 避免切在論點中間，再針對「必須完整」的段（合約條款、會議決議）特別處理整段不切。</div>
+</div>
+<div class="quiz-item" data-correct="b">
+<div class="quiz-q"><span class="quiz-q-num">2</span>檢索出來的 chunk 相關性很差（similarity 都很低），該怎麼處理？</div>
+<div class="quiz-options">
+<label><input name="rq2" type="radio" value="a"/><span>把 top_k 從 5 調到 20，多抓一點總會對</span></label>
+<label><input name="rq2" type="radio" value="b"/><span>設 similarity 閾值（例如 0.35），低於閾值的 chunk 直接丟掉、觸發 fallback 回「沒有相關資訊」</span></label>
+<label><input name="rq2" type="radio" value="c"/><span>還是把 chunks 丟給 LLM，讓它自己判斷要不要用</span></label>
+<label><input name="rq2" type="radio" value="d"/><span>直接換一個更強的 LLM 來補救</span></label>
+</div>
+<div class="quiz-explain">把爛 chunks 丟給 LLM，LLM 會基於不相關的片段硬湊答案——這就是 RAG 的典型幻覺源頭。正確做法是設 similarity 閾值（每個 embedding 模型要自己跑一輪校正閾值）＋觸發明確的「沒有相關資訊」fallback。加大 top_k 只會讓雜訊更多。</div>
+</div>
+<div class="quiz-item" data-correct="a">
+<div class="quiz-q"><span class="quiz-q-num">3</span>RAG 系統要怎麼避免 hallucination？</div>
+<div class="quiz-options">
+<label><input name="rq3" type="radio" value="a"/><span>system prompt 強制每句話必附來源標註；檢索失敗或相似度過低時明確回「我不知道」，不准模型自行補充</span></label>
+<label><input name="rq3" type="radio" value="b"/><span>用 temperature=0 就不會有幻覺</span></label>
+<label><input name="rq3" type="radio" value="c"/><span>只要 chunks 相關度夠高就不會有幻覺，不需特別處理</span></label>
+<label><input name="rq3" type="radio" value="d"/><span>換最貴的模型自然就沒幻覺</span></label>
+</div>
+<div class="quiz-explain">RAG 幻覺的兩大來源：① 檢索對但模型仍加油添醋；② 檢索不到但模型不肯說不知道。兩者都要靠 prompt 硬約束——強制來源引用讓加油添醋的句子無法產生（因為沒來源可標）；強制 fallback 讓「我不知道」變成合法答案。temperature 0 不會解決語意層幻覺。</div>
+</div>
+<div class="quiz-item" data-correct="d">
+<div class="quiz-q"><span class="quiz-q-num">4</span>embedding 向量該什麼時候重跑？</div>
+<div class="quiz-options">
+<label><input name="rq4" type="radio" value="a"/><span>每天重跑一次最保險</span></label>
+<label><input name="rq4" type="radio" value="b"/><span>跑完一次就不用管了，embedding 是永久的</span></label>
+<label><input name="rq4" type="radio" value="c"/><span>只有使用者抱怨結果不準時才跑</span></label>
+<label><input name="rq4" type="radio" value="d"/><span>兩種時機：① 底層資料大量更新（例如新增一批文件、舊文件大改）；② embedding 模型升級換版（舊向量跟新 query 在不同向量空間，必須全量重建）</span></label>
+</div>
+<div class="quiz-explain">embedding 是有「版本」的——換模型（text-embedding-3-small <span aria-hidden="true">→</span> large，或換 voyage-3）等於換向量空間，舊向量跟新 query 不能比。增量更新要補新 chunk 的 embedding，大改 / 模型升級要全量重建。每天跑是浪費成本，不跑又會踩舊向量。</div>
+</div>
+<div class="quiz-item" data-correct="d">
+<div class="quiz-q"><span class="quiz-q-num">5</span>RAG 系統最常見的失敗模式是哪一類？</div>
+<div class="quiz-options">
+<label><input name="rq5" type="radio" value="a"/><span>只有「檢索不到」一種，加大 top_k 就能解決</span></label>
+<label><input name="rq5" type="radio" value="b"/><span>只有 LLM 不夠強，換 Opus 就沒事</span></label>
+<label><input name="rq5" type="radio" value="c"/><span>只有 chunk 太大，切小一點就好</span></label>
+<label><input name="rq5" type="radio" value="d"/><span>三種都會：① 檢索不到正確 chunk（retrieval miss）；② 檢索到但 LLM 在 generation 時忽略 / 誤讀；③ LLM 過度依賴檢索結果反而忽略通識（例：檢索到 2022 舊資料，LLM 不知道要說「可能過時」）</span></label>
+</div>
+<div class="quiz-explain">RAG 的 debug 要分三段看：retrieval（有沒有拿到對的 chunk）、grounding（拿到後有沒有真的用它）、generation（有沒有適當平衡檢索內容與常識）。只看最終答案錯就歸因於「LLM 笨」會走錯方向——要先看 retrieved chunks，再對照 answer 判斷是哪一段出問題。</div>
+</div>
+</div>
+</details></figure></main>
+<nav class="nav" aria-label="上一節與下一節"><a href="../part6/CH6-6.html">← 上一節：AI 應用上線前檢查：品質、風險、成本</a><a class="primary" href="../part6/PRAC6-2.html">下一節：最小文件問答器 →</a></nav>
+<footer class="footer"><span>弄一下工作室 · 生成式AI職訓實務應用班</span></footer>
 <script>
 // Slider UI
 const tempRange = document.getElementById('temp-range');
@@ -1131,7 +1539,6 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: 0.06 });
 reveals.forEach(el => io.observe(el));
 </script>
-
 <script>
 // 延伸案例 checkbox 狀態持久化
 (function(){
@@ -1157,9 +1564,7 @@ reveals.forEach(el => io.observe(el));
   });
 })();
 </script>
-
-<script src="../_assets/prac-sample.js" defer></script>
-
+<script defer="" src="../_assets/prac-sample.js"></script>
 <script>
 // Quiz 互動：點選即揭曉正解
 (function(){
@@ -1179,8 +1584,9 @@ reveals.forEach(el => io.observe(el));
   });
 })();
 </script>
-<!-- reveal-fallback v1 -->
 <script>setTimeout(function(){document.querySelectorAll('.reveal:not(.in),.section-rule:not(.in)').forEach(function(el){el.classList.add('in')})},1500);</script>
-
+<script src="../assets/course-shell/map.js"></script>
+<script>window.__COURSE_SHELL=Object.assign({"course": "gen-ai-140h", "storeKey": "gen-ai-140h_progress_v1", "prefKey": "gen-ai-140h_prefs_v1", "page": {"type": "lesson", "key": "part6/PRAC6-1.html", "rel": "../", "ch": 6, "les": 7, "label": "第六章 6-7：API 呼叫測試頁"}},{map:window.__COURSE_MAP});</script>
+<script src="../assets/course-shell/course-shell.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,2340 @@
+/* 課程講義共用外殼：互動增強（執行時載入，不更動靜態正文 HTML）
+ * 來源：UI/UX 課網頁倉 _build/course-ux.js（commit 57aa004），改成每門課用 window.__COURSE_SHELL 設定。
+ * 設定欄位見本資料夾 README.md；課程專屬的文字與連結都在設定裡，本檔不寫死課名。
+ * Wave 1 + 2：步驟焦點／可收合已完成／底部下一步、子項打勾、截圖放大檢視（含標註說明）、
+ * 快捷鍵鍵帽與 Mac/Windows 強調切換、寬螢幕可展開收合側邊大綱（含概念段與做錯怎麼退）＋ScrollSpy、
+ * 黏性進度條、頁內跳轉返回膠囊、一鍵複製盤與點擊即複製、語意區塊辨識、檢查清單互動、
+ * 全課章節切換抽屜、深淺暖白主題與字級切換、首頁總進度與篩選、進度匯出匯入、附錄速查篩選。
+ */
+(function () {
+  'use strict';
+
+  var CFG = window.__COURSE_SHELL;
+  if (!CFG) return;
+  var PAGE = CFG.page;
+  var MAP = CFG.map;
+  // 大聲失敗：設定不完整就不啟動，並在主控台說缺什麼
+  var missing = ['page', 'map', 'storeKey', 'prefKey'].filter(function (k) { return !CFG[k]; });
+  if (missing.length) {
+    if (window.console) console.error('[course-shell] __COURSE_SHELL 缺少：' + missing.join('、'));
+    return;
+  }
+
+  // 儲存名稱每門課各一個（所有課同一個網域，瀏覽器儲存空間共用）
+  var STORE_KEY = CFG.storeKey;
+  var PREF_KEY = CFG.prefKey;
+  // 頁面結構轉接：各家族講義的標記不同，由 CFG.adapter 告訴外殼去哪裡找元素。
+  // 沒設定的欄位一律用 UI/UX 講義的標記（行為與拆出前相同），欄位見 README.md。
+  var AD = CFG.adapter || {};
+  var FEAT = AD.features || {};
+  function feat(name) { return FEAT[name] !== false; }
+  var REL = typeof PAGE.rel === 'string' ? PAGE.rel : (PAGE.type === 'home' ? '' : '../');
+  function chKey(ch, f) { return ch.dir ? ch.dir + '/' + f : f; }
+
+  // ── 偏好設定（主題、字級、OS 強調、自動收合已完成、側邊大綱展開狀態） ──
+  function loadPrefs() {
+    var def = { theme: 'light', font: 'md', os: 'all', autoCollapse: false, railOpen: false };
+    try {
+      var raw = localStorage.getItem(PREF_KEY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object') {
+          if (obj.theme === 'warm' || obj.theme === 'dark' || obj.theme === 'light') def.theme = obj.theme;
+          if (obj.font === 'sm' || obj.font === 'md' || obj.font === 'lg') def.font = obj.font;
+          if (obj.os === 'mac' || obj.os === 'win' || obj.os === 'all') def.os = obj.os;
+          def.autoCollapse = !!obj.autoCollapse;
+          def.railOpen = !!obj.railOpen;
+        }
+      }
+    } catch (e) {}
+    return def;
+  }
+
+  function savePrefs(p) {
+    try { localStorage.setItem(PREF_KEY, JSON.stringify(p)); } catch (e) {}
+  }
+
+  function applyPrefs(p) {
+    var root = document.documentElement;
+    if (p.theme === 'light') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', p.theme);
+    if (p.font === 'md') root.removeAttribute('data-font');
+    else root.setAttribute('data-font', p.font);
+    if (p.os === 'all') root.removeAttribute('data-os');
+    else root.setAttribute('data-os', p.os);
+  }
+
+  var PREFS = loadPrefs();
+  // 功能開關 themes 為 false：只用亮色，不給切換（還有寫死淺色背景的課程元件，深色會看不清楚）
+  if (!feat('themes')) PREFS.theme = 'light';
+  applyPrefs(PREFS);
+
+  // ── 進度儲存 ──
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object') {
+          obj.steps = obj.steps && typeof obj.steps === 'object' ? obj.steps : {};
+          obj.done = obj.done && typeof obj.done === 'object' ? obj.done : {};
+          obj.substeps = obj.substeps && typeof obj.substeps === 'object' ? obj.substeps : {};
+          obj.checks = obj.checks && typeof obj.checks === 'object' ? obj.checks : {};
+          return obj;
+        }
+      }
+    } catch (e) {}
+    return { steps: {}, done: {}, substeps: {}, checks: {}, last: null };
+  }
+
+  function saveStore(data) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  // ── 工具函式 ──
+  var toastEl = null;
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'ux-toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('is-show');
+    }, 2100);
+  }
+
+  function parseCn(s) {
+    var m = { '零': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+    if (s === '十') return 10;
+    if (s.indexOf('十') !== -1) {
+      var parts = s.split('十');
+      var t = parts[0] ? m[parts[0]] : 1;
+      var o = parts[1] ? m[parts[1]] : 0;
+      return (t === undefined || o === undefined) ? NaN : t * 10 + o;
+    }
+    return m[s] !== undefined ? m[s] : NaN;
+  }
+
+  function cnNum(n) {
+    var c = '零一二三四五六七八九十';
+    if (n <= 10) return c[n];
+    if (n < 20) return '十' + (n > 10 ? c[n - 10] : '');
+    return c[Math.floor(n / 10)] + '十' + (n % 10 ? c[n % 10] : '');
+  }
+
+  function copyText(text, onOk) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onOk, function () { fallbackCopy(text, onOk); });
+    } else {
+      fallbackCopy(text, onOk);
+    }
+  }
+
+  function fallbackCopy(text, onOk) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      onOk();
+    } catch (e) {}
+  }
+
+  // 可勾選清單項：讓鍵盤（Tab 移到項目、空白鍵或 Enter）也能勾選，並告訴螢幕閱讀器勾選狀態
+  function makeKeyCheckable(li) {
+    li.setAttribute('tabindex', '0');
+    li.setAttribute('role', 'checkbox');
+    li.setAttribute('aria-checked', li.classList.contains('is-checked') ? 'true' : 'false');
+    li.addEventListener('keydown', function (e) {
+      if (e.target !== li) return;
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        li.click();
+      }
+    });
+  }
+
+  function syncKeyChecked(li) {
+    li.setAttribute('aria-checked', li.classList.contains('is-checked') ? 'true' : 'false');
+  }
+
+  function formatMeta(steps) {
+    return steps > 0 ? ('共 ' + steps + ' 步') : '純閱讀';
+  }
+
+  function syncTopbarHeight() {
+    var tb = document.querySelector('header.topbar');
+    if (!tb) return;
+    var h = Math.ceil(tb.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--topbar-h', h + 'px');
+  }
+
+  // ── 全站共用：頂部列工具（顯示設定、全課章節切換抽屜） ──
+  var topToolsWrap = null;
+  var openPopovers = [];
+
+  function closeAllPopovers(except) {
+    openPopovers.forEach(function (item) {
+      if (item.pop !== except && !item.pop.hidden) {
+        item.pop.hidden = true;
+        item.btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  function buildCourseDrawer() {
+    var store = loadStore();
+    var backdrop = document.createElement('div');
+    backdrop.className = 'ux-drawer-backdrop';
+    backdrop.hidden = true;
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-label', '全課程章節切換');
+
+    var drawer = document.createElement('div');
+    drawer.className = 'ux-drawer';
+
+    var head = document.createElement('div');
+    head.className = 'ux-drawer-head';
+    head.innerHTML = '<span class="ux-drawer-title">全課程章節目錄</span>';
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'ux-ctrl-btn';
+    closeBtn.textContent = '關閉';
+    head.appendChild(closeBtn);
+
+    var body = document.createElement('div');
+    body.className = 'ux-drawer-body';
+
+    // 快速入口（設定 quickLinks；href 相對於課程首頁）
+    var quick = document.createElement('div');
+    quick.className = 'ux-quick-pins';
+    (CFG.quickLinks || [{ href: 'index.html', label: '課程總目錄' }]).forEach(function (q) {
+      var qa = document.createElement('a');
+      qa.className = 'ux-pin-link';
+      qa.href = REL + q.href;
+      qa.textContent = q.label;
+      quick.appendChild(qa);
+    });
+    body.appendChild(quick);
+
+    var chNums = Object.keys(MAP).map(Number).sort(function (a, b) { return a - b; });
+    chNums.forEach(function (n) {
+      var ch = MAP[String(n)];
+      var det = document.createElement('details');
+      det.className = 'ux-drawer-ch';
+      if (PAGE.ch === n) det.open = true;
+
+      var itemKeys = Object.keys(ch.items).filter(function (k) { return k !== 'appendix'; })
+        .sort(function (a, b) { return Number(a) - Number(b); });
+      var doneN = 0;
+      itemKeys.forEach(function (k) {
+        if (store.done[chKey(ch, ch.items[k].f)]) doneN++;
+      });
+
+      var sum = document.createElement('summary');
+      var progLabel = doneN === itemKeys.length && itemKeys.length > 0
+        ? ' ✓'
+        : (doneN > 0 ? '（' + doneN + '／' + itemKeys.length + '）' : '');
+      sum.textContent = (AD.chapterLabel ? AD.chapterLabel(n, ch) : '第' + cnNum(n) + '章') + '｜' + ch.title + progLabel;
+      det.appendChild(sum);
+
+      var ul = document.createElement('ul');
+      ul.className = 'ux-drawer-lessons';
+
+      if (ch.toc !== null) {
+        var tocLi = document.createElement('li');
+        var tocA = document.createElement('a');
+        tocA.href = REL + (ch.toc || ch.dir + '/index.html');
+        tocA.textContent = '本章目錄';
+        if (PAGE.type === 'toc' && PAGE.ch === n) tocA.classList.add('is-current');
+        tocLi.appendChild(tocA);
+        ul.appendChild(tocLi);
+      }
+
+      itemKeys.forEach(function (k) {
+        var it = ch.items[k];
+        var lkey = chKey(ch, it.f);
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = REL + lkey;
+        var spanT = document.createElement('span');
+        spanT.textContent = it.no + '：' + it.t;
+        a.appendChild(spanT);
+        if (store.done[lkey]) {
+          var mk = document.createElement('span');
+          mk.className = 'ux-mini-done';
+          mk.textContent = '✓';
+          a.appendChild(mk);
+        }
+        if (PAGE.key === lkey) a.classList.add('is-current');
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+
+      if (ch.items.appendix) {
+        var ap = ch.items.appendix;
+        var apKey = chKey(ch, ap.f);
+        var apLi = document.createElement('li');
+        var apA = document.createElement('a');
+        apA.href = REL + apKey;
+        apA.textContent = ap.no + '：' + ap.t;
+        if (PAGE.key === apKey) apA.classList.add('is-current');
+        apLi.appendChild(apA);
+        ul.appendChild(apLi);
+      }
+
+      det.appendChild(ul);
+      body.appendChild(det);
+    });
+
+    drawer.appendChild(head);
+    drawer.appendChild(body);
+    backdrop.appendChild(drawer);
+    document.body.appendChild(backdrop);
+
+    var opener = null;
+    function close() {
+      backdrop.hidden = true;
+      if (opener) opener.focus();
+    }
+    closeBtn.addEventListener('click', close);
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !backdrop.hidden) close();
+    });
+
+    return {
+      open: function (trigger) {
+        opener = trigger;
+        backdrop.hidden = false;
+        closeBtn.focus();
+      }
+    };
+  }
+
+  function enhanceTopbar() {
+    var topbar = document.querySelector('header.topbar');
+    if (!topbar) return null;
+
+    topToolsWrap = document.createElement('div');
+    topToolsWrap.className = 'ux-top-tools';
+
+    // 1. 顯示設定彈窗（主題、字級、系統快捷鍵提示）
+    var prefWrap = document.createElement('div');
+    prefWrap.className = 'ux-pop-wrap';
+    var prefBtn = document.createElement('button');
+    prefBtn.type = 'button';
+    prefBtn.className = 'ux-tool-btn';
+    prefBtn.setAttribute('aria-expanded', 'false');
+    prefBtn.textContent = '顯示設定';
+
+    var prefPop = document.createElement('div');
+    prefPop.className = 'ux-popover ux-prefs-pop';
+    prefPop.hidden = true;
+
+    function makeSeg(label, key, options, hint) {
+      var grp = document.createElement('div');
+      grp.className = 'ux-pref-group';
+      var lbl = document.createElement('span');
+      lbl.className = 'ux-pref-label';
+      lbl.textContent = label;
+      grp.appendChild(lbl);
+
+      var seg = document.createElement('div');
+      seg.className = 'ux-seg';
+      var btns = [];
+      options.forEach(function (opt) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = opt.label;
+        b.dataset.val = opt.val;
+        if (PREFS[key] === opt.val) b.classList.add('is-active');
+        b.addEventListener('click', function () {
+          PREFS[key] = opt.val;
+          savePrefs(PREFS);
+          applyPrefs(PREFS);
+          btns.forEach(function (x) { x.classList.toggle('is-active', x.dataset.val === opt.val); });
+          syncTopbarHeight();
+        });
+        btns.push(b);
+        seg.appendChild(b);
+      });
+      grp.appendChild(seg);
+      if (hint) {
+        var hp = document.createElement('p');
+        hp.className = 'ux-pref-hint';
+        hp.textContent = hint;
+        grp.appendChild(hp);
+      }
+      return grp;
+    }
+
+    if (feat('themes')) prefPop.appendChild(makeSeg('閱讀主題', 'theme', [
+      { val: 'light', label: '冷白' },
+      { val: 'warm', label: '柔暖' },
+      { val: 'dark', label: '深色' }
+    ]));
+    prefPop.appendChild(makeSeg('文字大小', 'font', [
+      { val: 'sm', label: '緊湊' },
+      { val: 'md', label: '標準' },
+      { val: 'lg', label: '放大' }
+    ]));
+    prefPop.appendChild(makeSeg('快捷鍵強調', 'os', [
+      { val: 'all', label: '全部' },
+      { val: 'mac', label: 'Mac' },
+      { val: 'win', label: 'Windows' }
+    ], '保留雙系統完整文字，只強調你使用的系統快捷鍵。'));
+
+    prefBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = prefPop.hidden;
+      closeAllPopovers(prefPop);
+      prefPop.hidden = !open;
+      prefBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    openPopovers.push({ btn: prefBtn, pop: prefPop, wrap: prefWrap });
+    prefWrap.appendChild(prefBtn);
+    prefWrap.appendChild(prefPop);
+    topToolsWrap.appendChild(prefWrap);
+
+    // 2. 把既有的 .tag 升級為可開啟「全課程章節抽屜」的按鈕
+    var tag = topbar.querySelector(AD.topbarTag || '.tag');
+    var drawer = null;
+    if (tag) {
+      var tagBtn = document.createElement('button');
+      tagBtn.type = 'button';
+      tagBtn.className = 'tag ux-tag-btn';
+      tagBtn.setAttribute('aria-label', '開啟全課程章節切換目錄');
+      tagBtn.textContent = tag.textContent.trim() + ' ▾';
+      tagBtn.addEventListener('click', function () {
+        closeAllPopovers(null);
+        if (!drawer) drawer = buildCourseDrawer();
+        drawer.open(tagBtn);
+      });
+      tag.parentNode.removeChild(tag);
+      topToolsWrap.appendChild(tagBtn);
+    }
+
+    topbar.appendChild(topToolsWrap);
+
+    document.addEventListener('click', function (e) {
+      openPopovers.forEach(function (item) {
+        if (!item.pop.hidden && !item.wrap.contains(e.target)) {
+          item.pop.hidden = true;
+          item.btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        openPopovers.forEach(function (item) {
+          if (!item.pop.hidden) {
+            item.pop.hidden = true;
+            item.btn.setAttribute('aria-expanded', 'false');
+            item.btn.focus();
+          }
+        });
+      }
+    });
+
+    syncTopbarHeight();
+    if (window.ResizeObserver) {
+      new ResizeObserver(syncTopbarHeight).observe(topbar);
+    } else {
+      window.addEventListener('resize', syncTopbarHeight);
+    }
+    return topbar;
+  }
+
+  // ── 進度匯出／匯入彈窗（首頁用） ──
+  function openTransferModal(store, onImported) {
+    var backdrop = document.createElement('div');
+    backdrop.className = 'ux-modal-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-label', '匯出或匯入學習進度');
+
+    var modal = document.createElement('div');
+    modal.className = 'ux-modal';
+    modal.innerHTML =
+      '<h3>跨裝置備份學習進度</h3>' +
+      '<p>複製下方進度碼存起來；換到另一台電腦或瀏覽器時，貼上進度碼按「匯入」就能還原所有勾選紀錄。</p>';
+
+    var ta = document.createElement('textarea');
+    try {
+      ta.value = btoa(unescape(encodeURIComponent(JSON.stringify(store))));
+    } catch (e) {
+      ta.value = JSON.stringify(store);
+    }
+    modal.appendChild(ta);
+
+    var acts = document.createElement('div');
+    acts.className = 'ux-modal-actions';
+
+    var copyB = document.createElement('button');
+    copyB.type = 'button';
+    copyB.className = 'ux-ctrl-btn';
+    copyB.textContent = '複製進度碼';
+    copyB.addEventListener('click', function () {
+      copyText(ta.value.trim(), function () { showToast('已複製進度碼'); });
+    });
+
+    var importB = document.createElement('button');
+    importB.type = 'button';
+    importB.className = 'ux-ctrl-btn is-on';
+    importB.textContent = '匯入這段進度碼';
+    importB.addEventListener('click', function () {
+      var v = ta.value.trim();
+      if (!v) return;
+      try {
+        var jsonStr = v.charAt(0) === '{' ? v : decodeURIComponent(escape(atob(v)));
+        var parsed = JSON.parse(jsonStr);
+        if (!parsed || typeof parsed !== 'object' || !parsed.done || !parsed.steps) {
+          showToast('進度碼格式不正確，請確認是否完整貼上');
+          return;
+        }
+        saveStore(parsed);
+        showToast('進度已匯入，正在更新畫面…');
+        backdrop.remove();
+        if (onImported) onImported();
+      } catch (e) {
+        showToast('無法解析進度碼，請確認沒有漏字');
+      }
+    });
+
+    var closeB = document.createElement('button');
+    closeB.type = 'button';
+    closeB.className = 'ux-ctrl-btn';
+    closeB.textContent = '關閉';
+    closeB.addEventListener('click', function () { backdrop.remove(); });
+
+    acts.appendChild(copyB);
+    acts.appendChild(importB);
+    acts.appendChild(closeB);
+    modal.appendChild(acts);
+    backdrop.appendChild(modal);
+    backdrop.addEventListener('click', function (e) { if (e.target === backdrop) backdrop.remove(); });
+    document.body.appendChild(backdrop);
+    ta.focus();
+  }
+
+  // ── 課程首頁：總進度、繼續上次進度、速查入口、關鍵字篩選與收合已完成章 ──
+  function enhanceHome() {
+    var store = loadStore();
+
+    // 1. 繼續上次進度按鈕
+    if (store.last && store.last.key && store.last.label) {
+      var actions = document.querySelector('.start-panel .actions');
+      var firstBtn = actions ? actions.querySelector('.primary-action') : null;
+      if (actions && firstBtn) {
+        var resume = document.createElement('a');
+        resume.className = 'primary-action ux-resume-btn';
+        var hash = store.last.step ? '#step-' + store.last.step : '';
+        resume.href = store.last.key + hash;
+        resume.textContent = '繼續上次進度：' + store.last.label + (store.last.step ? '（第 ' + store.last.step + ' 步）' : '') + ' →';
+        firstBtn.className = 'secondary-action';
+        actions.insertBefore(resume, firstBtn);
+      }
+    }
+
+    // 2. 統計全課總進度＋各章完成標記
+    var totalLessons = 0;
+    var doneLessons = 0;
+    var rows = Array.prototype.slice.call(document.querySelectorAll('.overview-table tr.is-open'));
+    rows.forEach(function (tr) {
+      var links = tr.querySelectorAll('.unit-parts a');
+      var total = links.length;
+      var doneCount = 0;
+      totalLessons += total;
+      links.forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (!href) return;
+        if (store.done[href]) {
+          doneCount++;
+          doneLessons++;
+          var mark = document.createElement('span');
+          mark.className = 'ux-mini-done';
+          mark.setAttribute('aria-label', '已完成');
+          mark.textContent = '✓';
+          a.appendChild(mark);
+        }
+      });
+      tr.dataset.chDone = doneCount === total && total > 0 ? '1' : '0';
+      if (doneCount > 0) {
+        var statusTd = tr.querySelector('.unit-status');
+        if (statusTd) {
+          var badge = document.createElement('span');
+          badge.className = doneCount === total ? 'ux-badge-done' : 'ux-badge-wip';
+          badge.textContent = doneCount === total ? '✓ 本章完成' : '已完成 ' + doneCount + '／' + total;
+          statusTd.innerHTML = '';
+          statusTd.appendChild(badge);
+        }
+      }
+    });
+
+    // 3. 插入「全課總進度卡＋速查入口（設定 homeBanner，沒有就不放）」
+    var overviewSec = document.getElementById('overview');
+    var table = overviewSec ? overviewSec.querySelector('.overview-table') : null;
+    if (overviewSec && table) {
+      var pct = totalLessons > 0 ? Math.round((doneLessons / totalLessons) * 100) : 0;
+      var bar = document.createElement('div');
+      bar.className = 'ux-home-bar';
+      bar.innerHTML =
+        '<div class="ux-home-bar-top">' +
+        '<span class="ux-home-bar-title">整體學習進度</span>' +
+        '<span class="ux-home-bar-stat">已完成 ' + doneLessons + '／' + totalLessons + ' 節（' + pct + '%）</span>' +
+        '</div>' +
+        '<div class="ux-prog-track" role="progressbar" aria-label="整體學習進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '">' +
+        '<div class="ux-prog-fill" style="width:' + pct + '%"></div></div>';
+
+      var transferBtn = document.createElement('button');
+      transferBtn.type = 'button';
+      transferBtn.className = 'ux-ctrl-btn';
+      transferBtn.textContent = '匯出／匯入進度';
+      transferBtn.addEventListener('click', function () {
+        openTransferModal(loadStore(), function () { location.reload(); });
+      });
+      bar.querySelector('.ux-home-bar-top').appendChild(transferBtn);
+
+      var apBanner = null;
+      if (CFG.homeBanner) {
+        apBanner = document.createElement('div');
+        apBanner.className = 'ux-appendix-banner';
+        var bp = document.createElement('p');
+        var bs = document.createElement('strong');
+        bs.textContent = CFG.homeBanner.title;
+        bp.appendChild(bs);
+        bp.appendChild(document.createTextNode(' — ' + CFG.homeBanner.text));
+        var ba = document.createElement('a');
+        ba.className = 'secondary-action';
+        ba.href = CFG.homeBanner.href;
+        ba.textContent = CFG.homeBanner.linkText;
+        apBanner.appendChild(bp);
+        apBanner.appendChild(ba);
+      }
+
+      // 4. 快速關鍵字篩選＋收合已完成章節
+      var filterRow = document.createElement('div');
+      filterRow.className = 'ux-filter-row';
+
+      var input = document.createElement('input');
+      input.type = 'search';
+      input.className = 'ux-filter-input';
+      input.placeholder = CFG.homeFilterPlaceholder || '篩選章節或小節';
+      input.setAttribute('aria-label', '篩選章節或小節');
+
+      var hideDoneBtn = document.createElement('button');
+      hideDoneBtn.type = 'button';
+      hideDoneBtn.className = 'ux-ctrl-btn';
+      hideDoneBtn.setAttribute('aria-pressed', 'false');
+      hideDoneBtn.textContent = '收合已完成章節';
+
+      var countSpan = document.createElement('span');
+      countSpan.className = 'ux-filter-count';
+
+      var hideDone = false;
+      function applyHomeFilter() {
+        var q = input.value.trim().toLowerCase();
+        var shownCh = 0;
+        rows.forEach(function (tr) {
+          var hideByDone = hideDone && tr.dataset.chDone === '1';
+          if (hideByDone && !q) {
+            tr.classList.add('ux-hidden');
+            return;
+          }
+          if (!q) {
+            tr.classList.remove('ux-hidden');
+            tr.querySelectorAll('.unit-parts li').forEach(function (li) { li.classList.remove('ux-hidden'); });
+            shownCh++;
+            return;
+          }
+          var chTitle = (tr.querySelector('.unit-link') ? tr.querySelector('.unit-link').textContent : '') +
+                        ' ' + (tr.querySelector('.unit-no') ? tr.querySelector('.unit-no').textContent : '');
+          var chMatch = chTitle.toLowerCase().indexOf(q) !== -1;
+          var anyLi = false;
+          tr.querySelectorAll('.unit-parts li').forEach(function (li) {
+            var hit = chMatch || li.textContent.toLowerCase().indexOf(q) !== -1;
+            li.classList.toggle('ux-hidden', !hit);
+            if (hit) anyLi = true;
+          });
+          var show = !hideByDone && (chMatch || anyLi);
+          tr.classList.toggle('ux-hidden', !show);
+          if (show) shownCh++;
+        });
+        countSpan.textContent = (q || hideDone) ? ('顯示 ' + shownCh + '／' + rows.length + ' 章') : '';
+      }
+
+      input.addEventListener('input', applyHomeFilter);
+      hideDoneBtn.addEventListener('click', function () {
+        hideDone = !hideDone;
+        hideDoneBtn.classList.toggle('is-on', hideDone);
+        hideDoneBtn.setAttribute('aria-pressed', hideDone ? 'true' : 'false');
+        hideDoneBtn.textContent = hideDone ? '顯示全部章節' : '收合已完成章節';
+        applyHomeFilter();
+      });
+
+      filterRow.appendChild(input);
+      if (doneLessons > 0) filterRow.appendChild(hideDoneBtn);
+      filterRow.appendChild(countSpan);
+
+      table.parentNode.insertBefore(bar, table);
+      if (apBanner) table.parentNode.insertBefore(apBanner, table);
+      table.parentNode.insertBefore(filterRow, table);
+    }
+  }
+
+  // ── 章目錄：顯示步數、完成狀態與本章進度 ──
+  function enhanceToc() {
+    var store = loadStore();
+    var ch = MAP[String(PAGE.ch)];
+    if (!ch) return;
+
+    var byFile = {};
+    Object.keys(ch.items).forEach(function (k) {
+      byFile[ch.items[k].f] = ch.items[k];
+    });
+
+    var totalCount = 0;
+    var doneCount = 0;
+    var links = document.querySelectorAll('ul.toc li a');
+    links.forEach(function (a) {
+      var href = (a.getAttribute('href') || '').split('#')[0];
+      // 章目錄頁不一定和這章的頁在同一個資料夾（舊課的 module1.html 在根目錄、頁在 part1/），連結會帶資料夾
+      var f = byFile[href] ? href : Object.keys(byFile).filter(function (x) { return href.slice(-(x.length + 1)) === '/' + x; })[0];
+      if (!href || !f) return;
+      var info = byFile[f];
+      var key = chKey(ch, f);  // 和講義頁存進度用同一個名稱（根目錄的章 dir 是空字串，不能寫成 '/' + 檔名）
+      var isAp = href.indexOf('appendix') !== -1;
+      if (!isAp) totalCount++;
+
+      var titleEl = a.querySelector('.t');
+      if (!titleEl) return;
+
+      var row = document.createElement('span');
+      row.className = 'ux-toc-meta';
+      row.textContent = formatMeta(info.s);
+
+      if (store.done[key]) {
+        if (!isAp) doneCount++;
+        var b = document.createElement('span');
+        b.className = 'ux-badge-done';
+        b.textContent = '✓ 已完成';
+        row.appendChild(b);
+      } else if (info.s > 0 && store.steps[key] && store.steps[key].length > 0) {
+        var w = document.createElement('span');
+        w.className = 'ux-badge-wip';
+        w.textContent = '已做 ' + store.steps[key].length + '／' + info.s + ' 步';
+        row.appendChild(w);
+      }
+
+      titleEl.insertAdjacentElement('afterend', row);
+    });
+
+    var h1 = document.querySelector('main h1');
+    if (h1 && totalCount > 0) {
+      var pct = Math.round((doneCount / totalCount) * 100);
+      var bar = document.createElement('div');
+      bar.className = 'ux-meta-bar';
+      bar.innerHTML =
+        '<div class="ux-meta-row"><span class="ux-meta-item ux-meta-prog">本章進度：已完成 ' +
+        doneCount + '／' + totalCount + ' 節（' + pct + '%）</span></div>' +
+        '<div class="ux-prog-track" role="progressbar" aria-label="本章進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '">' +
+        '<div class="ux-prog-fill" style="width:' + pct + '%"></div></div>';
+      h1.insertAdjacentElement('afterend', bar);
+    }
+  }
+
+  // ── 附錄頁（page.type 為 appendix；文字由設定 appendix 提供）：章節快跳＋關鍵字篩選 ──
+  function enhanceAppendix() {
+    var main = document.getElementById('main');
+    if (!main) return;
+    var h1 = main.querySelector('h1');
+    var h2s = Array.prototype.slice.call(main.querySelectorAll('h2'));
+    var cards = Array.prototype.slice.call(main.querySelectorAll('section[data-kind="重點"]'));
+    if (!h1 || !cards.length) return;
+
+    var pills = document.createElement('nav');
+    pills.className = 'ux-appendix-pills';
+    pills.setAttribute('aria-label', '依章節快速跳轉');
+    h2s.forEach(function (h2, i) {
+      if (!h2.id) h2.id = 'ap-ch-' + (i + 1);
+      var a = document.createElement('a');
+      a.className = 'ux-appendix-pill';
+      a.href = '#' + h2.id;
+      var shortTitle = h2.textContent.split('：')[0].trim();
+      a.textContent = shortTitle;
+      pills.appendChild(a);
+    });
+
+    var filterRow = document.createElement('div');
+    filterRow.className = 'ux-filter-row';
+    var input = document.createElement('input');
+    input.type = 'search';
+    input.className = 'ux-filter-input';
+    var apCfg = CFG.appendix || {};
+    input.placeholder = apCfg.placeholder || '篩選';
+    input.setAttribute('aria-label', apCfg.label || '篩選');
+    var count = document.createElement('span');
+    count.className = 'ux-filter-count';
+    count.textContent = '共 ' + cards.length + ' 則';
+
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (c) {
+        var hit = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+        c.classList.toggle('ux-hidden', !hit);
+        if (hit) shown++;
+      });
+      // 若篩選中，隱藏沒有顯示任何卡片的章節標題
+      h2s.forEach(function (h2) {
+        if (!q) { h2.classList.remove('ux-hidden'); return; }
+        var cur = h2.nextElementSibling;
+        var hasVisible = false;
+        while (cur && cur.tagName !== 'H2') {
+          if (cur.matches('section[data-kind="重點"]') && !cur.classList.contains('ux-hidden')) {
+            hasVisible = true;
+            break;
+          }
+          cur = cur.nextElementSibling;
+        }
+        h2.classList.toggle('ux-hidden', !hasVisible);
+      });
+      count.textContent = q ? ('符合 ' + shown + '／' + cards.length + ' 則') : ('共 ' + cards.length + ' 則');
+    });
+
+    filterRow.appendChild(input);
+    filterRow.appendChild(count);
+
+    var lead = main.querySelector('[data-kind="導言"]') || h1;
+    lead.insertAdjacentElement('afterend', filterRow);
+    filterRow.insertAdjacentElement('afterend', pills);
+    autoLinkReferences(main, PAGE.ch, -1, null);
+  }
+
+  // ── 講義頁增強 ──
+  function enhanceLesson() {
+    var main = AD.root ? AD.root() : document.getElementById('main');
+    if (!main) return;
+    var store = loadStore();
+    var key = PAGE.key;
+
+    // 1. 語意區塊標註與頁內結構收集
+    var conceptSections = [];
+    var rescueAnchor = null;
+    var handsOnAnchor = null;
+    var afterAnchor = null;
+    var faqAnchor = null;
+
+    var segs = Array.prototype.slice.call(main.querySelectorAll(AD.segments || 'p[data-kind="段"], .part'));
+    segs.forEach(function (el, idx) {
+      var txt = el.textContent.trim();
+      if (txt === '動手' || txt.indexOf('跟著做') !== -1) {
+        el.classList.add('ux-sec-action');
+        if (!el.id) el.id = handsOnAnchor ? 'ux-hands-on-' + (idx + 1) : 'ux-hands-on';  // 同頁有多段時 id 不重複，跳到第一段
+        if (!handsOnAnchor) handsOnAnchor = { id: el.id, label: txt };
+      } else if (txt.indexOf('做錯') !== -1 || txt.indexOf('改壞') !== -1) {
+        el.classList.add('ux-sec-rescue');
+        if (!el.id) el.id = 'ux-rescue';
+        rescueAnchor = { id: el.id, label: txt };
+      } else if (txt === '做完之後') {
+        if (!el.id) el.id = 'ux-after';
+        afterAnchor = { id: el.id, label: '做完之後／檢查' };
+      } else if (txt) {
+        if (!el.id) el.id = 'sec-' + (idx + 1);
+        conceptSections.push({ id: el.id, label: txt, el: el });
+      }
+    });
+
+    // 1b. 對照表（_build/concept-map.json → PAGE.map）：概念區裡其實是動手的段（例如判斷練習）
+    //     移到大綱的動手組，「直接跳到動手」改跳到第一段
+    var CMAP = PAGE.map || null;
+    var handsOnSections = [];
+    if (CMAP && CMAP.handsOn) {
+      CMAP.handsOn.forEach(function (h) {
+        for (var i = 0; i < conceptSections.length; i++) {
+          if (conceptSections[i].label === h.title) {
+            var sec = conceptSections.splice(i, 1)[0];
+            sec.short = h.short || h.title;
+            sec.el.classList.add('ux-sec-handson');
+            handsOnSections.push(sec);
+            break;
+          }
+        }
+      });
+      if (handsOnSections.length) handsOnAnchor = { id: handsOnSections[0].id, label: handsOnSections[0].label };
+    }
+
+    // 辨識原則框（設定 principlePrefix，例如 UI/UX 課的「UX 常識」）與自我檢查清單
+    var checkLists = [];
+    Array.prototype.slice.call(main.querySelectorAll(AD.boxes || 'section[data-kind="重點"], div.box')).forEach(function (box) {
+      var headEl = box.querySelector('h3, strong, b');
+      var headTxt = headEl ? headEl.textContent.trim() : '';
+      var prevH2 = box.previousElementSibling && box.previousElementSibling.tagName === 'H2'
+        ? box.previousElementSibling.textContent.trim() : '';
+      if (CFG.principlePrefix && headTxt.indexOf(CFG.principlePrefix) === 0) {
+        box.classList.add('ux-box-principle');
+      } else if (headTxt === '檢查自己做對了沒' || prevH2 === '檢查自己做對了沒') {
+        box.classList.add('ux-box-check');
+        if (!afterAnchor) {
+          if (!box.id) box.id = 'ux-after';
+          afterAnchor = { id: box.id, label: '檢查自己做對了沒' };
+        }
+        checkLists.push(box);
+      }
+    });
+
+    // 找出常見問題錨點並加上「全部展開／收合」
+    var faqHeading = null;
+    Array.prototype.slice.call(main.querySelectorAll('h2, h3')).forEach(function (h) {
+      var txt = h.textContent.trim();
+      if (txt === '常見問題') {
+        if (!h.id) h.id = 'ux-faq';
+        faqAnchor = { id: h.id, label: '常見問題' };
+        faqHeading = h;
+      } else if (txt === '檢查自己做對了沒' && !afterAnchor) {
+        if (!h.id) h.id = 'ux-after';
+        afterAnchor = { id: h.id, label: '檢查自己做對了沒' };
+      }
+    });
+
+    if (faqHeading) {
+      var faqDetails = [];
+      var cur = faqHeading.nextElementSibling;
+      while (cur && cur.tagName === 'DETAILS') {
+        faqDetails.push(cur);
+        cur = cur.nextElementSibling;
+      }
+      if (faqDetails.length >= 4) {
+        var faqRow = document.createElement('div');
+        faqRow.className = 'ux-faq-head';
+        faqHeading.parentNode.insertBefore(faqRow, faqHeading);
+        faqRow.appendChild(faqHeading);
+        var expBtn = document.createElement('button');
+        expBtn.type = 'button';
+        expBtn.className = 'ux-ctrl-btn';
+        expBtn.textContent = '全部展開（' + faqDetails.length + ' 題）';
+        var allOpen = false;
+        expBtn.addEventListener('click', function () {
+          allOpen = !allOpen;
+          faqDetails.forEach(function (d) { d.open = allOpen; });
+          expBtn.textContent = allOpen ? '全部收合' : '全部展開（' + faqDetails.length + ' 題）';
+        });
+        faqRow.appendChild(expBtn);
+      }
+    }
+
+    // 2. 收集所有步驟（相容第一章 .step 與第二～十六章 section[data-kind="步驟"]）
+    var stepEls = AD.steps ? AD.steps(main) : Array.prototype.slice.call(
+      main.querySelectorAll('section[data-kind="步驟"], div.step')
+    );
+    var totalSteps = stepEls.length;
+    var checkedSet = {};
+    (store.steps[key] || []).forEach(function (n) { checkedSet[String(n)] = true; });
+    var collapsedSet = {};
+    if (PREFS.autoCollapse) {
+      Object.keys(checkedSet).forEach(function (n) { collapsedSet[n] = true; });
+    }
+
+    var stepMeta = [];
+    stepEls.forEach(function (el, idx) {
+      var num = AD.stepNum ? AD.stepNum(el, idx) : el.getAttribute('data-label');
+      if (!num) {
+        var numSpan = el.querySelector('h3 .num');
+        num = numSpan ? numSpan.textContent.trim() : String(idx + 1);
+      }
+      var id = 'step-' + num;
+      if (!el.id) el.id = id;
+      var h3 = el.querySelector('h3');
+      var titleText = AD.stepTitle ? AD.stepTitle(el) : '';
+      if (h3 && !AD.stepTitle) {
+        var clone = h3.cloneNode(true);
+        var ns = clone.querySelector('.num');
+        if (ns) ns.remove();
+        titleText = clone.textContent.trim();
+      }
+      stepMeta.push({ el: el, num: num, idx: idx, id: id, title: titleText || ('第 ' + num + ' 步') });
+    });
+
+    function getFirstUncheckedStep() {
+      for (var i = 0; i < stepMeta.length; i++) {
+        if (!checkedSet[stepMeta[i].num]) return stepMeta[i];
+      }
+      return null;
+    }
+
+    // 記錄最近造訪（指向第一個未完成步驟）
+    var firstUnchecked = getFirstUncheckedStep();
+    store.last = {
+      key: key,
+      label: PAGE.label || document.title.split('｜')[0],
+      step: firstUnchecked ? firstUnchecked.num : null
+    };
+    saveStore(store);
+
+    // 3. 中場暫停點（步驟 >= 15）
+    var midIdx = totalSteps >= 15 ? Math.floor(totalSteps / 2) : 0;
+    if (midIdx > 0 && stepEls[midIdx - 1]) {
+      var brk = document.createElement('aside');
+      brk.className = 'ux-break';
+      brk.id = 'mid-break';
+      brk.innerHTML =
+        '<div class="ux-break-eyebrow">中場暫停點 · 已完成前半段（第 ' + midIdx + '／' + totalSteps + ' 步）</div>' +
+        '<p>這一節步驟較多，做到這裡可以先停下來休息一下。記得確認工具裡的檔案已存好；下次再打開這一頁，網頁會保留你勾選到第幾步。</p>';
+      stepEls[midIdx - 1].insertAdjacentElement('afterend', brk);
+    }
+
+    // 4. 頁內跳轉返回原位膠囊
+    var returnPill = document.createElement('button');
+    returnPill.type = 'button';
+    returnPill.className = 'ux-return-pill';
+    returnPill.hidden = true;
+    var returnState = null;
+    returnPill.addEventListener('click', function () {
+      if (!returnState) return;
+      var targetY = returnState.y;
+      returnState = null;
+      returnPill.hidden = true;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    });
+    document.body.appendChild(returnPill);
+
+    function currentVisibleStepNum() {
+      var best = null;
+      var topEdge = 90;
+      for (var i = 0; i < stepMeta.length; i++) {
+        var rect = stepMeta[i].el.getBoundingClientRect();
+        if (rect.top <= topEdge + 120) best = stepMeta[i].num;
+        else break;
+      }
+      return best;
+    }
+
+    function rememberReturnOrigin() {
+      var y = window.scrollY;
+      var snum = currentVisibleStepNum();
+      returnState = { y: y, step: snum };
+      returnPill.textContent = snum ? ('← 回到第 ' + snum + ' 步') : '← 回到剛才的位置';
+      returnPill.hidden = false;
+    }
+
+    // 5. 進度 UI 同步函式
+    var progressFills = [];
+    var progressTracks = [];
+    var progressTexts = [];
+    var topJumpBtn = null;
+    var autoCollapseBtns = [];
+    var jumpLinksById = {};
+    var finishBtn = null;
+    var resumeBtn = null;
+
+    function countChecked() {
+      return stepMeta.filter(function (s) { return !!checkedSet[s.num]; }).length;
+    }
+
+    function syncProgressUI() {
+      var doneN = countChecked();
+      var pct = totalSteps > 0 ? Math.round((doneN / totalSteps) * 100) : (store.done[key] ? 100 : 0);
+      progressFills.forEach(function (f) { f.style.width = pct + '%'; });
+      progressTracks.forEach(function (t) { t.setAttribute('aria-valuenow', String(pct)); });
+      progressTexts.forEach(function (t) {
+        t.textContent = totalSteps > 0
+          ? ('已完成 ' + doneN + '／' + totalSteps + ' 步')
+          : (store.done[key] ? '已標記讀完' : '純閱讀');
+      });
+      if (topJumpBtn && totalSteps > 0) {
+        topJumpBtn.textContent = '大綱 ' + doneN + '／' + totalSteps + ' ▾';
+        topJumpBtn.setAttribute('aria-label', '本頁大綱，已完成 ' + doneN + '／' + totalSteps + ' 步');
+      }
+      if (resumeBtn) {
+        var nextS = getFirstUncheckedStep();
+        resumeBtn.hidden = !nextS;
+        if (nextS) {
+          resumeBtn.textContent = doneN === 0 ? '直接跳到動手 ↓' : '繼續第 ' + nextS.num + ' 步 ↓';
+        }
+      }
+
+      var activeStep = getFirstUncheckedStep();
+      stepMeta.forEach(function (s) {
+        var on = !!checkedSet[s.num];
+        var isActive = activeStep && activeStep.num === s.num;
+        var isFolded = on && !!collapsedSet[s.num];
+        s.el.classList.toggle('ux-done', on);
+        s.el.classList.toggle('ux-step-active', !!isActive);
+        s.el.classList.toggle('ux-collapsed', isFolded);
+        if (s.nowBadge) s.nowBadge.hidden = !isActive;
+        if (s.btn) {
+          s.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          s.btn.textContent = on ? '✓ 已完成' : '完成';
+          s.btn.classList.toggle('is-on', on);
+        }
+        if (s.foldBtn) {
+          s.foldBtn.hidden = !on;
+          s.foldBtn.textContent = isFolded ? '展開' : '收合';
+          s.foldBtn.setAttribute('aria-expanded', isFolded ? 'false' : 'true');
+        }
+        if (s.nextBtn) {
+          s.nextBtn.classList.toggle('is-on', !on);
+          if (on) {
+            s.nextBtn.textContent = '✓ 已完成（點此取消）';
+          } else {
+            s.nextBtn.textContent = s.idx < totalSteps - 1
+              ? '✓ 完成第 ' + s.num + ' 步，前往下一步 →'
+              : '✓ 完成最後一步';
+          }
+        }
+        if (jumpLinksById[s.id]) {
+          jumpLinksById[s.id].forEach(function (a) { a.classList.toggle('is-done', on); });
+        }
+      });
+
+      autoCollapseBtns.forEach(function (b) {
+        b.classList.toggle('is-on', PREFS.autoCollapse);
+        b.setAttribute('aria-pressed', PREFS.autoCollapse ? 'true' : 'false');
+        b.textContent = PREFS.autoCollapse ? '✓ 自動收合已完成' : '自動收合已完成';
+      });
+
+      if (finishBtn) {
+        var allDone = !!store.done[key];
+        finishBtn.setAttribute('aria-pressed', allDone ? 'true' : 'false');
+        finishBtn.classList.toggle('is-on', allDone);
+        finishBtn.textContent = allDone ? '✓ 這一節已完成' : '標記這一節已完成';
+      }
+    }
+
+    function persistSteps() {
+      var arr = stepMeta.filter(function (s) { return !!checkedSet[s.num]; }).map(function (s) { return s.num; });
+      if (arr.length) store.steps[key] = arr;
+      else delete store.steps[key];
+      if (totalSteps > 0) {
+        if (arr.length === totalSteps) store.done[key] = true;
+        else delete store.done[key];
+      }
+      var nextUnchecked = getFirstUncheckedStep();
+      store.last = {
+        key: key,
+        label: PAGE.label || document.title.split('｜')[0],
+        step: nextUnchecked ? nextUnchecked.num : null
+      };
+      saveStore(store);
+      syncProgressUI();
+    }
+
+    function toggleAutoCollapse() {
+      PREFS.autoCollapse = !PREFS.autoCollapse;
+      savePrefs(PREFS);
+      stepMeta.forEach(function (s) {
+        if (checkedSet[s.num]) collapsedSet[s.num] = PREFS.autoCollapse;
+        else delete collapsedSet[s.num];
+      });
+      syncProgressUI();
+      showToast(PREFS.autoCollapse ? '已開啟：完成步驟後自動收合' : '已關閉：展開所有已完成步驟');
+    }
+
+    // 6. 建立完整頁內導覽清單（概念段＋做錯怎麼退＋步驟＋中場＋檢查＋常見問題）
+    function buildFullOutline(onSelect) {
+      var frag = document.createDocumentFragment();
+
+      function registerLink(id, a) {
+        jumpLinksById[id] = jumpLinksById[id] || [];
+        jumpLinksById[id].push(a);
+        a.addEventListener('click', function () {
+          rememberReturnOrigin();
+          openConcept(id);
+          // 若目標是已收合步驟，自動展開
+          stepMeta.forEach(function (s) {
+            if (s.id === id && collapsedSet[s.num]) {
+              delete collapsedSet[s.num];
+              syncProgressUI();
+            }
+          });
+          if (onSelect) onSelect();
+        });
+      }
+
+      if (conceptSections.length || rescueAnchor) {
+        var g1 = document.createElement('div');
+        g1.className = 'ux-jump-group-title';
+        g1.textContent = AD.segmentsLabel || '先讀概念與排錯';
+        frag.appendChild(g1);
+
+        var ul1 = document.createElement('ol');
+        ul1.className = 'ux-jump-list';
+        conceptSections.forEach(function (sec) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + sec.id;
+          a.className = 'ux-jump-link';
+          a.innerHTML = '<span class="ux-jt"></span>';
+          a.querySelector('.ux-jt').textContent = sec.label;
+          registerLink(sec.id, a);
+          li.appendChild(a);
+          ul1.appendChild(li);
+        });
+        if (rescueAnchor) {
+          var rli = document.createElement('li');
+          rli.className = 'ux-jump-extra';
+          var ra = document.createElement('a');
+          ra.href = '#' + rescueAnchor.id;
+          ra.className = 'ux-jump-link ux-jump-rescue';
+          ra.textContent = '⚠ ' + rescueAnchor.label;
+          registerLink(rescueAnchor.id, ra);
+          rli.appendChild(ra);
+          ul1.appendChild(rli);
+        }
+        frag.appendChild(ul1);
+      }
+
+      if (totalSteps > 0) {
+        var g2 = document.createElement('div');
+        g2.className = 'ux-jump-group-title';
+        g2.textContent = '動手步驟（共 ' + totalSteps + ' 步）';
+        frag.appendChild(g2);
+
+        var ul2 = document.createElement('ol');
+        ul2.className = 'ux-jump-list';
+        handsOnSections.forEach(function (sec) {
+          var li = document.createElement('li');
+          li.className = 'ux-jump-extra';
+          var a = document.createElement('a');
+          a.href = '#' + sec.id;
+          a.className = 'ux-jump-link';
+          a.textContent = sec.label;
+          registerLink(sec.id, a);
+          li.appendChild(a);
+          ul2.appendChild(li);
+        });
+        stepMeta.forEach(function (s, idx) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + s.id;
+          a.className = 'ux-jump-link';
+          a.innerHTML = '<span class="ux-jn">' + s.num + '</span><span class="ux-jt"></span>';
+          a.querySelector('.ux-jt').textContent = s.title;
+          registerLink(s.id, a);
+          li.appendChild(a);
+          ul2.appendChild(li);
+
+          if (midIdx > 0 && idx + 1 === midIdx) {
+            var midLi = document.createElement('li');
+            midLi.className = 'ux-jump-mid';
+            var ma = document.createElement('a');
+            ma.href = '#mid-break';
+            ma.className = 'ux-jump-link ux-jump-break';
+            ma.textContent = '中場暫停點（前半段完成）';
+            registerLink('mid-break', ma);
+            midLi.appendChild(ma);
+            ul2.appendChild(midLi);
+          }
+        });
+        frag.appendChild(ul2);
+      }
+
+      if (afterAnchor || faqAnchor) {
+        var g3 = document.createElement('div');
+        g3.className = 'ux-jump-group-title';
+        g3.textContent = '驗收與排錯';
+        frag.appendChild(g3);
+
+        var ul3 = document.createElement('ol');
+        ul3.className = 'ux-jump-list';
+        [afterAnchor, faqAnchor].forEach(function (ex) {
+          if (!ex) return;
+          var li = document.createElement('li');
+          li.className = 'ux-jump-extra';
+          var a = document.createElement('a');
+          a.href = '#' + ex.id;
+          a.className = 'ux-jump-link';
+          a.textContent = ex.label;
+          registerLink(ex.id, a);
+          li.appendChild(a);
+          ul3.appendChild(li);
+        });
+        frag.appendChild(ul3);
+      }
+
+      return frag;
+    }
+
+    function buildQuickPins(onSelect) {
+      var pins = document.createElement('div');
+      pins.className = 'ux-quick-pins';
+
+      if (totalSteps > 0) {
+        var goCur = document.createElement('a');
+        goCur.className = 'ux-pin-link';
+        goCur.href = '#';
+        goCur.textContent = '跳到進行中';
+        goCur.addEventListener('click', function (e) {
+          e.preventDefault();
+          var act = getFirstUncheckedStep() || stepMeta[0];
+          if (act) {
+            rememberReturnOrigin();
+            act.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          if (onSelect) onSelect();
+        });
+        pins.appendChild(goCur);
+      }
+      if (rescueAnchor) {
+        var r = document.createElement('a');
+        r.className = 'ux-pin-link is-warn';
+        r.href = '#' + rescueAnchor.id;
+        r.textContent = '做錯怎麼退';
+        r.addEventListener('click', function () { rememberReturnOrigin(); if (onSelect) onSelect(); });
+        pins.appendChild(r);
+      }
+      if (faqAnchor) {
+        var f = document.createElement('a');
+        f.className = 'ux-pin-link';
+        f.href = '#' + faqAnchor.id;
+        f.textContent = '常見問題';
+        f.addEventListener('click', function () { rememberReturnOrigin(); if (onSelect) onSelect(); });
+        pins.appendChild(f);
+      }
+      return pins;
+    }
+
+    // 7. h1 下方的元資訊列（步驟進度、自動收合、本頁導覽）
+    var h1 = AD.metaAnchor ? AD.metaAnchor(main) : main.querySelector('h1');
+    if (h1) {
+      var bar = document.createElement('div');
+      bar.className = 'ux-meta-bar';
+
+      var topRow = document.createElement('div');
+      topRow.className = 'ux-meta-row';
+
+      var progSpan = document.createElement('span');
+      progSpan.className = totalSteps > 0 ? 'ux-meta-item ux-meta-prog' : 'ux-meta-item';
+      progressTexts.push(progSpan);
+      topRow.appendChild(progSpan);
+
+      if (totalSteps > 0) {
+        resumeBtn = document.createElement('button');
+        resumeBtn.type = 'button';
+        resumeBtn.className = 'ux-resume-step';
+        resumeBtn.addEventListener('click', function () {
+          var target = null;
+          if (countChecked() === 0 && handsOnAnchor) target = document.getElementById(handsOnAnchor.id);
+          if (!target) {
+            var act = getFirstUncheckedStep() || stepMeta[0];
+            if (act) {
+              if (collapsedSet[act.num]) { delete collapsedSet[act.num]; syncProgressUI(); }
+              target = act.el;
+            }
+          }
+          if (target) {
+            rememberReturnOrigin();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+        topRow.appendChild(resumeBtn);
+      }
+
+      var ctrls = document.createElement('div');
+      ctrls.className = 'ux-meta-controls';
+
+      if (totalSteps > 0) {
+        var foldAllBtn = document.createElement('button');
+        foldAllBtn.type = 'button';
+        foldAllBtn.className = 'ux-ctrl-btn';
+        foldAllBtn.addEventListener('click', toggleAutoCollapse);
+        autoCollapseBtns.push(foldAllBtn);
+        ctrls.appendChild(foldAllBtn);
+      }
+
+      if (totalSteps > 0 || conceptSections.length > 0 || rescueAnchor || faqAnchor) {
+        var toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'ux-jump-toggle';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = '本頁導覽 ▾';
+
+        var panel = document.createElement('div');
+        panel.className = 'ux-jump-panel';
+        panel.hidden = true;
+        function closeMetaPanel() {
+          panel.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.textContent = '本頁導覽 ▾';
+        }
+        panel.appendChild(buildQuickPins(closeMetaPanel));
+        panel.appendChild(buildFullOutline(closeMetaPanel));
+
+        toggle.addEventListener('click', function () {
+          var open = panel.hidden;
+          panel.hidden = !open;
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.textContent = open ? '本頁導覽 ▴' : '本頁導覽 ▾';
+        });
+        ctrls.appendChild(toggle);
+        topRow.appendChild(ctrls);
+        bar.appendChild(topRow);
+
+        if (totalSteps > 0) {
+          var track = document.createElement('div');
+          track.className = 'ux-prog-track';
+          track.setAttribute('role', 'progressbar');
+          track.setAttribute('aria-label', '本節步驟進度');
+          track.setAttribute('aria-valuemin', '0');
+          track.setAttribute('aria-valuemax', '100');
+          track.setAttribute('aria-valuenow', '0');
+          var fill = document.createElement('div');
+          fill.className = 'ux-prog-fill';
+          track.appendChild(fill);
+          progressTracks.push(track);
+          progressFills.push(fill);
+          bar.appendChild(track);
+        }
+        bar.appendChild(panel);
+      } else {
+        topRow.appendChild(ctrls);
+        bar.appendChild(topRow);
+      }
+
+      h1.insertAdjacentElement('afterend', bar);
+    }
+
+    // 8. 頂部列：黏性進度條＋隨時可用的「步驟進度快跳」
+    var topbar = document.querySelector('header.topbar');
+    if (topbar && (totalSteps > 0 || conceptSections.length >= 2)) {
+      if (totalSteps > 0) {
+        var topTrack = document.createElement('div');
+        topTrack.className = 'ux-top-prog-track';
+        var topFill = document.createElement('div');
+        topFill.className = 'ux-top-prog-fill';
+        topTrack.appendChild(topFill);
+        progressFills.push(topFill);
+        topbar.appendChild(topTrack);
+      }
+
+      if (topToolsWrap) {
+        var popWrap = document.createElement('div');
+        popWrap.className = 'ux-pop-wrap';
+
+        topJumpBtn = document.createElement('button');
+        topJumpBtn.type = 'button';
+        topJumpBtn.className = 'ux-tool-btn';
+        topJumpBtn.setAttribute('aria-expanded', 'false');
+        topJumpBtn.textContent = totalSteps > 0 ? ('大綱 0／' + totalSteps + ' ▾') : '本頁大綱 ▾';
+
+        var pop = document.createElement('div');
+        pop.className = 'ux-popover';
+        pop.hidden = true;
+        var popHead = document.createElement('div');
+        popHead.className = 'ux-pop-head';
+        popHead.textContent = '本頁大綱';
+        pop.appendChild(popHead);
+        pop.appendChild(buildQuickPins(function () {
+          pop.hidden = true;
+          topJumpBtn.setAttribute('aria-expanded', 'false');
+        }));
+        pop.appendChild(buildFullOutline(function () {
+          pop.hidden = true;
+          topJumpBtn.setAttribute('aria-expanded', 'false');
+        }));
+
+        topJumpBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = pop.hidden;
+          closeAllPopovers(pop);
+          pop.hidden = !open;
+          topJumpBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        openPopovers.push({ btn: topJumpBtn, pop: pop, wrap: popWrap });
+        popWrap.appendChild(topJumpBtn);
+        popWrap.appendChild(pop);
+        topToolsWrap.insertBefore(popWrap, topToolsWrap.firstChild);
+        syncTopbarHeight();
+      }
+    }
+
+    // 9. 寬螢幕可展開收合側邊大綱（≥1240px，預設收合避免影響閱讀）＋ ScrollSpy
+    if (totalSteps > 0 || conceptSections.length >= 2) {
+      var rail = document.createElement('aside');
+      rail.className = 'ux-side-rail is-collapsed';
+      rail.setAttribute('aria-label', '本頁大綱與步驟進度');
+
+      var railToggle = document.createElement('button');
+      railToggle.type = 'button';
+      railToggle.className = 'ux-side-toggle';
+      railToggle.setAttribute('aria-expanded', 'false');
+      railToggle.setAttribute('aria-controls', 'ux-side-body');
+      railToggle.title = '展開本頁大綱';
+
+      var railTitle = document.createElement('span');
+      railTitle.className = 'ux-side-title';
+      railTitle.textContent = '本頁大綱';
+      var railChevron = document.createElement('span');
+      railChevron.className = 'ux-side-chevron';
+      railChevron.setAttribute('aria-hidden', 'true');
+      railChevron.textContent = '展開 ▾';
+      railToggle.appendChild(railTitle);
+      railToggle.appendChild(railChevron);
+      rail.appendChild(railToggle);
+
+      var railBody = document.createElement('div');
+      railBody.className = 'ux-side-body';
+      railBody.id = 'ux-side-body';
+      railBody.hidden = true;
+
+      var railProg = document.createElement('div');
+      railProg.className = 'ux-side-prog';
+      progressTexts.push(railProg);
+      railBody.appendChild(railProg);
+
+      if (totalSteps > 0) {
+        var rTrack = document.createElement('div');
+        rTrack.className = 'ux-prog-track';
+        var rFill = document.createElement('div');
+        rFill.className = 'ux-prog-fill';
+        rTrack.appendChild(rFill);
+        progressFills.push(rFill);
+        railBody.appendChild(rTrack);
+
+        var railActs = document.createElement('div');
+        railActs.className = 'ux-side-actions';
+        railActs.appendChild(buildQuickPins(null));
+        var rFoldBtn = document.createElement('button');
+        rFoldBtn.type = 'button';
+        rFoldBtn.className = 'ux-ctrl-btn';
+        rFoldBtn.addEventListener('click', toggleAutoCollapse);
+        autoCollapseBtns.push(rFoldBtn);
+        railActs.appendChild(rFoldBtn);
+        railBody.appendChild(railActs);
+      }
+
+      railBody.appendChild(buildFullOutline(null));
+      rail.appendChild(railBody);
+      document.body.appendChild(rail);
+
+      function setRailOpen(open, persist) {
+        rail.classList.toggle('is-collapsed', !open);
+        railBody.hidden = !open;
+        railToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        railToggle.title = open ? '收合本頁大綱' : '展開本頁大綱';
+        railChevron.textContent = open ? '收合 ▴' : '展開 ▾';
+        if (persist) {
+          PREFS.railOpen = open;
+          savePrefs(PREFS);
+        }
+        if (open) {
+          var curLink = railBody.querySelector('.ux-jump-link.is-current');
+          if (curLink) {
+            var bodyRect = railBody.getBoundingClientRect();
+            var linkRect = curLink.getBoundingClientRect();
+            var targetTop = linkRect.top - bodyRect.top + railBody.scrollTop - railBody.clientHeight / 2 + curLink.offsetHeight / 2;
+            railBody.scrollTop = Math.max(0, targetTop);
+          }
+        }
+      }
+
+      railToggle.addEventListener('click', function () {
+        setRailOpen(railBody.hidden, true);
+      });
+      rail.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !railBody.hidden) {
+          e.preventDefault();
+          setRailOpen(false, true);
+          railToggle.focus();
+        }
+      });
+
+      setRailOpen(!!PREFS.railOpen, false);
+
+      // ScrollSpy
+      if (window.IntersectionObserver) {
+        var spyIds = Object.keys(jumpLinksById);
+        var spyTargets = spyIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+        var curActiveId = null;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.id;
+              if (curActiveId !== id) {
+                if (curActiveId && jumpLinksById[curActiveId]) {
+                  jumpLinksById[curActiveId].forEach(function (a) { a.classList.remove('is-current'); });
+                }
+                curActiveId = id;
+                if (jumpLinksById[id]) {
+                  jumpLinksById[id].forEach(function (a) { a.classList.add('is-current'); });
+                }
+              }
+            }
+          });
+        }, { rootMargin: '-12% 0px -70% 0px', threshold: 0 });
+        spyTargets.forEach(function (t) { io.observe(t); });
+      }
+    }
+
+    // 10. 步驟卡片增強：進行中徽章、頂部完成/收合鈕、底部下一步按鈕、子項打勾
+    stepMeta.forEach(function (s) {
+      var h3 = AD.stepHead ? AD.stepHead(s.el) : s.el.querySelector('h3');
+      if (h3) {
+        var actWrap = document.createElement('span');
+        actWrap.className = 'ux-step-head-actions';
+
+        var nowBadge = document.createElement('span');
+        nowBadge.className = 'ux-step-now';
+        nowBadge.textContent = '進行中';
+        nowBadge.hidden = true;
+        s.nowBadge = nowBadge;
+
+        var foldBtn = document.createElement('button');
+        foldBtn.type = 'button';
+        foldBtn.className = 'ux-step-fold';
+        foldBtn.hidden = true;
+        foldBtn.addEventListener('click', function () {
+          if (collapsedSet[s.num]) delete collapsedSet[s.num];
+          else collapsedSet[s.num] = true;
+          syncProgressUI();
+        });
+        s.foldBtn = foldBtn;
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ux-step-done';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.setAttribute('aria-label', '標記第 ' + s.num + ' 步完成');
+        btn.textContent = '完成';
+        btn.addEventListener('click', function () {
+          if (checkedSet[s.num]) {
+            delete checkedSet[s.num];
+            delete collapsedSet[s.num];
+          } else {
+            checkedSet[s.num] = true;
+            if (PREFS.autoCollapse) collapsedSet[s.num] = true;
+          }
+          persistSteps();
+        });
+        s.btn = btn;
+
+        actWrap.appendChild(nowBadge);
+        actWrap.appendChild(foldBtn);
+        actWrap.appendChild(btn);
+        h3.appendChild(actWrap);
+      }
+
+      // 步驟底部動作列
+      var foot = document.createElement('div');
+      foot.className = 'ux-step-foot';
+      var nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'ux-step-next-btn';
+      nextBtn.addEventListener('click', function () {
+        var wasDone = !!checkedSet[s.num];
+        if (wasDone) {
+          delete checkedSet[s.num];
+          delete collapsedSet[s.num];
+          persistSteps();
+          return;
+        }
+        checkedSet[s.num] = true;
+        if (PREFS.autoCollapse) collapsedSet[s.num] = true;
+        persistSteps();
+        var nextStep = stepMeta[s.idx + 1];
+        if (nextStep) {
+          delete collapsedSet[nextStep.num];
+          syncProgressUI();
+          setTimeout(function () {
+            nextStep.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 40);
+        } else if (afterAnchor) {
+          var afterEl = document.getElementById(afterAnchor.id);
+          if (afterEl) afterEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      s.nextBtn = nextBtn;
+      foot.appendChild(nextBtn);
+      (AD.stepFoot ? AD.stepFoot(s.el) : s.el).appendChild(foot);
+      if (!feat('substeps')) return;
+
+      // 步驟內小項清單（ul > li / ol > li）可點擊打勾
+      var subMap = (store.substeps[key] && store.substeps[key][s.num]) ? store.substeps[key][s.num] : [];
+      var subSet = {};
+      subMap.forEach(function (i) { subSet[i] = true; });
+      var subLis = Array.prototype.slice.call(s.el.querySelectorAll(':scope > ul > li, :scope > ol > li'));
+      subLis.forEach(function (li, liIdx) {
+        li.classList.add('ux-sub-li');
+        var box = document.createElement('span');
+        box.className = 'ux-sub-box';
+        box.setAttribute('aria-hidden', 'true');
+        li.insertBefore(box, li.firstChild);
+        if (subSet[liIdx]) li.classList.add('is-checked');
+
+        li.addEventListener('click', function (e) {
+          if (e.target.closest('a, button, code, pre, input, summary')) return;
+          var sel = window.getSelection ? window.getSelection().toString() : '';
+          if (sel && sel.trim().length > 0) return;
+          var checked = li.classList.toggle('is-checked');
+          syncKeyChecked(li);
+          if (checked) subSet[liIdx] = true;
+          else delete subSet[liIdx];
+          var arr = Object.keys(subSet).map(Number).sort(function (a, b) { return a - b; });
+          store.substeps[key] = store.substeps[key] || {};
+          if (arr.length) store.substeps[key][s.num] = arr;
+          else delete store.substeps[key][s.num];
+          saveStore(store);
+        });
+        makeKeyCheckable(li);
+      });
+    });
+
+    // 11. 「檢查自己做對了沒」互動打勾清單
+    if (feat('checklists')) checkLists.forEach(function (box) {
+      var lis = Array.prototype.slice.call(box.querySelectorAll('ol > li, ul > li'));
+      if (!lis.length) return;
+      var saved = store.checks[key] || [];
+      var cSet = {};
+      saved.forEach(function (i) { cSet[i] = true; });
+
+      var firstChild = box.firstElementChild;
+      var headP = (firstChild && (firstChild.tagName === 'P' || firstChild.tagName === 'H3'))
+        ? firstChild
+        : (box.previousElementSibling && /^H[23]$/.test(box.previousElementSibling.tagName) ? box.previousElementSibling : null);
+      var counter = document.createElement('span');
+      counter.className = 'ux-check-summary';
+      function syncCheckCount() {
+        var n = Object.keys(cSet).length;
+        counter.textContent = n === lis.length ? ('✓ 全部確認（' + n + '／' + lis.length + '）') : ('已確認 ' + n + '／' + lis.length + ' 項');
+      }
+      if (headP) headP.appendChild(counter);
+      else box.insertBefore(counter, box.firstChild);
+
+      lis.forEach(function (li, i) {
+        li.classList.add('ux-sub-li');
+        var cb = document.createElement('span');
+        cb.className = 'ux-sub-box';
+        cb.setAttribute('aria-hidden', 'true');
+        li.insertBefore(cb, li.firstChild);
+        if (cSet[i]) li.classList.add('is-checked');
+        li.addEventListener('click', function (e) {
+          if (e.target.closest('a, button, code, pre')) return;
+          var sel = window.getSelection ? window.getSelection().toString() : '';
+          if (sel && sel.trim().length > 0) return;
+          var on = li.classList.toggle('is-checked');
+          syncKeyChecked(li);
+          if (on) cSet[i] = true;
+          else delete cSet[i];
+          store.checks[key] = Object.keys(cSet).map(Number);
+          saveStore(store);
+          syncCheckCount();
+        });
+        makeKeyCheckable(li);
+      });
+      syncCheckCount();
+    });
+
+    // 12. 頁尾「標記這一節已完成」切換列
+    var nav = document.querySelector(AD.nav || 'nav.nav');
+    if (nav) {
+      var fbar = document.createElement('div');
+      fbar.className = 'ux-finish-bar';
+      finishBtn = document.createElement('button');
+      finishBtn.type = 'button';
+      finishBtn.className = 'ux-finish-btn';
+      finishBtn.setAttribute('aria-pressed', 'false');
+      finishBtn.addEventListener('click', function () {
+        if (store.done[key]) delete store.done[key];
+        else store.done[key] = true;
+        saveStore(store);
+        syncProgressUI();
+      });
+      fbar.appendChild(finishBtn);
+      nav.parentNode.insertBefore(fbar, nav);
+    }
+
+    syncProgressUI();
+
+    // ── 17 用到的函式 ──
+    var conceptFolds = {}; // 段 id → { el, body, btn }
+
+    function setConceptOpen(f, open) {
+      f.body.hidden = !open;
+      f.el.classList.toggle('ux-folded', !open);
+      f.btn.textContent = open ? '收起' : '展開這段';
+      f.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    // 展開收起的段；回傳有沒有展開。段在返回位置上方時，返回位置跟著往下移
+    function openConcept(id) {
+      var f = conceptFolds[id];
+      if (!f || !f.body.hidden) return false;
+      var marker = f.body.nextElementSibling;
+      var before = marker ? marker.getBoundingClientRect().top + window.scrollY : 0;
+      var titleY = f.el.getBoundingClientRect().top + window.scrollY;
+      setConceptOpen(f, true);
+      if (marker && returnState && returnState.y > titleY) {
+        returnState.y += (marker.getBoundingClientRect().top + window.scrollY) - before;
+      }
+      return true;
+    }
+
+    function stepByNum(num) {
+      for (var i = 0; i < stepMeta.length; i++) if (stepMeta[i].num === String(num)) return stepMeta[i];
+      return null;
+    }
+
+    function makeJumpLink(text, el, stepNum) {
+      var a = document.createElement('a');
+      a.href = '#' + el.id;
+      a.textContent = text;
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        rememberReturnOrigin();
+        if (stepNum && collapsedSet[stepNum]) { delete collapsedSet[stepNum]; syncProgressUI(); }
+        if (openConcept(el.id)) {
+          // 剛展開時版面會一下變高，平滑捲動會被打斷：等版面更新後直接定位
+          requestAnimationFrame(function () { el.scrollIntoView({ block: 'start' }); });
+        } else {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      return a;
+    }
+
+    function appendLinks(box, label, links) {
+      box.appendChild(document.createTextNode(label));
+      links.forEach(function (a, i) {
+        if (i) box.appendChild(document.createTextNode(' ／ '));
+        box.appendChild(a);
+      });
+    }
+
+    function linkConceptsAndSteps() {
+      if (!CMAP || !CMAP.concepts) return;
+      var handsByTitle = {};
+      handsOnSections.forEach(function (h) { handsByTitle[h.label] = h; });
+      var secByTitle = {};
+      conceptSections.forEach(function (c) { secByTitle[c.label] = c; });
+      var reverse = {}; // 's:3' 或 'h:<標題>' → [概念段]
+
+      Object.keys(CMAP.concepts).forEach(function (title) {
+        var sec = secByTitle[title];
+        if (!sec) return;
+        var links = [];
+        CMAP.concepts[title].forEach(function (t) {
+          var key, a;
+          if (typeof t === 'number') {
+            var s = stepByNum(t);
+            if (!s) return;
+            key = 's:' + s.num;
+            a = makeJumpLink('第 ' + s.num + ' 步', s.el, s.num);
+          } else {
+            var h = handsByTitle[t];
+            if (!h) return;
+            key = 'h:' + t;
+            a = makeJumpLink(h.short, h.el, null);
+          }
+          links.push(a);
+          (reverse[key] = reverse[key] || []).push(sec);
+        });
+        if (!links.length) return;
+        var uses = document.createElement('span');
+        uses.className = 'ux-uses';
+        appendLinks(uses, '用在：', links);
+        sec.el.appendChild(uses);
+      });
+
+      function addWhy(afterEl, label, secs) {
+        if (!secs || !secs.length) return;
+        var p = document.createElement('p');
+        p.className = 'ux-why';
+        appendLinks(p, label, secs.map(function (c) { return makeJumpLink(c.label, c.el, null); }));
+        afterEl.insertAdjacentElement('afterend', p);
+      }
+      stepMeta.forEach(function (s) {
+        var h3 = s.el.querySelector('h3');
+        if (h3) addWhy(h3, '這一步的說明：', reverse['s:' + s.num]);
+      });
+      handsOnSections.forEach(function (h) {
+        addWhy(h.el, '這一段的說明：', reverse['h:' + h.label]);
+      });
+    }
+
+    // 已勾過步驟的人回來時，把第一步之前的概念段收成標題（第一次讀的人不收）
+    function foldConceptsOnReturn() {
+      if (!totalSteps || countChecked() === 0) return;
+      var firstStep = stepMeta[0].el;
+      var STOP = 'p[data-kind="段"], section[data-kind="步驟"], div.step, .part';
+      var folded = [];
+      conceptSections.forEach(function (sec) {
+        var el = sec.el;
+        if (!el.matches('p[data-kind="段"]')) return;
+        if (!(el.compareDocumentPosition(firstStep) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+        var parts = [];
+        var n = el.nextElementSibling;
+        while (n && !n.matches(STOP)) {
+          if (!n.classList.contains('ux-why')) parts.push(n);
+          n = n.nextElementSibling;
+        }
+        if (!parts.length) return;
+        // 緊接第一步的段是動手的開場（有些篇沒有「動手」段標），不收
+        if (n && n.matches('section[data-kind="步驟"], div.step')) return;
+        if (parts.some(function (x) { return x.querySelector('section[data-kind="步驟"], div.step'); })) return;
+        var body = document.createElement('div');
+        body.className = 'ux-concept-body';
+        parts[0].insertAdjacentElement('beforebegin', body);
+        parts.forEach(function (x) { body.appendChild(x); });
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ux-concept-toggle';
+        var f = { el: el, body: body, btn: btn };
+        btn.addEventListener('click', function () { setConceptOpen(f, f.body.hidden); });
+        var uses = el.querySelector('.ux-uses');
+        if (uses) el.insertBefore(btn, uses); else el.appendChild(btn);
+        conceptFolds[el.id] = f;
+        setConceptOpen(f, false);
+        folded.push(f);
+      });
+      if (!folded.length) return;
+      var note = document.createElement('p');
+      note.className = 'ux-concept-note';
+      note.appendChild(document.createTextNode('你已經開始做這一節，前面的說明先收成標題，點「展開這段」就能再讀。'));
+      var all = document.createElement('button');
+      all.type = 'button';
+      all.className = 'ux-concept-toggle';
+      all.textContent = '全部展開';
+      all.addEventListener('click', function () {
+        folded.forEach(function (f) { setConceptOpen(f, true); });
+        note.remove();
+      });
+      note.appendChild(all);
+      folded[0].el.insertAdjacentElement('beforebegin', note);
+    }
+
+    // 13. 截圖放大檢視（Lightbox + alt 標註說明）
+    if (feat('lightbox')) enhanceLightbox(main);
+
+    // 14. 一鍵複製按鈕＋點擊文字本體複製＋連續短複製框整理成複製盤＋CLI 指令快複製
+    if (feat('copy')) enhanceCopy(main);
+
+    // 15. 快捷鍵鍵帽與 Mac／Windows 視覺強調（完全不刪減文字）
+    if (feat('shortcuts')) enhanceShortcuts(main);
+
+    // 16. 跨章節／跨步驟引用自動轉為超連結
+    if (feat('autoLink')) autoLinkReferences(main, PAGE.ch, PAGE.les, rememberReturnOrigin);
+
+    // 17. 概念段與步驟互相連結（PAGE.map），以及回來時收合概念段（只動外殼，不改正文）
+    if (feat('conceptLinks')) {
+      linkConceptsAndSteps();
+      foldConceptsOnReturn();
+    }
+  }
+
+  // ── 截圖 Lightbox ──
+  function enhanceLightbox(main) {
+    var imgs = Array.prototype.slice.call(main.querySelectorAll('figure:not([data-kind="示意"]) > img, .step > img'));
+    if (!imgs.length) return;
+
+    var lb = document.createElement('div');
+    lb.className = 'ux-lightbox';
+    lb.hidden = true;
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', '截圖放大檢視');
+    lb.innerHTML =
+      '<div class="ux-lb-bar">' +
+      '<span class="ux-lb-idx"></span>' +
+      '<div class="ux-lb-actions">' +
+      '<button type="button" class="ux-lb-btn ux-lb-prev">← 上一張</button>' +
+      '<button type="button" class="ux-lb-btn ux-lb-next">下一張 →</button>' +
+      '<button type="button" class="ux-lb-btn ux-lb-zoom">1:1 原尺寸</button>' +
+      '<button type="button" class="ux-lb-btn ux-lb-close">關閉（Esc）</button>' +
+      '</div></div>' +
+      '<div class="ux-lb-stage"><img alt=""></div>' +
+      '<div class="ux-lb-cap"></div>';
+    document.body.appendChild(lb);
+
+    var lbIdx = lb.querySelector('.ux-lb-idx');
+    var lbStage = lb.querySelector('.ux-lb-stage');
+    var lbImg = lbStage.querySelector('img');
+    var lbCap = lb.querySelector('.ux-lb-cap');
+    var prevB = lb.querySelector('.ux-lb-prev');
+    var nextB = lb.querySelector('.ux-lb-next');
+    var zoomB = lb.querySelector('.ux-lb-zoom');
+    var closeB = lb.querySelector('.ux-lb-close');
+    var cur = 0;
+    var opener = null;
+
+    function show(i) {
+      cur = (i + imgs.length) % imgs.length;
+      var srcImg = imgs[cur];
+      lbImg.src = srcImg.src;
+      lbImg.alt = srcImg.alt || '';
+      lbIdx.textContent = '截圖 ' + (cur + 1) + '／' + imgs.length;
+      lbStage.classList.remove('is-actual');
+      zoomB.textContent = '1:1 原尺寸';
+      var cap = (srcImg.alt || '').trim();
+      lbCap.textContent = cap;
+      lbCap.hidden = !cap;
+      prevB.disabled = imgs.length <= 1;
+      nextB.disabled = imgs.length <= 1;
+    }
+
+    function open(i, trigger) {
+      opener = trigger;
+      show(i);
+      lb.hidden = false;
+      closeB.focus();
+    }
+
+    function close() {
+      lb.hidden = true;
+      if (opener) opener.focus();
+    }
+
+    function toggleActual() {
+      var on = lbStage.classList.toggle('is-actual');
+      zoomB.textContent = on ? '符合視窗' : '1:1 原尺寸';
+    }
+
+    prevB.addEventListener('click', function () { show(cur - 1); });
+    nextB.addEventListener('click', function () { show(cur + 1); });
+    zoomB.addEventListener('click', toggleActual);
+    lbImg.addEventListener('click', toggleActual);
+    closeB.addEventListener('click', close);
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbStage) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(cur - 1);
+      else if (e.key === 'ArrowRight') show(cur + 1);
+    });
+
+    imgs.forEach(function (img, idx) {
+      img.classList.add('ux-zoom-img');
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('title', '點擊放大檢視截圖');
+
+      var wrap = document.createElement('div');
+      wrap.className = 'ux-zoom-wrap';
+      img.parentNode.insertBefore(wrap, img);
+      wrap.appendChild(img);
+      var hint = document.createElement('span');
+      hint.className = 'ux-zoom-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.textContent = '點擊放大';
+      wrap.appendChild(hint);
+
+      img.addEventListener('click', function () { open(idx, img); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(idx, img); }
+      });
+    });
+  }
+
+  // ── 複製增強 ──
+  function enhanceCopy(main) {
+    var copyEls = Array.prototype.slice.call(
+      main.querySelectorAll('pre[data-kind="複製"], code[data-kind="複製"], .copy')
+    );
+
+    copyEls.forEach(function (el) {
+      var txt = el.textContent.trim();
+      if (!txt) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ux-copy-btn';
+      btn.textContent = '複製';
+      btn.setAttribute('aria-label', '複製內容：' + txt.slice(0, 30));
+      var timer = null;
+
+      function doCopy() {
+        copyText(txt, function () {
+          btn.textContent = '已複製 ✓';
+          btn.classList.add('is-copied');
+          showToast('已複製：' + (txt.length > 26 ? txt.slice(0, 26) + '…' : txt));
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            btn.textContent = '複製';
+            btn.classList.remove('is-copied');
+          }, 1600);
+        });
+      }
+
+      btn.addEventListener('click', doCopy);
+      el.addEventListener('click', doCopy);
+      el.title = '點擊複製';
+
+      var isBlockPre = el.tagName === 'PRE' || el.classList.contains('copy');
+      var pParent = el.parentNode && el.parentNode.tagName === 'P' ? el.parentNode : null;
+      var soleInP = false;
+      if (!isBlockPre && pParent) {
+        var nonEmpty = Array.prototype.filter.call(pParent.childNodes, function (n) {
+          return n.nodeType === 1 || (n.nodeType === 3 && n.nodeValue.trim() !== '');
+        });
+        soleInP = nonEmpty.length === 1 && nonEmpty[0] === el;
+      }
+
+      if (isBlockPre) {
+        var wrap = document.createElement('div');
+        wrap.className = 'ux-copy-block';
+        el.parentNode.insertBefore(wrap, el);
+        wrap.appendChild(el);
+        wrap.appendChild(btn);
+      } else if (soleInP) {
+        pParent.classList.add('ux-copy-block', 'ux-copy-p');
+        pParent.dataset.copyLen = String(txt.length);
+        pParent.appendChild(btn);
+      } else {
+        btn.classList.add('ux-copy-inline');
+        var span = document.createElement('span');
+        span.className = 'ux-copy-inline-wrap';
+        el.parentNode.insertBefore(span, el);
+        span.appendChild(el);
+        span.appendChild(btn);
+      }
+    });
+
+    // 把連續 2 個以上短複製列整理成精巧「快速複製盤」
+    var copyPs = Array.prototype.slice.call(main.querySelectorAll('p.ux-copy-p'));
+    var visited = new Set();
+    copyPs.forEach(function (p) {
+      if (visited.has(p) || Number(p.dataset.copyLen) > 28) return;
+      var group = [p];
+      var next = p.nextElementSibling;
+      while (next && next.matches('p.ux-copy-p') && Number(next.dataset.copyLen) <= 28) {
+        group.push(next);
+        next = next.nextElementSibling;
+      }
+      if (group.length >= 2) {
+        var tray = document.createElement('div');
+        tray.className = 'ux-copy-tray';
+        var lbl = document.createElement('div');
+        lbl.className = 'ux-copy-tray-label';
+        lbl.textContent = '快速複製（點文字或按鈕即可複製）';
+        tray.appendChild(lbl);
+        p.parentNode.insertBefore(tray, p);
+        group.forEach(function (item) {
+          visited.add(item);
+          tray.appendChild(item);
+        });
+      }
+    });
+
+    // 步驟內未標 data-kind="複製" 的終端機指令（例如 git ...）也支援點擊即複製
+    Array.prototype.slice.call(main.querySelectorAll('section[data-kind="步驟"] code:not([data-kind="複製"]), .step code:not([data-kind="複製"])')).forEach(function (c) {
+      var t = c.textContent.trim();
+      if (/^(git |cd |python3? |npm )/.test(t)) {
+        c.classList.add('ux-cli-copy');
+        c.title = '點擊複製指令';
+        c.addEventListener('click', function () {
+          copyText(t, function () { showToast('已複製指令：' + t); });
+        });
+      }
+    });
+  }
+
+  // ── 快捷鍵鍵帽與雙系統視覺強調（零刪減） ──
+  function enhanceShortcuts(main) {
+    var SKIP = { A: 1, CODE: 1, PRE: 1, KBD: 1, SCRIPT: 1, STYLE: 1, BUTTON: 1, FIGCAPTION: 1, H1: 1, H2: 1, SUMMARY: 1 };
+    var KEY_RE = /(⌥⌘[A-Z]|(?:Cmd|Ctrl|Shift|Option|Alt)(?:\+(?:Cmd|Ctrl|Shift|Option|Alt|[A-Z0-9]))+|\b(?:Enter|Esc|Delete|Backspace|Return|Tab)\b)/g;
+    var PAREN_RE = /(（[^）]{2,50}）)/g;
+
+    function buildKeyFragment(str) {
+      KEY_RE.lastIndex = 0;
+      var frag = document.createDocumentFragment();
+      var m, last = 0, hit = false;
+      while ((m = KEY_RE.exec(str)) !== null) {
+        hit = true;
+        if (m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
+        var kbd = document.createElement('kbd');
+        var token = m[0];
+        var cls = 'ux-kbd';
+        if (/^(?:Cmd|Option|⌥)/.test(token)) cls += ' ux-kbd-mac';
+        else if (/^(?:Ctrl|Alt)/.test(token)) cls += ' ux-kbd-win';
+        kbd.className = cls;
+        kbd.textContent = token;
+        frag.appendChild(kbd);
+        last = KEY_RE.lastIndex;
+      }
+      if (!hit) return null;
+      if (last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
+      return frag;
+    }
+
+    var nodes = [];
+    var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var v = node.nodeValue;
+        if (!v || !/(Cmd|Ctrl|Shift|Option|Alt|⌥|Windows|Mac|Enter|Esc|Delete|Backspace|Return|Tab)/.test(v)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        var p = node.parentElement;
+        while (p && p !== main) {
+          if (SKIP[p.tagName]) return NodeFilter.FILTER_REJECT;
+          if (p.classList.contains('ux-meta-bar') || p.classList.contains('ux-break') || p.classList.contains('ux-step-head-actions')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          p = p.parentElement;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      PAREN_RE.lastIndex = 0;
+      var m, last = 0, changed = false;
+      var frag = document.createDocumentFragment();
+
+      function appendChunk(chunk) {
+        var kf = buildKeyFragment(chunk);
+        if (kf) { changed = true; frag.appendChild(kf); }
+        else frag.appendChild(document.createTextNode(chunk));
+      }
+
+      while ((m = PAREN_RE.exec(text)) !== null) {
+        if (m.index > last) appendChunk(text.slice(last, m.index));
+        var pText = m[0];
+        var hasWin = pText.indexOf('Windows') !== -1;
+        var hasMac = pText.indexOf('Mac') !== -1;
+        if (hasWin && !hasMac) {
+          changed = true;
+          var sp = document.createElement('span');
+          sp.className = 'ux-os-win-note';
+          var kf = buildKeyFragment(pText);
+          if (kf) sp.appendChild(kf);
+          else sp.textContent = pText;
+          frag.appendChild(sp);
+        } else if (hasMac && !hasWin) {
+          changed = true;
+          var spM = document.createElement('span');
+          spM.className = 'ux-os-mac-note';
+          var kfM = buildKeyFragment(pText);
+          if (kfM) spM.appendChild(kfM);
+          else spM.textContent = pText;
+          frag.appendChild(spM);
+        } else {
+          appendChunk(pText);
+        }
+        last = PAREN_RE.lastIndex;
+      }
+      if (last < text.length) appendChunk(text.slice(last));
+      if (changed) node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  // ── 跨章節／跨步驟引用自動轉為超連結 ──
+  function autoLinkReferences(root, curCh, curLes, onLocalJump) {
+    var SKIP_TAGS = { A: 1, CODE: 1, PRE: 1, KBD: 1, H1: 1, H2: 1, H3: 1, H4: 1, SUMMARY: 1, BUTTON: 1, FIGCAPTION: 1, SCRIPT: 1, STYLE: 1 };
+    var RE = /第([一二三四五六七八九十]+)章\s*第\s*(\d+)\s*節(?:\s*第\s*(\d+)\s*步)?|第([一二三四五六七八九十]+)章(?:的)?開場|第\s*(\d+)\s*節(?:\s*第\s*(\d+)\s*步)?|第\s*(\d+)\s*步/g;
+
+    var nodes = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || node.nodeValue.indexOf('第') === -1) return NodeFilter.FILTER_REJECT;
+        var p = node.parentElement;
+        while (p && p !== root) {
+          if (SKIP_TAGS[p.tagName]) return NodeFilter.FILTER_REJECT;
+          var dk = p.getAttribute('data-kind');
+          if (dk === '位置' || dk === '複製') return NodeFilter.FILTER_REJECT;
+          if (p.classList.contains('cap') || p.classList.contains('ux-meta-bar') || p.classList.contains('ux-break')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          p = p.parentElement;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      RE.lastIndex = 0;
+      var m, lastIdx = 0;
+      var frag = null;
+
+      while ((m = RE.exec(text)) !== null) {
+        var targetCh = null, targetLes = null, targetStep = null;
+        if (m[1]) {
+          targetCh = parseCn(m[1]);
+          targetLes = parseInt(m[2], 10);
+          targetStep = m[3] ? parseInt(m[3], 10) : null;
+        } else if (m[4]) {
+          targetCh = parseCn(m[4]);
+          targetLes = 0;
+        } else if (m[5]) {
+          targetCh = curCh;
+          targetLes = parseInt(m[5], 10);
+          targetStep = m[6] ? parseInt(m[6], 10) : null;
+        } else if (m[7]) {
+          targetCh = curCh;
+          targetLes = curLes;
+          targetStep = parseInt(m[7], 10);
+        }
+
+        var url = null, samePage = false, tip = '';
+        if (targetCh === curCh && targetLes === curLes) {
+          if (targetStep && document.getElementById('step-' + targetStep)) {
+            var stepBox = node.parentElement && node.parentElement.closest('section[data-kind="步驟"], div.step');
+            if (!stepBox || stepBox.id !== 'step-' + targetStep) {
+              url = '#step-' + targetStep;
+              samePage = true;
+              tip = '跳到本節第 ' + targetStep + ' 步';
+            }
+          }
+        } else if (targetCh !== null && targetLes !== null && !isNaN(targetCh)) {  // 第零章的章號是 0，不能用真假值判斷
+          var chInfo = MAP[String(targetCh)];
+          var lesInfo = chInfo && chInfo.items ? chInfo.items[String(targetLes)] : null;
+          if (lesInfo) {
+            var base = targetCh === curCh ? lesInfo.f : ('../' + chInfo.dir + '/' + lesInfo.f);
+            url = base + (targetStep ? '#step-' + targetStep : '');
+            tip = '前往：第 ' + targetCh + ' 章 ' + lesInfo.no + '《' + lesInfo.t + '》' + (targetStep ? '（第 ' + targetStep + ' 步）' : '');
+          }
+        }
+
+        if (!url) continue;
+
+        if (!frag) frag = document.createDocumentFragment();
+        if (m.index > lastIdx) frag.appendChild(document.createTextNode(text.slice(lastIdx, m.index)));
+
+        var a = document.createElement('a');
+        a.className = samePage ? 'ux-ref ux-ref-local' : 'ux-ref ux-ref-ext';
+        a.href = url;
+        a.title = tip;
+        if (samePage && onLocalJump) {
+          a.addEventListener('click', onLocalJump);
+        }
+        a.textContent = m[0];
+        frag.appendChild(a);
+        lastIdx = RE.lastIndex;
+      }
+
+      if (frag) {
+        if (lastIdx < text.length) frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+        node.parentNode.replaceChild(frag, node);
+      }
+    });
+  }
+
+  function init() {
+    enhanceTopbar();
+    if (PAGE.type === 'home') enhanceHome();
+    else if (PAGE.type === 'toc') enhanceToc();
+    else if (PAGE.type === 'appendix') enhanceAppendix();
+    else if (PAGE.type === 'plain') return;
+    else enhanceLesson();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

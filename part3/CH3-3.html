@@ -1,135 +1,716 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CH3-3 表單、自動化工具與 Webhook｜生成式AI職訓實務應用班</title>
 <meta name="description" content="每次提交在 Google Sheets 新增一列，欄位名稱就是表單的題目。這是自動化工具讀取資料的標準入口。">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="弄一下工作室">
-<meta property="og:title" content="CH3-3 表單、自動化工具與 Webhook｜生成式AI職訓實務應用班">
-<meta property="og:description" content="每次提交在 Google Sheets 新增一列，欄位名稱就是表單的題目。這是自動化工具讀取資料的標準入口。">
-<meta property="og:url" content="https://skypai0326.github.io/course-gen-ai-140h/part3/CH3-3.html">
-<meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CH3-3 表單、自動化工具與 Webhook｜生成式AI職訓實務應用班">
-<meta name="twitter:description" content="每次提交在 Google Sheets 新增一列，欄位名稱就是表單的題目。這是自動化工具讀取資料的標準入口。">
-<meta name="twitter:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <link rel="canonical" href="https://skypai0326.github.io/course-gen-ai-140h/part3/CH3-3.html">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a2:#37528c;--c-a3:#2a6b5e;--radius:4px;--radius-sm:3px;--content-w:780px}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
-.logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
-.topbar-divider{width:1px;height:18px;background:var(--c-border)}
-.topbar-sub{font-size:.8rem;color:var(--c-muted)}
-.spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-a3);border:1px solid rgba(55,82,140,.3);background:rgba(55,82,140,.07);padding:3px 12px;border-radius:99px;font-weight:500}
-.progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
-.progress-fill{height:100%;background:var(--c-text);width:0%;transition:width .1s;opacity:.75}
-/* 側邊章節導航 */
-.section-dots{position:fixed;left:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40;opacity:0;transition:opacity .4s ease}
-.section-dots.visible{opacity:1}
-.sdot{width:6px;height:6px;border-radius:50%;background:var(--c-border);cursor:pointer;transition:background .3s ease,transform .3s ease;border:none;padding:0}
-.sdot.active{background:var(--c-a1);transform:scale(1.5)}
-@media(prefers-reduced-motion:reduce){.reveal,.section-rule{opacity:1!important;transform:none!important;transition:none!important}*{animation:none!important}}
-@media(max-width:1100px){.section-dots{display:none}}
-.lesson-hero{max-width:var(--content-w);margin:0 auto;padding:72px 48px 56px}
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);text-decoration:none;margin-bottom:32px}
-.back-link:hover{color:var(--c-a3)}
-.hero-meta{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.hero-part{font-size:.73rem;color:var(--c-muted);letter-spacing:.08em;font-weight:500;font-variant-numeric:tabular-nums}
-.hero-divider-v{width:1px;height:14px;background:var(--c-border)}
-.hero-num{font-size:.73rem;color:var(--c-a3);letter-spacing:1px;font-weight:500}
-.lesson-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:20px;letter-spacing:-.005em}
-.lesson-tagline{font-size:1rem;color:var(--c-muted);line-height:1.9;max-width:38em;margin-bottom:36px}
-.outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text)}
-.outcomes-label{font-size:.73rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
-.outcome-item{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--c-text)}
-.outcome-dot{width:5px;height:5px;border-radius:50%;background:var(--c-a1);margin-top:8px;flex-shrink:0}
-.lesson-body{max-width:var(--content-w);margin:0 auto;padding:0 48px 80px}
-.lesson-section{margin-bottom:72px;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
-.lesson-section.visible{opacity:1;transform:translateY(0)}
-.section-eyebrow{font-size:.7rem;color:var(--c-muted);letter-spacing:2px;font-weight:500;margin-bottom:10px}
-.section-heading{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:20px;line-height:1.4;letter-spacing:-.005em}
-.section-heading em{font-style:normal;color:var(--c-text)}
-.body-text{font-size:.92rem;color:var(--c-text);line-height:1.95;margin-bottom:20px}
-.section-rule{border:none;border-top:1px solid var(--c-border);margin:64px 0}
-.callout{display:flex;gap:16px;padding:18px 22px;border-radius:var(--radius);margin:24px 0}
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>/* UI/UX 共學講義外殼：冷色系編輯風格，支援亮色／柔和暖白／深色主題與閱讀操作增強。
+   只管頁面外觀；講義示意圖畫的是學員在 Figma 做的設計，顏色由各頁自己的 CSS 決定，不在這裡改。
+   規範：無 box-shadow、無 gradient、無 repeat(auto-fit)、圓角上限 8px（膠囊 99px / 圓 50% 除外）。 */
 
+:root{
+  --bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;
+  --ink:#344552;--muted:#52667A;--faint:#5B6E82;
+  --accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;
+  --tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);
+  --bad:#B42318;
+  --warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;
+  --ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;
+  --kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;
+  --topbar-bg:rgba(247,250,252,.97);
+  --overlay-bg:rgba(15,23,32,.84);
+  --topbar-h:56px;
+  --w:780px;
+  --serif:'Shippori Mincho',serif;
+  --sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 講義原始 CSS 用的變數名稱，對到色票，讓各頁示意圖的 var(--line) 等照常運作 */
+  --text:var(--ink);--primary:var(--accent);--soft:var(--surface);
+}
+html[data-theme="warm"]{
+  --bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;
+  --ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;
+  --accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;
+  --tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);
+  --warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;
+  --ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;
+  --kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;
+  --topbar-bg:rgba(250,247,241,.97);
+}
+html[data-theme="dark"]{
+  --bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;
+  --ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;
+  --accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;
+  --tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);
+  --bad:#F87171;
+  --warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;
+  --ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;
+  --kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;
+  --topbar-bg:rgba(19,25,32,.97);
+  --overlay-bg:rgba(7,11,16,.9);
+}
 
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:106.25%}
+html[data-font="sm"]{font-size:97%}
+html[data-font="lg"]{font-size:116%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}
+a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}
+a:where(:visited){color:var(--visited)}
+a:where(:hover,:active){color:var(--accent-dark)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}
 
-.callout-icon{font-size:1rem;flex-shrink:0;margin-top:3px}
-.callout-body{font-size:.85rem;line-height:1.8;color:var(--c-text)}
-.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
-.concept-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px}
-.concept-card-num{font-size:.68rem;color:var(--c-a3);letter-spacing:1.5px;font-weight:500;margin-bottom:6px}
-.concept-card-title{font-family:'Shippori Mincho',serif;font-size:.92rem;font-weight:700;color:var(--c-text);margin-bottom:6px}
-.concept-card-desc{font-size:.8rem;color:var(--c-muted);line-height:1.7}
-.step-flow{display:flex;gap:14px;margin:20px 0}
-.step-item{flex:1;background:var(--c-card);border:1px solid var(--c-border);border-top:3px solid var(--c-a3);border-radius:var(--radius);padding:18px 18px 20px}
-.step-label{font-size:.68rem;color:var(--c-a3);letter-spacing:1.5px;font-weight:500;margin-bottom:6px}
-.step-title{font-family:'Shippori Mincho',serif;font-size:.92rem;font-weight:700;color:var(--c-text);margin-bottom:8px}
-.step-desc{font-size:.8rem;color:var(--c-muted);line-height:1.7}
-.step-example{font-size:.75rem;color:var(--c-a3);margin-top:8px;line-height:1.6;border-top:1px solid var(--c-border);padding-top:8px}
-.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
-.compare-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 22px}
-.compare-card.highlight{border-color:rgba(55,82,140,.4);background:rgba(55,82,140,.03)}
-.cc-label{font-size:.68rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:6px}
-.cc-title{font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;color:var(--c-text);margin-bottom:10px}
-.cc-list{display:flex;flex-direction:column;gap:5px}
-.cc-item{font-size:.8rem;color:var(--c-muted);display:flex;align-items:flex-start;gap:6px}
-.cc-item::before{content:'·';color:var(--c-a3);flex-shrink:0;font-size:1rem}
-.big-quote{background:var(--c-card);border:1px solid var(--c-border);border-left:4px solid var(--c-a3);border-radius:var(--radius);padding:24px 28px;margin:20px 0}
-.big-quote-text{font-family:'Shippori Mincho',serif;font-size:1.05rem;color:var(--c-text);line-height:1.8;font-style:normal}
-.step-flow-v{display:flex;flex-direction:column;gap:0;margin:20px 0}
-.sfv-item{display:flex;gap:14px;align-items:flex-start}
-.sfv-step{display:flex;flex-direction:column;align-items:center}
-.sfv-circle{width:32px;height:32px;border-radius:50%;background:rgba(55,82,140,.1);border:2px solid var(--c-a3);display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif;font-size:.85rem;font-weight:700;color:var(--c-a3);flex-shrink:0}
-.sfv-line{width:2px;flex:1;min-height:24px;background:var(--c-border);margin:0 auto}
-.sfv-content{padding:4px 0 24px}
-.sfv-title{font-size:.9rem;font-weight:700;color:var(--c-text);margin-bottom:4px}
-.sfv-desc{font-size:.85rem;color:var(--c-muted);line-height:1.7}
-.nav-footer{max-width:var(--content-w);margin:0 auto;padding:0 48px 64px;display:flex;justify-content:space-between;align-items:center}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-a3);text-decoration:none;padding:10px 20px;border:1px solid rgba(55,82,140,.3);border-radius:var(--radius);transition:background .2s}
-.nav-btn:hover{background:rgba(55,82,140,.06)}
-.nav-btn.primary{background:var(--c-a3);color:#fff;border-color:var(--c-a3)}
-.nav-btn.primary:hover{background:#496349}
-.footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
-.footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}
-.footer-div{width:1px;height:14px;background:var(--c-border)}
-.footer-note{font-size:.75rem;color:var(--c-muted)}
-@media(max-width:640px){.topbar,.lesson-hero,.lesson-body,.nav-footer{padding-left:24px;padding-right:24px}.section-dots{display:none}.step-flow{flex-direction:column}.compare-grid,.concept-grid{grid-template-columns:1fr}}
-@media(max-width:1024px){.topbar{padding:0 32px}.lesson-hero{padding:56px 32px 40px}.lesson-body{padding:0 32px 80px}.lesson-nav{padding:0 32px 80px}}
+/* 頂部列 */
+.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}
+.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}
+.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}
+.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}
+button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}
+button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}
+.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ux-top-tools .tag{margin-left:0}
+.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}
+.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}
 
-/* 迷你練習組件 · mini-practice */
-.mini-prac{background:#fcfdfe;border:1px solid var(--c-border);border-left:3px solid var(--c-a2);border-radius:var(--radius);padding:28px 30px;margin:32px 0}
-.mini-prac-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
-.mini-prac-eyebrow{font-size:.68rem;letter-spacing:2px;color:var(--c-a2);font-weight:500;text-transform:uppercase}
-.mini-prac-time{font-size:.7rem;color:var(--c-muted);border:1px solid var(--c-border);padding:2px 10px;border-radius:99px;background:var(--c-card)}
-.mini-prac-title{font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:700;color:var(--c-text);margin-bottom:10px;line-height:1.5}
-.mini-prac-intro{font-size:.85rem;color:var(--c-muted);line-height:1.85;margin-bottom:18px}
-.mini-prac-steps{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
-.mini-prac-step{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;line-height:1.8;color:var(--c-text)}
-.mini-prac-step-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a2);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Shippori Mincho',serif}
-.mini-prac-output{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:16px}
-.mini-prac-output-label{font-size:.68rem;color:var(--c-a2);letter-spacing:1px;font-weight:500;margin-bottom:6px}
-.mini-prac-output-text{font-size:.85rem;color:var(--c-text);line-height:1.75}
-.mini-prac-check{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px dashed var(--c-border)}
-.mini-prac-check-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:4px;font-weight:500}
-.mini-prac-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
-.mini-prac-check input{margin-top:5px;accent-color:var(--c-a2);flex-shrink:0;cursor:pointer}
-.mini-prac-check input:checked ~ span{color:var(--c-muted);text-decoration:line-through}
+/* 內容欄 */
+main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}
+main>.cap:first-child{margin:0 0 22px}
+main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}
+main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}
+h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}
+.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}
+h2.sub{margin-top:52px}
+h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}
+p{margin:0 0 1.2em}
+ul,ol{padding-left:1.45rem;margin:14px 0 18px}
+li{margin:8px 0}
+.cap{font-size:.85rem;color:var(--muted);line-height:1.7}
 
-/* a11y: focus-visible ring */
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 6px 0;font-size:.85rem;text-decoration:none}.skip-link:focus{left:0}</style>
-<link rel="stylesheet" href="../_assets/interactivity-v1.css">
-<link rel="stylesheet" href="../_assets/assignment-v1.css">
-<link rel="stylesheet" href="../_assets/prac-sample.css">
+/* 段落標籤：開始前／跟著做／做完之後／第一段… */
+.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}
+.part[style*="margin-top:0"]{border-top:0;padding-top:0}
+
+/* 資訊框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+
+/* 故事、比喻 */
+.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+.eg p:last-child{margin-bottom:0}
+
+/* 步驟卡（第一章 .step） */
+.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}
+.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}
+
+/* 做完會看到 */
+.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+.see b{color:var(--accent-dark)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}
+th{background:var(--surface);color:var(--ink);font-weight:700}
+@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}
+/* 決定 41-2：正文元件樣式原本只寫給 main[data-正文]（講義、附錄）；舊課首頁、章目錄頁也放了原內容，
+   所以改成每個 main 都套。寫成 main:is([data-正文],:not([data-正文])) 是為了權重和原本的 main[data-正文] 一樣 */
+/* 舊課轉來的頁：正文裡的圖片不超出版面（原課 CSS 多寫全域 img{max-width:100%}，轉換後不帶）；
+   整塊照原樣保留的示意、互動在手機寬太寬時在區塊內左右捲動，不撐寬整頁（同上面表格的做法） */
+main img:not(figure[data-kind] img){max-width:100%;height:auto}
+@media (max-width:620px){figure[data-kind="示意"],figure[data-kind="互動"]{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}
+
+/* 複製框 */
+main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+
+/* 常見問題 */
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}
+details:hover{border-color:var(--line-strong)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}
+details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+details[open] summary::after{content:"−"}
+details p:last-child{margin-bottom:0}
+
+/* 按鈕式連結 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{background:var(--visited)}
+.btn::after{content:"↗";font-weight:400}
+.btn.go::after{content:"→"}
+
+/* 章目錄 */
+.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}
+.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}
+.toc li{margin:0;border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}
+.toc a:hover{background:var(--card)}
+.toc a:hover .t{color:var(--accent-dark)}
+.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}
+.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}
+.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
+
+/* 對比檢查器 */
+.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}
+.checker .row{display:flex;flex-wrap:wrap;gap:12px}
+.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}
+.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+.checker input:hover{border-color:var(--faint)}
+.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}
+.checker .preview .p1{font-size:16px;line-height:24px}
+.checker .preview .p2{font-size:14px;line-height:22px}
+.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}
+.checker .pass{background:var(--accent)}
+.checker .fail{background:var(--bad);color:#fff}
+.checker .err{color:var(--bad);font-size:1rem}
+
+/* 上一節／下一節 */
+.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}
+.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}
+.nav .nav-right a.primary{margin-left:0}
+.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+/* 頁尾 */
+.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}
+.footer small{margin-left:auto;color:var(--faint)}
+
+/* 課程首頁 */
+.home{max-width:980px;padding-top:0}
+.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}
+.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}
+.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}
+.home .section{padding:48px 0;border-bottom:1px solid var(--line)}
+.home .section:last-child{border-bottom:0}
+.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}
+.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}
+.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}
+.start-copy{max-width:720px;color:var(--muted);margin:0}
+.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
+.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}
+.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}
+.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}
+.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}
+.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}
+.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}
+.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}
+.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}
+.overview-table td{color:var(--muted);line-height:1.7}
+.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}
+.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}
+.overview-table .unit-status{width:16%;white-space:nowrap}
+.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}
+.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}
+.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}
+.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}
+.unit-parts li{margin:0 0 4px;break-inside:avoid}
+.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}
+.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}
+.status-open{border-color:var(--accent);color:var(--accent-dark)}
+.status-soon{color:var(--muted);background:var(--surface)}
+.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}
+
+/* 講義示意圖 */
+.pair figure{flex:1 1 0;min-width:0}
+.pair img{max-width:100%;height:auto}
+@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}
+
+/* ── 定稿頁（第二章起，main 帶 data-正文） ── */
+main:is([data-正文],:not([data-正文])) [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}
+main:is([data-正文],:not([data-正文])) [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}
+main:is([data-正文],:not([data-正文])) [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}
+main:is([data-正文],:not([data-正文])) [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+main:is([data-正文],:not([data-正文])) blockquote p:last-of-type{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="圖說"],main:is([data-正文],:not([data-正文])) [data-kind="註"],main:is([data-正文],:not([data-正文])) figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}
+main:is([data-正文],:not([data-正文])) figure{margin:16px 0}
+main:is([data-正文],:not([data-正文])) figure>img,main:is([data-正文],:not([data-正文])) figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+main:is([data-正文],:not([data-正文])) figcaption{margin-top:6px}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:hover{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:active{background:var(--visited)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]::after{content:"↗";font-weight:400}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}
+main:is([data-正文],:not([data-正文])) span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}
+main pre[data-kind="複製"],main code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+main pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}
+
+/* 定稿頁的示意圖 */
+figure[data-kind="示意"]{margin:20px 0}
+figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}
+figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}
+figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}
+figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}
+
+/* ── 語意區塊視覺分化（由 course-ux.js 加上 class，不動靜態正文） ── */
+main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}
+main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}
+/* 概念段與步驟對照（concept-map.json）、回來時收合概念段 */
+.ux-uses{display:block;margin-top:4px;font-family:var(--sans);font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.ux-uses a,.ux-why a{color:var(--accent-dark);text-underline-offset:3px}
+.ux-why{margin:-2px 0 14px;font-size:.84rem;line-height:1.7;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-sec-handson{border-top:2px solid var(--accent)}
+.ux-concept-toggle{margin-left:10px;vertical-align:middle;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-concept-toggle:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-concept-note{margin:40px 0 0;padding:10px 14px;border:1px dashed var(--line-strong);border-radius:6px;font-size:.86rem;color:var(--muted)}
+.ux-concept-body[hidden]{display:none}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-folded{margin:18px 0 0;padding-top:14px}
+
+main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}
+main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}
+main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}
+
+/* ── 外殼互動增強（course-ux.js 執行時繪製） ── */
+.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}
+.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}
+.ux-meta-item{font-variant-numeric:tabular-nums}
+.ux-meta-prog{color:var(--accent-dark);font-weight:700}
+.ux-meta-time{color:var(--muted)}
+.ux-meta-sep{color:var(--faint)}
+.ux-resume-step{background:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:700;color:var(--on-accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-resume-step:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.ux-resume-step[hidden]{display:none}
+.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}
+.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}
+.ux-jump-group-title:first-child{margin-top:0}
+.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.ux-jump-list li{margin:0}
+.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}
+.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}
+.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}
+.ux-jump-link.is-done .ux-jt{color:var(--muted)}
+.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}
+.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}
+.ux-jump-break{color:var(--accent-dark);font-weight:500}
+.ux-jump-rescue{color:var(--warn-ink);font-weight:700}
+
+/* 頂部列工具（步驟快跳＋顯示設定） */
+.ux-pop-wrap{position:relative}
+.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}
+.ux-popover .ux-jump-list{grid-template-columns:1fr}
+.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}
+.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}
+
+/* 顯示設定彈窗（主題／字級／作業系統快捷鍵） */
+.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}
+.ux-pref-group{margin-bottom:12px}
+.ux-pref-group:last-child{margin-bottom:0}
+.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}
+.ux-seg button:hover{border-color:var(--accent)}
+.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+
+/* 寬螢幕可展開收合側邊大綱（≥1240px，預設收合避免影響閱讀） */
+.ux-side-rail{display:none}
+@media (min-width:1240px){
+  .ux-side-rail{display:flex;flex-direction:column;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;z-index:10}
+  .ux-side-rail.is-collapsed{width:auto;max-width:calc(50vw - 428px);background:transparent;border:0;border-radius:99px;overflow:visible}
+  .ux-side-toggle{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);padding:10px 14px;min-height:36px;font:inherit;color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;flex:none}
+  .ux-side-toggle:hover{background:var(--tint);color:var(--accent-dark)}
+  .ux-side-rail:not(.is-collapsed) .ux-side-toggle:focus-visible{outline-offset:-3px}
+  .ux-side-rail.is-collapsed .ux-side-toggle{width:auto;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:6px 14px;min-height:34px;color:var(--muted)}
+  .ux-side-rail.is-collapsed .ux-side-toggle:hover{border-color:var(--accent);background:var(--card);color:var(--accent-dark)}
+  .ux-side-title{font-family:var(--serif);font-size:.85rem;font-weight:700;white-space:nowrap}
+  .ux-side-rail.is-collapsed .ux-side-title{font-family:var(--sans);font-size:.8rem;font-weight:500}
+  .ux-side-chevron{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .ux-side-toggle:hover .ux-side-chevron{color:var(--accent-dark)}
+  .ux-side-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 16px}
+  .ux-side-body[hidden]{display:none}
+  .ux-side-rail .ux-jump-list{grid-template-columns:1fr}
+  .ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}
+  .ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
+  .ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+}
+
+/* 步驟卡：進行中焦點、勾選、收合、底部動作列 */
+.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.ux-step-now[hidden]{display:none}
+.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}
+.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}
+.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}
+.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* 步驟內子項目可點擊打勾 & 檢查清單可勾選 */
+.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}
+.ux-sub-li:hover{background:var(--tint)}
+.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}
+.ux-sub-li.is-checked{color:var(--muted)}
+.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
+.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
+.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+
+/* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
+kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
+html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}
+html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}
+
+/* 截圖放大檢視（Lightbox） */
+.ux-zoom-wrap{position:relative;margin:14px 0}
+.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}
+.ux-zoom-img{cursor:zoom-in}
+.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}
+.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ux-lightbox[hidden]{display:none}
+.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}
+.ux-lb-actions{display:flex;align-items:center;gap:8px}
+.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}
+.ux-lb-btn:hover{background:rgba(255,255,255,.26)}
+.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}
+.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}
+.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}
+.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}
+
+/* 中場暫停點 */
+.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}
+.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}
+
+/* 一鍵複製與緊湊複製盤 */
+.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}
+.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}
+.ux-copy-p{align-items:center}
+.ux-copy-p>code{padding:6px 10px}
+.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}
+.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}
+.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}
+.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}
+code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}
+code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 跨章節引用連結 */
+a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
+a.ux-ref:hover{color:var(--accent)}
+a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline-block}
+
+/* 常見問題全部展開列 */
+.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 頁尾完成切換列 */
+.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}
+.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+
+/* 目錄與首頁進度標籤、篩選與速查 */
+.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}
+.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}
+.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}
+
+.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}
+.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}
+.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}
+.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}
+.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}
+.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ux-filter-count{font-size:.82rem;color:var(--muted)}
+.ux-hidden{display:none !important}
+.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}
+.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}
+.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 全課程章節切換抽屜 */
+.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}
+.ux-drawer-backdrop[hidden]{display:none}
+.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}
+.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}
+.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
+.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}
+.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}
+.ux-drawer-lessons{list-style:none;margin:0;padding:0}
+.ux-drawer-lessons li{margin:2px 0}
+.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}
+.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}
+.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+
+/* 進度匯出／匯入彈窗 */
+.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.ux-modal-backdrop[hidden]{display:none}
+.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}
+.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}
+.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}
+.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+
+/* 浮動返回原步驟膠囊 & 複製提示 Toast */
+.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-return-pill:hover{background:var(--accent-dark)}
+.ux-return-pill[hidden]{display:none}
+.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.ux-toast.is-show{opacity:1}
+
+@media (max-width:720px){
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{padding:18px 16px 8px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}
+  main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{padding:16px 18px}
+  .footer{display:block;padding:22px 20px}
+  .footer small{display:block;margin:6px 0 0}
+  h1{font-size:1.7rem;max-width:none}
+  h2{font-size:1.3rem}
+  .step{padding:18px 16px 8px}
+  .step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}
+  .step .num{width:28px;height:28px;font-size:.88rem}
+  .box{padding:16px 18px}
+  .toc a{grid-template-columns:64px 1fr;padding:12px 4px}
+  .home .hero{padding:40px 0 34px}
+  .home .hero h1{font-size:1.95rem}
+  .home .section{padding:40px 0}
+  .start-panel{padding:22px 18px}
+  .unit-parts{columns:1}
+  .overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}
+  .overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .overview-table tr{border-top:1px solid var(--line);padding:12px 0}
+  .overview-table td{border:0;padding:3px 12px;width:auto !important}
+  .overview-table tr:has(.phase-heading){border-top:0;padding:0}
+  .overview-table .phase-heading{border-top:2px solid var(--accent)}
+  .ux-jump-list{grid-template-columns:1fr}
+  .ux-top-tools{margin-left:0;width:100%}
+  .ux-return-pill{right:14px;bottom:14px}
+}
+@media (pointer:coarse){
+  .ux-step-done,.ux-step-fold,.ux-concept-toggle,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,.ux-side-toggle,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}
+  .ux-copy-inline{min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+@media print{
+  .topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}
+  body{background:#fff;color:#000}
+  .ux-concept-body[hidden]{display:block !important}.ux-concept-toggle,.ux-concept-note{display:none !important}main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}
+}
+
+figure[data-kind="示意"] .assignment,figure[data-kind="互動"] .assignment{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-a1);border-radius:var(--radius);padding:32px 36px;margin:40px 0}
+figure[data-kind="示意"] .assignment-context,figure[data-kind="互動"] .assignment-context{margin-bottom:22px}
+figure[data-kind="示意"] .assignment-lede,figure[data-kind="互動"] .assignment-lede{font-size:.92rem;color:var(--c-text);line-height:1.9}
+figure[data-kind="示意"] .assignment-materials,figure[data-kind="互動"] .assignment-materials{margin-bottom:22px;padding:18px 20px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
+figure[data-kind="示意"] .materials-label,figure[data-kind="互動"] .materials-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:12px;text-transform:uppercase}
+figure[data-kind="示意"] .material-inline,figure[data-kind="互動"] .material-inline{font-size:.88rem;color:var(--c-text);line-height:1.85;white-space:pre-wrap;font-family:inherit}
+figure[data-kind="示意"] .assignment-tasks-label,figure[data-kind="互動"] .assignment-tasks-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:8px;text-transform:uppercase}
+figure[data-kind="示意"] .assignment-tasks,figure[data-kind="互動"] .assignment-tasks{margin:0 0 22px 22px;padding:0;display:flex;flex-direction:column;gap:10px;font-size:.9rem;line-height:1.85;color:var(--c-text)}
+figure[data-kind="示意"] .assignment-tasks li,figure[data-kind="互動"] .assignment-tasks li{padding-left:6px}
+figure[data-kind="示意"] .assignment-rubric,figure[data-kind="互動"] .assignment-rubric{margin-bottom:20px;padding:16px 20px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
+figure[data-kind="示意"] .rubric-label,figure[data-kind="互動"] .rubric-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:10px;text-transform:uppercase}
+figure[data-kind="示意"] .assignment-rubric ul,figure[data-kind="互動"] .assignment-rubric ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:.85rem;line-height:1.75;color:var(--c-text)}
+figure[data-kind="示意"] .assignment-answer,figure[data-kind="互動"] .assignment-answer{border:1px solid var(--c-border);border-radius:var(--radius-sm);margin-bottom:18px}
+figure[data-kind="示意"] .assignment-answer summary,figure[data-kind="互動"] .assignment-answer summary{cursor:pointer;padding:14px 18px;font-size:.88rem;color:var(--c-a1);font-weight:500;background:var(--c-card);list-style:none;position:relative;border-radius:var(--radius-sm)}
+figure[data-kind="示意"] .assignment-answer summary::-webkit-details-marker,figure[data-kind="互動"] .assignment-answer summary::-webkit-details-marker{display:none}
+figure[data-kind="示意"] .assignment-answer summary::after,figure[data-kind="互動"] .assignment-answer summary::after{content:'▼';font-size:.7rem;position:absolute;right:18px;top:50%;transform:translateY(-50%);transition:transform .2s}
+figure[data-kind="示意"] .assignment-answer[open] summary::after,figure[data-kind="互動"] .assignment-answer[open] summary::after{transform:translateY(-50%) rotate(180deg)}
+figure[data-kind="示意"] .answer-body,figure[data-kind="互動"] .answer-body{padding:18px 20px;font-size:.88rem;line-height:1.9;color:var(--c-text);border-top:1px solid var(--c-border);background:#fcfdfe;white-space:pre-wrap}
+figure[data-kind="示意"] .assignment-variants,figure[data-kind="互動"] .assignment-variants{padding:14px 18px;background:var(--c-card);border:1px dashed var(--c-border);border-radius:var(--radius-sm)}
+figure[data-kind="示意"] .variants-label,figure[data-kind="互動"] .variants-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:8px;text-transform:uppercase}
+figure[data-kind="示意"] .assignment-variants ul,figure[data-kind="互動"] .assignment-variants ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:.85rem;line-height:1.75;color:var(--c-muted)}
+@media(max-width:600px){figure[data-kind="示意"] .assignment,figure[data-kind="互動"] .assignment{padding:24px 22px}}
+figure[data-kind="示意"] .inline-reflection,figure[data-kind="互動"] .inline-reflection{background:var(--c-card);border:1px solid var(--c-border);border-left:2px solid var(--c-text);border-radius:var(--radius);padding:18px 22px;margin:24px 0}
+figure[data-kind="示意"] .ir-eyebrow,figure[data-kind="互動"] .ir-eyebrow{font-family:'Shippori Mincho',serif;font-size:.72rem;color:var(--c-faint);letter-spacing:.15em;font-weight:500;margin-bottom:8px}
+figure[data-kind="示意"] .ir-question,figure[data-kind="互動"] .ir-question{font-size:.92rem;color:var(--c-text);line-height:1.85;margin-bottom:12px;font-weight:500}
+figure[data-kind="示意"] .ir-input,figure[data-kind="互動"] .ir-input{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:12px 14px;font-family:'Noto Sans TC',sans-serif;font-size:.9rem;color:var(--c-text);line-height:1.75;resize:vertical;min-height:60px;outline:none;transition:border-color .2s}
+figure[data-kind="示意"] .ir-input:focus,figure[data-kind="互動"] .ir-input:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .ir-foot,figure[data-kind="互動"] .ir-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px;flex-wrap:wrap}
+figure[data-kind="示意"] .ir-saved,figure[data-kind="互動"] .ir-saved{font-size:.75rem;color:var(--c-muted);font-style:italic}
+figure[data-kind="示意"] .ir-export,figure[data-kind="互動"] .ir-export{font-size:.78rem;color:var(--c-main);background:transparent;border:1px solid var(--c-main);padding:5px 12px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif}
+figure[data-kind="示意"] .ir-export:hover,figure[data-kind="互動"] .ir-export:hover{background:rgba(0,0,0,.04)}
+figure[data-kind="示意"] .artifact-save,figure[data-kind="互動"] .artifact-save{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);margin:24px 0;flex-wrap:wrap}
+figure[data-kind="示意"] .as-btn,figure[data-kind="互動"] .as-btn{font-size:.82rem;color:#fff;background:var(--c-main);border:1px solid var(--c-main);padding:7px 16px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:filter .15s}
+figure[data-kind="示意"] .as-btn:hover,figure[data-kind="互動"] .as-btn:hover{filter:brightness(.92)}
+figure[data-kind="示意"] .as-btn.saved,figure[data-kind="互動"] .as-btn.saved{background:transparent;color:var(--c-main)}
+figure[data-kind="示意"] .peer-handoff,figure[data-kind="互動"] .peer-handoff{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-main);border-radius:var(--radius);padding:18px 22px;margin:24px 0}
+figure[data-kind="示意"] .ph-eyebrow,figure[data-kind="互動"] .ph-eyebrow{font-family:'Shippori Mincho',serif;font-size:.72rem;color:var(--c-main);letter-spacing:.15em;font-weight:500;margin-bottom:8px}
+figure[data-kind="示意"] .ph-task,figure[data-kind="互動"] .ph-task{font-size:.92rem;color:var(--c-text);line-height:1.85;margin-bottom:8px;font-weight:500}
+figure[data-kind="示意"] .ph-time,figure[data-kind="互動"] .ph-time{font-size:.78rem;color:var(--c-muted);margin-bottom:12px}
+figure[data-kind="示意"] .ph-check,figure[data-kind="互動"] .ph-check{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--c-text);cursor:pointer}
+figure[data-kind="示意"] .ph-check input,figure[data-kind="互動"] .ph-check input{width:16px;height:16px;accent-color:var(--c-main)}
+figure[data-kind="示意"] .instructor-check,figure[data-kind="互動"] .instructor-check{background:var(--c-card);border:1px solid var(--c-border);border-top:3px solid var(--c-main);border-radius:var(--radius);padding:20px 24px;margin:32px 0}
+figure[data-kind="示意"] .ic-feedback,figure[data-kind="互動"] .ic-feedback{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:10px 12px;font-family:'Noto Sans TC',sans-serif;font-size:.88rem;min-height:50px;resize:vertical;margin-bottom:12px}
+figure[data-kind="示意"] .ic-feedback:focus,figure[data-kind="互動"] .ic-feedback:focus{border-color:var(--c-text);background:#fff;outline:none}
+figure[data-kind="示意"] .real-task-rewrite,figure[data-kind="互動"] .real-task-rewrite{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:24px 0}
+figure[data-kind="示意"] .rt-input,figure[data-kind="互動"] .rt-input{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:12px 14px;font-family:'Noto Sans TC',sans-serif;font-size:.9rem;line-height:1.75;resize:vertical;min-height:120px;outline:none}
+figure[data-kind="示意"] .rt-input:focus,figure[data-kind="互動"] .rt-input:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .rt-saved,figure[data-kind="互動"] .rt-saved{font-size:.75rem;color:var(--c-muted);font-style:italic;margin-right:auto}
+figure[data-kind="示意"] .ai-recycler,figure[data-kind="互動"] .ai-recycler{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:24px 0}
+figure[data-kind="示意"] .ar-deeplink,figure[data-kind="互動"] .ar-deeplink{display:inline-block;font-size:.85rem;color:var(--c-main);text-decoration:underline;margin-right:12px}
+figure[data-kind="示意"] .ar-copy,figure[data-kind="互動"] .ar-copy{font-size:.78rem;color:var(--c-main);background:transparent;border:1px solid var(--c-main);padding:4px 12px;border-radius:99px;cursor:pointer;font-family:'Noto Sans TC',sans-serif}
+figure[data-kind="示意"] .ar-paste,figure[data-kind="互動"] .ar-paste,figure[data-kind="示意"] .ar-reflect,figure[data-kind="互動"] .ar-reflect{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:10px 12px;font-family:'Noto Sans TC',sans-serif;font-size:.88rem;line-height:1.75;resize:vertical;outline:none;margin-top:6px}
+figure[data-kind="示意"] .ar-paste,figure[data-kind="互動"] .ar-paste{min-height:100px}
+figure[data-kind="示意"] .ar-reflect,figure[data-kind="互動"] .ar-reflect{min-height:50px}
+figure[data-kind="示意"] .ar-paste:focus,figure[data-kind="互動"] .ar-paste:focus,figure[data-kind="示意"] .ar-reflect:focus,figure[data-kind="互動"] .ar-reflect:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .ar-save,figure[data-kind="互動"] .ar-save{margin-top:12px}
+figure[data-kind="示意"] .case-rubric,figure[data-kind="互動"] .case-rubric{display:block;margin-top:18px;padding:14px 18px;background:var(--c-bg);border:1px dashed var(--c-border);border-radius:var(--radius-sm)}
+figure[data-kind="示意"] .ch-bridge,figure[data-kind="互動"] .ch-bridge{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:32px auto;padding:0 48px;max-width:var(--content-w)}
+@media(max-width:600px){figure[data-kind="示意"] .ch-bridge,figure[data-kind="互動"] .ch-bridge{padding:0 24px}}
+figure[data-kind="示意"] .ch-bridge-item,figure[data-kind="互動"] .ch-bridge-item{padding:14px 18px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);font-size:.85rem;line-height:1.75;color:var(--c-text)}
+figure[data-kind="示意"] .ch-bridge-item.recap,figure[data-kind="互動"] .ch-bridge-item.recap{border-left:2px solid var(--c-text)}
+figure[data-kind="示意"] .ch-bridge-item.preview,figure[data-kind="互動"] .ch-bridge-item.preview{border-left:2px solid var(--c-main)}
+figure[data-kind="示意"] .cb-eyebrow,figure[data-kind="互動"] .cb-eyebrow{font-family:'Shippori Mincho',serif;font-size:.7rem;color:var(--c-faint);letter-spacing:.15em;font-weight:500;margin-bottom:6px}
+figure[data-kind="示意"] .cb-text,figure[data-kind="互動"] .cb-text{color:var(--c-text)}
+@media(max-width:600px){figure[data-kind="示意"] .ch-bridge,figure[data-kind="互動"] .ch-bridge{grid-template-columns:1fr}}
+figure[data-kind="示意"] .evidence-submit,figure[data-kind="互動"] .evidence-submit{background:var(--c-card);border:1px solid var(--c-border);border-left:3px solid var(--c-main);border-radius:var(--radius);padding:20px 24px;margin:24px 0}
+figure[data-kind="示意"] .debug-loop,figure[data-kind="互動"] .debug-loop{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:24px 0}
+figure[data-kind="示意"] .dl-input,figure[data-kind="互動"] .dl-input{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:10px 12px;font-family:'Courier New',monospace;font-size:.85rem;line-height:1.7;resize:vertical;min-height:100px;outline:none}
+figure[data-kind="示意"] .dl-input:focus,figure[data-kind="互動"] .dl-input:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .result-compare,figure[data-kind="互動"] .result-compare{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:24px 0}
+figure[data-kind="示意"] .rc-col,figure[data-kind="互動"] .rc-col{display:flex;flex-direction:column;gap:6px}
+figure[data-kind="示意"] .rc-col label,figure[data-kind="互動"] .rc-col label{font-size:.78rem;color:var(--c-text);font-weight:500;font-family:'Shippori Mincho',serif}
+figure[data-kind="示意"] .rc-col textarea,figure[data-kind="互動"] .rc-col textarea{border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:10px 12px;font-family:'Noto Sans TC',sans-serif;font-size:.82rem;line-height:1.7;resize:vertical;min-height:100px;outline:none}
+figure[data-kind="示意"] .rc-col textarea:focus,figure[data-kind="互動"] .rc-col textarea:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .rc-pick,figure[data-kind="互動"] .rc-pick{width:100%;border:1px solid var(--c-border);border-radius:var(--radius-sm);background:var(--c-bg);padding:10px 12px;font-family:'Noto Sans TC',sans-serif;font-size:.88rem;line-height:1.75;resize:vertical;min-height:60px;outline:none}
+figure[data-kind="示意"] .rc-pick:focus,figure[data-kind="互動"] .rc-pick:focus{border-color:var(--c-text);background:#fff}
+figure[data-kind="示意"] .gallery-walk,figure[data-kind="互動"] .gallery-walk{background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-main);border-radius:var(--radius);padding:20px 24px;margin:32px 0}
+figure[data-kind="示意"] [data-track="140h-skip"],figure[data-kind="互動"] [data-track="140h-skip"]{position:relative;background:linear-gradient(transparent 96%, var(--c-faint) 96%) 0 0/100% 12px no-repeat;padding-bottom:8px}
+figure[data-kind="示意"] [data-track="140h-skip"]::before,figure[data-kind="互動"] [data-track="140h-skip"]::before{content:"140h 可跳過";display:inline-block;font-size:.7rem;color:var(--c-muted);background:var(--c-surface);border:1px solid var(--c-border);padding:2px 8px;border-radius:99px;margin-bottom:8px;letter-spacing:.05em}
+figure[data-kind="示意"] [data-track="180h-extra"],figure[data-kind="互動"] [data-track="180h-extra"]{position:relative;border-left:3px dashed var(--c-faint);padding-left:14px;margin-left:-17px}
+figure[data-kind="示意"] [data-track="180h-extra"]::before,figure[data-kind="互動"] [data-track="180h-extra"]::before{content:"180h 班補充";display:inline-block;font-size:.7rem;color:var(--c-faint);background:transparent;border:1px dashed var(--c-faint);padding:2px 8px;border-radius:99px;margin-bottom:8px;letter-spacing:.05em;font-style:italic}
+figure[data-kind="示意"] [data-track="140h-core"],figure[data-kind="互動"] [data-track="140h-core"]{}
+figure[data-kind="示意"] details:not([class]) > summary,figure[data-kind="互動"] details:not([class]) > summary{list-style:none;cursor:pointer;user-select:none;position:relative;padding-left:18px;display:inline-block;transition:color .2s}
+figure[data-kind="示意"] details:not([class]) > summary::-webkit-details-marker,figure[data-kind="互動"] details:not([class]) > summary::-webkit-details-marker{display:none}
+figure[data-kind="示意"] details:not([class]) > summary::before,figure[data-kind="互動"] details:not([class]) > summary::before{content:'＋';position:absolute;left:0;top:50%;transform:translateY(-50%);font-family:'Noto Sans TC',sans-serif;font-weight:400;font-size:.95em;color:var(--c-muted);width:14px;text-align:center;line-height:1;transition:color .2s}
+figure[data-kind="示意"] details:not([class])[open] > summary::before,figure[data-kind="互動"] details:not([class])[open] > summary::before{content:'−'}
+figure[data-kind="示意"] details:not([class]) > summary:hover,figure[data-kind="互動"] details:not([class]) > summary:hover,figure[data-kind="示意"] details:not([class]) > summary:hover::before,figure[data-kind="互動"] details:not([class]) > summary:hover::before{color:var(--c-text)}
+figure[data-kind="示意"] .peer-handoff > details:not([class]),figure[data-kind="互動"] .peer-handoff > details:not([class]){margin-top:14px !important;padding-top:12px;border-top:1px dashed var(--c-border)}
+figure[data-kind="示意"] .peer-handoff > details:not([class])[open],figure[data-kind="互動"] .peer-handoff > details:not([class])[open]{padding-bottom:4px}
+figure[data-kind="示意"],figure[data-kind="互動"]{--w-page: 960px; --w-content: var(--content-w); --w-content-pad-x: 48px; --w-content-inner: calc(var(--w-content) - (var(--w-content-pad-x) * 2)); --w-reading: var(--w-content-inner); --w-compare: var(--w-content); --w-nav: 624px}
+figure[data-kind="示意"] .instructor-check,figure[data-kind="互動"] .instructor-check,figure[data-kind="示意"] .artifact-save,figure[data-kind="互動"] .artifact-save,figure[data-kind="示意"] .real-task-rewrite,figure[data-kind="互動"] .real-task-rewrite,figure[data-kind="示意"] .evidence-submit,figure[data-kind="互動"] .evidence-submit,figure[data-kind="示意"] .debug-loop,figure[data-kind="互動"] .debug-loop,figure[data-kind="示意"] .result-compare,figure[data-kind="互動"] .result-compare{max-width:var(--w-reading);margin-left:auto;margin-right:auto}
+figure[data-kind="示意"] .rc-col textarea,figure[data-kind="互動"] .rc-col textarea{box-sizing:border-box;width:100%;min-width:0}
+figure[data-kind="示意"] .prac-sample,figure[data-kind="互動"] .prac-sample{background:#fcfdfe;border:1px dashed var(--c-border);border-radius:var(--radius);padding:18px 20px;margin:0 0 18px}
+figure[data-kind="示意"] .ps-head,figure[data-kind="互動"] .ps-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+figure[data-kind="示意"] summary.ps-head,figure[data-kind="互動"] summary.ps-head{cursor:pointer;user-select:none;list-style:none;position:relative;padding-right:28px}
+figure[data-kind="示意"] summary.ps-head::-webkit-details-marker,figure[data-kind="互動"] summary.ps-head::-webkit-details-marker{display:none}
+figure[data-kind="示意"] summary.ps-head::after,figure[data-kind="互動"] summary.ps-head::after{content:'▾';position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:.85rem;color:var(--c-muted);transition:transform .2s}
+figure[data-kind="示意"] details.prac-sample[open] > summary.ps-head::after,figure[data-kind="互動"] details.prac-sample[open] > summary.ps-head::after{transform:translateY(-50%) rotate(180deg)}
+figure[data-kind="示意"] details.prac-sample:not([open]) > summary.ps-head,figure[data-kind="互動"] details.prac-sample:not([open]) > summary.ps-head{margin-bottom:0}
+figure[data-kind="示意"] details.prac-sample > summary.ps-head:hover::after,figure[data-kind="互動"] details.prac-sample > summary.ps-head:hover::after{color:var(--c-a2)}
+figure[data-kind="示意"] .ps-eyebrow,figure[data-kind="互動"] .ps-eyebrow{font-size:.7rem;letter-spacing:1.5px;color:var(--c-a2);font-weight:500;text-transform:uppercase}
+figure[data-kind="示意"] .ps-hint,figure[data-kind="互動"] .ps-hint{font-size:.72rem;color:var(--c-muted);line-height:1.6}
+figure[data-kind="示意"] .ps-block,figure[data-kind="互動"] .ps-block{margin-bottom:12px}
+figure[data-kind="示意"] .ps-block:last-child,figure[data-kind="互動"] .ps-block:last-child{margin-bottom:0}
+figure[data-kind="示意"] .ps-label,figure[data-kind="互動"] .ps-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.72rem;color:var(--c-text);font-weight:500;letter-spacing:.5px;margin-bottom:6px}
+figure[data-kind="示意"] .ps-label-tag,figure[data-kind="互動"] .ps-label-tag{font-size:.7rem;color:var(--c-muted);border:1px solid var(--c-border);padding:1px 8px;border-radius:99px;font-weight:400;letter-spacing:.5px}
+figure[data-kind="示意"] .ps-material,figure[data-kind="互動"] .ps-material{background:var(--c-surface);border-radius:var(--radius-sm);padding:12px 14px;font-size:.8rem;line-height:1.75;color:var(--c-text);white-space:pre-wrap}
+figure[data-kind="示意"] .ps-prompt,figure[data-kind="互動"] .ps-prompt{background:#344552;color:#eef3f9;font-family:ui-monospace,'SF Mono',Menlo,monospace;padding:14px 72px 14px 16px;border-radius:var(--radius-sm);font-size:.8rem;line-height:1.7;white-space:pre-wrap;overflow-x:auto;position:relative}
+figure[data-kind="示意"] .copy-btn,figure[data-kind="互動"] .copy-btn{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.08);color:#eef3f9;border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:3px 10px;font-size:.7rem;letter-spacing:.5px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .15s}
+figure[data-kind="示意"] .copy-btn:hover,figure[data-kind="互動"] .copy-btn:hover{background:rgba(255,255,255,.15)}
+figure[data-kind="示意"] .copy-btn.copied,figure[data-kind="互動"] .copy-btn.copied{background:var(--c-a2);color:#fff;border-color:var(--c-a2)}
+figure[data-kind="示意"] .ps-expect,figure[data-kind="互動"] .ps-expect{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:12px 14px;font-size:.8rem;line-height:1.75;color:var(--c-muted)}
+figure[data-kind="示意"] .ps-expect strong,figure[data-kind="互動"] .ps-expect strong{color:var(--c-text);font-weight:500}
+figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a2:#37528c;--c-a3:#2a6b5e;--radius-sm:3px;--content-w:780px}
+figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
+figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8;word-break:break-word}
+figure[data-kind="示意"] .progress-fill,figure[data-kind="互動"] .progress-fill{height:100%;background:var(--c-text);width:0%;transition:width .1s;opacity:.75}
+figure[data-kind="示意"] .sdot,figure[data-kind="互動"] .sdot{width:6px;height:6px;border-radius:50%;background:var(--c-border);cursor:pointer;transition:background .3s ease,transform .3s ease;border:none;padding:0}
+figure[data-kind="示意"] .sdot.active,figure[data-kind="互動"] .sdot.active{background:var(--c-a1);transform:scale(1.5)}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
+figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text)}
+figure[data-kind="示意"] .outcomes-label,figure[data-kind="互動"] .outcomes-label{font-size:.73rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
+figure[data-kind="示意"] .outcome-item,figure[data-kind="互動"] .outcome-item{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--c-text)}
+figure[data-kind="示意"] .outcome-dot,figure[data-kind="互動"] .outcome-dot{width:5px;height:5px;border-radius:50%;background:var(--c-a1);margin-top:8px;flex-shrink:0}
+figure[data-kind="示意"] .lesson-section,figure[data-kind="互動"] .lesson-section{margin-bottom:72px;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+figure[data-kind="示意"] .lesson-section.visible,figure[data-kind="互動"] .lesson-section.visible{opacity:1;transform:translateY(0)}
+figure[data-kind="示意"] .section-heading,figure[data-kind="互動"] .section-heading{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:20px;line-height:1.4;letter-spacing:-.005em}
+figure[data-kind="示意"] em,figure[data-kind="互動"] em{font-style:normal;color:var(--c-text)}
+figure[data-kind="示意"] .compare-card,figure[data-kind="互動"] .compare-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 22px}
+figure[data-kind="示意"] .cc-label,figure[data-kind="互動"] .cc-label{font-size:.68rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:6px}
+figure[data-kind="示意"] .cc-title,figure[data-kind="互動"] .cc-title{font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;color:var(--c-text);margin-bottom:10px}
+figure[data-kind="示意"] .cc-list,figure[data-kind="互動"] .cc-list{display:flex;flex-direction:column;gap:5px}
+figure[data-kind="示意"] .cc-item,figure[data-kind="互動"] .cc-item{font-size:.8rem;color:var(--c-muted);display:flex;align-items:flex-start;gap:6px}
+figure[data-kind="示意"] .cc-item::before,figure[data-kind="互動"] .cc-item::before{content:'·';color:var(--c-a3);flex-shrink:0;font-size:1rem}
+figure[data-kind="示意"] .mini-prac,figure[data-kind="互動"] .mini-prac{background:#fcfdfe;border:1px solid var(--c-border);border-left:3px solid var(--c-a2);border-radius:var(--radius);padding:28px 30px;margin:32px 0}
+figure[data-kind="示意"] .mini-prac-head,figure[data-kind="互動"] .mini-prac-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+figure[data-kind="示意"] .mini-prac-eyebrow,figure[data-kind="互動"] .mini-prac-eyebrow{font-size:.68rem;letter-spacing:2px;color:var(--c-a2);font-weight:500;text-transform:uppercase}
+figure[data-kind="示意"] .mini-prac-time,figure[data-kind="互動"] .mini-prac-time{font-size:.7rem;color:var(--c-muted);border:1px solid var(--c-border);padding:2px 10px;border-radius:99px;background:var(--c-card)}
+figure[data-kind="示意"] .mini-prac-title,figure[data-kind="互動"] .mini-prac-title{font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:700;color:var(--c-text);margin-bottom:10px;line-height:1.5}
+figure[data-kind="示意"] .mini-prac-intro,figure[data-kind="互動"] .mini-prac-intro{font-size:.85rem;color:var(--c-muted);line-height:1.85;margin-bottom:18px}
+figure[data-kind="示意"] .mini-prac-steps,figure[data-kind="互動"] .mini-prac-steps{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+figure[data-kind="示意"] .mini-prac-step,figure[data-kind="互動"] .mini-prac-step{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;line-height:1.8;color:var(--c-text)}
+figure[data-kind="示意"] .mini-prac-step-num,figure[data-kind="互動"] .mini-prac-step-num{width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a2);font-size:.73rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'Shippori Mincho',serif}
+figure[data-kind="示意"] .mini-prac-output,figure[data-kind="互動"] .mini-prac-output{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:16px}
+figure[data-kind="示意"] .mini-prac-output-label,figure[data-kind="互動"] .mini-prac-output-label{font-size:.68rem;color:var(--c-a2);letter-spacing:1px;font-weight:500;margin-bottom:6px}
+figure[data-kind="示意"] .mini-prac-output-text,figure[data-kind="互動"] .mini-prac-output-text{font-size:.85rem;color:var(--c-text);line-height:1.75}
+figure[data-kind="示意"] .mini-prac-check,figure[data-kind="互動"] .mini-prac-check{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px dashed var(--c-border)}
+figure[data-kind="示意"] .mini-prac-check-label,figure[data-kind="互動"] .mini-prac-check-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1px;margin-bottom:4px;font-weight:500}
+figure[data-kind="示意"] .mini-prac-check label,figure[data-kind="互動"] .mini-prac-check label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer}
+figure[data-kind="示意"] .mini-prac-check input,figure[data-kind="互動"] .mini-prac-check input{margin-top:5px;accent-color:var(--c-a2);flex-shrink:0;cursor:pointer}
+figure[data-kind="示意"] .mini-prac-check input:checked ~ span,figure[data-kind="互動"] .mini-prac-check input:checked ~ span{color:var(--c-muted);text-decoration:line-through}
+figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
+figure[data-kind="示意"] .quiz-grid,figure[data-kind="互動"] .quiz-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:20px}
+figure[data-kind="示意"] .quiz-item,figure[data-kind="互動"] .quiz-item{background:#fcfdfe;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:16px 18px}
+figure[data-kind="示意"] .quiz-q,figure[data-kind="互動"] .quiz-q{font-size:.9rem;font-weight:700;color:var(--c-text);line-height:1.7;margin-bottom:12px}
+figure[data-kind="示意"] .quiz-q-num,figure[data-kind="互動"] .quiz-q-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a3);font-size:.72rem;font-weight:700;line-height:22px;text-align:center;margin-right:8px;font-family:'Shippori Mincho',serif}
+figure[data-kind="示意"] .quiz-options,figure[data-kind="互動"] .quiz-options{display:flex;flex-direction:column;gap:8px;margin-left:30px}
+figure[data-kind="示意"] .quiz-options label,figure[data-kind="互動"] .quiz-options label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer;padding:6px 10px;border-radius:var(--radius-sm);transition:background .15s}
+figure[data-kind="示意"] .quiz-options label:hover,figure[data-kind="互動"] .quiz-options label:hover{background:rgba(55,82,140,.06)}
+figure[data-kind="示意"] .quiz-options input,figure[data-kind="互動"] .quiz-options input{margin-top:4px;accent-color:var(--c-a3);flex-shrink:0;cursor:pointer}
+figure[data-kind="示意"] .quiz-item.answered label[data-pick="correct"],figure[data-kind="互動"] .quiz-item.answered label[data-pick="correct"]{background:rgba(55,82,140,.12);color:#37528c;font-weight:500}
+figure[data-kind="示意"] .quiz-item.answered label[data-pick="wrong"],figure[data-kind="互動"] .quiz-item.answered label[data-pick="wrong"]{background:rgba(180,80,60,.08);color:#b44040;text-decoration:line-through}
+figure[data-kind="示意"] .quiz-explain,figure[data-kind="互動"] .quiz-explain{margin-top:10px;margin-left:30px;padding:10px 14px;background:rgba(55,82,140,.06);border-left:2px solid var(--c-a3);border-radius:var(--radius-sm);font-size:.8rem;line-height:1.75;color:var(--c-text);display:none}
+figure[data-kind="示意"] .quiz-item.answered .quiz-explain,figure[data-kind="互動"] .quiz-item.answered .quiz-explain{display:block}</style>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('gen-ai-140h_prefs_v1')||'{}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}catch(e){}})()</script>
 </head>
 <body>
 <style id="_gs">
@@ -154,79 +735,32 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </div>
 <script>
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
-
 <a href="#main" class="skip-link">跳至主要內容</a>
-<header class="topbar">
-  <a href="https://skypai0326.github.io/courses/index.html" class="logo">弄一下工作室</a>
-  <div class="topbar-divider"></div>
-  <span class="topbar-sub">生成式AI職訓實務應用班</span>
-  <div class="spacer"></div>
-  <span class="topbar-tag">CH 3-3 · 2h</span>
-</header>
-<div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
-
-<nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
-
-<div class="lesson-hero" id="main">
-  <a href="../index.html" class="back-link"><span aria-hidden="true">←</span> 返回課程總覽</a>
-  <div class="hero-meta">
-    <span class="hero-part">PART 3 · 把資料變成流程</span>
-    <div class="hero-divider-v"></div>
-    <span class="hero-num" data-duration="2h">CH 3-3 · 2h</span>
-  <div class="hero-num-self">課堂 2h · 自學 1h</div>
-  </div>
-  <h1 class="lesson-title">表單、自動化工具與 Webhook 基礎</h1>
-  <p class="lesson-tagline">自動化不是黑魔法，而是把你每次手動做的步驟告訴一個工具，讓它幫你重複執行。這節課拆解 Make 和 n8n 的核心邏輯，以及讓流程自動觸發的關鍵概念：Webhook。</p>
-  <div class="outcomes">
-    <div class="outcomes-label">學習成果 · OUTCOMES</div>
-    <div class="outcome-item"><div class="outcome-dot"></div>理解觸發 <span aria-hidden="true">→</span> 處理 <span aria-hidden="true">→</span> 輸出的自動化三段結構</div>
-    <div class="outcome-item"><div class="outcome-dot"></div>能說明 Webhook 的工作原理，並在實際流程中正確使用</div>
-    <div class="outcome-item"><div class="outcome-dot"></div>能在 Make / n8n 中設計最小可行的 AI 自動化鏈</div>
-  </div>
+<header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第三章 · 3-3</span></header>
+<main data-正文="" id="main"><p data-kind="導言">PART 3 · 把資料變成流程
+</p><p data-kind="導言">CH 3-3 · 2h
+</p><p data-kind="導言">課堂 2h · 自學 1h</p><h1>表單、自動化工具與 Webhook 基礎</h1><p data-kind="導言">自動化不是黑魔法，而是把你每次手動做的步驟告訴一個工具，讓它幫你重複執行。這節課拆解 Make 和 n8n 的核心邏輯，以及讓流程自動觸發的關鍵概念：Webhook。</p><figure data-kind="示意"><div class="outcomes">
+<div class="outcomes-label">學習成果 · OUTCOMES</div>
+<div class="outcome-item"><div class="outcome-dot"></div>理解觸發 <span aria-hidden="true">→</span> 處理 <span aria-hidden="true">→</span> 輸出的自動化三段結構</div>
+<div class="outcome-item"><div class="outcome-dot"></div>能說明 Webhook 的工作原理，並在實際流程中正確使用</div>
+<div class="outcome-item"><div class="outcome-dot"></div>能在 Make / n8n 中設計最小可行的 AI 自動化鏈</div>
+</div></figure><figure data-kind="示意"><div class="ch-bridge">
+<div class="ch-bridge-item recap">
+<div class="cb-eyebrow">RECAP · 上一節帶走的</div>
+<div class="cb-text">結構化工作流讓重複任務變得可預測、可交接——從此不再靠記憶驅動，流程本身承載了知識。</div>
 </div>
-
-<div class="ch-bridge">
-  <div class="ch-bridge-item recap">
-    <div class="cb-eyebrow">RECAP · 上一節帶走的</div>
-    <div class="cb-text">結構化工作流讓重複任務變得可預測、可交接——從此不再靠記憶驅動，流程本身承載了知識。</div>
-  </div>
-  <div class="ch-bridge-item preview">
-    <div class="cb-eyebrow">PREVIEW · 這節解決什麼</div>
-    <div class="cb-text">自動化不是黑魔法，就是把手動步驟告訴工具讓它重複執行。這節拆解 Make / n8n 核心邏輯與讓流程自動觸發的 Webhook 概念。</div>
-  </div>
+<div class="ch-bridge-item preview">
+<div class="cb-eyebrow">PREVIEW · 這節解決什麼</div>
+<div class="cb-text">自動化不是黑魔法，就是把手動步驟告訴工具讓它重複執行。這節拆解 Make / n8n 核心邏輯與讓流程自動觸發的 Webhook 概念。</div>
 </div>
-
-<div class="lesson-body">
-
-  <!-- ▼▼▼ 引導主線（照著做）· 2026-05 新增 ▼▼▼ -->
-  <section class="lesson-section" id="sec-guided">
-    <div class="section-eyebrow">GUIDED · 45 分鐘照著做主線</div>
-    <h2 class="section-heading">先跟著做一遍：<em>把 5 筆表單回應，用 AI 變成一張結構化摘要表</em></h2>
-    <p class="body-text">第一次碰自動化，不用先把 Make、n8n、Webhook 全部弄懂。自動化鏈裡最核心的一段，是「資料進來 → AI 處理 → 結果出去」中間那個 <strong>AI 處理</strong>。這條主線只練這一段：把一份 Google 表單收回來的回應，用一套固定 Prompt 變成可以直接貼回試算表的摘要表。整段純粹貼文字進 AI、不用打開 Make，45 分鐘做完，你就握住了自動化鏈裡最關鍵的零件。<strong>先把這條主線走完</strong>；做完還想多練，再往下走「進階練習池」——那裡有表單結構、Make / n8n 流程邏輯、Webhook 概念、情境演練和課堂作業的完整內容。主線和練習池是同一主題的不同深度，主線是正式入門路徑，練習池是自選加練。</p>
-  <div class="case-check" data-mp="ch3-3-walkaway">
-      <span class="case-check-label">本節結束前你會帶走</span>
-      <label><input type="checkbox"><span>一張 Make / n8n 流程圖（3-5 個節點），含「觸發 → AI → 輸出」三段。</span></label>
-      <label><input type="checkbox"><span>能說明 Webhook 是什麼、什麼情境下會用到（不需要會寫程式）。</span></label>
-      <label><input type="checkbox"><span>至少一個自家工作場景的自動化雛形，記下哪一段可以省人力。</span></label>
-    </div>
-
-
-    <hr class="section-rule">
-
-    <div class="section-eyebrow">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</div>
-    <h2 class="section-heading">家瑜的麻煩</h2>
-    <p class="body-text" style="padding:14px 18px;background:var(--c-card);border-left:3px solid var(--c-a3);border-radius:var(--radius-sm);font-size:.88rem;line-height:1.9"><strong>家瑜，29 歲，社區大學的活動行政專員。</strong>她用 Google 表單收「假日工作坊回饋」，每場活動結束都會湧進幾十筆回應。主管每場只想看一頁摘要：每位學員的<strong>滿意度級別、主要建議、是否需要後續聯繫</strong>。家瑜現在的做法是把 Google Sheets 一列一列讀過、自己歸納，一場 30 筆要花掉一個下午。她聽說可以「自動化」，但一打開 Make 就被一堆節點嚇退。</p>
-    <p class="body-text">今天你就是家瑜。你要把自動化鏈最核心的「AI 處理」這一段先單獨練會：拿一份表單回應，用 AI 一次跑成結構化摘要表，並學會檢查 AI 有沒有漏看、有沒有捏造。<strong>本主線素材</strong>就在 STEP 2 下方（5 筆表單回應，直接複製即可，不需下載檔案）。</p>
-
-    <hr class="section-rule">
-
-    <div class="section-eyebrow">照著做主線 · STEP 2 / 5 · 看示範（10 分鐘）</div>
-    <h2 class="section-heading">先看素材與成品，認得「摘要表長什麼樣」</h2>
-    <p class="body-text">動手前先看一次。下面先給本主線的素材——一份 5 筆的表單回應；再給把它貼進 AI、用 STEP 3 主版 Prompt 跑出來的<strong>預期範例</strong>。先認得成品該長什麼樣，等一下自己跑才知道對不對。</p>
-    <div class="prac-sample">
-      <div class="ps-block">
-        <div class="ps-label">本主線素材 · 假日工作坊回饋表單回應（5 筆）<span class="ps-label-tag">STEP 4 複製這段</span></div>
-        <div class="ps-material">## 假日工作坊回饋（Google 表單匯出，5 筆）
+</div></figure><p data-kind="眉標">GUIDED · 45 分鐘照著做主線</p><h2>先跟著做一遍：<em>把 5 筆表單回應，用 AI 變成一張結構化摘要表</em></h2><p>第一次碰自動化，不用先把 Make、n8n、Webhook 全部弄懂。自動化鏈裡最核心的一段，是「資料進來 → AI 處理 → 結果出去」中間那個 <strong>AI 處理</strong>。這條主線只練這一段：把一份 Google 表單收回來的回應，用一套固定 Prompt 變成可以直接貼回試算表的摘要表。整段純粹貼文字進 AI、不用打開 Make，45 分鐘做完，你就握住了自動化鏈裡最關鍵的零件。<strong>先把這條主線走完</strong>；做完還想多練，再往下走「進階練習池」——那裡有表單結構、Make / n8n 流程邏輯、Webhook 概念、情境演練和課堂作業的完整內容。主線和練習池是同一主題的不同深度，主線是正式入門路徑，練習池是自選加練。</p><figure data-kind="示意"><div class="case-check" data-mp="ch3-3-walkaway">
+<span class="case-check-label">本節結束前你會帶走</span>
+<label><input type="checkbox"/><span>一張 Make / n8n 流程圖（3-5 個節點），含「觸發 → AI → 輸出」三段。</span></label>
+<label><input type="checkbox"/><span>能說明 Webhook 是什麼、什麼情境下會用到（不需要會寫程式）。</span></label>
+<label><input type="checkbox"/><span>至少一個自家工作場景的自動化雛形，記下哪一段可以省人力。</span></label>
+</div></figure><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>家瑜的麻煩</h2><p><strong>家瑜，29 歲，社區大學的活動行政專員。</strong>她用 Google 表單收「假日工作坊回饋」，每場活動結束都會湧進幾十筆回應。主管每場只想看一頁摘要：每位學員的<strong>滿意度級別、主要建議、是否需要後續聯繫</strong>。家瑜現在的做法是把 Google Sheets 一列一列讀過、自己歸納，一場 30 筆要花掉一個下午。她聽說可以「自動化」，但一打開 Make 就被一堆節點嚇退。</p><p>今天你就是家瑜。你要把自動化鏈最核心的「AI 處理」這一段先單獨練會：拿一份表單回應，用 AI 一次跑成結構化摘要表，並學會檢查 AI 有沒有漏看、有沒有捏造。<strong>本主線素材</strong>就在 STEP 2 下方（5 筆表單回應，直接複製即可，不需下載檔案）。</p><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看示範（10 分鐘）</p><h2>先看素材與成品，認得「摘要表長什麼樣」</h2><p>動手前先看一次。下面先給本主線的素材——一份 5 筆的表單回應；再給把它貼進 AI、用 STEP 3 主版 Prompt 跑出來的<strong>預期範例</strong>。先認得成品該長什麼樣，等一下自己跑才知道對不對。</p><figure data-kind="示意"><div class="ps-block">
+<div class="ps-label">本主線素材 · 假日工作坊回饋表單回應（5 筆）<span class="ps-label-tag">STEP 4 複製這段</span></div>
+<div class="ps-material">## 假日工作坊回饋（Google 表單匯出，5 筆）
 欄位：時間戳記 / 姓名 / 整體滿意度(1-5) / 最有收穫的部分 / 建議 / 聯絡方式
 
 1. 2026/05/03 14:22 ｜ 林佩蓁 ｜ 5 ｜ 講師示範環節 ｜ 場地冷氣太強，希望下次調整 ｜ peichen.lin@example.com
@@ -234,32 +768,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 3. 2026/05/03 14:31 ｜ 吳家蓉 ｜ 2 ｜ （未填）｜ 報名時寫的內容跟實際落差大，想了解能不能補課 ｜ chiajung.wu@example.com
 4. 2026/05/03 14:40 ｜ 陳柏宇 ｜ 5 ｜ 實作練習 ｜ 沒有建議，整體很好 ｜ （未填）
 5. 2026/05/03 14:52 ｜ 張曉雯 ｜ 1 ｜ （未填）｜ 講師遲到 20 分鐘，希望主辦單位說明並給補償方案 ｜ hsiaowen.chang@example.com</div>
-      </div>
-      <div class="ps-block">
-        <div class="ps-expect"><strong>預期範例（成品該長什麼樣，供 STEP 5 對照）</strong><br><br>
-        本批共讀進 <strong>5 筆</strong>回應；平均滿意度 <strong>3.4</strong>；需後續聯繫 <strong>2 筆</strong><br><br>
-        | 姓名 | 滿意度級別 | 主要建議 | 需後續聯繫 |<br>
-        | 林佩蓁 | 高（5）| 場地冷氣太強，建議調整 | 否 |<br>
-        | 黃志明 | 高（4）| 動手環節時間不足，建議延長 | 否 |<br>
-        | 吳家蓉 | 低（2）| 課程內容與報名描述落差，詢問補課 | 是 |<br>
-        | 陳柏宇 | 高（5）| 無建議 | 否 |<br>
-        | 張曉雯 | 低（1）| 講師遲到，要求說明與補償 | 是 |<br><br>
-        滿意度級別對照：1–2 低、3 中、4–5 高。<br>
-        「需後續聯繫」判定：滿意度 ≤ 2，或建議內含投訴／要求回覆／要求補償。<br>
-        我判定需後續聯繫共 <strong>2 筆</strong>（吳家蓉、張曉雯）。</div>
-      </div>
-    </div>
-    <p class="body-text"><strong>看懂這份範例的關鍵：</strong>注意第一行「讀進 5 筆、平均 3.4、需聯繫 2 筆」——這是 Prompt 強制 AI 自報的數字。等一下你跑完，第一眼就看這行：如果讀進不是 5 筆，代表 AI 漏看了回應；如果需聯繫不是 2 筆，代表它判斷標準跑掉了。第 3、5 筆是故意埋的「低分＋含投訴」回應，AI 該標「需後續聯繫＝是」，不能因為對方沒填聯絡方式（第 5 筆有填、其它情況也可能沒填）就漏標——判定看的是滿意度與建議內容，不是有沒有留 Email。</p>
-
-    <hr class="section-rule">
-
-    <div class="section-eyebrow">照著做主線 · STEP 3 / 5 · 認識主版 Prompt（5 分鐘）</div>
-    <h2 class="section-heading">主版摘要 Prompt（直接複製，不用改）</h2>
-    <p class="body-text">這套 Prompt 由 5 個骨架組成：角色、資料、任務、輸出、驗證。你不用自填，直接按「複製」就能用。先看完整版，再看下方「為何這樣寫」。</p>
-    <div class="prac-sample">
-      <div class="ps-block">
-        <div class="ps-label">主版 Prompt · 表單回應摘要表<span class="ps-label-tag">骨架：角色＋資料＋任務＋輸出＋驗證</span></div>
-        <div class="ps-prompt">【角色】你是活動行政助理，專長把表單回饋整理成主管一頁能看完的摘要表。
+</div></figure><p data-kind="範例"><strong>預期範例（成品該長什麼樣，供 STEP 5 對照）</strong><br/><br/>
+        本批共讀進 <strong>5 筆</strong>回應；平均滿意度 <strong>3.4</strong>；需後續聯繫 <strong>2 筆</strong><br/><br/>
+        | 姓名 | 滿意度級別 | 主要建議 | 需後續聯繫 |<br/>
+        | 林佩蓁 | 高（5）| 場地冷氣太強，建議調整 | 否 |<br/>
+        | 黃志明 | 高（4）| 動手環節時間不足，建議延長 | 否 |<br/>
+        | 吳家蓉 | 低（2）| 課程內容與報名描述落差，詢問補課 | 是 |<br/>
+        | 陳柏宇 | 高（5）| 無建議 | 否 |<br/>
+        | 張曉雯 | 低（1）| 講師遲到，要求說明與補償 | 是 |<br/><br/>
+        滿意度級別對照：1–2 低、3 中、4–5 高。<br/>
+        「需後續聯繫」判定：滿意度 ≤ 2，或建議內含投訴／要求回覆／要求補償。<br/>
+        我判定需後續聯繫共 <strong>2 筆</strong>（吳家蓉、張曉雯）。</p><p><strong>看懂這份範例的關鍵：</strong>注意第一行「讀進 5 筆、平均 3.4、需聯繫 2 筆」——這是 Prompt 強制 AI 自報的數字。等一下你跑完，第一眼就看這行：如果讀進不是 5 筆，代表 AI 漏看了回應；如果需聯繫不是 2 筆，代表它判斷標準跑掉了。第 3、5 筆是故意埋的「低分＋含投訴」回應，AI 該標「需後續聯繫＝是」，不能因為對方沒填聯絡方式（第 5 筆有填、其它情況也可能沒填）就漏標——判定看的是滿意度與建議內容，不是有沒有留 Email。</p><p data-kind="眉標">照著做主線 · STEP 3 / 5 · 認識主版 Prompt（5 分鐘）</p><h2>主版摘要 Prompt（直接複製，不用改）</h2><p>這套 Prompt 由 5 個骨架組成：角色、資料、任務、輸出、驗證。你不用自填，直接按「複製」就能用。先看完整版，再看下方「為何這樣寫」。</p><p data-kind="範例">主版 Prompt · 表單回應摘要表骨架：角色＋資料＋任務＋輸出＋驗證</p><pre data-kind="複製">【角色】你是活動行政助理，專長把表單回饋整理成主管一頁能看完的摘要表。
 
 【資料】以下是一份 Google 表單匯出的工作坊回饋，每列一筆回應，欄位為 時間戳記 / 姓名 / 整體滿意度(1-5) / 最有收穫的部分 / 建議 / 聯絡方式：
 
@@ -276,160 +795,51 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 接著輸出 Markdown 表格，欄位為 姓名 | 滿意度級別 | 主要建議 | 需後續聯繫
 不要捏造表單沒有的資訊；資料沒寫的就標「未提供」或「無建議」。
 
-【驗證要求】最後補一行：我判定需後續聯繫共 ? 筆，分別是 ?（列出姓名）。<button class="copy-btn" type="button" aria-label="複製主版 Prompt 到剪貼簿">複製</button></div>
-      </div>
-      <div class="ps-block">
-        <div class="ps-expect"><strong>為何這樣寫：</strong><br>
-        · <strong>角色</strong>讓 AI 進入「行政助理」視角，輸出會更貼近「主管要看的摘要」，而不是泛泛的條列。<br>
-        · <strong>任務第 4 點是關鍵</strong>：把「需後續聯繫」的判定寫成明確規則（滿意度 ≤ 2 或建議含投訴類字眼），AI 才不會憑感覺亂標，也不會因為對方沒留 Email 就漏掉該追的人。<br>
-        · <strong>驗證要求</strong>強制 AI 自報「需聯繫幾筆、是哪幾位」，你才能一眼對照預期範例，檢查它判斷標準有沒有跑掉。這就是自動化鏈裡讓 AI 處理段「結果可被驗證」的設計。</div>
-      </div>
-    </div>
-
-    <hr class="section-rule">
-
-    <div class="section-eyebrow">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</div>
-    <h2 class="section-heading">跟著這 5 步跑一次</h2>
-    <div class="mini-prac-steps">
-      <div class="mini-prac-step"><span class="mini-prac-step-num">1</span><span><strong>複製素材。</strong>把 STEP 2 上方那段 5 筆表單回應整段選取、複製。</span></div>
-      <div class="mini-prac-step"><span class="mini-prac-step-num">2</span><span><strong>打開 AI 工具開新對話。</strong>ChatGPT、Gemini、Copilot、Claude.ai 的免費版都可以，開一個新對話視窗。</span></div>
-      <div class="mini-prac-step"><span class="mini-prac-step-num">3</span><span><strong>貼上主版 Prompt 與素材。</strong>複製 STEP 3 的主版 Prompt 貼進 AI，把裡面的 <code>[貼上上方 5 筆表單回應]</code> 換成你剛複製的素材，送出。</span></div>
-      <div class="mini-prac-step"><span class="mini-prac-step-num">4</span><span><strong>看輸出的第一行。</strong>AI 應該說「讀進 5 筆、平均滿意度 3.4、需後續聯繫 2 筆」。如果數字不一樣，先別急，到 STEP 5 用檢查表找出問題再重跑。</span></div>
-      <div class="mini-prac-step"><span class="mini-prac-step-num">5</span><span><strong>存下摘要表。</strong>把 AI 給的 Markdown 表格複製到記事本或試算表。這就是「AI 處理」這一段的產出——在真實的 Make / n8n 流程裡，它會被自動寫回試算表。</span></div>
-    </div>
-    <p class="body-text"><strong>免費版提醒：</strong>這份素材只有 5 筆、約 300 字，所有主流免費版 AI 都放得下，全程貼文字、免上傳檔案。真實表單一場可能幾十筆，分批貼上、或之後接到 Make / n8n 由流程自動逐筆送，都可以——主線先把單批跑通就好。</p>
-
-    <hr class="section-rule">
-
-    <div class="section-eyebrow">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</div>
-    <h2 class="section-heading">離開前對照預期範例打 4 個勾</h2>
-    <p class="body-text">AI 的摘要表看起來再整齊，都要驗。把你的輸出和 STEP 2 的<strong>預期範例</strong>逐項比對，下面 4 項全部確認過，今天的主線才算完成。對不上的，回 STEP 4 重跑一次。</p>
-    <div class="mini-prac-check">
-      <span class="mini-prac-check-label">對照預期範例檢查表</span>
-      <label><input type="checkbox"><span><strong>總筆數</strong>：AI 第一行有沒有說「讀進 5 筆」？少於 5 代表它漏看了回應，對不上預期範例。</span></label>
-      <label><input type="checkbox"><span><strong>平均滿意度</strong>：AI 報的平均滿意度應為 <strong>3.4</strong>（5＋4＋2＋5＋1＝17，÷5）。對不上代表它算錯或漏算某筆分數。</span></label>
-      <label><input type="checkbox"><span><strong>需後續聯繫筆數</strong>：應為 <strong>2 筆，分別是吳家蓉、張曉雯</strong>。和預期範例一致才算對。多標、少標都代表判定規則跑掉了。</span></label>
-      <label><input type="checkbox"><span><strong>沒有捏造</strong>：對照預期範例，AI 有沒有冒出表單沒寫的細節（補課的具體安排、補償的金額、聯絡時間）？「最有收穫的部分」欄為空的兩筆（吳家蓉、張曉雯）有沒有被硬填內容？表單沒寫的就不該出現。</span></label>
-    </div>
-    <p class="body-text">4 個勾全打完，你已經把自動化鏈裡最核心的「AI 處理」段練會了。想再多練——往下走「進階練習池」：那裡有表單的資料結構、Make / n8n 的三段流程邏輯、Webhook 概念與除錯、兩個情境演練和一份課堂作業，把這段「AI 處理」接上觸發與輸出，組成一條真正的自動化鏈。</p>
-  </section>
-  <!-- ▲▲▲ 引導主線結束 ▲▲▲ -->
-
-  <hr class="section-rule">
-
-  <section class="lesson-section">
-    <div class="section-eyebrow">PRACTICE POOL · 進階練習池</div>
-    <h2 class="section-heading">完成主線後的自選加練區</h2>
-    <p class="body-text">下面是這個單元的完整講解與練習：表單的資料結構、Make / n8n 的流程邏輯、Webhook 的工作原理與除錯、兩個 Webhook 情境演練，以及迷你練習與一份課堂作業。主線只帶你練「AI 處理」這一段，這裡讓你把觸發、處理、輸出三段串成完整的自動化鏈。挑有興趣的做，不必全做。</p>
-  </section>
-
-  <hr class="section-rule">
-
-  <section class="lesson-section" id="sec-0">
-    <div class="section-eyebrow">(01) · Form Data</div>
-    <h2 class="section-heading">Google 表單的資料結構：<em>自動化的起點</em></h2>
-    <p class="body-text">Google 表單是自動化流程最常見的觸發起點——免費、熟悉、不需要寫程式。理解表單怎麼存資料，才能知道自動化工具怎麼接它。</p>
-    <div class="concept-grid">
-      <div class="concept-card">
-        <div class="concept-card-num">結構 01</div>
-        <div class="concept-card-title">表單 <span aria-hidden="true">→</span> 試算表</div>
-        <div class="concept-card-desc">每次提交在 Google Sheets 新增一列，欄位名稱就是表單的題目。這是自動化工具讀取資料的標準入口。</div>
-      </div>
-      <div class="concept-card">
-        <div class="concept-card-num">結構 02</div>
-        <div class="concept-card-title">時間戳記</div>
-        <div class="concept-card-desc">每筆紀錄都有自動生成的提交時間，是觸發自動化的判斷依據——「新資料出現」就從這裡判斷。</div>
-      </div>
-      <div class="concept-card">
-        <div class="concept-card-num">結構 03</div>
-        <div class="concept-card-title">欄位格式</div>
-        <div class="concept-card-desc">短答案 <span aria-hidden="true">→</span> 文字；選擇題 <span aria-hidden="true">→</span> 固定選項值（注意 AI 清理時的一致性）；評分 <span aria-hidden="true">→</span> 數字。格式決定後續處理方式。</div>
-      </div>
-      <div class="concept-card">
-        <div class="concept-card-num">結構 04</div>
-        <div class="concept-card-title">觸發時機</div>
-        <div class="concept-card-desc">「收到新提交」是最常用的觸發條件；也可以用「試算表有新列」觸發，彈性更高。</div>
-      </div>
-    </div>
-    <div class="callout key">
-      <span class="callout-icon">◆</span>
-      <div class="callout-body"><strong>選擇自動化入口的原則：</strong>用你最常用、最熟悉的格式當輸入。Google Sheets 是絕大多數零代碼自動化的最佳起點。</div>
-    </div>
-  </section>
-
-  <hr class="section-rule">
-
-  <section class="lesson-section" id="sec-1">
-    <div class="section-eyebrow">(02) · Make and n8n</div>
-    <h2 class="section-heading">Make / n8n 的流程邏輯：<em>三步驟就能理解</em></h2>
-    <p class="body-text">Make 和 n8n 這類工具的核心邏輯非常一致——無論介面怎麼設計，所有流程都可以用同一個框架理解。掌握這個框架，任何自動化工具都能快速上手。</p>
-    <div class="step-flow">
-      <div class="step-item">
-        <div class="step-label">觸發 · TRIGGER</div>
-        <div class="step-title">什麼事件讓流程開始？</div>
-        <div class="step-desc">每條流程都從一個觸發事件開始，沒有觸發就不會執行。</div>
-        <div class="step-example">Google 表單新提交 / 定時排程 / Webhook 收到資料 / Email 收到信</div>
-      </div>
-      <div class="step-item">
-        <div class="step-label">處理 · ACTION</div>
-        <div class="step-title">要做什麼動作？</div>
-        <div class="step-desc">觸發後執行的一個或多個動作，可以串接、可以加條件判斷。</div>
-        <div class="step-example">呼叫 AI API / 讀取試算表 / 發送 Email / 格式轉換 / 條件判斷</div>
-      </div>
-      <div class="step-item">
-        <div class="step-label">輸出 · OUTPUT</div>
-        <div class="step-title">結果放哪？</div>
-        <div class="step-desc">處理完成後，把結果送到目的地或觸發下一個動作。</div>
-        <div class="step-example">寫回試算表 / 發送 Slack / 寄 Email / 觸發另一條流程</div>
-      </div>
-    </div>
-    <div class="compare-grid">
-      <div class="compare-card highlight">
-        <div class="cc-label">Make.com 特色</div>
-        <div class="cc-title">適合初學者的視覺化工具</div>
-        <div class="cc-list">
-          <div class="cc-item">視覺化模組連接，直覺易懂</div>
-          <div class="cc-item">適合無程式基礎的初學者</div>
-          <div class="cc-item">有豐富的 app 連接器（1000+）</div>
-          <div class="cc-item">付費版功能較完整</div>
-        </div>
-      </div>
-      <div class="compare-card">
-        <div class="cc-label">n8n 特色</div>
-        <div class="cc-title">開源彈性高的自架工具</div>
-        <div class="cc-list">
-          <div class="cc-item">開源可自架，完全掌控資料</div>
-          <div class="cc-item">程式碼節點彈性高</div>
-          <div class="cc-item">可免費自架，無限執行次數</div>
-          <div class="cc-item">社群模板豐富</div>
-        </div>
-      </div>
-    </div>
-    <div class="callout tip">
-      <span class="callout-icon">✦</span>
-      <div class="callout-body"><strong>初學者建議先用 Make.com，</strong>因為視覺化拖拉比較直觀。有 IT 基礎或想自架的人考慮 n8n。兩者的流程邏輯幾乎一樣，學會一個就很容易轉換。</div>
-    </div>
-
-    <div class="mini-prac" data-mp="ch3-3-mp1">
-      <div class="mini-prac-head">
-        <span class="mini-prac-eyebrow">迷你練習 1</span>
-        <span class="mini-prac-time">約 10 分鐘</span>
-      </div>
-      <div class="mini-prac-title">畫一條最小可行的 AI 自動化鏈草圖</div>
-      <p class="mini-prac-intro">在還沒打開 Make / n8n 之前，先用紙筆或白板把「觸發 <span aria-hidden="true">→</span> 處理 <span aria-hidden="true">→</span> 輸出」三段畫成流程圖，逼自己想清楚每個節點是什麼。</p>
-      <div class="mini-prac-steps">
-        <div class="mini-prac-step"><span class="mini-prac-step-num">1</span><span>從 CH3-2 挑出的工作流任務出發，畫三個方框代表觸發、處理、輸出。</span></div>
-        <div class="mini-prac-step"><span class="mini-prac-step-num">2</span><span>每個方框寫一行：具體工具（例：Google 表單、OpenAI、Google Sheets）＋ 動作（新提交、分類、寫入）。</span></div>
-        <div class="mini-prac-step"><span class="mini-prac-step-num">3</span><span>在箭頭上標「傳遞什麼資料」（例：原始回饋文字 <span aria-hidden="true">→</span> 分類結果 JSON）。</span></div>
-      </div>
-      <details class="prac-sample" open>
-        <summary class="ps-head">
-          <span class="ps-eyebrow">範本素材</span>
-          <span class="ps-hint">接續 CH3-2 的「社群留言分類」任務，用下方情境讓 AI 幫你把三段流程節點寫成可貼的節點卡片清單，感受「畫圖前先寫清單」怎麼省掉在 Make 裡面反覆拖元件。</span>
-        </summary>
-        <div class="ps-block">
-          <div class="ps-label">原始素材 · 社群留言分類工作流情境（約 200 字）<span class="ps-label-tag">貼進 Prompt 最下方</span></div>
-          <div class="ps-material">## 任務
+【驗證要求】最後補一行：我判定需後續聯繫共 ? 筆，分別是 ?（列出姓名）。</pre><p data-kind="範例"><strong>為何這樣寫：</strong><br/>
+        · <strong>角色</strong>讓 AI 進入「行政助理」視角，輸出會更貼近「主管要看的摘要」，而不是泛泛的條列。<br/>
+        · <strong>任務第 4 點是關鍵</strong>：把「需後續聯繫」的判定寫成明確規則（滿意度 ≤ 2 或建議含投訴類字眼），AI 才不會憑感覺亂標，也不會因為對方沒留 Email 就漏掉該追的人。<br/>
+        · <strong>驗證要求</strong>強制 AI 自報「需聯繫幾筆、是哪幾位」，你才能一眼對照預期範例，檢查它判斷標準有沒有跑掉。這就是自動化鏈裡讓 AI 處理段「結果可被驗證」的設計。</p><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>複製素材。</h3><p>把 STEP 2 上方那段 5 筆表單回應整段選取、複製。</p></section><section data-kind="步驟" data-label="2"><h3>打開 AI 工具開新對話。</h3><p>ChatGPT、Gemini、Copilot、Claude.ai 的免費版都可以，開一個新對話視窗。</p></section><section data-kind="步驟" data-label="3"><h3>貼上主版 Prompt 與素材。</h3><p>複製 STEP 3 的主版 Prompt 貼進 AI，把裡面的 <code>[貼上上方 5 筆表單回應]</code> 換成你剛複製的素材，送出。</p></section><section data-kind="步驟" data-label="4"><h3>看輸出的第一行。</h3><p>AI 應該說「讀進 5 筆、平均滿意度 3.4、需後續聯繫 2 筆」。如果數字不一樣，先別急，到 STEP 5 用檢查表找出問題再重跑。</p></section><section data-kind="步驟" data-label="5"><h3>存下摘要表。</h3><p>把 AI 給的 Markdown 表格複製到記事本或試算表。這就是「AI 處理」這一段的產出——在真實的 Make / n8n 流程裡，它會被自動寫回試算表。</p></section><p><strong>免費版提醒：</strong>這份素材只有 5 筆、約 300 字，所有主流免費版 AI 都放得下，全程貼文字、免上傳檔案。真實表單一場可能幾十筆，分批貼上、或之後接到 Make / n8n 由流程自動逐筆送，都可以——主線先把單批跑通就好。</p><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</p><h2>離開前對照預期範例打 4 個勾</h2><p>AI 的摘要表看起來再整齊，都要驗。把你的輸出和 STEP 2 的<strong>預期範例</strong>逐項比對，下面 4 項全部確認過，今天的主線才算完成。對不上的，回 STEP 4 重跑一次。</p><figure data-kind="示意"><div class="mini-prac-check">
+<span class="mini-prac-check-label">對照預期範例檢查表</span>
+<label><input type="checkbox"/><span><strong>總筆數</strong>：AI 第一行有沒有說「讀進 5 筆」？少於 5 代表它漏看了回應，對不上預期範例。</span></label>
+<label><input type="checkbox"/><span><strong>平均滿意度</strong>：AI 報的平均滿意度應為 <strong>3.4</strong>（5＋4＋2＋5＋1＝17，÷5）。對不上代表它算錯或漏算某筆分數。</span></label>
+<label><input type="checkbox"/><span><strong>需後續聯繫筆數</strong>：應為 <strong>2 筆，分別是吳家蓉、張曉雯</strong>。和預期範例一致才算對。多標、少標都代表判定規則跑掉了。</span></label>
+<label><input type="checkbox"/><span><strong>沒有捏造</strong>：對照預期範例，AI 有沒有冒出表單沒寫的細節（補課的具體安排、補償的金額、聯絡時間）？「最有收穫的部分」欄為空的兩筆（吳家蓉、張曉雯）有沒有被硬填內容？表單沒寫的就不該出現。</span></label>
+</div></figure><p>4 個勾全打完，你已經把自動化鏈裡最核心的「AI 處理」段練會了。想再多練——往下走「進階練習池」：那裡有表單的資料結構、Make / n8n 的三段流程邏輯、Webhook 概念與除錯、兩個情境演練和一份課堂作業，把這段「AI 處理」接上觸發與輸出，組成一條真正的自動化鏈。</p><p data-kind="眉標">PRACTICE POOL · 進階練習池</p><h2>完成主線後的自選加練區</h2><p>下面是這個單元的完整講解與練習：表單的資料結構、Make / n8n 的流程邏輯、Webhook 的工作原理與除錯、兩個 Webhook 情境演練，以及迷你練習與一份課堂作業。主線只帶你練「AI 處理」這一段，這裡讓你把觸發、處理、輸出三段串成完整的自動化鏈。挑有興趣的做，不必全做。</p><p data-kind="眉標">(01) · Form Data</p><h2>Google 表單的資料結構：<em>自動化的起點</em></h2><p>Google 表單是自動化流程最常見的觸發起點——免費、熟悉、不需要寫程式。理解表單怎麼存資料，才能知道自動化工具怎麼接它。</p><h3>結構 01 表單 → 試算表</h3><p>每次提交在 Google Sheets 新增一列，欄位名稱就是表單的題目。這是自動化工具讀取資料的標準入口。</p><h3>結構 02 時間戳記</h3><p>每筆紀錄都有自動生成的提交時間，是觸發自動化的判斷依據——「新資料出現」就從這裡判斷。</p><h3>結構 03 欄位格式</h3><p>短答案 → 文字；選擇題 → 固定選項值（注意 AI 清理時的一致性）；評分 → 數字。格式決定後續處理方式。</p><h3>結構 04 觸發時機</h3><p>「收到新提交」是最常用的觸發條件；也可以用「試算表有新列」觸發，彈性更高。</p><section data-kind="重點"><p>◆
+</p><section data-kind="重點"><p><strong>選擇自動化入口的原則：</strong>用你最常用、最熟悉的格式當輸入。Google Sheets 是絕大多數零代碼自動化的最佳起點。</p></section></section><p data-kind="眉標">(02) · Make and n8n</p><h2>Make / n8n 的流程邏輯：<em>三步驟就能理解</em></h2><p>Make 和 n8n 這類工具的核心邏輯非常一致——無論介面怎麼設計，所有流程都可以用同一個框架理解。掌握這個框架，任何自動化工具都能快速上手。</p><section data-kind="步驟" data-label="6"><h3>觸發 · TRIGGER</h3><p>什麼事件讓流程開始？每條流程都從一個觸發事件開始，沒有觸發就不會執行。Google 表單新提交 / 定時排程 / Webhook 收到資料 / Email 收到信</p></section><section data-kind="步驟" data-label="7"><h3>處理 · ACTION</h3><p>要做什麼動作？觸發後執行的一個或多個動作，可以串接、可以加條件判斷。呼叫 AI API / 讀取試算表 / 發送 Email / 格式轉換 / 條件判斷</p></section><section data-kind="步驟" data-label="8"><h3>輸出 · OUTPUT</h3><p>結果放哪？處理完成後，把結果送到目的地或觸發下一個動作。寫回試算表 / 發送 Slack / 寄 Email / 觸發另一條流程</p></section><section data-kind="重點"><p>Make.com 特色</p><p>適合初學者的視覺化工具</p><figure data-kind="示意"><div class="cc-list">
+<div class="cc-item">視覺化模組連接，直覺易懂</div>
+<div class="cc-item">適合無程式基礎的初學者</div>
+<div class="cc-item">有豐富的 app 連接器（1000+）</div>
+<div class="cc-item">付費版功能較完整</div>
+</div></figure></section><figure data-kind="示意"><div class="compare-card">
+<div class="cc-label">n8n 特色</div>
+<div class="cc-title">開源彈性高的自架工具</div>
+<div class="cc-list">
+<div class="cc-item">開源可自架，完全掌控資料</div>
+<div class="cc-item">程式碼節點彈性高</div>
+<div class="cc-item">可免費自架，無限執行次數</div>
+<div class="cc-item">社群模板豐富</div>
+</div>
+</div></figure><section data-kind="重點"><p>✦
+</p><section data-kind="重點"><p><strong>初學者建議先用 Make.com，</strong>因為視覺化拖拉比較直觀。有 IT 基礎或想自架的人考慮 n8n。兩者的流程邏輯幾乎一樣，學會一個就很容易轉換。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch3-3-mp1">
+<div class="mini-prac-head">
+<span class="mini-prac-eyebrow">迷你練習 1</span>
+<span class="mini-prac-time">約 10 分鐘</span>
+</div>
+<div class="mini-prac-title">畫一條最小可行的 AI 自動化鏈草圖</div>
+<p class="mini-prac-intro">在還沒打開 Make / n8n 之前，先用紙筆或白板把「觸發 <span aria-hidden="true">→</span> 處理 <span aria-hidden="true">→</span> 輸出」三段畫成流程圖，逼自己想清楚每個節點是什麼。</p>
+<div class="mini-prac-steps">
+<div class="mini-prac-step"><span class="mini-prac-step-num">1</span><span>從 CH3-2 挑出的工作流任務出發，畫三個方框代表觸發、處理、輸出。</span></div>
+<div class="mini-prac-step"><span class="mini-prac-step-num">2</span><span>每個方框寫一行：具體工具（例：Google 表單、OpenAI、Google Sheets）＋ 動作（新提交、分類、寫入）。</span></div>
+<div class="mini-prac-step"><span class="mini-prac-step-num">3</span><span>在箭頭上標「傳遞什麼資料」（例：原始回饋文字 <span aria-hidden="true">→</span> 分類結果 JSON）。</span></div>
+</div>
+<details class="prac-sample" open="">
+<summary class="ps-head">
+<span class="ps-eyebrow">範本素材</span>
+<span class="ps-hint">接續 CH3-2 的「社群留言分類」任務，用下方情境讓 AI 幫你把三段流程節點寫成可貼的節點卡片清單，感受「畫圖前先寫清單」怎麼省掉在 Make 裡面反覆拖元件。</span>
+</summary>
+<div class="ps-block">
+<div class="ps-label">原始素材 · 社群留言分類工作流情境（約 200 字）<span class="ps-label-tag">貼進 Prompt 最下方</span></div>
+<div class="ps-material">## 任務
 每週一處理上週 Facebook 粉專留言，分類情緒與主題後寫回試算表，若客訴超標則通知主管。
 
 ## 輸入
@@ -446,10 +856,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 - 目的地：Google Sheets「已分類」分頁
 - 欄位對應：A=row_id, B=sentiment, C=topic, D=處理時間
 - 通知條件：complaint + product 合計比例 &gt; 20% → Slack 通知 #marketing-alerts 頻道</div>
-        </div>
-        <div class="ps-block">
-          <div class="ps-label">範例 Prompt · 三節點流程草圖節點卡清單<span class="ps-label-tag">可直接貼 ChatGPT / Claude</span></div>
-          <div class="ps-prompt">你是一位自動化流程顧問。請根據下方工作流情境，產出「觸發 → 處理 → 輸出」三節點的節點卡清單，讓我能直接拿去在 Make / n8n 拖元件。
+</div>
+<div class="ps-block">
+<div class="ps-label">範例 Prompt · 三節點流程草圖節點卡清單<span class="ps-label-tag">可直接貼 ChatGPT / Claude</span></div>
+<div class="ps-prompt">你是一位自動化流程顧問。請根據下方工作流情境，產出「觸發 → 處理 → 輸出」三節點的節點卡清單，讓我能直接拿去在 Make / n8n 拖元件。
 
 ## 輸出要求（Markdown 表格 + 箭頭標註）
 | 節點 | 工具 | 動作 | 關鍵設定 |
@@ -470,92 +880,52 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 ## 工作流情境如下：
 [貼上上方素材]
 
-<button class="copy-btn" type="button" aria-label="複製此範例 Prompt 到剪貼簿">複製</button></div>
-        </div>
-        <div class="ps-block">
-          <div class="ps-expect"><strong>預期輸出片段（供對照）</strong><br>| 觸發 | Google Sheets（Watch Rows）| 監聽「留言匯入」分頁新列 | 排程每週一 09:00，或列數變化觸發 |<br>| 處理 | OpenAI API（Chat Completion）| 對每筆呼叫分類 Prompt | model=gpt-4.1, temperature=0.2, 輸出 JSON |<br>| 輸出 | Google Sheets（Add Row）| 寫入「已分類」分頁 | 欄位對應 A–D |<br>觸發 → 處理：row_id(int) + content(string) 的 array<br>處理 → 輸出：row_id + sentiment + topic 的 JSON array<br>分支：complaint+product 比例 &gt; 20% → Slack 發訊到 #marketing-alerts</div>
-        </div>
-      </details>
-      <div class="mini-prac-output">
-        <div class="mini-prac-output-label">成果產出</div>
-        <div class="mini-prac-output-text">一張三節點流程草圖（拍照或 Excalidraw 也可），節點清楚標示工具＋動作，箭頭標示資料型態。</div>
-      </div>
-      <div class="mini-prac-check">
-        <span class="mini-prac-check-label">自我檢核</span>
-        <label><input type="checkbox"><span>三個節點都寫了具體工具名稱，不是「AI」「雲端」這類泛稱</span></label>
-        <label><input type="checkbox"><span>箭頭上的資料形態明確（文字、JSON、試算表列）</span></label>
-        <label><input type="checkbox"><span>我能看著這張圖在 Make / n8n 開始拖元件，不用再想</span></label>
-      </div>
-    </div>
-
-    <div class="inline-reflection" data-rk="ch3-3-r1">
-      <div class="ir-eyebrow">REFLECTION · 你的答案</div>
-      <div class="ir-question">你工作中是否有一個重複動作可以用「觸發 → AI 處理 → 輸出」三節點描述？試著用一句話說出這三段各是什麼工具和資料。</div>
-      <textarea class="ir-input" placeholder="寫下你的觀察，60 字以內…"></textarea>
-      <div class="ir-foot">
-        <span class="ir-saved" hidden></span>
-        <button class="ir-export">匯出我的反思 .md</button>
-      </div>
-    </div>
-  </section>
-
-  <hr class="section-rule">
-
-  <section class="lesson-section" id="sec-2">
-    <div class="section-eyebrow">(03) · Webhook</div>
-    <h2 class="section-heading">Webhook：<em>讓外部事件直接通知你的流程</em></h2>
-    <p class="body-text">Webhook 是自動化工具裡最重要、也最容易讓人困惑的概念。先從一個類比開始理解它：</p>
-    <div class="big-quote">
-      <p class="big-quote-text">Webhook 就像快遞的「到貨簡訊」。你不需要一直打電話問「快遞到了嗎」——而是告訴快遞公司一個手機號碼（Webhook URL），包裹一到就自動傳訊息給你。Webhook URL 就是你的手機號碼，外部事件發生就是包裹到達。</p>
-    </div>
-    <div class="concept-grid">
-      <div class="concept-card">
-        <div class="concept-card-num">概念 01</div>
-        <div class="concept-card-title">Webhook URL</div>
-        <div class="concept-card-desc">Make / n8n 自動生成的唯一網址，是「接收資料」的入口。複製這個網址，貼到觸發來源。</div>
-      </div>
-      <div class="concept-card">
-        <div class="concept-card-num">概念 02</div>
-        <div class="concept-card-title">誰來發送</div>
-        <div class="concept-card-desc">任何能發送 HTTP 請求的系統——表單、網站、另一個自動化工具、你自己的程式都可以。</div>
-      </div>
-      <div class="concept-card">
-        <div class="concept-card-num">概念 03</div>
-        <div class="concept-card-title">資料格式</div>
-        <div class="concept-card-desc">通常是 JSON，包含事件的詳細資訊（觸發時間、資料內容等）。Make / n8n 會自動解析。</div>
-      </div>
-      <div class="concept-card">
-        <div class="concept-card-num">概念 04</div>
-        <div class="concept-card-title">觸發即執行</div>
-        <div class="concept-card-desc">Webhook 收到資料的瞬間，流程就啟動，不需要排程。即時性是 Webhook 最大的優點。</div>
-      </div>
-    </div>
-    <div class="callout info">
-      <span class="callout-icon">ℹ</span>
-      <div class="callout-body"><strong>在 Make / n8n 設定的第一步，</strong>就是複製 Webhook URL 貼到觸發來源（如 Google 表單的回覆通知、付款系統等）。之後這條路就會自動通了。</div>
-    </div>
-
-    <div class="mini-prac" data-mp="ch3-3-mp2">
-      <div class="mini-prac-head">
-        <span class="mini-prac-eyebrow">迷你練習 2</span>
-        <span class="mini-prac-time">約 15 分鐘</span>
-      </div>
-      <div class="mini-prac-title">建立你的第一個 Webhook 並送出測試資料</div>
-      <p class="mini-prac-intro">實際在 Make 或 n8n 建立一個 Webhook 觸發節點，用瀏覽器或 curl 送一筆測試資料，親眼看到資料進流程的那一刻，就不再怕 Webhook。</p>
-      <div class="mini-prac-steps">
-        <div class="mini-prac-step"><span class="mini-prac-step-num">1</span><span>在 Make 建立新 Scenario（或 n8n 新 workflow），第一個節點選 Webhook / Custom Webhook，複製生成的 URL。</span></div>
-        <div class="mini-prac-step"><span class="mini-prac-step-num">2</span><span>按下「Run once / Listen for test event」讓它等待接收。</span></div>
-        <div class="mini-prac-step"><span class="mini-prac-step-num">3</span><span>把 Webhook URL 後面加 ?name=test&amp;msg=hello 貼到瀏覽器網址列按 Enter（或用 curl 發 POST）。</span></div>
-        <div class="mini-prac-step"><span class="mini-prac-step-num">4</span><span>回到 Make / n8n，確認節點顯示收到資料，截圖保存欄位對應結構。</span></div>
-      </div>
-      <details class="prac-sample" open>
-        <summary class="ps-head">
-          <span class="ps-eyebrow">範本素材</span>
-          <span class="ps-hint">第一次碰 Webhook 不知道要送什麼資料？用下方某客服表單的 payload 範例送到你的 Webhook URL，感受 JSON 欄位怎麼對應到 Make / n8n 的動態欄位。</span>
-        </summary>
-        <div class="ps-block">
-          <div class="ps-label">原始素材 · 客服表單提交 payload（約 220 字）<span class="ps-label-tag">送進你的 Webhook URL</span></div>
-          <div class="ps-material">## 測試用 JSON payload（POST body，Content-Type: application/json）
+</div>
+</div>
+<div class="ps-block">
+<div class="ps-expect"><strong>預期輸出片段（供對照）</strong><br/>| 觸發 | Google Sheets（Watch Rows）| 監聽「留言匯入」分頁新列 | 排程每週一 09:00，或列數變化觸發 |<br/>| 處理 | OpenAI API（Chat Completion）| 對每筆呼叫分類 Prompt | model=gpt-4.1, temperature=0.2, 輸出 JSON |<br/>| 輸出 | Google Sheets（Add Row）| 寫入「已分類」分頁 | 欄位對應 A–D |<br/>觸發 → 處理：row_id(int) + content(string) 的 array<br/>處理 → 輸出：row_id + sentiment + topic 的 JSON array<br/>分支：complaint+product 比例 &gt; 20% → Slack 發訊到 #marketing-alerts</div>
+</div>
+</details>
+<div class="mini-prac-output">
+<div class="mini-prac-output-label">成果產出</div>
+<div class="mini-prac-output-text">一張三節點流程草圖（拍照或 Excalidraw 也可），節點清楚標示工具＋動作，箭頭標示資料型態。</div>
+</div>
+<div class="mini-prac-check">
+<span class="mini-prac-check-label">自我檢核</span>
+<label><input type="checkbox"/><span>三個節點都寫了具體工具名稱，不是「AI」「雲端」這類泛稱</span></label>
+<label><input type="checkbox"/><span>箭頭上的資料形態明確（文字、JSON、試算表列）</span></label>
+<label><input type="checkbox"/><span>我能看著這張圖在 Make / n8n 開始拖元件，不用再想</span></label>
+</div>
+</div></figure><figure data-kind="互動" data-value="part3/CH3-3.html#1"><div class="inline-reflection" data-rk="ch3-3-r1">
+<div class="ir-eyebrow">REFLECTION · 你的答案</div>
+<div class="ir-question">你工作中是否有一個重複動作可以用「觸發 → AI 處理 → 輸出」三節點描述？試著用一句話說出這三段各是什麼工具和資料。</div>
+<textarea class="ir-input" placeholder="寫下你的觀察，60 字以內…"></textarea>
+<div class="ir-foot">
+<span class="ir-saved" hidden=""></span>
+<button class="ir-export">匯出我的反思 .md</button>
+</div>
+</div></figure><p data-kind="眉標">(03) · Webhook</p><h2>Webhook：<em>讓外部事件直接通知你的流程</em></h2><p>Webhook 是自動化工具裡最重要、也最容易讓人困惑的概念。先從一個類比開始理解它：</p><p>Webhook 就像快遞的「到貨簡訊」。你不需要一直打電話問「快遞到了嗎」——而是告訴快遞公司一個手機號碼（Webhook URL），包裹一到就自動傳訊息給你。Webhook URL 就是你的手機號碼，外部事件發生就是包裹到達。</p><h3>概念 01 Webhook URL</h3><p>Make / n8n 自動生成的唯一網址，是「接收資料」的入口。複製這個網址，貼到觸發來源。</p><h3>概念 02 誰來發送</h3><p>任何能發送 HTTP 請求的系統——表單、網站、另一個自動化工具、你自己的程式都可以。</p><h3>概念 03 資料格式</h3><p>通常是 JSON，包含事件的詳細資訊（觸發時間、資料內容等）。Make / n8n 會自動解析。</p><h3>概念 04 觸發即執行</h3><p>Webhook 收到資料的瞬間，流程就啟動，不需要排程。即時性是 Webhook 最大的優點。</p><section data-kind="重點"><p>ℹ
+</p><section data-kind="重點"><p><strong>在 Make / n8n 設定的第一步，</strong>就是複製 Webhook URL 貼到觸發來源（如 Google 表單的回覆通知、付款系統等）。之後這條路就會自動通了。</p></section></section><figure data-kind="示意"><div class="mini-prac" data-mp="ch3-3-mp2">
+<div class="mini-prac-head">
+<span class="mini-prac-eyebrow">迷你練習 2</span>
+<span class="mini-prac-time">約 15 分鐘</span>
+</div>
+<div class="mini-prac-title">建立你的第一個 Webhook 並送出測試資料</div>
+<p class="mini-prac-intro">實際在 Make 或 n8n 建立一個 Webhook 觸發節點，用瀏覽器或 curl 送一筆測試資料，親眼看到資料進流程的那一刻，就不再怕 Webhook。</p>
+<div class="mini-prac-steps">
+<div class="mini-prac-step"><span class="mini-prac-step-num">1</span><span>在 Make 建立新 Scenario（或 n8n 新 workflow），第一個節點選 Webhook / Custom Webhook，複製生成的 URL。</span></div>
+<div class="mini-prac-step"><span class="mini-prac-step-num">2</span><span>按下「Run once / Listen for test event」讓它等待接收。</span></div>
+<div class="mini-prac-step"><span class="mini-prac-step-num">3</span><span>把 Webhook URL 後面加 ?name=test&amp;msg=hello 貼到瀏覽器網址列按 Enter（或用 curl 發 POST）。</span></div>
+<div class="mini-prac-step"><span class="mini-prac-step-num">4</span><span>回到 Make / n8n，確認節點顯示收到資料，截圖保存欄位對應結構。</span></div>
+</div>
+<details class="prac-sample" open="">
+<summary class="ps-head">
+<span class="ps-eyebrow">範本素材</span>
+<span class="ps-hint">第一次碰 Webhook 不知道要送什麼資料？用下方某客服表單的 payload 範例送到你的 Webhook URL，感受 JSON 欄位怎麼對應到 Make / n8n 的動態欄位。</span>
+</summary>
+<div class="ps-block">
+<div class="ps-label">原始素材 · 客服表單提交 payload（約 220 字）<span class="ps-label-tag">送進你的 Webhook URL</span></div>
+<div class="ps-material">## 測試用 JSON payload（POST body，Content-Type: application/json）
 {
   "submission_id": "FM-20260420-0031",
   "submitted_at": "2026-04-20T14:32:11+08:00",
@@ -576,11 +946,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 }
 
 ## 或用 GET 方式測試（瀏覽器直接貼）
-在你的 Webhook URL 後加：?submission_id=FM-20260420-0031&name=某客戶&priority=high&category=product_defect</div>
-        </div>
-        <div class="ps-block">
-          <div class="ps-label">範例 Prompt · Webhook 測試與欄位對應 checklist 生成器<span class="ps-label-tag">可直接貼 ChatGPT / Claude</span></div>
-          <div class="ps-prompt">你是一位自動化工程師。我要在 Make / n8n 建立一個 Webhook 接收下方 payload。請幫我產出「測試與欄位對應 checklist」，讓我能一步步驗證 Webhook 設定正確。
+在你的 Webhook URL 後加：?submission_id=FM-20260420-0031&amp;name=某客戶&amp;priority=high&amp;category=product_defect</div>
+</div>
+<div class="ps-block">
+<div class="ps-label">範例 Prompt · Webhook 測試與欄位對應 checklist 生成器<span class="ps-label-tag">可直接貼 ChatGPT / Claude</span></div>
+<div class="ps-prompt">你是一位自動化工程師。我要在 Make / n8n 建立一個 Webhook 接收下方 payload。請幫我產出「測試與欄位對應 checklist」，讓我能一步步驗證 Webhook 設定正確。
 
 ## 輸出要求
 1. 給兩種測試方式（GET 網址列 / POST curl 指令），curl 請給可直接貼終端機的完整指令（URL 用 [YOUR_WEBHOOK_URL] 占位）
@@ -596,55 +966,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 ## payload 如下：
 [貼上上方 JSON]
 
-<button class="copy-btn" type="button" aria-label="複製此範例 Prompt 到剪貼簿">複製</button></div>
-        </div>
-        <div class="ps-block">
-          <div class="ps-expect"><strong>預期輸出片段（供對照）</strong><br>curl -X POST [YOUR_WEBHOOK_URL] -H "Content-Type: application/json" -d '{"submission_id":"FM-20260420-0031",...}'<br>欄位路徑：submission_id / customer.name / customer.email / issue.priority / issue.content / meta.source<br>Checklist：□ Webhook 顯示「Accepted」狀態碼 200 □ customer.name 欄位有值（非 undefined）□ issue.priority 值為 high/medium/low 其中之一 □ submitted_at 能解析為有效 ISO 8601 □ meta.source 等於 "web_form"<br>下一步：接 Router 節點依 issue.priority 分流，high 走即時通知，其他走排程處理</div>
-        </div>
-      </details>
-      <div class="mini-prac-output">
-        <div class="mini-prac-output-label">成果產出</div>
-        <div class="mini-prac-output-text">一個可用的 Webhook URL + 一張收到測試資料的截圖 + 能說出資料欄位結構（name / msg 在 JSON 的哪個位置）。</div>
-      </div>
-      <div class="mini-prac-check">
-        <span class="mini-prac-check-label">自我檢核</span>
-        <label><input type="checkbox"><span>Webhook 成功接收到資料，不是只設定好但沒觸發</span></label>
-        <label><input type="checkbox"><span>我能指出送出的參數對應 JSON 的哪個 key</span></label>
-        <label><input type="checkbox"><span>我知道下次要把真實觸發來源（表單、外部系統）的 URL 改成哪個欄位</span></label>
-      </div>
-    </div>
-  </section>
-
-  <hr class="section-rule">
-
-  <style>
-  .quiz-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:20px}
-  .quiz-item{background:#fcfdfe;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:16px 18px}
-  .quiz-q{font-size:.9rem;font-weight:700;color:var(--c-text);line-height:1.7;margin-bottom:12px}
-  .quiz-q-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:rgba(55,82,140,.12);color:var(--c-a3);font-size:.72rem;font-weight:700;line-height:22px;text-align:center;margin-right:8px;font-family:'Shippori Mincho',serif}
-  .quiz-options{display:flex;flex-direction:column;gap:8px;margin-left:30px}
-  .quiz-options label{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;line-height:1.7;color:var(--c-text);cursor:pointer;padding:6px 10px;border-radius:var(--radius-sm);transition:background .15s}
-  .quiz-options label:hover{background:rgba(55,82,140,.06)}
-  .quiz-options input{margin-top:4px;accent-color:var(--c-a3);flex-shrink:0;cursor:pointer}
-  .quiz-item.answered label[data-pick="correct"]{background:rgba(55,82,140,.12);color:#37528c;font-weight:500}
-  .quiz-item.answered label[data-pick="wrong"]{background:rgba(180,80,60,.08);color:#b44040;text-decoration:line-through}
-  .quiz-explain{margin-top:10px;margin-left:30px;padding:10px 14px;background:rgba(55,82,140,.06);border-left:2px solid var(--c-a3);border-radius:var(--radius-sm);font-size:.8rem;line-height:1.75;color:var(--c-text);display:none}
-  .quiz-item.answered .quiz-explain{display:block}
-  </style>
-
-  <section class="lesson-section" id="sec-ext">
-    <div class="section-eyebrow">(EXT) · Webhook Drill</div>
-    <h2 class="section-heading">兩個情境演練：<em>把 Webhook 從「好像懂」變成「接得起來」</em></h2>
-    <p class="body-text">Webhook 不是讀懂概念就會用，要看過一條完整鏈才知道每段該填什麼。這節用兩條真實世界常見的鏈——Typeform 報名通知、Google Form 建 Notion 卡——把 payload 結構、錯誤碼、retry 邏輯一次攤給你看。</p>
-
-    <details class="prac-sample" open>
-      <summary class="ps-head">
-        <span class="ps-eyebrow">情境 A</span>
-        <span class="ps-hint">Typeform 收到線上報名 → Webhook 進 Make → 推一條訊息到 Slack 的 #signups 頻道。</span>
-      </summary>
-      <div class="ps-block">
-        <div class="ps-label">情境說明 · Typeform → Webhook → Slack<span class="ps-label-tag">任務背景</span></div>
-        <div class="ps-material">## 任務背景
+</div>
+</div>
+<div class="ps-block">
+<div class="ps-expect"><strong>預期輸出片段（供對照）</strong><br/>curl -X POST [YOUR_WEBHOOK_URL] -H "Content-Type: application/json" -d '{"submission_id":"FM-20260420-0031",...}'<br/>欄位路徑：submission_id / customer.name / customer.email / issue.priority / issue.content / meta.source<br/>Checklist：□ Webhook 顯示「Accepted」狀態碼 200 □ customer.name 欄位有值（非 undefined）□ issue.priority 值為 high/medium/low 其中之一 □ submitted_at 能解析為有效 ISO 8601 □ meta.source 等於 "web_form"<br/>下一步：接 Router 節點依 issue.priority 分流，high 走即時通知，其他走排程處理</div>
+</div>
+</details>
+<div class="mini-prac-output">
+<div class="mini-prac-output-label">成果產出</div>
+<div class="mini-prac-output-text">一個可用的 Webhook URL + 一張收到測試資料的截圖 + 能說出資料欄位結構（name / msg 在 JSON 的哪個位置）。</div>
+</div>
+<div class="mini-prac-check">
+<span class="mini-prac-check-label">自我檢核</span>
+<label><input type="checkbox"/><span>Webhook 成功接收到資料，不是只設定好但沒觸發</span></label>
+<label><input type="checkbox"/><span>我能指出送出的參數對應 JSON 的哪個 key</span></label>
+<label><input type="checkbox"/><span>我知道下次要把真實觸發來源（表單、外部系統）的 URL 改成哪個欄位</span></label>
+</div>
+</div></figure><p data-kind="眉標">(EXT) · Webhook Drill</p><h2>兩個情境演練：<em>把 Webhook 從「好像懂」變成「接得起來」</em></h2><p>Webhook 不是讀懂概念就會用，要看過一條完整鏈才知道每段該填什麼。這節用兩條真實世界常見的鏈——Typeform 報名通知、Google Form 建 Notion 卡——把 payload 結構、錯誤碼、retry 邏輯一次攤給你看。</p><details><summary>
+情境 A
+Typeform 收到線上報名 → Webhook 進 Make → 推一條訊息到 Slack 的 #signups 頻道。
+</summary><figure data-kind="示意"><div class="ps-block">
+<div class="ps-label">情境說明 · Typeform → Webhook → Slack<span class="ps-label-tag">任務背景</span></div>
+<div class="ps-material">## 任務背景
 你辦一場週末實體工作坊，用 Typeform 收報名。過去每次有人報名都要自己登後台看，常常晚看半天。目標：每有新報名，3 秒內推一則 Slack 訊息到 #signups 頻道，讓行政組立刻處理候補與付款提醒。
 
 ## 輸入資料
@@ -655,10 +998,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 
 ## 期望產出
 Slack 訊息格式固定：一行標題「🆕 新報名：某姓名（n 人）」+ 四行欄位摘要 + 一顆「👀 我來處理」按鈕（Slack block kit）。錯誤時推到 #ops-alerts 頻道。</div>
-      </div>
-      <div class="ps-block">
-        <div class="ps-label">流程步驟 · Typeform → Webhook → Slack 完整鏈<span class="ps-label-tag">可貼進 Make / n8n 當配置備忘</span></div>
-        <div class="ps-prompt">## 第 1 步：在 Make 建立 Custom Webhook 觸發
+</div></figure><p>流程步驟 · Typeform → Webhook → Slack 完整鏈可貼進 Make / n8n 當配置備忘</p><pre data-kind="複製">## 第 1 步：在 Make 建立 Custom Webhook 觸發
 - 新 Scenario → Webhook → Custom Webhook → Add → 取名 typeform-signup
 - 複製產生的 URL，格式類似 https://hook.eu2.make.com/abc123xyz
 - Data structure：留空（第一次跑會自動推斷）
@@ -697,21 +1037,12 @@ Slack 訊息格式固定：一行標題「🆕 新報名：某姓名（n 人）�
 
 ## 第 6 步：啟用排程 + 測試
 - Scheduling 設 On（Immediately as data arrives）
-- 實際送一筆 Typeform 報名，確認 #signups 與 payload 時間差 < 5 秒
-
-<button class="copy-btn" type="button" aria-label="複製此流程備忘到剪貼簿">複製</button></div>
-      </div>
-      <div class="ps-expect"><strong>預期輸出格式（Slack 訊息供對照）</strong><br>🆕 新報名：某學員（2 人）<br>Email · x@example.com<br>電話 · 0912-xxx-xxx<br>是否曾上過課 · 是<br>備註 · 需要素食便當<br>[👀 我來處理] 按鈕（value=01FYZ...）</div>
-    </details>
-
-    <details class="prac-sample" open>
-      <summary class="ps-head">
-        <span class="ps-eyebrow">情境 B</span>
-        <span class="ps-hint">Google Form 送出 → AI 判斷需求類型 → 自動在 Notion 對應 Database 建卡 + 指派負責人。</span>
-      </summary>
-      <div class="ps-block">
-        <div class="ps-label">情境說明 · Google Form → AI 分派 → Notion 建卡<span class="ps-label-tag">任務背景</span></div>
-        <div class="ps-material">## 任務背景
+- 實際送一筆 Typeform 報名，確認 #signups 與 payload 時間差 &lt; 5 秒</pre><p data-kind="看到"><strong>預期輸出格式（Slack 訊息供對照）</strong><br/>🆕 新報名：某學員（2 人）<br/>Email · x@example.com<br/>電話 · 0912-xxx-xxx<br/>是否曾上過課 · 是<br/>備註 · 需要素食便當<br/>[👀 我來處理] 按鈕（value=01FYZ...）</p></details><details><summary>
+情境 B
+Google Form 送出 → AI 判斷需求類型 → 自動在 Notion 對應 Database 建卡 + 指派負責人。
+</summary><figure data-kind="示意"><div class="ps-block">
+<div class="ps-label">情境說明 · Google Form → AI 分派 → Notion 建卡<span class="ps-label-tag">任務背景</span></div>
+<div class="ps-material">## 任務背景
 你是行銷組長，對外開一張 Google Form 當「需求收件箱」——合作提案、採訪邀約、客訴、一般詢問都從這進。過去每天要手動分類再丟到 Notion 不同 Database，每天耗 40 分。目標：送出 → 30 秒內 AI 判斷類別 → 自動進 Notion 正確資料庫 + 指派對應負責人。
 
 ## 輸入資料
@@ -720,11 +1051,8 @@ Slack 訊息格式固定：一行標題「🆕 新報名：某姓名（n 人）�
 - 負責人對照表：合作→Amy、採訪→Ben、客訴→Cindy、一般→Dan
 
 ## 期望產出
-送出表單 30 秒內：Notion 對應 Database 多一張卡、Title 為「YYYYMMDD 單位名稱 需求摘要」、指派欄位自動填入負責人、Status=New。若 AI 判斷信心度 < 80% 則建到「待分類」資料庫並 Slack 通知組長手動分。</div>
-      </div>
-      <div class="ps-block">
-        <div class="ps-label">流程步驟 · Google Form → AI → Notion 完整鏈<span class="ps-label-tag">可貼進 Make / n8n 當配置備忘</span></div>
-        <div class="ps-prompt">## 第 1 步：Google Form 綁試算表，Make 監聽新列
+送出表單 30 秒內：Notion 對應 Database 多一張卡、Title 為「YYYYMMDD 單位名稱 需求摘要」、指派欄位自動填入負責人、Status=New。若 AI 判斷信心度 &lt; 80% 則建到「待分類」資料庫並 Slack 通知組長手動分。</div>
+</div></figure><p>流程步驟 · Google Form → AI → Notion 完整鏈可貼進 Make / n8n 當配置備忘</p><pre data-kind="複製">## 第 1 步：Google Form 綁試算表，Make 監聽新列
 - Form 回應連結到 Google Sheet「需求收件箱」分頁
 - Make 建 Scenario → Google Sheets → Watch New Rows → 選該 Sheet
 - 排程：Every 1 min（Google Sheet 不直接發 Webhook，用輪詢）
@@ -740,8 +1068,8 @@ Slack 訊息格式固定：一行標題「🆕 新報名：某姓名（n 人）�
 - Parse JSON：在下一步用 JSON → Parse JSON
 
 ## 第 3 步：Router 分支
-- 分支 1：confidence >= 80 → 走對應 Notion Database
-- 分支 2：confidence < 80 → 走「待分類」Database + Slack 通知
+- 分支 1：confidence &gt;= 80 → 走對應 Notion Database
+- 分支 2：confidence &lt; 80 → 走「待分類」Database + Slack 通知
 
 ## 第 4 步：Notion Create a Database Item
 - 4 個分支各接一個 Notion 節點，資料庫 ID 寫死
@@ -757,162 +1085,79 @@ Slack 訊息格式固定：一行標題「🆕 新報名：某姓名（n 人）�
 ## 第 6 步：401 錯誤排查
 - 若 Notion 回 401：Integration 沒被邀進 Database（Notion Database → Share → 邀請你的 Integration）
 - 若 OpenAI 回 401：API key 過期或 Make 連接器要重新授權
-- 每次 401 都在錯誤處理節點記到 Sheet「錯誤紀錄」分頁，週末盤點
-
-<button class="copy-btn" type="button" aria-label="複製此流程備忘到剪貼簿">複製</button></div>
-      </div>
-      <div class="ps-expect"><strong>預期輸出格式（Notion 卡片供對照）</strong><br>Title：20260420 某企業 合作提案 Podcast 冠名<br>Assignee：Amy<br>Status：New<br>Category：合作提案（信心度 92）<br>Source：Google Form 20260420 09:12<br>Summary：Podcast 冠名合作 6 月檔期詢價</div>
-    </details>
-
-    <div class="callout tip">
-      <span class="callout-icon">✦</span>
-      <div class="callout-body"><strong>延伸挑戰 · 架一條真實 Webhook 鏈</strong>
-      <br>1. 挑你工作中一個「收到訊息就要手動做事」的情境（新報名、新客訴、新需求），用今天學的 Webhook 概念架出第一條真實鏈，24 小時內送出第一筆測試資料。
-      <br>2. 故意把 Webhook URL 改錯一個字元、把 API key 拿掉、把欄位格式塞錯資料，看看會跳什麼錯誤碼（401 / 404 / 500），把錯誤處理節點加進去。
-      <br>3. 壓力測試：一次送 20 筆測試資料進 Webhook，看 Make / n8n 有沒有掉單、retry 有沒有生效、錯誤 log 有沒有留下來。</div>
-    </div>
-
-    <div class="quiz-grid">
-      <div class="quiz-item" data-correct="c">
-        <div class="quiz-q"><span class="quiz-q-num">1</span>Webhook 最核心的定位是？</div>
-        <div class="quiz-options">
-          <label><input type="radio" name="qext1" value="a"><span>一種資料庫</span></label>
-          <label><input type="radio" name="qext1" value="b"><span>AI 模型的類型之一</span></label>
-          <label><input type="radio" name="qext1" value="c"><span>事件觸發點——某系統發生事件時，透過 HTTP 請求主動通知另一個系統</span></label>
-          <label><input type="radio" name="qext1" value="d"><span>加密通訊協定</span></label>
-        </div>
-        <div class="quiz-explain">正解 C。Webhook 本質是「事件發生 → 主動 POST 一包資料到某 URL」，對照組是「輪詢（polling）—— 我每分鐘問你一次有沒有新東西」。輪詢費流量又慢，Webhook 省資源又即時。</div>
-      </div>
-
-      <div class="quiz-item" data-correct="b">
-        <div class="quiz-q"><span class="quiz-q-num">2</span>GET 與 POST 在 Webhook 測試時的差別？</div>
-        <div class="quiz-options">
-          <label><input type="radio" name="qext2" value="a"><span>沒有差別，隨便用</span></label>
-          <label><input type="radio" name="qext2" value="b"><span>GET 參數在 URL 的 query string（適合簡單測試），POST 把資料放 body（適合結構化 JSON，實戰主流）</span></label>
-          <label><input type="radio" name="qext2" value="c"><span>GET 是正式用、POST 是測試用</span></label>
-          <label><input type="radio" name="qext2" value="d"><span>POST 比較貴、GET 比較便宜</span></label>
-        </div>
-        <div class="quiz-explain">正解 B。GET 瀏覽器網址列就能測（?name=xx&msg=yy），但中文要 URL-encode、長度有限。POST 能塞 JSON 結構、欄位巢狀、資料量大，是所有真實 SaaS Webhook 的標準做法。</div>
-      </div>
-
-      <div class="quiz-item" data-correct="a">
-        <div class="quiz-q"><span class="quiz-q-num">3</span>收到 Webhook 的 JSON payload 後，第一件事應該做什麼？</div>
-        <div class="quiz-options">
-          <label><input type="radio" name="qext3" value="a"><span>看清楚欄位路徑（例：customer.name、issue.priority），再決定怎麼接下游</span></label>
-          <label><input type="radio" name="qext3" value="b"><span>直接把整包往下一個節點丟</span></label>
-          <label><input type="radio" name="qext3" value="c"><span>把它壓縮再傳</span></label>
-          <label><input type="radio" name="qext3" value="d"><span>忽略 payload 內容</span></label>
-        </div>
-        <div class="quiz-explain">正解 A。Webhook 到的資料往往是巢狀結構（customer.name、issue.priority、meta.source），Make / n8n 要看懂路徑才能在下游動態引用。不先看結構就拖元件，填錯欄位後流程跑一半掉資料，debug 會非常痛苦。</div>
-      </div>
-
-      <div class="quiz-item" data-correct="d">
-        <div class="quiz-q"><span class="quiz-q-num">4</span>Webhook 回傳 401 時，最可能的原因與處理？</div>
-        <div class="quiz-options">
-          <label><input type="radio" name="qext4" value="a"><span>網址打錯，改 URL 即可</span></label>
-          <label><input type="radio" name="qext4" value="b"><span>伺服器壞掉，換機房</span></label>
-          <label><input type="radio" name="qext4" value="c"><span>找不到頁面，忽略即可</span></label>
-          <label><input type="radio" name="qext4" value="d"><span>身分驗證失敗——檢查 API key 是否過期、Integration 是否被邀進目標資料庫、授權是否被撤銷</span></label>
-        </div>
-        <div class="quiz-explain">正解 D。401 Unauthorized 就是「我不認識你 / 你沒權限」。常見原因：API key 輪替後沒更新、Notion Integration 沒被加到該 Database、OAuth token 過期。對照：404 是網址錯（找不到路徑）、500 是伺服器自己炸。</div>
-      </div>
-
-      <div class="quiz-item" data-correct="b">
-        <div class="quiz-q"><span class="quiz-q-num">5</span>下游節點偶爾失敗，retry 機制的關鍵設計原則？</div>
-        <div class="quiz-options">
-          <label><input type="radio" name="qext5" value="a"><span>一失敗就無限重試到成功為止</span></label>
-          <label><input type="radio" name="qext5" value="b"><span>限次數（例 3 次）+ 遞增間隔（例 30s / 60s / 120s）+ 最終失敗要通知人 + 保留原始 payload 可手動重跑</span></label>
-          <label><input type="radio" name="qext5" value="c"><span>不設 retry，失敗就算了</span></label>
-          <label><input type="radio" name="qext5" value="d"><span>每 1 秒重試一次直到成功</span></label>
-        </div>
-        <div class="quiz-explain">正解 B。無限 retry 在對方 429（rate limit）時只會把自己封更久；不 retry 等於一小波網路抖動就掉單。實戰模板是「有限次數 + 指數退避 + 失敗通知 + 原始資料留底」，每個元素少一個都會在凌晨炸出問題。</div>
-      </div>
-    </div>
-
-    <script>
-    (function(){
-      document.querySelectorAll('.quiz-grid .quiz-item').forEach(function(item){
-        if(item.dataset.quizBound)return;item.dataset.quizBound='1';
-        var correct=item.dataset.correct;
-        item.querySelectorAll('input[type=radio]').forEach(function(radio){
-          radio.addEventListener('change',function(){
-            item.classList.add('answered');
-            item.querySelectorAll('.quiz-options label').forEach(function(lbl){
-              var v=lbl.querySelector('input').value;
-              lbl.setAttribute('data-pick',v===correct?'correct':(lbl.querySelector('input').checked?'wrong':''));
-            });
-          });
-        });
-      });
-    })();
-    </script>
-  </section>
-
-  <hr class="section-rule">
-
-  <section class="lesson-section" id="sec-3">
-    <div class="section-eyebrow">(04) · Debugging</div>
-    <h2 class="section-heading">流程失敗時：<em>三種常見原因與除錯方式</em></h2>
-    <p class="body-text">自動化流程第一次不成功很正常。好消息是失敗的模式通常就那幾種，學會識別就能快速修復。不要一看到失敗就全部重來——先定位問題在哪一段。</p>
-    <div class="step-flow-v">
-      <div class="sfv-item">
-        <div class="sfv-step"><div class="sfv-circle">1</div><div class="sfv-line"></div></div>
-        <div class="sfv-content">
-          <div class="sfv-title">觸發沒有收到</div>
-          <div class="sfv-desc">Webhook URL 貼錯、表單設定連結錯誤 <span aria-hidden="true">→</span> 在 Make / n8n 用「手動觸發」或「Send Test」確認是否收到資料。先確認資料有進來，再看後面的步驟。</div>
-        </div>
-      </div>
-      <div class="sfv-item">
-        <div class="sfv-step"><div class="sfv-circle">2</div><div class="sfv-line"></div></div>
-        <div class="sfv-content">
-          <div class="sfv-title">AI 節點失敗</div>
-          <div class="sfv-desc">API 金鑰錯誤、請求格式不對、回應解析失敗 <span aria-hidden="true">→</span> 先在 API 測試工具確認呼叫成功，再回來接流程。不要在流程裡 debug API，太費時。</div>
-        </div>
-      </div>
-      <div class="sfv-item">
-        <div class="sfv-step"><div class="sfv-circle">3</div></div>
-        <div class="sfv-content">
-          <div class="sfv-title">輸出寫入失敗</div>
-          <div class="sfv-desc">試算表欄位名稱不一致、權限未開放 <span aria-hidden="true">→</span> 確認試算表已授權工具存取，欄位對應用「動態欄位」而非手動輸入名稱。</div>
-        </div>
-      </div>
-    </div>
-    <div class="callout tip">
-      <span class="callout-icon">✦</span>
-      <div class="callout-body"><strong>除錯最重要的心態：</strong>一次只改一個地方，確認後再改下一個。同時改多個地方不知道是哪個修好了，下次遇到同樣問題還是不會。</div>
-    </div>
-
-    <div class="peer-handoff">
-      <div class="ph-eyebrow">SOLO · 自我演練</div>
-      <div class="ph-task">用下方 assignment 你已串好的「Eric CRM → 分群 → Email 通知」三節點自動化鏈，請 LLM 扮演「值班半夜接到告警電話的維運工程師」，針對每個節點刁鑽追問「這一步壞了我從哪裡知道？我要怎麼救回來？AI 回傳格式不對誰要負責？」把 AI 點出的最脆弱環節與補救方式補進你的設計。</div>
-      <div class="ph-time">8 分鐘</div>
-      <label class="ph-check"><input type="checkbox" data-pk="ch3-3-peer-1"><span>我已跑過 LLM 角色扮演</span></label>
-      <details style="margin-top:10px"><summary style="cursor:pointer;font-size:.78rem;color:var(--c-muted);letter-spacing:.5px">進階選配 · 不計入課程時數（給想加練的學員）</summary><div style="padding:8px 0;font-size:.82rem;line-height:1.75;color:var(--c-muted)">把 LLM 對話截圖存到學習資料夾，或貼到自己的工作群組／社群求 review。這些痕跡在轉職投履歷時可作為作品集素材。</div></details>
-    </div>
-  </section>
-
-  <hr class="section-rule">
-
-  <!-- 課堂作業 · Assignment -->
-  <section class="lesson-section reveal">
-    <section class="assignment" data-assignment-id="ch3-3">
-      <header class="assignment-head">
-        <span class="assignment-eyebrow">課堂即時作業 · Assignment</span>
-        <span class="assignment-time">⏱ 核心 25 min + 進階 15 min</span>
-        <h3 class="assignment-title">Eric 端到端自動化：CRM → AI 分群 → Email 通知（最小可行版）</h3>
-      </header>
-
-      <div class="assignment-context">
-        <p class="assignment-lede">延續 CH3-2 — 你給 Eric 寫了客戶分群工作流文件，他試跑很順。今天他來找你最後一哩：</p>
-        <p class="assignment-lede" style="padding:14px 18px;background:var(--c-card);border-left:3px solid var(--c-a1);border-radius:var(--radius-sm);font-size:.88rem;line-height:1.85;font-style:italic">「兄弟，我老闆看到分群結果現在每月 1 號就要看到 Email。你能不能用 Make 或 n8n 把它<strong>真的串起來</strong>？我自己摸過介面但不確定 Webhook 怎麼用。請給我一份<strong>最小可行的端到端流程設計</strong> — 從 CRM 自動匯出 → AI 分群 → Email 通知 CSM 主管。」 — Eric</p>
-        <p class="assignment-lede" style="margin-top:14px;padding:12px 16px;background:var(--c-surface);border-left:3px solid var(--c-a1);font-size:.85rem"><strong>本作業拆解</strong>：<br>
-        • <strong>核心 25 min（必做）</strong>：畫自動化鏈草圖（10 min · mini-prac 1）+ 設計 Webhook 觸發機制（10 min · mini-prac 2）+ 寫例外處理機制（5 min）<br>
+- 每次 401 都在錯誤處理節點記到 Sheet「錯誤紀錄」分頁，週末盤點</pre><p data-kind="看到"><strong>預期輸出格式（Notion 卡片供對照）</strong><br/>Title：20260420 某企業 合作提案 Podcast 冠名<br/>Assignee：Amy<br/>Status：New<br/>Category：合作提案（信心度 92）<br/>Source：Google Form 20260420 09:12<br/>Summary：Podcast 冠名合作 6 月檔期詢價</p></details><section data-kind="重點"><p>✦
+</p><section data-kind="重點"><p><strong>延伸挑戰 · 架一條真實 Webhook 鏈</strong>
+<br/>1. 挑你工作中一個「收到訊息就要手動做事」的情境（新報名、新客訴、新需求），用今天學的 Webhook 概念架出第一條真實鏈，24 小時內送出第一筆測試資料。
+      <br/>2. 故意把 Webhook URL 改錯一個字元、把 API key 拿掉、把欄位格式塞錯資料，看看會跳什麼錯誤碼（401 / 404 / 500），把錯誤處理節點加進去。
+      <br/>3. 壓力測試：一次送 20 筆測試資料進 Webhook，看 Make / n8n 有沒有掉單、retry 有沒有生效、錯誤 log 有沒有留下來。</p></section></section><figure data-kind="互動" data-value="part3/CH3-3.html#2"><div class="quiz-grid">
+<div class="quiz-item" data-correct="c">
+<div class="quiz-q"><span class="quiz-q-num">1</span>Webhook 最核心的定位是？</div>
+<div class="quiz-options">
+<label><input name="qext1" type="radio" value="a"/><span>一種資料庫</span></label>
+<label><input name="qext1" type="radio" value="b"/><span>AI 模型的類型之一</span></label>
+<label><input name="qext1" type="radio" value="c"/><span>事件觸發點——某系統發生事件時，透過 HTTP 請求主動通知另一個系統</span></label>
+<label><input name="qext1" type="radio" value="d"/><span>加密通訊協定</span></label>
+</div>
+<div class="quiz-explain">正解 C。Webhook 本質是「事件發生 → 主動 POST 一包資料到某 URL」，對照組是「輪詢（polling）—— 我每分鐘問你一次有沒有新東西」。輪詢費流量又慢，Webhook 省資源又即時。</div>
+</div>
+<div class="quiz-item" data-correct="b">
+<div class="quiz-q"><span class="quiz-q-num">2</span>GET 與 POST 在 Webhook 測試時的差別？</div>
+<div class="quiz-options">
+<label><input name="qext2" type="radio" value="a"/><span>沒有差別，隨便用</span></label>
+<label><input name="qext2" type="radio" value="b"/><span>GET 參數在 URL 的 query string（適合簡單測試），POST 把資料放 body（適合結構化 JSON，實戰主流）</span></label>
+<label><input name="qext2" type="radio" value="c"/><span>GET 是正式用、POST 是測試用</span></label>
+<label><input name="qext2" type="radio" value="d"/><span>POST 比較貴、GET 比較便宜</span></label>
+</div>
+<div class="quiz-explain">正解 B。GET 瀏覽器網址列就能測（?name=xx&amp;msg=yy），但中文要 URL-encode、長度有限。POST 能塞 JSON 結構、欄位巢狀、資料量大，是所有真實 SaaS Webhook 的標準做法。</div>
+</div>
+<div class="quiz-item" data-correct="a">
+<div class="quiz-q"><span class="quiz-q-num">3</span>收到 Webhook 的 JSON payload 後，第一件事應該做什麼？</div>
+<div class="quiz-options">
+<label><input name="qext3" type="radio" value="a"/><span>看清楚欄位路徑（例：customer.name、issue.priority），再決定怎麼接下游</span></label>
+<label><input name="qext3" type="radio" value="b"/><span>直接把整包往下一個節點丟</span></label>
+<label><input name="qext3" type="radio" value="c"/><span>把它壓縮再傳</span></label>
+<label><input name="qext3" type="radio" value="d"/><span>忽略 payload 內容</span></label>
+</div>
+<div class="quiz-explain">正解 A。Webhook 到的資料往往是巢狀結構（customer.name、issue.priority、meta.source），Make / n8n 要看懂路徑才能在下游動態引用。不先看結構就拖元件，填錯欄位後流程跑一半掉資料，debug 會非常痛苦。</div>
+</div>
+<div class="quiz-item" data-correct="d">
+<div class="quiz-q"><span class="quiz-q-num">4</span>Webhook 回傳 401 時，最可能的原因與處理？</div>
+<div class="quiz-options">
+<label><input name="qext4" type="radio" value="a"/><span>網址打錯，改 URL 即可</span></label>
+<label><input name="qext4" type="radio" value="b"/><span>伺服器壞掉，換機房</span></label>
+<label><input name="qext4" type="radio" value="c"/><span>找不到頁面，忽略即可</span></label>
+<label><input name="qext4" type="radio" value="d"/><span>身分驗證失敗——檢查 API key 是否過期、Integration 是否被邀進目標資料庫、授權是否被撤銷</span></label>
+</div>
+<div class="quiz-explain">正解 D。401 Unauthorized 就是「我不認識你 / 你沒權限」。常見原因：API key 輪替後沒更新、Notion Integration 沒被加到該 Database、OAuth token 過期。對照：404 是網址錯（找不到路徑）、500 是伺服器自己炸。</div>
+</div>
+<div class="quiz-item" data-correct="b">
+<div class="quiz-q"><span class="quiz-q-num">5</span>下游節點偶爾失敗，retry 機制的關鍵設計原則？</div>
+<div class="quiz-options">
+<label><input name="qext5" type="radio" value="a"/><span>一失敗就無限重試到成功為止</span></label>
+<label><input name="qext5" type="radio" value="b"/><span>限次數（例 3 次）+ 遞增間隔（例 30s / 60s / 120s）+ 最終失敗要通知人 + 保留原始 payload 可手動重跑</span></label>
+<label><input name="qext5" type="radio" value="c"/><span>不設 retry，失敗就算了</span></label>
+<label><input name="qext5" type="radio" value="d"/><span>每 1 秒重試一次直到成功</span></label>
+</div>
+<div class="quiz-explain">正解 B。無限 retry 在對方 429（rate limit）時只會把自己封更久；不 retry 等於一小波網路抖動就掉單。實戰模板是「有限次數 + 指數退避 + 失敗通知 + 原始資料留底」，每個元素少一個都會在凌晨炸出問題。</div>
+</div>
+</div></figure><p data-kind="眉標">(04) · Debugging</p><h2>流程失敗時：<em>三種常見原因與除錯方式</em></h2><p>自動化流程第一次不成功很正常。好消息是失敗的模式通常就那幾種，學會識別就能快速修復。不要一看到失敗就全部重來——先定位問題在哪一段。</p><section data-kind="步驟" data-label="1"><h3>觸發沒有收到</h3><p>Webhook URL 貼錯、表單設定連結錯誤 → 在 Make / n8n 用「手動觸發」或「Send Test」確認是否收到資料。先確認資料有進來，再看後面的步驟。</p></section><section data-kind="步驟" data-label="2"><h3>AI 節點失敗</h3><p>API 金鑰錯誤、請求格式不對、回應解析失敗 → 先在 API 測試工具確認呼叫成功，再回來接流程。不要在流程裡 debug API，太費時。</p></section><section data-kind="步驟" data-label="3"><h3>輸出寫入失敗</h3><p>試算表欄位名稱不一致、權限未開放 → 確認試算表已授權工具存取，欄位對應用「動態欄位」而非手動輸入名稱。</p></section><section data-kind="重點"><p>✦
+</p><section data-kind="重點"><p><strong>除錯最重要的心態：</strong>一次只改一個地方，確認後再改下一個。同時改多個地方不知道是哪個修好了，下次遇到同樣問題還是不會。</p></section></section><figure data-kind="示意"><div class="peer-handoff">
+<div class="ph-eyebrow">SOLO · 自我演練</div>
+<div class="ph-task">用下方 assignment 你已串好的「Eric CRM → 分群 → Email 通知」三節點自動化鏈，請 LLM 扮演「值班半夜接到告警電話的維運工程師」，針對每個節點刁鑽追問「這一步壞了我從哪裡知道？我要怎麼救回來？AI 回傳格式不對誰要負責？」把 AI 點出的最脆弱環節與補救方式補進你的設計。</div>
+<div class="ph-time">8 分鐘</div>
+<label class="ph-check"><input data-pk="ch3-3-peer-1" type="checkbox"/><span>我已跑過 LLM 角色扮演</span></label>
+<details style="margin-top:10px"><summary style="cursor:pointer;font-size:.78rem;color:var(--c-muted);letter-spacing:.5px">進階選配 · 不計入課程時數（給想加練的學員）</summary><div style="padding:8px 0;font-size:.82rem;line-height:1.75;color:var(--c-muted)">把 LLM 對話截圖存到學習資料夾，或貼到自己的工作群組／社群求 review。這些痕跡在轉職投履歷時可作為作品集素材。</div></details>
+</div></figure><figure data-kind="示意"><section class="assignment" data-assignment-id="ch3-3">
+<div class="assignment-context">
+<p class="assignment-lede">延續 CH3-2 — 你給 Eric 寫了客戶分群工作流文件，他試跑很順。今天他來找你最後一哩：</p>
+<p class="assignment-lede" style="padding:14px 18px;background:var(--c-card);border-left:3px solid var(--c-a1);border-radius:var(--radius-sm);font-size:.88rem;line-height:1.85;font-style:italic">「兄弟，我老闆看到分群結果現在每月 1 號就要看到 Email。你能不能用 Make 或 n8n 把它<strong>真的串起來</strong>？我自己摸過介面但不確定 Webhook 怎麼用。請給我一份<strong>最小可行的端到端流程設計</strong> — 從 CRM 自動匯出 → AI 分群 → Email 通知 CSM 主管。」 — Eric</p>
+<p class="assignment-lede" style="margin-top:14px;padding:12px 16px;background:var(--c-surface);border-left:3px solid var(--c-a1);font-size:.85rem"><strong>本作業拆解</strong>：<br/>
+        • <strong>核心 25 min（必做）</strong>：畫自動化鏈草圖（10 min · mini-prac 1）+ 設計 Webhook 觸發機制（10 min · mini-prac 2）+ 寫例外處理機制（5 min）<br/>
         • <strong>進階 15 min（可選 · 二選一）</strong>：路線 A — 把流程轉成 Make 模組描述（含 connectors）｜路線 B — 設計監控與告警（什麼時候要 ping Eric 的手機）</p>
-      </div>
-
-      <div class="assignment-materials">
-        <div class="materials-label">技術背景 · Materials</div>
-        <div class="material-inline"><strong>已有資源（CH3-2 工作流文件）</strong>：
+</div>
+<div class="assignment-materials">
+<div class="materials-label">技術背景 · Materials</div>
+<div class="material-inline"><strong>已有資源（CH3-2 工作流文件）</strong>：
 • 輸入：CRM 月底匯出 CSV（路徑 /shared/crm/YYYY-MM.csv）
 • 處理：分群 prompt（健康 / 風險 / 流失）→ 輸出 JSON
 • 輸出：3 個 Excel sheet 給 CSM
@@ -932,30 +1177,27 @@ Slack 訊息格式固定：一行標題「🆕 新報名：某姓名（n 人）�
 • Make/n8n 的 Webhook 可接 HTTP POST 觸發整個流程
 • Webhook URL 一旦曝光任何人都能 trigger，需要 secret token 驗證
 • Salesforce 自帶 Outbound Message 功能可發 Webhook</div>
-      </div>
-
-      <div class="assignment-tasks-label">交付清單 · Tasks</div>
-      <ol class="assignment-tasks">
-        <li><strong>核心 1：自動化鏈草圖</strong>（10 min · mini-prac 1）— 畫 ASCII 流程圖（5 個節點 ± 1）：觸發點 → 取資料 → AI 處理 → 格式化輸出 → 通知。每節點標：(a) 工具/服務 (b) 預期輸入 (c) 預期輸出</li>
-        <li><strong>核心 2：Webhook 觸發機制</strong>（10 min · mini-prac 2）— 設計 Webhook URL + Salesforce Outbound Message 觸發條件 + secret token 驗證機制 + 測試 payload</li>
-        <li><strong>核心 3：例外處理機制</strong>（5 min）— 3 個節點各 1 個失敗情境 + 自動回退/重試/告警機制</li>
-        <li><strong>進階路線 A</strong>：完整 Make 模組描述（每個 module 名稱、connector、設定）</li>
-        <li><strong>進階路線 B</strong>：監控告警設計（流程跑完發 Slack 給 Eric / 失敗時電話告警的閾值）</li>
-      </ol>
-
-      <div class="assignment-rubric">
-        <div class="rubric-label">評分標準 · Rubric（基本 4 條）</div>
-        <ul>
-          <li><strong>三段結構齊全</strong>：觸發 / 處理 / 輸出 都有對應節點</li>
-          <li><strong>Webhook secret token</strong>：必須加驗證機制（不能裸露 webhook URL）</li>
-          <li><strong>例外處理可回退</strong>：3 個失敗情境各有具體偵測方法 + 不會整體崩潰</li>
-          <li><strong>$50/月預算內</strong>：Make 操作數估算合理（每月分群 1 次，操作數應 &lt; 1000）</li>
-        </ul>
-      </div>
-
-      <details class="assignment-answer">
-        <summary>📖 展開參考解答</summary>
-        <div class="answer-body"><strong>核心 1 · 自動化鏈草圖</strong>
+</div>
+<div class="assignment-tasks-label">交付清單 · Tasks</div>
+<ol class="assignment-tasks">
+<li><strong>核心 1：自動化鏈草圖</strong>（10 min · mini-prac 1）— 畫 ASCII 流程圖（5 個節點 ± 1）：觸發點 → 取資料 → AI 處理 → 格式化輸出 → 通知。每節點標：(a) 工具/服務 (b) 預期輸入 (c) 預期輸出</li>
+<li><strong>核心 2：Webhook 觸發機制</strong>（10 min · mini-prac 2）— 設計 Webhook URL + Salesforce Outbound Message 觸發條件 + secret token 驗證機制 + 測試 payload</li>
+<li><strong>核心 3：例外處理機制</strong>（5 min）— 3 個節點各 1 個失敗情境 + 自動回退/重試/告警機制</li>
+<li><strong>進階路線 A</strong>：完整 Make 模組描述（每個 module 名稱、connector、設定）</li>
+<li><strong>進階路線 B</strong>：監控告警設計（流程跑完發 Slack 給 Eric / 失敗時電話告警的閾值）</li>
+</ol>
+<div class="assignment-rubric">
+<div class="rubric-label">評分標準 · Rubric（基本 4 條）</div>
+<ul>
+<li><strong>三段結構齊全</strong>：觸發 / 處理 / 輸出 都有對應節點</li>
+<li><strong>Webhook secret token</strong>：必須加驗證機制（不能裸露 webhook URL）</li>
+<li><strong>例外處理可回退</strong>：3 個失敗情境各有具體偵測方法 + 不會整體崩潰</li>
+<li><strong>$50/月預算內</strong>：Make 操作數估算合理（每月分群 1 次，操作數應 &lt; 1000）</li>
+</ul>
+</div>
+<details class="assignment-answer">
+<summary>📖 展開參考解答</summary>
+<div class="answer-body"><strong>核心 1 · 自動化鏈草圖</strong>
 
 ```
 [1] 觸發點：時間排程
@@ -1020,31 +1262,34 @@ Webhook URL：https://hook.eu1.make.com/abc123...（Make 給的）
 3. <strong>沒分批</strong>：200 筆全進 OpenAI 容易 token 爆掉
 4. <strong>失敗只記 log 不告警</strong>：Eric 月底才發現分群報告沒發
 5. <strong>預算不估</strong>：Make 操作數計費，跑久了爆預算</div>
-      </details>
-
-      <div class="assignment-variants">
-        <div class="variants-label">想再練？變體版本</div>
-        <ul>
-          <li><strong>變體</strong>：把分群觸發改成「<strong>客戶提交 form → 即時分群通知</strong>」（即時用 Webhook 而非排程），挑戰：即時流程的延遲容忍度（5 秒內必須回應）。</li>
-        </ul>
-      </div>
-    </section>
-  </section>
-
-</div><!-- /.lesson-body -->
-
-
-<div class="nav-footer">
-  <a href="CH3-2.html" class="nav-btn nav-prev" aria-label="上一單元" data-nav-role="prev"><span aria-hidden="true">←</span> CH 3-2 工作流設計</a>
-  <a href="PRAC3-1.html" class="nav-btn primary nav-next" aria-label="下一單元" data-nav-role="next">PRAC 3-1 動手練習 <span aria-hidden="true">→</span></a>
+</details>
+<div class="assignment-variants">
+<div class="variants-label">想再練？變體版本</div>
+<ul>
+<li><strong>變體</strong>：把分群觸發改成「<strong>客戶提交 form → 即時分群通知</strong>」（即時用 Webhook 而非排程），挑戰：即時流程的延遲容忍度（5 秒內必須回應）。</li>
+</ul>
 </div>
-
-<footer class="footer" data-platform-version="2026-04-v3">
-  <span class="footer-logo">弄一下工作室</span>
-  <div class="footer-div"></div>
-  <span class="footer-note">生成式AI職訓實務應用班</span>
-</footer>
-
+</section></figure></main>
+<nav class="nav" aria-label="上一節與下一節"><a href="../part3/CH3-2.html">← 上一節：從單次任務變成工作流：輸入、AI 處理、輸出</a><a class="primary" href="../part3/PRAC3-1.html">下一節：混亂資料清理器 →</a></nav>
+<footer class="footer"><span>弄一下工作室 · 生成式AI職訓實務應用班</span></footer>
+<div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="lesson-section"></div><div id="sectionDots"></div><div class="section-heading"></div></div>
+<script>
+    (function(){
+      document.querySelectorAll('.quiz-grid .quiz-item').forEach(function(item){
+        if(item.dataset.quizBound)return;item.dataset.quizBound='1';
+        var correct=item.dataset.correct;
+        item.querySelectorAll('input[type=radio]').forEach(function(radio){
+          radio.addEventListener('change',function(){
+            item.classList.add('answered');
+            item.querySelectorAll('.quiz-options label').forEach(function(lbl){
+              var v=lbl.querySelector('input').value;
+              lbl.setAttribute('data-pick',v===correct?'correct':(lbl.querySelector('input').checked?'wrong':''));
+            });
+          });
+        });
+      });
+    })();
+    </script>
 <script>
 const progFill = document.getElementById('prog');
 window.addEventListener('scroll', () => {
@@ -1075,7 +1320,6 @@ window.addEventListener('scroll', () => {
   sections.forEach(s => dotIo.observe(s));
 })();
 </script>
-
 <script>
 // 迷你練習 + 帶走清單 checkbox 狀態持久化（[data-mp] 通用）
 (function(){
@@ -1101,7 +1345,10 @@ window.addEventListener('scroll', () => {
   },{passive:true});
 })();
 </script>
-<script src="../_assets/prac-sample.js" defer></script>
+<script defer="" src="../_assets/prac-sample.js"></script>
 <script src="../_assets/interactivity-v1.js"></script>
+<script src="../assets/course-shell/map.js"></script>
+<script>window.__COURSE_SHELL=Object.assign({"course": "gen-ai-140h", "storeKey": "gen-ai-140h_progress_v1", "prefKey": "gen-ai-140h_prefs_v1", "page": {"type": "lesson", "key": "part3/CH3-3.html", "rel": "../", "ch": 3, "les": 3, "label": "第三章 3-3：表單、自動化工具與 Webhook 基礎"}},{map:window.__COURSE_MAP});</script>
+<script src="../assets/course-shell/course-shell.js" defer></script>
 </body>
 </html>
