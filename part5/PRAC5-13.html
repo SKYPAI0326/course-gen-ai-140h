@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -619,7 +621,6 @@ figure[data-kind="示意"] .diff-item-label,figure[data-kind="互動"] .diff-ite
 figure[data-kind="示意"] .diff-item-body,figure[data-kind="互動"] .diff-item-body{font-size:.86rem;color:var(--c-text);line-height:1.7}
 figure[data-kind="示意"] .diff-item.current,figure[data-kind="互動"] .diff-item.current{border:1px solid rgba(55,82,140,.3)}
 figure[data-kind="示意"] .diff-item.current .diff-item-label,figure[data-kind="互動"] .diff-item.current .diff-item-label{color:var(--c-accent)}
-figure[data-kind="示意"] .formal-badge,figure[data-kind="互動"] .formal-badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:#c0392b;border:1.5px solid #c0392b;padding:5px 14px;border-radius:99px;font-weight:700;letter-spacing:.04em;margin-bottom:28px}
 figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{display:flex;flex-direction:column;gap:8px;padding:20px 0;border-top:1px solid var(--c-border-soft);border-bottom:1px solid var(--c-border-soft)}
 figure[data-kind="示意"] .outcomes-label,figure[data-kind="互動"] .outcomes-label{font-family:'Shippori Mincho',serif;font-style:italic;font-size:.78rem;color:var(--c-muted);letter-spacing:.03em;margin-bottom:2px}
 figure[data-kind="示意"] .outcome-item,figure[data-kind="互動"] .outcome-item{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;line-height:1.7}
@@ -699,7 +700,7 @@ figure[data-kind="示意"] .reveal.in,figure[data-kind="互動"] .reveal.in{opac
 <main data-正文="" id="main"><p data-kind="導言">Part 5 · 前端與部署實戰
 </p><p data-kind="導言">PRAC 5-13 · 課堂 1h + 自學 1h
 
-</p><p data-kind="導言">實例演練 · 部署閉環</p><figure data-kind="示意"><div aria-label="正式練習" class="formal-badge">正式練習</div></figure><h1>一鍵生個人單頁網站演練（⑦正式化）</h1><p data-kind="導言">複製一張提示詞、貼上你的資料、走 CH5-5 五步——60 分鐘後你有一個可以丟給面試官的個人介紹網址。</p><figure data-kind="示意"><div class="diff-banner">
+</p><p data-kind="導言">實例演練 · 部署閉環</p><p data-kind="眉標">正式練習</p><h1>一鍵生個人單頁網站演練（⑦正式化）</h1><p data-kind="導言">複製一張提示詞、貼上你的資料、走 CH5-5 五步——60 分鐘後你有一個可以丟給面試官的個人介紹網址。</p><figure data-kind="示意"><div class="diff-banner">
 <div class="diff-banner-label">本單元 vs PRAC5-1 的差異</div>
 <div class="diff-row">
 <div class="diff-item">
@@ -791,7 +792,7 @@ Gemini
 &lt;head&gt;&lt;meta charset="UTF-8"&gt;...&lt;style&gt;body{background:#f5f3ee;...}&lt;/style&gt;&lt;/head&gt;
 
 &lt;body&gt;&lt;header&gt;&lt;h1&gt;陳怡君&lt;/h1&gt;...&lt;/header&gt;...&lt;/body&gt;&lt;/html&gt;
-關鍵②：Gemini 會把 CSS / HTML 全部寫在同一個 &lt;style&gt; 標籤裡。這就是「單檔 HTML」——存成 index.html 直接走 CH5-5，不會卡多檔問題。</pre><p data-kind="看到">預期產出長相</p><table>
+關鍵②：Gemini 會把 CSS / HTML 全部寫在同一個 &lt;style&gt; 標籤裡。這就是「單檔 HTML」——存成 index.html 直接走 CH5-5，不會卡多檔問題。</pre><section data-kind="看到"><p><strong>預期產出長相</strong></p><table>
 <thead>
 <tr>
 <th>裝置</th>
@@ -808,7 +809,7 @@ Gemini
 <td>同樣米白底、單欄堆疊、字體放大、卡片變單列、聯絡按鈕全寬</td>
 </tr>
 </tbody>
-</table><p data-kind="看到">實際 AI 產出每次略有差異，重點是確認：① 米白底 ② 手機版不跑版 ③ 聯絡方式有出現</p><section data-kind="重點"><p>💡
+</table><p data-kind="看到">實際 AI 產出每次略有差異，重點是確認：① 米白底 ② 手機版不跑版 ③ 聯絡方式有出現</p></section><section data-kind="重點"><p>💡
 做到這步，記得點 Gemini Canvas 右上的「Preview」按鈕 → 預覽視窗跳出完整網頁 → 把瀏覽器拉窄，確認手機版字級正常、不跑版。這是判斷「AI 產出能不能直接用」的最快方式。
 </p></section><p data-kind="眉標">(04) 部署</p><h2>走 CH5-5 五步——把 HTML 變成可分享連結</h2><section data-kind="重點"><p>🔁
 <strong>這部分回頭走 CH5-5 五步</strong>，不重複教，只給你今天的對應動作。沒跑過 CH5-5？先回去看 CH5-5 教案再來。
@@ -889,17 +890,13 @@ Gemini
 </div>
 </div></figure><section data-kind="重點"><p>💡
 <strong>講師建議</strong>：學員若卡 5 分鐘，用 CH5-5 的「除錯回貼三段式」貼回 AI 問。助教 C（AI 程式碼問題）是本單元最忙的人——把「除錯回貼三段式」貼紙放在每個學員桌上。
-</p></section><p data-kind="眉標">(07) 收尾</p><h2>你剛剛 60 分鐘做了什麼</h2><p>你做到的
-
-✓用⑦提示詞讓 AI 產出單檔 HTML
+</p></section><p data-kind="眉標">(07) 收尾</p><h2>你剛剛 60 分鐘做了什麼</h2><p data-kind="眉標">你做到的</p><p>✓用⑦提示詞讓 AI 產出單檔 HTML
 ✓走 CH5-5 五步部署到 GitHub Pages
 ✓拿到一個可分享的個人介紹網址
 
 
 
-你沒有做到（不需要做到）的
-
-×寫一行 HTML / CSS / JS
+</p><p data-kind="眉標">你沒有做到（不需要做到）的</p><p>×寫一行 HTML / CSS / JS
 ×學任何 git 指令
 ×裝任何軟體
 

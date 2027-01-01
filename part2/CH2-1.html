@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -551,7 +553,6 @@ figure[data-kind="示意"] .assignment-lede,figure[data-kind="互動"] .assignme
 figure[data-kind="示意"] .assignment-materials,figure[data-kind="互動"] .assignment-materials{margin-bottom:22px;padding:18px 20px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
 figure[data-kind="示意"] .materials-label,figure[data-kind="互動"] .materials-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:12px;text-transform:uppercase}
 figure[data-kind="示意"] .material-inline,figure[data-kind="互動"] .material-inline{font-size:.88rem;color:var(--c-text);line-height:1.85;white-space:pre-wrap;font-family:inherit}
-figure[data-kind="示意"] .assignment-tasks-label,figure[data-kind="互動"] .assignment-tasks-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:8px;text-transform:uppercase}
 figure[data-kind="示意"] li,figure[data-kind="互動"] li{padding-left:6px}
 figure[data-kind="示意"] .assignment-rubric,figure[data-kind="互動"] .assignment-rubric{margin-bottom:20px;padding:16px 20px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
 figure[data-kind="示意"] .rubric-label,figure[data-kind="互動"] .rubric-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:10px;text-transform:uppercase}
@@ -742,7 +743,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第二章 · 2-1</span></header>
 <main data-正文="" id="main"><p data-kind="導言">PART 2 · 建立文字與知識產能
-</p><p data-kind="導言">CH 2-1 · 2.5h
+</p><p data-kind="眉標">CH 2-1 · 2.5h
 </p><p data-kind="導言">課堂 2.5h · 自學 1.5h</p><h1>摘要、分類、改寫、擴寫四大核心任務</h1><p data-kind="導言">把 AI 真正嵌入知識工作的起點：這四個任務涵蓋了 80% 的日常文字處理需求，學會設計這四類 Prompt，你的文字產能立刻提升三倍。</p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果 · OUTCOMES</div>
 <div class="outcome-item"><div class="outcome-dot"></div>能為每種任務設計正確的 Prompt 框架，而不是每次重新想</div>
@@ -782,12 +783,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 <div class="tc-desc">從條列重點、關鍵字或骨架，生成完整的段落或文件。把你的思考框架變成可交付的成品。</div>
 <div class="tc-use">適用：提案撰寫、報告初稿、文件草稿</div>
 </div>
-</div></figure><figure data-kind="示意"><div class="case-check" data-mp="ch2-1-walkaway">
-<span class="case-check-label">本節結束前你會帶走</span>
-<label><input type="checkbox"/><span>一張四大任務（摘要 / 分類 / 改寫 / 擴寫）Prompt 框架對照表，可直接套用到工作場景。</span></label>
-<label><input type="checkbox"/><span>至少一個任務跑過一輪實測，並記錄輸出品質與不滿意的地方。</span></label>
-<label><input type="checkbox"/><span>能用「長度／格式／受眾」三個控制器調整摘要任務，差距能說得出口。</span></label>
-</div></figure><p data-kind="眉標">(02)</p><h2>摘要的三個<em>精確度控制器</em></h2><p>「幫我摘要這篇文章」和「給我一份 100 字以內、針對非技術受眾的執行摘要，用條列格式呈現三個最重要的發現」——這兩個指令的產出品質差距巨大。摘要任務的三個精確度控制器是：長度限制、格式要求、受眾設定。</p><figure data-kind="示意"><div class="prompt-example">
+</div></figure><p><strong>本節結束前你會帶走</strong></p><ul data-kind="清單"><li>一張四大任務（摘要 / 分類 / 改寫 / 擴寫）Prompt 框架對照表，可直接套用到工作場景。</li><li>至少一個任務跑過一輪實測，並記錄輸出品質與不滿意的地方。</li><li>能用「長度／格式／受眾」三個控制器調整摘要任務，差距能說得出口。</li></ul><p data-kind="眉標">(02)</p><h2>摘要的三個<em>精確度控制器</em></h2><p>「幫我摘要這篇文章」和「給我一份 100 字以內、針對非技術受眾的執行摘要，用條列格式呈現三個最重要的發現」——這兩個指令的產出品質差距巨大。摘要任務的三個精確度控制器是：長度限制、格式要求、受眾設定。</p><figure data-kind="示意"><div class="prompt-example">
 <div class="pe-header">
 <span class="pe-badge">摘要 · 基本</span>
 <span class="pe-label">執行層摘要</span>
@@ -1146,7 +1142,7 @@ v3.0 是首次納入「AI 節點」作為一級概念。過往 v2.x 必須透過
 3. 差異化：v3.0 把 AI 變成內建節點（不是外部 API）
 4. 案例：某金融科技 8 人縮為 2 人 + AI，月處理量 3 倍
 5. 收尾：Growth 方案 $799 起，今天 demo 後 30 天免費試用</div>
-</div></figure><figure data-kind="示意"><div class="assignment-tasks-label">交付清單 · Tasks</div></figure><ol>
+</div></figure><p data-kind="眉標">交付清單 · Tasks</p><ol>
 <li><strong>核心 1：受眾 × 重點分類表</strong>（5 min · 「分類」技巧）— <strong>先分類，才知道每受眾該拿哪些材料</strong>。把白皮書 6 個段落粗分到 4 類重點（商業價值 / 技術能力 / 使用情境 / 採購決策），<strong>每受眾只標出「最該看的 2 段」就好</strong>，不糾結每格要不要打勾</li>
 <li><strong>核心 2：三層摘要</strong>（10 min）— 30 字（內部群組一行字廣播）/ 150 字（半頁快速摘要）/ 500 字（給時間有限的主管 5 分鐘讀完）</li>
 <li><strong>核心 3：4 部門受眾改寫</strong>（10 min · 每段 80–120 字）— CEO 戰略視角（董事會簡報語氣）/ 工程師技術視角（技術評審語氣）/ 潛在客戶決策者（採購評估清單語氣）/ 既有客戶客服（FAQ 支援語氣）</li>

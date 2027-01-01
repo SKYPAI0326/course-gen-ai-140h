@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -823,7 +825,7 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第一章 · 1-7</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">PRAC 1-3 · INTERACTIVE TOOL</p><h1>第一個工具：從需求到成品</h1><p data-kind="導言">選擇一個你的實際工作情境，用精準的 Prompt 讓 AI 生成一個可直接使用的小工具。本頁提供兩個示範成品：會議計時器與報價試算器。</p><p data-kind="導言">PRAC 1-3 · 2.5h</p><p data-kind="導言">課堂 2.5h · 自學 2h</p><p data-kind="導言"><strong>2.5h</strong> 工具實作
+<main data-正文="" id="main"><p data-kind="眉標">PRAC 1-3 · INTERACTIVE TOOL</p><h1>第一個工具：從需求到成品</h1><p data-kind="導言">選擇一個你的實際工作情境，用精準的 Prompt 讓 AI 生成一個可直接使用的小工具。本頁提供兩個示範成品：會議計時器與報價試算器。</p><p data-kind="眉標">PRAC 1-3 · 2.5h</p><p data-kind="眉標">課堂 2.5h · 自學 2h</p><p data-kind="導言"><strong>2.5h</strong> 工具實作
 Part 1 · 解鎖 AI 工作模式
 成品展示
 
@@ -836,7 +838,7 @@ MAIN PATH · 45 分鐘正式主線
 </p><details><summary>
 正式主線 · 最小工具規格
 先求可用，不做大型系統
-</summary><p>主版 Prompt / 規格</p><pre data-kind="複製">你是前端工程師，擅長用單檔 HTML 做實用小工具。
+</summary><p><strong>主版 Prompt / 規格</strong></p><pre data-kind="複製">你是前端工程師，擅長用單檔 HTML 做實用小工具。
 
 請幫我做一個「課程報價試算器」，功能如下：
 - 輸入：學員人數、上課時數、每小時單價（NT$）、折扣率（%）
@@ -858,13 +860,7 @@ MAIN PATH · 45 分鐘正式主線
 <li>10 分鐘：把壞掉或缺少的地方整理成第二輪修改 prompt。</li>
 <li>5 分鐘：寫下最小工具規格與驗收清單。</li>
 </ol>
-</div></figure><p>預期輸出</p><p data-kind="看到">你最後應該交出一份「最小工具規格」：工具名稱、使用者輸入、運算規則、畫面輸出、錯誤處理，以及一份可用來測試 AI 產物的驗收清單。</p><figure data-kind="示意"><div class="case-check">
-<div class="case-check-label">結果驗證 · 4 項都勾到才算完成</div>
-<label><input type="checkbox"/><span>規格清楚列出輸入、運算、輸出三段。</span></label>
-<label><input type="checkbox"/><span>AI 產出的 HTML 可以雙擊開啟，且不需要伺服器。</span></label>
-<label><input type="checkbox"/><span>至少用一組正常資料與一組錯誤資料測過。</span></label>
-<label><input type="checkbox"/><span>驗收清單能讓別人照著判斷工具是否可用。</span></label>
-</div></figure></details><figure data-kind="互動" data-value="part1/PRAC1-3.html#1"><div class="tab-nav">
+</div></figure><p><strong>預期輸出</strong></p><p data-kind="看到">你最後應該交出一份「最小工具規格」：工具名稱、使用者輸入、運算規則、畫面輸出、錯誤處理，以及一份可用來測試 AI 產物的驗收清單。</p><p><strong>結果驗證 · 4 項都勾到才算完成</strong></p><ul data-kind="清單"><li>規格清楚列出輸入、運算、輸出三段。</li><li>AI 產出的 HTML 可以雙擊開啟，且不需要伺服器。</li><li>至少用一組正常資料與一組錯誤資料測過。</li><li>驗收清單能讓別人照著判斷工具是否可用。</li></ul></details><figure data-kind="互動" data-value="part1/PRAC1-3.html#1"><div class="tab-nav">
 <button class="tab-btn active" onclick="switchTab('timer')">工具 A — 會議計時器</button>
 <button class="tab-btn" onclick="switchTab('quote')">工具 B — 報價試算器</button>
 <button class="tab-btn" onclick="switchTab('how')">如何用 AI 生成這些工具</button>
@@ -1356,7 +1352,7 @@ explanation - 解釋
 運算：小計 = 人數 × 時數 × 單價；折扣金額 = 小計 × 折扣率；總計 = 小計 − 折扣金額
 輸出：分行顯示小計、折扣金額、總計；總計用強調色放大
 延伸需求：折扣率超過 30% 顯示錯誤提示、按鈕「複製為純文字報價」</div>
-</div></figure><p>建議 Prompt 起手式貼到 AI 即可</p><pre data-kind="複製">你是前端工程師，擅長用單檔 HTML 做實用小工具。
+</div></figure><p><strong>建議 Prompt 起手式貼到 AI 即可</strong></p><pre data-kind="複製">你是前端工程師，擅長用單檔 HTML 做實用小工具。
 
 請幫我做一個「課程報價試算器」，功能如下：
 - 四個輸入欄位：學員人數、上課時數、每小時單價（NT$）、折扣率（%）
@@ -1389,7 +1385,7 @@ explanation - 解釋
 運算：小費金額 = 餐費 × 小費率；含小費總額 = 餐費 + 小費；每人應付 = 含小費總額 ÷ 人數
 輸出：三行金額：小費金額、含小費總額、每人應付（每人應付放大）
 延伸需求：每人金額四捨五入到個位、分帳人數最少 1 人</div>
-</div></figure><p>建議 Prompt 起手式貼到 AI 即可</p><pre data-kind="複製">你是前端工程師，擅長用單檔 HTML 做實用小工具。
+</div></figure><p><strong>建議 Prompt 起手式貼到 AI 即可</strong></p><pre data-kind="複製">你是前端工程師，擅長用單檔 HTML 做實用小工具。
 
 請幫我做一個「小費與分帳試算」，功能如下：
 - 欄位一：餐費金額（NT$ 整數）
@@ -1422,7 +1418,7 @@ explanation - 解釋
 運算：從 array 隨機抽一張，先顯示中文；按「顯示英文」翻到背面顯示英文
 輸出：卡片 UI（中文大字、按鈕翻面）、下方「下一張」按鈕換新卡、右上角顯示「剩 X 張」
 延伸需求：每張卡只出一次，出完全部顯示「本輪結束」；鍵盤 Enter 翻面、空白鍵下一張</div>
-</div></figure><p>建議 Prompt 起手式貼到 AI 即可</p><pre data-kind="複製">你是前端工程師，擅長用單檔 HTML 做實用小工具。
+</div></figure><p><strong>建議 Prompt 起手式貼到 AI 即可</strong></p><pre data-kind="複製">你是前端工程師，擅長用單檔 HTML 做實用小工具。
 
 請幫我做一個「單字背誦卡」，功能如下：
 - 在 JS 頂部宣告 words 陣列，有 20 筆 {zh, en}（我會自己替換，請先用範例資料填滿）

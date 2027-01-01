@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -751,7 +753,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第一章 · 1-1</span></header>
 <main data-正文="" id="main"><p data-kind="導言">Part 1 · 解鎖 AI 工作模式
-</p><p data-kind="導言">CH 1.1 · 2h
+</p><p data-kind="眉標">CH 1.1 · 2h
 </p><p data-kind="導言">課堂 2h · 自學 1h</p><h1>AI 不只是聊天工具，而是你的<em>工作介面</em></h1><p data-kind="導言">大多數人用 AI 的方式，只發揮了它 10% 的潛力。這節課要幫你打破「AI = 聊天機器人」的認知框架，理解它能嵌入哪些工作任務、用哪種方式使用，以及如何在課程中建立你自己的工作環境。</p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果 · OUTCOMES</div>
 <div class="outcome-item"><div class="outcome-dot"></div>能說出 ChatGPT、Claude、Gemini 三大工具的定位差異，並根據任務選擇合適工具</div>
@@ -826,12 +828,7 @@ AI 要幫我處理的事情：
 <label><input type="checkbox"/><span>每個任務都有對應介面，不是全部都寫「ChatGPT」。</span></label>
 <label><input type="checkbox"/><span>每個選擇都有一句理由，能說明為什麼適合。</span></label>
 </div>
-</div></figure><figure data-kind="示意"><div class="case-check">
-<span class="case-check-label">下課前你手上要有</span>
-<label><input type="checkbox"/><span>一張個人 AI 工作介面地圖。</span></label>
-<label><input type="checkbox"/><span>至少一個已拆成「輸入、處理、輸出」的工作任務。</span></label>
-<label><input type="checkbox"/><span>一個你能說明選 Web、Desktop 或 API 的判斷理由。</span></label>
-</div></figure><p data-kind="眉標">(01) · Mindset Shift</p><h2>你用 AI 的方式，<em>可能還停在第一關</em></h2><p>很多人第一次用 ChatGPT，是請它聊天、回答問題，或者問它「今天吃什麼好」。這沒有錯——但如果只停在這裡，就像你買了一台高效能筆電，卻只拿來看 YouTube。</p><p>生成式 AI 的核心能力是<strong>文字生成與轉換</strong>：它可以把你的模糊需求變成清楚的格式，把一大段文字濃縮成摘要，把會議內容轉成待辦清單，把你的工作場景自動化。換句話說，它是你的<strong>工作介面</strong>，不只是對話框。</p><p data-kind="範例">一般人的用法<br/>問問題、聊天、娛樂<br/>用一次就關掉<br/>回答好不好靠運氣<br/>輸出格式無法控制<br/>每次重新說明背景</p><p data-kind="範例">工作者的用法<br/>摘要、改寫、分類、轉格式<br/>建立可重複使用的提示詞<br/>指定角色、限制、輸出格式<br/>輸出 JSON、表格、SOP、Email<br/>配置 System Prompt 保持一致性</p><section data-kind="重點"><p>💡
+</div></figure><p><strong>下課前你手上要有</strong></p><ul data-kind="清單"><li>一張個人 AI 工作介面地圖。</li><li>至少一個已拆成「輸入、處理、輸出」的工作任務。</li><li>一個你能說明選 Web、Desktop 或 API 的判斷理由。</li></ul><p data-kind="眉標">(01) · Mindset Shift</p><h2>你用 AI 的方式，<em>可能還停在第一關</em></h2><p>很多人第一次用 ChatGPT，是請它聊天、回答問題，或者問它「今天吃什麼好」。這沒有錯——但如果只停在這裡，就像你買了一台高效能筆電，卻只拿來看 YouTube。</p><p>生成式 AI 的核心能力是<strong>文字生成與轉換</strong>：它可以把你的模糊需求變成清楚的格式，把一大段文字濃縮成摘要，把會議內容轉成待辦清單，把你的工作場景自動化。換句話說，它是你的<strong>工作介面</strong>，不只是對話框。</p><p data-kind="範例">一般人的用法<br/>問問題、聊天、娛樂<br/>用一次就關掉<br/>回答好不好靠運氣<br/>輸出格式無法控制<br/>每次重新說明背景</p><p data-kind="範例">工作者的用法<br/>摘要、改寫、分類、轉格式<br/>建立可重複使用的提示詞<br/>指定角色、限制、輸出格式<br/>輸出 JSON、表格、SOP、Email<br/>配置 System Prompt 保持一致性</p><section data-kind="重點"><p>💡
 <strong>關鍵觀念：</strong>AI 的輸出品質，90% 取決於你的輸入品質。這門課的核心，是教你怎麼輸入，而不是 AI 怎麼運作。
 </p></section><p data-kind="眉標">(02) · Tool Selection</p><h2>ChatGPT、Claude、Gemini，<em>用哪個？</em></h2><p>三大主流 AI 工具各有定位，沒有「最好的那一個」，只有「最適合這個任務的那一個」。初期不需要全部都用，但要知道它們的差異，才能在對的情況選對工具。</p><h3>ChatGPT 通用對話 · OpenAI</h3><figure data-kind="示意"><div class="tool-items">
 <div class="tool-item"><span class="tool-check">✓</span>日常提問、快速草稿</div>

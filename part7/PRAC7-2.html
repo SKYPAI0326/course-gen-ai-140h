@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -752,7 +754,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </p><h1>中期自審與 Demo 壓測</h1><p data-kind="導言">v0 demo 完成後的中期驗收 — 自我錄影 + 24h 隔離 + LLM 三人格壓測，把 demo 前能自己抓到的洞抓乾淨。批評不靠別人施捨，自己壓給自己。</p><figure data-kind="示意"><div class="mission-box">
 <div class="mission-label">任務目標</div>
 <div class="mission-text">把 v0 簡述給 LLM 跑一輪快審：請 LLM 扮 <strong>1 種人格</strong>（建議「挑剔技術主管」）給「一讚 + 一疑 + 一建議」。最低完成線是：留下 1 組回饋紀錄、1 份 Demo 壓測清單、1–2 個 v1 優先改動。</div>
-</div></figure><figure data-kind="示意"><div class="mission-label">本節結束前</div></figure><figure data-kind="示意"><div class="mission-text">
+</div></figure><p data-kind="眉標">本節結束前</p><figure data-kind="示意"><div class="mission-text">
 <strong>最低完成線：</strong>中期自審紀錄 1 份，Demo 壓測清單 1 份。若還沒有可錄影 demo，至少交出 v0 截圖 + 一段 90 秒口頭 walkthrough 逐字稿。<br/>
 <strong>一句話說明：</strong>v0 demo 目前最值得保留的是什麼，最需要修的是什麼。<br/>
 <strong>檢查證據：</strong>至少 1 組 LLM 人格回饋截圖或文字紀錄，並列出 v1 優先修正 1–2 項。<br/>
@@ -993,22 +995,19 @@ Demo 內容：生成「環保餐具品牌」3 組 logo 草稿
 <span class="case-tag">難度 ★★☆</span>
 <span class="case-tag">約 35 分鐘</span>
 </div>
-</div></figure><p data-kind="導言">你是企業內訓講師，做了一個「新進員工 FAQ 自動回覆工具」的 v0.8。手邊找不到 4 位同事願意花時間填審查表，但 demo 在即——你要靠自己 + LLM 把所有可能的盲區挖出來。設計一張<strong>自我審查矩陣</strong>：4 維度（功能完整度 / UX 直覺度 / 邊界處理 / Demo 敘事力）× 4 視角（自己 / LLM 樂觀使用者 / LLM 挑剔技術主管 / LLM 素人）= 16 格，每格寫出一個具體待修點。</p><p>原始資料｜工具現況與卡關點
-</p><p>工具：貼 FAQ 問題 → AI 回覆草稿（使用者是人資同事）
+</div></figure><p data-kind="導言">你是企業內訓講師，做了一個「新進員工 FAQ 自動回覆工具」的 v0.8。手邊找不到 4 位同事願意花時間填審查表，但 demo 在即——你要靠自己 + LLM 把所有可能的盲區挖出來。設計一張<strong>自我審查矩陣</strong>：4 維度（功能完整度 / UX 直覺度 / 邊界處理 / Demo 敘事力）× 4 視角（自己 / LLM 樂觀使用者 / LLM 挑剔技術主管 / LLM 素人）= 16 格，每格寫出一個具體待修點。</p><p><strong>原始資料｜工具現況與卡關點</strong></p><p>工具：貼 FAQ 問題 → AI 回覆草稿（使用者是人資同事）
 你的 3 個已知困擾：
 1. AI 回覆太長（平均 220 字，人資希望 100 字內）
 2. 語氣不夠像「自家公司」
 3. 不知道該不該加「如仍有疑問請聯絡 HR」這類 boilerplate
 
 時間限制：自審 + LLM 三人格全部跑完限 90 分鐘
-最怕的盲區：自己念過 5 遍都覺得 OK，demo 給主管看才被問倒</p><p>你的任務
-</p><ol>
+最怕的盲區：自己念過 5 遍都覺得 OK，demo 給主管看才被問倒</p><p><strong>你的任務</strong></p><ol>
 <li>設計 4 × 4 自審矩陣表頭：4 維度（功能完整度 / UX 直覺度 / 邊界處理 / Demo 敘事力）× 4 視角（自己 / LLM 樂觀使用者 / LLM 挑剔技術主管 / LLM 素人）</li>
 <li>16 格各寫一條「具體待修點」（不是「整體可以更好」這種空話）</li>
 <li>寫一份給 LLM 的 prompt：附 demo 逐字稿 + 現有功能列表，請它分別扮 3 種人格逐維度給意見</li>
 <li><strong>進階選配</strong>：把 demo URL（YouTube unlisted）丟到自己的轉職社群 / LinkedIn 群組求 review，當作加分項而非必要</li>
-</ol><p>評估指標
-</p><figure data-kind="示意"><div class="case-rubric">
+</ol><p><strong>評估指標</strong></p><figure data-kind="示意"><div class="case-rubric">
 <div class="case-rubric-item">
 <div class="case-rubric-item-title">16 格全填</div>
 <div class="case-rubric-item-desc">每格都有一條具體待修點，沒有「N/A」或「沒問題」這類空格</div>
@@ -1025,8 +1024,7 @@ Demo 內容：生成「環保餐具品牌」3 組 logo 草稿
 <div class="case-rubric-item-title">至少 3 條進 P0</div>
 <div class="case-rubric-item-desc">16 條裡有 3 條被標記為「demo 前必修」，且寫得出怎麼改</div>
 </div>
-</div></figure><p>參考矩陣（建議先自己寫再看）
-</p><details><summary>點擊展開參考答案</summary><p>【表頭】
+</div></figure><p><strong>參考矩陣（建議先自己寫再看）</strong></p><details><summary>點擊展開參考答案</summary><p>【表頭】
                   | 自己            | LLM 樂觀使用者     | LLM 挑剔技術主管        | LLM 素人
 功能完整度       |                  |                       |                            |
 UX 直覺度        |                  |                       |                            |
@@ -1069,18 +1067,11 @@ Demo 敘事力
 demo URL（YouTube unlisted）丟給：
 - 轉職社群（PMCamp / Jobalignment / 各種 AI 學習群）
 - LinkedIn「我做了一個 v0，求 30 秒回饋」貼文（標 #buildinpublic）
-不必要、不一定有人回，但回到的反饋常常比 LLM 更銳利，當加分用。</p></details><p>變體挑戰
-</p><figure data-kind="示意"><div class="case-variants">
+不必要、不一定有人回，但回到的反饋常常比 LLM 更銳利，當加分用。</p></details><p><strong>變體挑戰</strong></p><figure data-kind="示意"><div class="case-variants">
 <div class="case-variant"><span class="case-variant-num">A</span><span>把 4 視角擴成 5 視角：加上「LLM 法務」，看合規 / 個資處理盲區</span></div>
 <div class="case-variant"><span class="case-variant-num">B</span><span>16 格寫完後，3 個 LLM 人格的意見出現相反（樂觀說多語化、技術主管說先穩定不要擴）——寫你的判斷流程</span></div>
 <div class="case-variant"><span class="case-variant-num">C</span><span>把矩陣轉成 Notion / Google Sheet 模板，填好 demo 連結 + 截圖，讓自己每個專題都複用</span></div>
-</div></figure><p>
-痕跡留檔（缺一不可）
-16 格自審矩陣已填滿並截圖留檔
-LLM 三人格各維度回應對話截圖已存檔
-16 條裡標記出至少 3 條 P0「demo 前必修」
-完成至少 1 個變體挑戰（含進階選配的對外 review 算一個）
-</p></details><p data-kind="眉標">(A) · Feedback Triage Drills</p><h2>情境演練：<em>四種散亂回饋整理成可行動清單</em></h2><p data-kind="導言">同儕回饋只是最小規模的收資料。真實工作裡，你會遇到訪談逐字稿、問卷自由文字、UT 錄影、社群評論雪崩——資料量從十倍到百倍，但整理的核心動作都一樣：分類、去重、找主題、排優先。下面四個情境涵蓋四種典型資料型態，建議一個花 20–25 分鐘：讀資料 → 複製整理 Prompt 丟 AI → 對照預期產出 → 思考怎麼改 Prompt 套到自己專案。四題加總約 90 分鐘。</p><details><summary>
+</div></figure><p><strong>痕跡留檔（缺一不可）</strong></p><ul data-kind="清單"><li>16 格自審矩陣已填滿並截圖留檔</li><li>LLM 三人格各維度回應對話截圖已存檔</li><li>16 條裡標記出至少 3 條 P0「demo 前必修」</li><li>完成至少 1 個變體挑戰（含進階選配的對外 review 算一個）</li></ul></details><p data-kind="眉標">(A) · Feedback Triage Drills</p><h2>情境演練：<em>四種散亂回饋整理成可行動清單</em></h2><p data-kind="導言">同儕回饋只是最小規模的收資料。真實工作裡，你會遇到訪談逐字稿、問卷自由文字、UT 錄影、社群評論雪崩——資料量從十倍到百倍，但整理的核心動作都一樣：分類、去重、找主題、排優先。下面四個情境涵蓋四種典型資料型態，建議一個花 20–25 分鐘：讀資料 → 複製整理 Prompt 丟 AI → 對照預期產出 → 思考怎麼改 Prompt 套到自己專案。四題加總約 90 分鐘。</p><details><summary>
 情境 A · 訪談逐字稿
 5 位使用者各 30 分鐘，把共同痛點與獨特意見一次分層。
 </summary><figure data-kind="示意"><div class="ps-block">
@@ -1092,7 +1083,7 @@ LLM 三人格各維度回應對話截圖已存檔
 受訪者 E（個人接案，26 歲）：「我覺得 UI 很漂亮，但我有時候找不到『複製』按鈕在哪。」
 
 整理目標：把 5 人意見分成「共同痛點」「獨特意見」「情緒強度」三欄，最後輸出優先級清單。</div>
-</div></figure><p>整理 Prompt（複製後貼到 AI）訪談 · 主題萃取</p><pre data-kind="複製">你是使用者研究員，熟悉訪談主題分析（Thematic Analysis）。我會給你 5 份訪談摘要，請照以下步驟整理：
+</div></figure><p><strong>整理 Prompt（複製後貼到 AI）訪談 · 主題萃取</strong></p><pre data-kind="複製">你是使用者研究員，熟悉訪談主題分析（Thematic Analysis）。我會給你 5 份訪談摘要，請照以下步驟整理：
 
 1. 逐句標註「痛點」「需求」「讚美」「疑問」四種標籤
 2. 把相同主題的句子聚成一類，每類寫一個主題名稱（5–10 字）
@@ -1116,7 +1107,7 @@ LLM 三人格各維度回應對話截圖已存檔
 
 （完整資料共 50 筆，建議實作時整份貼進 AI）
 整理目標：把 50 筆自由文字分成 5–8 個主題，每主題標記件數、情緒極性、可執行性。</div>
-</div></figure><p>整理 Prompt（複製後貼到 AI）問卷 · 主題分類</p><pre data-kind="複製">你是產品研究員，我會給你 50 份問卷的開放欄位回答。請照以下步驟整理：
+</div></figure><p><strong>整理 Prompt（複製後貼到 AI）問卷 · 主題分類</strong></p><pre data-kind="複製">你是產品研究員，我會給你 50 份問卷的開放欄位回答。請照以下步驟整理：
 
 1. 先讀完全部，歸納出 5–8 個主題類別（類別要互斥，不要重疊）
 2. 把每一筆分進類別，若一筆橫跨 2 類可複製分列
@@ -1145,7 +1136,7 @@ LLM 三人格各維度回應對話截圖已存檔
 [01:50] 成功後：「其實很簡單，但第一次找不到。」
 
 整理目標：把 3 支錄影的卡關時間點 + 情緒反應 + 推論的根因整理成一張 UT 發現表。</div>
-</div></figure><p>整理 Prompt（複製後貼到 AI）UT · 卡關分析</p><pre data-kind="複製">你是 UX 研究員，我會給你 3 位受測者的逐字稿與操作紀錄。請照以下步驟整理：
+</div></figure><p><strong>整理 Prompt（複製後貼到 AI）UT · 卡關分析</strong></p><pre data-kind="複製">你是 UX 研究員，我會給你 3 位受測者的逐字稿與操作紀錄。請照以下步驟整理：
 
 1. 每位受測者抓出所有「卡關時間點」：任務中斷、滑鼠游走、聲音嘆氣、按錯按鈕
 2. 每個卡關點標註：時間、任務、情緒訊號（用詞 / 嘆氣 / 停頓）、推論的根因假設

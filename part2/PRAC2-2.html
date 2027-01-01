@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -793,7 +795,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第二章 · 2-6</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">PRAC 2-2 · PART 2 建立文字與知識產能</p><h1>會議紀錄轉待辦工具</h1><p data-kind="導言">貼入會議紀錄或逐字稿，自動萃取行動事項、決議與待確認事項，並可勾選追蹤完成狀態。</p><p data-kind="導言">PRAC 2-2 · 2h</p><p data-kind="導言">課堂 2h · 自學 1.5h</p><p data-kind="眉標">GUIDED · 照著做主線</p><h2>45 分鐘照著做：把一場 40 分鐘的會議逐字稿，變成 9 條待辦清單</h2><p data-kind="導言">第一次用 AI 整理會議待辦，不用先懂原理。跟著下面 5 步走一遍，45 分鐘後你會用 AI 把一份跨部門週會逐字稿整理成可直接發群組的待辦清單，並學會怎麼確認它沒有漏抓、沒有捏造。做完這條主線、還想多練，再往下到「進階練習池」。</p><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>庭安的麻煩</h2><section data-kind="重點"><p>●
+<main data-正文="" id="main"><p data-kind="眉標">PRAC 2-2 · PART 2 建立文字與知識產能</p><h1>會議紀錄轉待辦工具</h1><p data-kind="導言">貼入會議紀錄或逐字稿，自動萃取行動事項、決議與待確認事項，並可勾選追蹤完成狀態。</p><p data-kind="眉標">PRAC 2-2 · 2h</p><p data-kind="導言">課堂 2h · 自學 1.5h</p><p data-kind="眉標">GUIDED · 照著做主線</p><h2>45 分鐘照著做：把一場 40 分鐘的會議逐字稿，變成 9 條待辦清單</h2><p data-kind="導言">第一次用 AI 整理會議待辦，不用先懂原理。跟著下面 5 步走一遍，45 分鐘後你會用 AI 把一份跨部門週會逐字稿整理成可直接發群組的待辦清單，並學會怎麼確認它沒有漏抓、沒有捏造。做完這條主線、還想多練，再往下到「進階練習池」。</p><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>庭安的麻煩</h2><section data-kind="重點"><p>●
 
       庭安，27 歲，專案助理。每週三的跨部門週會都由她做記錄。會議一開完，全公司就等她把「誰要做什麼、什麼時候交」整理出來發到群組。問題是會議 40 分鐘、你一言我一語，<strong>決議、待辦、閒聊全混在一起</strong>——她常漏掉「順便提一下」「那段要改一下」這種沒指名道姓的隱性待辦，發出去的清單被同事補了又補；有時又把「下次團購雞排」這種閒聊也寫進去。
     
@@ -828,13 +830,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 最後另列一個「決議事項」區塊。
 
 【驗證要求】最後補一行：我把哪幾項判定為「閒聊／離題」而沒有列入待辦。</div>
-</div></figure><p data-kind="導言"><strong>為何這樣寫：</strong>例外處理三條是關鍵——少了第 1 條，AI 會自己幫你編一個截止日；少了第 2 條，會議「決議」會被當成某個人的待辦；少了第 3 條，「團購雞排」也會被寫進清單。驗證要求強制 AI 自報數字，你才能一眼檢查。</p><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>下載並打開 STEP 1 的 <code>weekly-sync-meeting.txt</code>，全選、複製。</h3><li>打開任一 AI 工具（ChatGPT、Gemini、Copilot、Claude.ai 的免費版都行），開新對話。</li><li>複製 STEP 3 的主版 Prompt 貼進去，把 <code>[貼上 weekly-sync-meeting.txt 全文]</code> 換成你剛複製的逐字稿，送出。</li><li>看輸出的第一行——AI 應該說「抽出 9 條待辦（7 完整 + 2 待補）、2 條決議事項」。如果不是 9，先別急，到 STEP 5 用驗證卡找問題再重跑。</li><li>把待辦表格複製到記事本或群組訊息存起來，這就是你今天的成品。</li></section><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</p><h2>發出去前用這張卡打 4 個勾</h2><p data-kind="導言">會議待辦發錯，同事就做錯事。下面 4 項全部確認過，今天的主線才算完成；對不上的，回 STEP 4 重跑。</p><figure data-kind="示意"><div class="case-check">
-<span class="case-check-label">結果驗證卡（發出待辦前打勾）</span>
-<label><input type="checkbox"/><span><strong>待辦總數</strong>：AI 抽出 9 條待辦（7 條完整 + 2 條待補）嗎？少了就是漏抓隱性待辦。</span></label>
-<label><input type="checkbox"/><span><strong>待補標記</strong>：「修運費試算 bug」缺截止日、「改運費頁說明文字」缺負責人——這 2 條有沒有標「未指定」，而不是 AI 自己填了日期或人名？</span></label>
-<label><input type="checkbox"/><span><strong>決議不混入</strong>：「主打保暖系列」「客訴 SLA 改 24 小時」是會議決議、不是某個人的待辦——有沒有被誤放進待辦清單？正確是另列「決議事項」。</span></label>
-<label><input type="checkbox"/><span><strong>離題排除</strong>：「下次團購雞排」和「庫存好像有點緊」是閒聊與模糊提及——有沒有被誤抓成待辦？正確是不列入。</span></label>
-</div></figure><p data-kind="導言">4 個勾全打完，你已經完成第一份可直接發群組的會議待辦清單。想再多練——往下「進階練習池」有互動工具、2 個職場延伸案例、4 種會議類型的情境演練與 Quiz。</p><p data-kind="眉標">PRACTICE POOL · 進階練習池</p><h2>完成主線後的自選加練區</h2><p data-kind="導言">下面是完整練習池：互動整理工具、2 個職場延伸案例、4 種會議類型的情境演練（跨部門週會 / 客戶需求會議 / 一對一回報 / 腦力激盪）、debug 修錯與 Quiz。主線只帶你跑一種會議，這裡讓你把手法練到任何會議都能套。挑有興趣的做，不必全做。</p><figure data-kind="互動" data-value="part2/PRAC2-2.html#1"><div class="tool-wrap">
+</div></figure><p data-kind="導言"><strong>為何這樣寫：</strong>例外處理三條是關鍵——少了第 1 條，AI 會自己幫你編一個截止日；少了第 2 條，會議「決議」會被當成某個人的待辦；少了第 3 條，「團購雞排」也會被寫進清單。驗證要求強制 AI 自報數字，你才能一眼檢查。</p><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>下載並打開 STEP 1 的 <code>weekly-sync-meeting.txt</code>，全選、複製。</h3><li>打開任一 AI 工具（ChatGPT、Gemini、Copilot、Claude.ai 的免費版都行），開新對話。</li><li>複製 STEP 3 的主版 Prompt 貼進去，把 <code>[貼上 weekly-sync-meeting.txt 全文]</code> 換成你剛複製的逐字稿，送出。</li><li>看輸出的第一行——AI 應該說「抽出 9 條待辦（7 完整 + 2 待補）、2 條決議事項」。如果不是 9，先別急，到 STEP 5 用驗證卡找問題再重跑。</li><li>把待辦表格複製到記事本或群組訊息存起來，這就是你今天的成品。</li></section><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</p><h2>發出去前用這張卡打 4 個勾</h2><p data-kind="導言">會議待辦發錯，同事就做錯事。下面 4 項全部確認過，今天的主線才算完成；對不上的，回 STEP 4 重跑。</p><p><strong>結果驗證卡（發出待辦前打勾）</strong></p><ul data-kind="清單"><li><strong>待辦總數</strong>：AI 抽出 9 條待辦（7 條完整 + 2 條待補）嗎？少了就是漏抓隱性待辦。</li><li><strong>待補標記</strong>：「修運費試算 bug」缺截止日、「改運費頁說明文字」缺負責人——這 2 條有沒有標「未指定」，而不是 AI 自己填了日期或人名？</li><li><strong>決議不混入</strong>：「主打保暖系列」「客訴 SLA 改 24 小時」是會議決議、不是某個人的待辦——有沒有被誤放進待辦清單？正確是另列「決議事項」。</li><li><strong>離題排除</strong>：「下次團購雞排」和「庫存好像有點緊」是閒聊與模糊提及——有沒有被誤抓成待辦？正確是不列入。</li></ul><p data-kind="導言">4 個勾全打完，你已經完成第一份可直接發群組的會議待辦清單。想再多練——往下「進階練習池」有互動工具、2 個職場延伸案例、4 種會議類型的情境演練與 Quiz。</p><p data-kind="眉標">PRACTICE POOL · 進階練習池</p><h2>完成主線後的自選加練區</h2><p data-kind="導言">下面是完整練習池：互動整理工具、2 個職場延伸案例、4 種會議類型的情境演練（跨部門週會 / 客戶需求會議 / 一對一回報 / 腦力激盪）、debug 修錯與 Quiz。主線只帶你跑一種會議，這裡讓你把手法練到任何會議都能套。挑有興趣的做，不必全做。</p><figure data-kind="互動" data-value="part2/PRAC2-2.html#1"><div class="tool-wrap">
 <div class="two-col">
 <!-- Left: Input -->
 <div class="panel">
@@ -1244,7 +1240,7 @@ Step 2：歸納——合併相同主題不同問法，產出 Top 10 高頻 FAQ�
 </details></figure><details><summary>
 情境 B · 客戶需求會議
 客戶口中的「可以順便…」八成是個重大需求，錯過就變超時加班。
-</summary><p>情境 B｜會議類型：客戶需求訪談</p><p>客戶 李總：我們主要就是要一個後台可以看訂單狀態、改運費那些。
+</summary><p><strong>情境 B｜會議類型：客戶需求訪談</strong></p><p>客戶 李總：我們主要就是要一個後台可以看訂單狀態、改運費那些。
 業務 阿明：沒問題，訂單管理是我們強項。
 李總：對了可以順便把會員的消費紀錄跟 LINE 官方帳號串一下嗎？我們常常要查老客戶最近買什麼、要群發優惠。
 阿明：LINE 串接這塊…我回去跟工程確認一下範圍。
@@ -1276,7 +1272,7 @@ Step 2：歸納——合併相同主題不同問法，產出 Top 10 高頻 FAQ�
 <strong>易漏點</strong>：第 3、4、5 條是典型「需求爬升」陷阱，業務當下沒抓就會變合約外加班。</p></details><details><summary>
 情境 C · 一對一回報
 主管明講 3 件事、暗示 3 件事——會議筆記只記明的那種人升不快。
-</summary><p>情境 C｜會議類型：月度一對一績效回報</p><p>主管：這個月數字不錯，比上月成長 18%。不過我看你這兩週 OOO 上都是滿的，有空檔跟團隊吃個飯嗎？
+</summary><p><strong>情境 C｜會議類型：月度一對一績效回報</strong></p><p>主管：這個月數字不錯，比上月成長 18%。不過我看你這兩週 OOO 上都是滿的，有空檔跟團隊吃個飯嗎？
 你：最近在趕季報。
 主管：季報你可以先丟給助理整理初版啊，自己不用從頭做。對了下週 Amy 要休三天陪小孩，她手上的客戶 A 案你要先接著，別讓客戶覺得被冷處理。
 你：好，我明天先跟 Amy 交接。
@@ -1311,7 +1307,7 @@ B 類 · 隱含未明說的：主管透過語氣、提問、關心話題，實�
 <strong>總結</strong>：A 類三件事做到只是本分；這場會議主管真正在觀察的是你「會不會授權、會不會帶人、會不會照顧自己」——改變做事方式才是超越明講任務的關鍵。</p></details><details><summary>
 情境 D · 團隊腦力激盪
 激盪完沒有負責人，散會就等於白開——這題練的是「把發想變成指派」。
-</summary><p>情境 D｜會議類型：季度新產品腦力激盪</p><p>主持人 Jenny：下一季我們想推一個新服務，大家先丟點子不批評。
+</summary><p><strong>情境 D｜會議類型：季度新產品腦力激盪</strong></p><p>主持人 Jenny：下一季我們想推一個新服務，大家先丟點子不批評。
 設計 Tom：AI 自動生成品牌識別？輸入幾個關鍵字出 logo 色系字型一次給。
 工程 Leo：AI 客製化旅遊行程，對接 Google Maps 跟票券。
 行銷 May：老人學 AI 的陪伴型家教，用 LINE 對話介面。

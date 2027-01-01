@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -825,7 +827,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第四章 · 4-6</span></header>
-<main data-正文="" id="main"><p data-kind="導言">PART 4 · 零代碼工具工坊</p><p data-kind="導言">PRAC 4-3 · 2.5h</p><p data-kind="導言">課堂 2.5h · 自學 2h</p><h1>履歷 / 自傳段落整理器</h1><p data-kind="導言">輸入你的學歷、工作經歷、技能與特質，選擇段落類型與語氣風格，工具自動整理成對應版本。素材不夠時會明確告訴你缺什麼，不會幫你亂填。</p><figure data-kind="示意"><div class="outcomes">
+<main data-正文="" id="main"><p data-kind="導言">PART 4 · 零代碼工具工坊</p><p data-kind="眉標">PRAC 4-3 · 2.5h</p><p data-kind="導言">課堂 2.5h · 自學 2h</p><h1>履歷 / 自傳段落整理器</h1><p data-kind="導言">輸入你的學歷、工作經歷、技能與特質，選擇段落類型與語氣風格，工具自動整理成對應版本。素材不夠時會明確告訴你缺什麼，不會幫你亂填。</p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">PRACTICE GOALS</div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>理解「輸入驗證」的設計邏輯：工具要能判斷素材夠不夠，不夠就報錯</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>練習「同一份素材 × 多版本輸出」的工具結構設計</span></div>
@@ -859,7 +861,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 - 「複製」按鈕：把段落複製成純文字
 - 重新生成時更新輸出區（不疊加）
 - 段落下方加提醒：「請確認段落中的事實是否正確後再使用」</div>
-</div></figure><p data-kind="範例"><strong>故意留空欄位時，成品該出現的反應（供 STEP 5 對照）</strong><br/><br/>
+</div></figure><p data-kind="看到"><strong>故意留空欄位時，成品該出現的反應（供 STEP 5 對照）</strong><br/><br/>
 <strong>測試 A · 工作經歷整欄留空，其他都填</strong><br/>
         → 工具<strong>不產生任何段落</strong>，跳出紅色提示區塊，列出缺項「請補充工作內容」。<br/><br/>
 <strong>測試 B · 學歷留空、技能只填 1 項</strong><br/>
@@ -896,16 +898,10 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 - 段落下方固定加一行提醒：「請確認段落中的事實是否正確後再使用」
 - 米白底 #f5f3ee + 霧藍 #6b7fa3 強調色、圓角 6px、不用漸層，手機 375px 不破版
 
-【輸出格式】只輸出完整的單檔 HTML 程式碼，前後不要加任何說明文字或驗證報告——這段你會整段存成 .html 檔，多餘的文字會被一起存進去、變成工具裡的雜訊。</pre><p data-kind="範例"><strong>為何這樣寫：</strong><br/>
+【輸出格式】只輸出完整的單檔 HTML 程式碼，前後不要加任何說明文字或驗證報告——這段你會整段存成 .html 檔，多餘的文字會被一起存進去、變成工具裡的雜訊。</pre><p data-kind="看到"><strong>為何這樣寫：</strong><br/>
         · <strong>角色</strong>讓 AI 進入「替求職者做工具的前端工程師」視角，並明寫「寧可擋住空白也絕不亂生」，把工具的態度先定調。<br/>
         · <strong>驗證規則逐條編號、註明「把所有缺項逐條列出，不要只報第一項就停」</strong>是這套 Prompt 的關鍵：履歷工具最怕的不是版本不好看，是素材不足時還硬生空話。把每條判斷標準寫死、並明令「全部列齊」，AI 才不會偷懶只檢查第一欄。<br/>
-        · <strong>產出是要存檔的程式碼、不是資料</strong>：所以這套 Prompt 明令只輸出 HTML、不附驗證報告（會被一起存進 .html 污染工具）。驗證改在 STEP 5 做——你打開生成的工具，故意把欄位留空，直接看紅色提示有沒有照規則擋下、缺項有沒有列齊，比 AI 自報可靠。</p><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步生出工具並實際測一次</h2><section data-kind="步驟" data-label="1"><h3>複製主版 Prompt</h3><p>按 STEP 3 主版 Prompt 右上角的「複製」鈕，整段指令就到剪貼簿了，裡面的工具規格與驗證規則都寫好了，不用改。</p></section><section data-kind="步驟" data-label="2"><h3>貼進 AI 工具送出</h3><p>ChatGPT、Gemini、Claude.ai 的免費版都可以，開一個新對話視窗，把 Prompt 貼上去送出。AI 會回一整段 HTML。</p></section><section data-kind="步驟" data-label="3"><h3>存成 .html 檔</h3><p>把 AI 給的 HTML 整段複製，貼到記事本／文字編輯器，存檔時把檔名取成 <code>resume.html</code>（副檔名一定要 .html）。</p></section><section data-kind="步驟" data-label="4"><h3>用瀏覽器打開，故意留空欄位測驗證</h3><p>雙擊 <code>resume.html</code> 用瀏覽器開。先<strong>不要填工作經歷</strong>、其他都填，按生成——看它有沒有擋住你、跳出紅色提示。再清空學歷、技能只留 1 項，按生成，看缺項是不是<strong>兩條一起列</strong>。</p></section><section data-kind="步驟" data-label="5"><h3>填齊素材、切換三個版本</h3><p>把欄位全部填齊，依序切到三個版本各生一次，看字數有沒有真的不同。如果驗證沒擋、或三版字數差不多，先別急，到 STEP 5 用功能對照檢查表逐項找出哪裡錯，再回去追問 AI 修正。</p></section><p><strong>免費版提醒：</strong>這份 Prompt 約 700 字，所有主流免費版 AI 都放得下，不需上傳檔案。如果 AI 一次沒把 HTML 給完整（被截斷），直接回「請接續輸出剩下的 HTML」即可。生成的工具是純單檔 HTML，存下來就能離線用。</p><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證工具有沒有做對（5 分鐘）</p><h2>離開前對照功能檢查表打 4 個勾</h2><p>AI 生的工具看起來再漂亮，都要驗——尤其是「會幫你寫履歷」的工具。把你打開的 <code>resume.html</code> 逐項對照下面 4 項檢查，全部確認過，今天的主線才算完成。對不上的，回 STEP 4 把問題追問給 AI 重生一次。</p><p>工具功能對照檢查表
-<strong>輸入欄位齊全</strong>：工具有「最高學歷／工作經歷／核心技能」三個必填欄位，加上「個人特質或亮點」一個選填欄位。少一個就代表 AI 漏做了規格。
-<strong>輸入驗證 · 會擋</strong>：工作經歷整欄留空、其他都填時按生成，工具<strong>不產生段落</strong>，跳出紅色提示框列出「請補充工作內容」。如果它照樣生出一段，代表驗證沒作用。
-<strong>輸入驗證 · 缺項列齊</strong>：學歷留空、技能只填 1 項時按生成，紅色提示框必須<strong>同時列出兩條</strong>缺項（「請填入學歷」＋「請至少填入 2 項技能」）。只列一條代表 AI 偷懶只檢查到第一欄。
-<strong>多版本輸出與複製</strong>：素材填齊後切換三個版本，字數明顯不同（履歷自介 100–150 字、自傳段落 300–400 字、面試自介 180–220 字）；切換時輸出區整段更新不疊加；有「複製」按鈕且按了能複製純文字。
-
-</p><p>4 個勾全打完，你已經用 AI 做出一個會驗證素材、能切換多版本的履歷整理工具了。想再多練——往下走「進階練習池」：那裡有完整的互動工具、自由接案／轉職／應屆畢業三種身分的情境演練，還有把「多版本輸出」結構換到摘要場景的延伸案例，把今天這套「描述驗證規則 → 生成 → 留空實測」的方法套到更多題目上。</p><p data-kind="眉標">PRACTICE POOL · 進階練習池</p><h2>完成主線後的自選加練區</h2><p>下面是這頁原本的完整內容：可即填即用的互動工具、如何自己做出這個工具的拆解、自由接案／轉職／應屆畢業三種身分的情境演練，到把「多版本輸出」換到摘要場景的延伸案例。主線帶你用單一工具走過「描述驗證規則 → 生成 → 留空實測」一遍；這裡是同一套方法的進階版，把它套到不同身分與更複雜的題目上。先跑完上面的主線，再依興趣選做這區。</p><p data-kind="眉標">TOOL · 互動工具</p><h2>填入個人素材，選版本，生成段落</h2><p>把你的背景資料填進去，不需要寫完整句子，條列式關鍵詞即可。標 * 為必填。素材不足時工具會列出缺什麼，而不是硬生一份空洞段落。</p><figure data-kind="互動" data-value="part4/PRAC4-3.html#1"><div class="tool-wrap">
+        · <strong>產出是要存檔的程式碼、不是資料</strong>：所以這套 Prompt 明令只輸出 HTML、不附驗證報告（會被一起存進 .html 污染工具）。驗證改在 STEP 5 做——你打開生成的工具，故意把欄位留空，直接看紅色提示有沒有照規則擋下、缺項有沒有列齊，比 AI 自報可靠。</p><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步生出工具並實際測一次</h2><section data-kind="步驟" data-label="1"><h3>複製主版 Prompt</h3><p>按 STEP 3 主版 Prompt 右上角的「複製」鈕，整段指令就到剪貼簿了，裡面的工具規格與驗證規則都寫好了，不用改。</p></section><section data-kind="步驟" data-label="2"><h3>貼進 AI 工具送出</h3><p>ChatGPT、Gemini、Claude.ai 的免費版都可以，開一個新對話視窗，把 Prompt 貼上去送出。AI 會回一整段 HTML。</p></section><section data-kind="步驟" data-label="3"><h3>存成 .html 檔</h3><p>把 AI 給的 HTML 整段複製，貼到記事本／文字編輯器，存檔時把檔名取成 <code>resume.html</code>（副檔名一定要 .html）。</p></section><section data-kind="步驟" data-label="4"><h3>用瀏覽器打開，故意留空欄位測驗證</h3><p>雙擊 <code>resume.html</code> 用瀏覽器開。先<strong>不要填工作經歷</strong>、其他都填，按生成——看它有沒有擋住你、跳出紅色提示。再清空學歷、技能只留 1 項，按生成，看缺項是不是<strong>兩條一起列</strong>。</p></section><section data-kind="步驟" data-label="5"><h3>填齊素材、切換三個版本</h3><p>把欄位全部填齊，依序切到三個版本各生一次，看字數有沒有真的不同。如果驗證沒擋、或三版字數差不多，先別急，到 STEP 5 用功能對照檢查表逐項找出哪裡錯，再回去追問 AI 修正。</p></section><p><strong>免費版提醒：</strong>這份 Prompt 約 700 字，所有主流免費版 AI 都放得下，不需上傳檔案。如果 AI 一次沒把 HTML 給完整（被截斷），直接回「請接續輸出剩下的 HTML」即可。生成的工具是純單檔 HTML，存下來就能離線用。</p><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證工具有沒有做對（5 分鐘）</p><h2>離開前對照功能檢查表打 4 個勾</h2><p>AI 生的工具看起來再漂亮，都要驗——尤其是「會幫你寫履歷」的工具。把你打開的 <code>resume.html</code> 逐項對照下面 4 項檢查，全部確認過，今天的主線才算完成。對不上的，回 STEP 4 把問題追問給 AI 重生一次。</p><p><strong>工具功能對照檢查表</strong></p><ul data-kind="清單"><li><strong>輸入欄位齊全</strong>：工具有「最高學歷／工作經歷／核心技能」三個必填欄位，加上「個人特質或亮點」一個選填欄位。少一個就代表 AI 漏做了規格。</li><li><strong>輸入驗證 · 會擋</strong>：工作經歷整欄留空、其他都填時按生成，工具<strong>不產生段落</strong>，跳出紅色提示框列出「請補充工作內容」。如果它照樣生出一段，代表驗證沒作用。</li><li><strong>輸入驗證 · 缺項列齊</strong>：學歷留空、技能只填 1 項時按生成，紅色提示框必須<strong>同時列出兩條</strong>缺項（「請填入學歷」＋「請至少填入 2 項技能」）。只列一條代表 AI 偷懶只檢查到第一欄。</li><li><strong>多版本輸出與複製</strong>：素材填齊後切換三個版本，字數明顯不同（履歷自介 100–150 字、自傳段落 300–400 字、面試自介 180–220 字）；切換時輸出區整段更新不疊加；有「複製」按鈕且按了能複製純文字。</li></ul><p>4 個勾全打完，你已經用 AI 做出一個會驗證素材、能切換多版本的履歷整理工具了。想再多練——往下走「進階練習池」：那裡有完整的互動工具、自由接案／轉職／應屆畢業三種身分的情境演練，還有把「多版本輸出」結構換到摘要場景的延伸案例，把今天這套「描述驗證規則 → 生成 → 留空實測」的方法套到更多題目上。</p><p data-kind="眉標">PRACTICE POOL · 進階練習池</p><h2>完成主線後的自選加練區</h2><p>下面是這頁原本的完整內容：可即填即用的互動工具、如何自己做出這個工具的拆解、自由接案／轉職／應屆畢業三種身分的情境演練，到把「多版本輸出」換到摘要場景的延伸案例。主線帶你用單一工具走過「描述驗證規則 → 生成 → 留空實測」一遍；這裡是同一套方法的進階版，把它套到不同身分與更複雜的題目上。先跑完上面的主線，再依興趣選做這區。</p><p data-kind="眉標">TOOL · 互動工具</p><h2>填入個人素材，選版本，生成段落</h2><p>把你的背景資料填進去，不需要寫完整句子，條列式關鍵詞即可。標 * 為必填。素材不足時工具會列出缺什麼，而不是硬生一份空洞段落。</p><figure data-kind="互動" data-value="part4/PRAC4-3.html#1"><div class="tool-wrap">
 <div class="tool-topbar">
 <div class="tool-dot tool-dot-r"></div>
 <div class="tool-dot tool-dot-y"></div>
@@ -1565,7 +1561,7 @@ AI 要做：
 ## 關鍵字
 #tag #tag #tag #tag #tag
 
-直接輸出，不要加前言。</pre><p>預期摘要 + 標籤格式</p><p data-kind="看到"><strong>## 5 行重點</strong>
+直接輸出，不要加前言。</pre><p><strong>預期摘要 + 標籤格式</strong></p><p data-kind="看到"><strong>## 5 行重點</strong>
 1. Q1 Meta ROAS 從 4.2 降至 2.8，Google 從 3.1 升至 4.6。
 2. 建議 Q2 把 Meta 40% 預算（約 72 萬）挪至 Google 搜尋端。
 3. 產品線 A 因第三方支付延誤，上市從 5/31 延至 6/20。
@@ -1619,7 +1615,7 @@ Practitioners deploying long-context LLMs in production (legal review, customer-
 
 領域標籤：#tag1 #tag2 #tag3 #tag4 #tag5
 
-不要加前言，不要引用原文英文句。</pre><p>預期摘要 + 標籤格式</p><p data-kind="看到"><strong>摘要：</strong>
+不要加前言，不要引用原文英文句。</pre><p><strong>預期摘要 + 標籤格式</strong></p><p data-kind="看到"><strong>摘要：</strong>
 1. 當你把越來越多文字塞進 AI 一次處理（超過 32K tokens），它還「記得」資料，但會慢慢忘記你一開始給它的規則（這就是 prompt degradation 提示語衰退）。
 2. 研究用 3 個前沿模型、14 類任務測出：結構化輸出的格式遵守率，從 4K 長度時的 94.3%，掉到 128K 長度時的 71.8%。
 3. 這代表長文件處理不是「塞越多越好」——你以為 AI 越看越懂，其實它越看越不守規矩，作者提出一個叫 "prompt re-anchoring" 的低成本修法可以救回 68%。
@@ -1670,7 +1666,7 @@ Practitioners deploying long-context LLMs in production (legal review, customer-
 ## 今日主軸
 （一句話，25 字內）
 
-直接輸出。</pre><p>預期摘要 + 標籤格式</p><p data-kind="看到"><strong>## 今日 5 則</strong>
+直接輸出。</pre><p><strong>預期摘要 + 標籤格式</strong></p><p data-kind="看到"><strong>## 今日 5 則</strong>
 1. 台積電亞利桑那三期 Fab 投產提前至 2027 Q1，比原時程早 10 個月。
 2. 歐盟 AI Act 附屬法規上路，高風險領域第三方評估平均 14 個月惹業者反彈。
 3. 蘋果傳年底推 M5 Ultra 首用台積電 2nm，M5 同步下放 iPad Pro。

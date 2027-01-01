@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -610,7 +612,6 @@ figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC'
 figure[data-kind="示意"] .stat,figure[data-kind="互動"] .stat{display:flex;flex-direction:column;gap:3px}
 figure[data-kind="示意"] .stat-num,figure[data-kind="互動"] .stat-num{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text)}
 figure[data-kind="示意"] .stat-lbl,figure[data-kind="互動"] .stat-lbl{font-size:.73rem;color:var(--c-muted)}
-figure[data-kind="示意"] .prog-label,figure[data-kind="互動"] .prog-label{font-size:.8rem;color:var(--c-muted);white-space:nowrap}
 figure[data-kind="示意"] .prog-fill,figure[data-kind="互動"] .prog-fill{height:100%;background:var(--c-main);border-radius:99px;width:0%;transition:width .6s ease}
 figure[data-kind="示意"] .prog-pct,figure[data-kind="互動"] .prog-pct{font-size:.8rem;font-weight:500;color:var(--c-main);white-space:nowrap}
 figure[data-kind="示意"] .part-head,figure[data-kind="互動"] .part-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
@@ -707,7 +708,7 @@ figure[data-kind="示意"] .next-card-arrow,figure[data-kind="互動"] .next-car
 </div></figure><figure data-kind="示意"><div class="stat">
 <div class="stat-num">140h</div>
 <div class="stat-lbl">課程時數</div>
-</div></figure><figure data-kind="互動" data-value="index.html#1"><div id="pretest-banner" style="display:none;max-width:780px;margin:24px auto;padding:14px 20px;background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-main);border-radius:var(--radius);font-size:.88rem;line-height:1.85"></div></figure><figure data-kind="示意"><div class="prog-label">整體進度</div></figure><figure data-kind="示意"><div class="prog-fill"></div></figure><figure data-kind="示意"><div class="prog-pct">0 / 56</div></figure><p><a href="fun-apps.html">🎁 課堂彩蛋：44 個 AI 趣味應用 每個 Part 配 3–5 個能直接 demo 的玩具，多數免註冊、開瀏覽器就玩。 前往遊樂場 →</a></p><figure data-kind="示意"><div class="part-head">
+</div></figure><figure data-kind="互動" data-value="index.html#1"><div id="pretest-banner" style="display:none;max-width:780px;margin:24px auto;padding:14px 20px;background:#fcfdfe;border:1px solid var(--c-border);border-left:4px solid var(--c-main);border-radius:var(--radius);font-size:.88rem;line-height:1.85"></div></figure><p data-kind="眉標">整體進度</p><figure data-kind="示意"><div class="prog-fill"></div></figure><figure data-kind="示意"><div class="prog-pct">0 / 56</div></figure><p><a href="fun-apps.html">🎁 課堂彩蛋：44 個 AI 趣味應用 每個 Part 配 3–5 個能直接 demo 的玩具，多數免註冊、開瀏覽器就玩。 前往遊樂場 →</a></p><figure data-kind="示意"><div class="part-head">
 <div class="part-label">Part 1</div>
 <div class="part-title">解鎖 AI 工作模式</div>
 <div class="part-line"></div>

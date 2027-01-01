@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -555,7 +557,6 @@ figure[data-kind="示意"] .assignment-lede,figure[data-kind="互動"] .assignme
 figure[data-kind="示意"] .assignment-materials,figure[data-kind="互動"] .assignment-materials{margin-bottom:22px;padding:18px 20px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
 figure[data-kind="示意"] .materials-label,figure[data-kind="互動"] .materials-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:12px;text-transform:uppercase}
 figure[data-kind="示意"] .material-inline,figure[data-kind="互動"] .material-inline{font-size:.88rem;color:var(--c-text);line-height:1.85;white-space:pre-wrap;font-family:inherit}
-figure[data-kind="示意"] .assignment-tasks-label,figure[data-kind="互動"] .assignment-tasks-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:8px;text-transform:uppercase}
 figure[data-kind="示意"] li,figure[data-kind="互動"] li{padding-left:6px}
 figure[data-kind="示意"] .assignment-rubric,figure[data-kind="互動"] .assignment-rubric{margin-bottom:20px;padding:16px 20px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
 figure[data-kind="示意"] .rubric-label,figure[data-kind="互動"] .rubric-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:10px;text-transform:uppercase}
@@ -749,7 +750,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第一章 · 1-2</span></header>
 <main data-正文="" id="main"><p data-kind="導言">Part 1 · 解鎖 AI 工作模式
-</p><p data-kind="導言">CH 1.2 · 3h
+</p><p data-kind="眉標">CH 1.2 · 3h
 </p><p data-kind="導言">課堂 3h · 自學 2h</p><h1>黃金提示詞公式：<em>角色、任務、限制、輸出</em></h1><p data-kind="導言">一個好的提示詞不是靠運氣寫出來的——它有結構。這節課給你一個可以複用的四要素公式，讓你從「問 AI 試試看」進化到「確定能拿到我要的格式和品質」。</p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果 · OUTCOMES</div>
 <div class="outcome-item"><div class="outcome-dot"></div>能用四要素結構（角色、任務、限制、輸出）改寫任何模糊需求</div>
@@ -819,12 +820,7 @@ v2：
 <label><input type="checkbox"/><span>v2 可以直接複製貼上，不需要再口頭補充。</span></label>
 <label><input type="checkbox"/><span>v2 明確指定輸出格式，例如表格、條列、Email、SOP 或 JSON。</span></label>
 </div>
-</div></figure><figure data-kind="示意"><div class="case-check">
-<span class="case-check-label">下課前你手上要有</span>
-<label><input type="checkbox"/><span>一份 v1 / v2 Prompt 對照。</span></label>
-<label><input type="checkbox"/><span>一段可直接貼到 AI 工具的 v2 Prompt。</span></label>
-<label><input type="checkbox"/><span>一個你能說明的改善點，例如格式、語氣、受眾或限制更清楚。</span></label>
-</div></figure><p data-kind="眉標">(01) · The Problem</p><h2>模糊指令 vs 精確指令：<em>差距有多大？</em></h2><p>「幫我寫一封 Email」和「你是有 6 年招募經驗的 HRBP，熟悉科技業面試邀約流程，請用正式但親切的語氣，寫一封邀請應徵者來二面的通知信，200 字以內，包含時間、地點、聯絡方式欄位」——同樣是請 AI 寫信，結果天差地遠。</p><p>AI 不會主動補充你沒說的事。你省略的每一個細節，AI 就會用「平均值」填補——給你最通用、最無特色的結果。要拿到你真正想要的輸出，你必須把需求說清楚。</p><p data-kind="範例">模糊指令的結果<br/>格式你沒說，AI 自己決定<br/>語氣你沒說，AI 選最通用的<br/>長度你沒說，AI 寫到它覺得夠<br/>角色你沒設，AI 像個中性助理<br/>每次結果都不同，難以複用</p><p data-kind="範例">精確指令的結果<br/>格式你指定，輸出可直接貼用<br/>語氣你指定，符合使用情境<br/>長度你指定，不多不少<br/>角色你設定，專業度提升<br/>同一個 Prompt 可穩定複用</p><figure data-kind="互動" data-value="part1/CH1-2.html#4"><div class="mini-prac mini-deliverable" data-mp="ch1-2-task-contrast">
+</div></figure><p><strong>下課前你手上要有</strong></p><ul data-kind="清單"><li>一份 v1 / v2 Prompt 對照。</li><li>一段可直接貼到 AI 工具的 v2 Prompt。</li><li>一個你能說明的改善點，例如格式、語氣、受眾或限制更清楚。</li></ul><p data-kind="眉標">(01) · The Problem</p><h2>模糊指令 vs 精確指令：<em>差距有多大？</em></h2><p>「幫我寫一封 Email」和「你是有 6 年招募經驗的 HRBP，熟悉科技業面試邀約流程，請用正式但親切的語氣，寫一封邀請應徵者來二面的通知信，200 字以內，包含時間、地點、聯絡方式欄位」——同樣是請 AI 寫信，結果天差地遠。</p><p>AI 不會主動補充你沒說的事。你省略的每一個細節，AI 就會用「平均值」填補——給你最通用、最無特色的結果。要拿到你真正想要的輸出，你必須把需求說清楚。</p><p data-kind="範例">模糊指令的結果<br/>格式你沒說，AI 自己決定<br/>語氣你沒說，AI 選最通用的<br/>長度你沒說，AI 寫到它覺得夠<br/>角色你沒設，AI 像個中性助理<br/>每次結果都不同，難以複用</p><p data-kind="範例">精確指令的結果<br/>格式你指定，輸出可直接貼用<br/>語氣你指定，符合使用情境<br/>長度你指定，不多不少<br/>角色你設定，專業度提升<br/>同一個 Prompt 可穩定複用</p><figure data-kind="互動" data-value="part1/CH1-2.html#4"><div class="mini-prac mini-deliverable" data-mp="ch1-2-task-contrast">
 <div class="mini-prac-head">
 <div class="mini-prac-eyebrow">Quick Task · 立即判斷</div>
 <div class="mini-prac-time">4-6 分鐘</div>
@@ -1286,7 +1282,7 @@ Prompt 1 改寫骨架（你照這個格式寫剩下 P1 完整版 + P2 + P3）：
 【輸出格式】Markdown 表格，欄位依序：客戶名｜內容互動｜產品活躍｜付費｜客訴｜風險等級｜建議行動｜緊急度
 
 ← 完整版照這個結構填好【限制】內容；P2、P3 完全照四要素自己寫。<strong>💬 提示：直接拿 mini-prac 1 你寫的四要素 v2 結構當骨架</strong>，加上每個 prompt 的具體限制與輸出格式即可。</div>
-</div></figure><figure data-kind="示意"><div class="assignment-tasks-label">交付清單 · Tasks</div></figure><ol>
+</div></figure><p data-kind="眉標">交付清單 · Tasks</p><ol>
 <li><strong>核心 1：診斷表</strong>（固定欄位）— 角色 ／ 任務 ／ 限制 ／ 輸出 ／ Few-shot 是否需要，3 個 prompt 各填一列</li>
 <li><strong>核心 2：用四要素重寫</strong> 3 個 prompt（每個重寫版至少 80 字）</li>
 <li><strong>核心 3：任務 2 必加 Few-shot</strong> — 1–2 個 input → output 對照範例（沿用「背景補充」給的範例 A、B）</li>

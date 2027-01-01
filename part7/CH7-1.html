@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -647,6 +649,7 @@ figure[data-kind="示意"] .direction-icon,figure[data-kind="互動"] .direction
 figure[data-kind="示意"] .direction-body,figure[data-kind="互動"] .direction-body{flex:1}
 figure[data-kind="示意"] .direction-title,figure[data-kind="互動"] .direction-title{font-size:.9rem;font-weight:700;color:var(--c-text);margin-bottom:3px}
 figure[data-kind="示意"] .direction-sub,figure[data-kind="互動"] .direction-sub{font-size:.8rem;color:var(--c-muted);line-height:1.6}
+figure[data-kind="示意"] .io-grid,figure[data-kind="互動"] .io-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin:24px 0}
 figure[data-kind="示意"] .io-box,figure[data-kind="互動"] .io-box{padding:18px 20px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius)}
 figure[data-kind="示意"] .io-box-label,figure[data-kind="互動"] .io-box-label{font-size:.68rem;color:var(--c-accent);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
 figure[data-kind="示意"] .io-box-items,figure[data-kind="互動"] .io-box-items{display:flex;flex-direction:column;gap:6px}
@@ -658,6 +661,7 @@ figure[data-kind="示意"] .section-rule,figure[data-kind="互動"] .section-rul
 figure[data-kind="示意"] .section-rule.in,figure[data-kind="互動"] .section-rule.in{opacity:1;transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){figure[data-kind="示意"] .reveal,figure[data-kind="互動"] .reveal,figure[data-kind="示意"] .section-rule,figure[data-kind="互動"] .section-rule{opacity:1!important;transform:none!important;transition:none!important}}
 @media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
+@media(max-width:768px){figure[data-kind="示意"] .io-grid,figure[data-kind="互動"] .io-grid{grid-template-columns:1fr}}
 @media(max-width:768px){figure[data-kind="示意"] .io-arrow,figure[data-kind="互動"] .io-arrow{transform:rotate(90deg)}}
 figure[data-kind="示意"] .mini-prac,figure[data-kind="互動"] .mini-prac{background:#fcfdfe;border:1px solid var(--c-border);border-left:3px solid var(--c-a2);border-radius:var(--radius);padding:28px 30px;margin:32px 0}
 figure[data-kind="示意"] .mini-prac-head,figure[data-kind="互動"] .mini-prac-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
@@ -950,7 +954,8 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="direction-title">自選方向</div>
 <div class="direction-sub">只要符合「使用者有明確問題 + 輸入清楚 + 輸出有用」就可以。這個方向最能反映你的工作情境與需求。</div>
 </div>
-</div></figure><p data-kind="眉標">(04)</p><h2>設計輸入 / AI / 輸出架構</h2><p>確定方向後，把你的專題拆解成這三個元件。這個結構圖是後續所有開發決策的基礎。</p><figure data-kind="示意"><div class="io-box">
+</div></figure><p data-kind="眉標">(04)</p><h2>設計輸入 / AI / 輸出架構</h2><p>確定方向後，把你的專題拆解成這三個元件。這個結構圖是後續所有開發決策的基礎。</p><figure data-kind="示意"><div class="io-grid reveal">
+<div class="io-box">
 <div class="io-box-label">輸入</div>
 <div class="io-box-items">
 <div class="io-item">使用者輸入什麼？</div>
@@ -958,7 +963,9 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="io-item">必填 vs 選填欄位？</div>
 <div class="io-item">輸入驗證規則？</div>
 </div>
-</div></figure><figure data-kind="示意"><div class="io-arrow"><span aria-hidden="true">→</span></div></figure><figure data-kind="示意"><div class="io-box" style="border-left:3px solid var(--c-accent);">
+</div>
+<div class="io-arrow"><span aria-hidden="true">→</span></div>
+<div class="io-box" style="border-left:3px solid var(--c-accent);">
 <div class="io-box-label">AI 處理</div>
 <div class="io-box-items">
 <div class="io-item">用哪個模型？</div>
@@ -966,13 +973,16 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="io-item">temperature 設多少？</div>
 <div class="io-item">需要 RAG 或 Function Calling？</div>
 </div>
-</div></figure><figure data-kind="示意"><div class="io-arrow"><span aria-hidden="true">→</span></div></figure><figure data-kind="示意"><div class="io-box">
+</div>
+<div class="io-arrow"><span aria-hidden="true">→</span></div>
+<div class="io-box">
 <div class="io-box-label">輸出</div>
 <div class="io-box-items">
 <div class="io-item">輸出什麼格式？</div>
 <div class="io-item">純文字 / Markdown / JSON？</div>
 <div class="io-item">輸出幾個版本？</div>
 <div class="io-item">需要後製（格式化）嗎？</div>
+</div>
 </div>
 </div></figure><section data-kind="重點"><p>🔑
 <strong>黃金問題：你的工具在什麼情況下會輸出錯誤或無用的結果？</strong>現在就想好，比等上線後遇到更划算。這個問題的答案會直接指引 CH7-3 的測試案例設計。
@@ -1051,7 +1061,7 @@ MVP 核心做（5 項）：
 </div></figure></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../index.html">← 課程總目錄</a><a class="primary" href="../part7/CH7-2.html">下一節：架構設計 Checklist →</a></nav>
 <footer class="footer"><span>弄一下工作室 · 生成式AI職訓實務應用班</span></footer>
-<div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="reveal"></div></div>
+<div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div></div>
 <script>
 const prog = document.getElementById('prog');
 window.addEventListener('scroll', () => {

@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -740,7 +742,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </p><h1>開發衝刺第二輪</h1><p data-kind="導言">依改進清單執行 v1：UX 修好、錯誤處理補齊、成本控管加上。v1 是你準備部署的版本。</p><figure data-kind="示意"><div class="mission-box">
 <div class="mission-label">任務目標</div>
 <div class="mission-text">從 PRAC7-2 的改進清單中，選出「高優先」項目完成。最低完成線是：完成至少 1 個高優先修正，留下前後證據，並確認 v1 是否可進入部署。</div>
-</div></figure><figure data-kind="示意"><div class="mission-label">本節結束前</div></figure><figure data-kind="示意"><div class="mission-text">
+</div></figure><p data-kind="眉標">本節結束前</p><figure data-kind="示意"><div class="mission-text">
 <strong>最低完成線：</strong>第二輪修正清單與完成證據（commit、截圖或測試結果）。若功能還沒修完，至少交出錯誤重現步驟、修正方案與下一步負責時間。<br/>
 <strong>一句話說明：</strong>這一輪修掉哪些會直接影響使用者成功完成任務的問題。<br/>
 <strong>檢查證據：</strong>每個完成項目至少有一張前後對照截圖、測試通過紀錄，或 commit 訊息可追蹤。<br/>
@@ -994,7 +996,7 @@ v1 → v2 → v3 每版改什麼 + Eval 分數變化｜約 12 分鐘
 
 【紀錄頻率】每次 prompt 真的進 main 分支就寫一條；實驗分支不進日誌，避免雜訊
 【受眾】自己 + 未來接手的人 + 3 個月後忘記細節的自己</div>
-</div></figure><p>日誌 Prompt · 讓 AI 幫你把第一版寫出來</p><pre data-kind="複製">你是一位熟悉 LLM 應用品質工程的產品工程師。請根據我提供的「這一輪 prompt 改動」與「前後 eval 分數」，幫我產出一條迭代日誌。
+</div></figure><p><strong>日誌 Prompt · 讓 AI 幫你把第一版寫出來</strong></p><pre data-kind="複製">你是一位熟悉 LLM 應用品質工程的產品工程師。請根據我提供的「這一輪 prompt 改動」與「前後 eval 分數」，幫我產出一條迭代日誌。
 
 輸出規格：
 1. 單條日誌 Markdown 格式，標題用 `## v{版本號} · {一句話摘要}`
@@ -1027,7 +1029,7 @@ v1 → v2 → v3 每版改什麼 + Eval 分數變化｜約 12 分鐘
 
 【紀錄頻率】每次 UI 上線寫一條；純文案微調（錯字、標點）不必
 【受眾】自己 + 設計夥伴 + 下個月被拉進來接手的人</div>
-</div></figure><p>日誌 Prompt · UI 改版紀錄產生器</p><pre data-kind="複製">你是一位熟悉 UX 迭代流程的設計工程師。請根據我提供的「這一版 UI 改動內容」與「改版前後的使用者測試數據」，幫我產出一條 UI 版本紀錄。
+</div></figure><p><strong>日誌 Prompt · UI 改版紀錄產生器</strong></p><pre data-kind="複製">你是一位熟悉 UX 迭代流程的設計工程師。請根據我提供的「這一版 UI 改動內容」與「改版前後的使用者測試數據」，幫我產出一條 UI 版本紀錄。
 
 輸出規格：
 1. 單條日誌 Markdown 格式，標題用 `## UI v{版本號} · {一句話摘要}`
@@ -1061,7 +1063,7 @@ v1 → v2 → v3 每版改什麼 + Eval 分數變化｜約 12 分鐘
 
 【紀錄頻率】每試一個策略寫一條，失敗也寫
 【受眾】自己 + 付錢的人（老闆、財務） + 下次想重做的自己</div>
-</div></figure><p>日誌 Prompt · 成本優化嘗試紀錄產生器</p><pre data-kind="複製">你是一位 LLM 應用成本優化顧問。請根據我提供的「一連串成本策略嘗試」，幫我把每次嘗試各產一條日誌，最後附一張總覽表。
+</div></figure><p><strong>日誌 Prompt · 成本優化嘗試紀錄產生器</strong></p><pre data-kind="複製">你是一位 LLM 應用成本優化顧問。請根據我提供的「一連串成本策略嘗試」，幫我把每次嘗試各產一條日誌，最後附一張總覽表。
 
 輸出規格：
 1. 每條日誌 Markdown 格式，標題用 `## t{n} · {策略名} · {keep/drop/merge}`

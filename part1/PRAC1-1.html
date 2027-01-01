@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -819,7 +821,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第一章 · 1-5</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">PRAC 1-1 · INTERACTIVE TOOL</p><h1>Prompt 黃金公式組合台</h1><p data-kind="導言">把角色、任務、限制、輸出格式四個元素組合成一條完整 Prompt。從範本出發，調整成你需要的形式。</p><p data-kind="導言">PRAC 1-1 · 2.5h</p><p data-kind="導言">課堂 2.5h · 自學 2h</p><p data-kind="導言"><strong>2.5h</strong> 工具實作
+<main data-正文="" id="main"><p data-kind="眉標">PRAC 1-1 · INTERACTIVE TOOL</p><h1>Prompt 黃金公式組合台</h1><p data-kind="導言">把角色、任務、限制、輸出格式四個元素組合成一條完整 Prompt。從範本出發，調整成你需要的形式。</p><p data-kind="眉標">PRAC 1-1 · 2.5h</p><p data-kind="眉標">課堂 2.5h · 自學 2h</p><p data-kind="導言"><strong>2.5h</strong> 工具實作
 Part 1 · 解鎖 AI 工作模式
 互動練習
 
@@ -831,7 +833,7 @@ Part 1 · 解鎖 AI 工作模式
 </p></section><details><summary>
 正式主線 · 主版 Prompt
 複製到組合台或直接貼 AI 測試
-</summary><p>主版 Prompt</p><pre data-kind="複製">【角色】
+</summary><p><strong>主版 Prompt</strong></p><pre data-kind="複製">【角色】
 你是一位有 8 年經驗的設計工作室行政窗口，熟悉 B2B 帳款往來禮節。你的語氣正式但帶點人情味，像已合作多年的外部窗口，不打官腔也不卑微。
 
 【任務】
@@ -853,17 +855,9 @@ Email 格式，依序輸出：主旨（15 字內）、正文三段、結尾署�
 <li>10 分鐘：選定最終版，存到作品集或貼到自己的筆記。</li>
 <li>5 分鐘：用下方 4 項驗證打勾，確認達到最低完成線。</li>
 </ol>
-</div></figure><p>預期輸出</p><p data-kind="看到">你最後應該拿到一封可直接寄出的催款 Email：有 15 字內主旨、三段正文、明確下一步，語氣禮貌但不迴避尾款未付的事實。</p><figure data-kind="示意"><div class="case-check">
-<div class="case-check-label">結果驗證 · 4 項都勾到才算完成</div>
-<label><input type="checkbox"/><span>Prompt 明確包含角色、任務、限制、輸出格式四段。</span></label>
-<label><input type="checkbox"/><span>AI 輸出是完整 Email，不是建議清單或分析文字。</span></label>
-<label><input type="checkbox"/><span>Email 有兩個具體下一步，且沒有使用過度強硬字眼。</span></label>
-<label><input type="checkbox"/><span>最終 Prompt 已可複製到下一次真實工作使用。</span></label>
-</div></figure></details><section data-kind="重點"><p>●
+</div></figure><p><strong>預期輸出</strong></p><p data-kind="看到">你最後應該拿到一封可直接寄出的催款 Email：有 15 字內主旨、三段正文、明確下一步，語氣禮貌但不迴避尾款未付的事實。</p><p><strong>結果驗證 · 4 項都勾到才算完成</strong></p><ul data-kind="清單"><li>Prompt 明確包含角色、任務、限制、輸出格式四段。</li><li>AI 輸出是完整 Email，不是建議清單或分析文字。</li><li>Email 有兩個具體下一步，且沒有使用過度強硬字眼。</li><li>最終 Prompt 已可複製到下一次真實工作使用。</li></ul></details><section data-kind="重點"><p>●
 <strong>使用方式：</strong>在下方四個欄位填入你的需求，或先點選「載入範本」，再點「組合 Prompt」查看完整輸出。把輸出貼入 ChatGPT、Claude 或 Gemini 測試效果。
-</p></section><p>STEP 1 · 填入四個元素
-
-</p><figure data-kind="互動" data-value="part1/PRAC1-1.html#1"><div class="builder-card">
+</p></section><p data-kind="眉標">STEP 1 · 填入四個元素</p><figure data-kind="互動" data-value="part1/PRAC1-1.html#1"><div class="builder-card">
 <div class="builder-header">
 <div class="builder-num">1</div>
 <div class="builder-label">角色 Role</div>
@@ -912,8 +906,7 @@ Email 格式，依序輸出：主旨（15 字內）、正文三段、結尾署�
 <textarea class="builder-textarea" id="inp-output" placeholder="直接輸出貼文內容，不要加說明或標題。如果有多個版本，請用「版本 A：」「版本 B：」區隔。" rows="3" style="margin-top:12px;"></textarea>
 <div class="char-count"><span id="cnt-output">0</span> 字</div>
 </div>
-</div></figure><figure data-kind="互動" data-value="part1/PRAC1-1.html#5"><button class="btn-build" onclick="buildPrompt()">組合 Prompt</button></figure><figure data-kind="互動" data-value="part1/PRAC1-1.html#6"><button class="btn-clear" onclick="clearAll()">清除全部</button></figure><p>STEP 2 · 完整 Prompt 輸出
-</p><figure data-kind="互動" data-value="part1/PRAC1-1.html#7"><div class="output-card">
+</div></figure><figure data-kind="互動" data-value="part1/PRAC1-1.html#5"><button class="btn-build" onclick="buildPrompt()">組合 Prompt</button></figure><figure data-kind="互動" data-value="part1/PRAC1-1.html#6"><button class="btn-clear" onclick="clearAll()">清除全部</button></figure><p data-kind="眉標">STEP 2 · 完整 Prompt 輸出</p><figure data-kind="互動" data-value="part1/PRAC1-1.html#7"><div class="output-card">
 <div class="output-header">
 <span class="output-title">PROMPT OUTPUT</span>
 <button class="btn-copy" onclick="copyPrompt()">複製</button>
@@ -987,8 +980,7 @@ Email 格式，依序輸出：主旨（15 字內）、正文三段、結尾署�
 </details>
 </div></figure><section data-kind="重點"><p>●
 <strong>測試技巧：</strong>把輸出的 Prompt 貼入 AI 工具後，注意觀察哪個元素對結果影響最大。通常「角色」決定語調，「限制」決定精準度，「輸出格式」決定可用性。
-</p></section><p>STEP 3 · 從範本出發（點擊載入）
-</p><figure data-kind="互動" data-value="part1/PRAC1-1.html#12"><div class="tpl-grid">
+</p></section><p data-kind="眉標">STEP 3 · 從範本出發（點擊載入）</p><figure data-kind="互動" data-value="part1/PRAC1-1.html#12"><div class="tpl-grid">
 <div class="tpl-card" onclick="loadTemplate('meeting')">
 <div class="tpl-num">TPL 01</div>
 <div class="tpl-name">會議摘要</div>
@@ -1009,8 +1001,7 @@ Email 格式，依序輸出：主旨（15 字內）、正文三段、結尾署�
 <div class="tpl-name">內容分類</div>
 <div class="tpl-desc">大量文字資料的快速分類與標籤化</div>
 </div>
-</div></figure><p>練習進度 · 完成 5 種格式
-</p><figure data-kind="示意"><div class="tracker-grid" id="tracker">
+</div></figure><p data-kind="眉標">練習進度 · 完成 5 種格式</p><figure data-kind="示意"><div class="tracker-grid" id="tracker">
 <div class="tracker-item" id="tr-table">
 <div class="tracker-check">✓</div>
 <div class="tracker-name">表格輸出</div>
@@ -1234,7 +1225,7 @@ Email 格式，依序輸出：
 - 主旨（15 字內）
 - 正文（分三段：第一段簡述情況、第二段說明目前狀態、第三段提出兩個下一步）
 - 結尾署名：弄一下工作室 行政部
-不要加任何前言、標題或括號說明。</pre><p>預期輸出片段</p><p data-kind="看到"><strong>主旨：</strong>關於 Logo 專案尾款事宜
+不要加任何前言、標題或括號說明。</pre><p><strong>預期輸出片段</strong></p><p data-kind="看到"><strong>主旨：</strong>關於 Logo 專案尾款事宜
 
 王小姐好，
 
@@ -1290,7 +1281,7 @@ Markdown 筆記，用 `##` 當主標題，`###` 當子標題。結構依序：
 4. ## 對上班族的影響（條列 3 點）
 5. ## 延伸學習建議（3 本書或 3 個 Podcast）
 
-直接輸出 Markdown，不要加說明或前言。</pre><p>預期輸出片段</p><p data-kind="看到"><strong>## 一句話定義</strong>
+直接輸出 Markdown，不要加說明或前言。</pre><p><strong>預期輸出片段</strong></p><p data-kind="看到"><strong>## 一句話定義</strong>
 你收我多少關稅，我就收你多少——A 國用這規則對應 B 國的進口稅率。
 
 <strong>## 為什麼現在紅</strong>
@@ -1346,7 +1337,7 @@ Markdown 筆記，用 `##` 當主標題，`###` 當子標題。結構依序：
 - 版本 A：敘事型（從一個場景切入）
 - 版本 B：提問型（開頭用一句反問勾住讀者）
 - 版本 C：場景型（整則營造一個畫面）
-直接輸出貼文內容，不要加版本標題或前言。</pre><p>預期輸出片段</p><p data-kind="看到"><strong>版本 A（敘事型）</strong>
+直接輸出貼文內容，不要加版本標題或前言。</pre><p><strong>預期輸出片段</strong></p><p data-kind="看到"><strong>版本 A（敘事型）</strong>
 第一口進去像有人把陽台的佛手柑搓一搓放到杯子裡，中段蜂蜜從舌根慢慢化開，尾韻留下一朵橙花香。
 海拔 2,100 公尺的荷芙莎 G1，水洗。沒什麼華麗形容詞，就是一杯喝完會讓你想坐在窗邊發一個早上的咖啡。
 220g / 680 元，週五早上 10 點頭像連結開賣。☕

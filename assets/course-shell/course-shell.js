@@ -80,11 +80,12 @@
           obj.done = obj.done && typeof obj.done === 'object' ? obj.done : {};
           obj.substeps = obj.substeps && typeof obj.substeps === 'object' ? obj.substeps : {};
           obj.checks = obj.checks && typeof obj.checks === 'object' ? obj.checks : {};
+          obj.lists = obj.lists && typeof obj.lists === 'object' ? obj.lists : {};
           return obj;
         }
       }
     } catch (e) {}
-    return { steps: {}, done: {}, substeps: {}, checks: {}, last: null };
+    return { steps: {}, done: {}, substeps: {}, checks: {}, lists: {}, last: null };
   }
 
   function saveStore(data) {
@@ -1739,6 +1740,62 @@
       });
       syncCheckCount();
     });
+
+    // 11b. 轉換自原頁勾選清單的獨立可打勾清單（ul/ol[data-kind="清單"]）
+    if (feat('checklists')) {
+      var standaloneLists = Array.prototype.slice.call(main.querySelectorAll('ul[data-kind="清單"], ol[data-kind="清單"]')).filter(function (ul) {
+        if (ul.closest('section[data-kind="步驟"], div.step')) return false;
+        return !checkLists.some(function (box) { return box.contains(ul); });
+      });
+      standaloneLists.forEach(function (ul, listIdx) {
+        var lis = Array.prototype.slice.call(ul.querySelectorAll(':scope > li'));
+        if (!lis.length) return;
+        store.lists = store.lists || {};
+        var saved = (store.lists[key] && store.lists[key][listIdx]) ? store.lists[key][listIdx] : [];
+        var cSet = {};
+        saved.forEach(function (i) { cSet[i] = true; });
+
+        var counter = document.createElement('span');
+        counter.className = 'ux-check-summary';
+        function syncListCount() {
+          var n = Object.keys(cSet).length;
+          counter.textContent = n === lis.length ? ('✓ 全部確認（' + n + '／' + lis.length + '）') : ('已確認 ' + n + '／' + lis.length + ' 項');
+        }
+        var prev = ul.previousElementSibling;
+        if (prev && /^(H[23]|P)$/.test(prev.tagName) && prev.textContent.trim().length <= 40) {
+          prev.appendChild(counter);
+        } else {
+          counter.classList.add('ux-check-summary-block');
+          ul.parentNode.insertBefore(counter, ul);
+        }
+
+        lis.forEach(function (li, i) {
+          li.classList.add('ux-sub-li');
+          var cb = document.createElement('span');
+          cb.className = 'ux-sub-box';
+          cb.setAttribute('aria-hidden', 'true');
+          li.insertBefore(cb, li.firstChild);
+          if (cSet[i]) li.classList.add('is-checked');
+          li.addEventListener('click', function (e) {
+            if (e.target.closest('a, button, code, pre, input, summary')) return;
+            var sel = window.getSelection ? window.getSelection().toString() : '';
+            if (sel && sel.trim().length > 0) return;
+            var on = li.classList.toggle('is-checked');
+            syncKeyChecked(li);
+            if (on) cSet[i] = true;
+            else delete cSet[i];
+            var arr = Object.keys(cSet).map(Number).sort(function (a, b) { return a - b; });
+            store.lists[key] = store.lists[key] || {};
+            if (arr.length) store.lists[key][listIdx] = arr;
+            else delete store.lists[key][listIdx];
+            saveStore(store);
+            syncListCount();
+          });
+          makeKeyCheckable(li);
+        });
+        syncListCount();
+      });
+    }
 
     // 12. 頁尾「標記這一節已完成」切換列
     var nav = document.querySelector(AD.nav || 'nav.nav');

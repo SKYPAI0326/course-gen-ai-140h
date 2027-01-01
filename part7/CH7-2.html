@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -642,6 +644,7 @@ figure[data-kind="示意"] .arch-title,figure[data-kind="互動"] .arch-title{fo
 figure[data-kind="示意"] .arch-questions,figure[data-kind="互動"] .arch-questions{display:flex;flex-direction:column;gap:4px}
 figure[data-kind="示意"] .arch-q,figure[data-kind="互動"] .arch-q{font-size:.8rem;color:var(--c-muted);line-height:1.6}
 figure[data-kind="示意"] .arch-q code,figure[data-kind="互動"] .arch-q code{font-family:'Courier New',monospace;font-size:.78rem;background:rgba(55,82,140,.1);color:#3a7080;padding:1px 5px;border-radius:3px}
+figure[data-kind="示意"] .dt-row,figure[data-kind="互動"] .dt-row{display:flex;gap:12px;align-items:flex-start}
 figure[data-kind="示意"] .dt-q,figure[data-kind="互動"] .dt-q{flex:1;padding:14px 18px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);font-size:.9rem;font-weight:600;color:var(--c-text)}
 figure[data-kind="示意"] .dt-arrow,figure[data-kind="互動"] .dt-arrow{font-size:.8rem;color:var(--c-muted);padding-top:14px;flex-shrink:0}
 figure[data-kind="示意"] .dt-a,figure[data-kind="互動"] .dt-a{flex:1;padding:14px 18px;border-radius:var(--radius);font-size:.85rem;line-height:1.7}
@@ -656,6 +659,7 @@ figure[data-kind="示意"] .section-rule,figure[data-kind="互動"] .section-rul
 figure[data-kind="示意"] .section-rule.in,figure[data-kind="互動"] .section-rule.in{opacity:1;transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){figure[data-kind="示意"] .reveal,figure[data-kind="互動"] .reveal,figure[data-kind="示意"] .section-rule,figure[data-kind="互動"] .section-rule{opacity:1!important;transform:none!important;transition:none!important}}
 @media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
+@media(max-width:768px){figure[data-kind="示意"] .dt-row,figure[data-kind="互動"] .dt-row{flex-direction:column}}
 figure[data-kind="示意"] .mini-prac,figure[data-kind="互動"] .mini-prac{background:#fcfdfe;border:1px solid var(--c-border);border-left:3px solid var(--c-a2);border-radius:var(--radius);padding:28px 30px;margin:32px 0}
 figure[data-kind="示意"] .mini-prac-head,figure[data-kind="互動"] .mini-prac-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
 figure[data-kind="示意"] .mini-prac-eyebrow,figure[data-kind="互動"] .mini-prac-eyebrow{font-size:.68rem;letter-spacing:2px;color:var(--c-a2);font-weight:500;text-transform:uppercase}
@@ -911,7 +915,25 @@ AI 處理方塊：模型 claude-haiku-4-5-20251001、temperature 0.3、System Pr
 <label><input type="checkbox"/><span>待決清單每項我都知道要去哪裡查答案</span></label>
 <label><input type="checkbox"/><span>我能說出「為什麼這樣選」而不是「感覺這樣比較好」</span></label>
 </div>
-</div></figure><p data-kind="眉標">(02)</p><h2>需不需要後端？<em>決策樹</em></h2><p>這是最常讓初學者卡關的決策。不是所有 AI 應用都需要後端，但有些情況不加後端會有安全風險。</p><figure data-kind="示意"><div class="dt-q">需要保護 API Key 不暴露在前端？</div></figure><figure data-kind="示意"><div class="dt-arrow"><span aria-hidden="true">→</span></div></figure><figure data-kind="示意"><div class="dt-a yes"><div class="dt-a-label">是</div>需要後端；本課主路徑用 Express + Render 把 API Key 放 Environment</div></figure><figure data-kind="示意"><div class="dt-arrow">|</div></figure><figure data-kind="示意"><div class="dt-a no"><div class="dt-a-label">否（內部工具/個人用）</div>可用前端直呼，但務必不要把含 Key 的程式碼推上 GitHub</div></figure><figure data-kind="示意"><div class="dt-q">需要處理資料庫、RAG 管線或複雜運算？</div></figure><figure data-kind="示意"><div class="dt-arrow"><span aria-hidden="true">→</span></div></figure><figure data-kind="示意"><div class="dt-a yes"><div class="dt-a-label">是</div>後端是必要的，前端不適合做重型資料處理</div></figure><figure data-kind="示意"><div class="dt-arrow">|</div></figure><figure data-kind="示意"><div class="dt-a no"><div class="dt-a-label">否</div>純靜態用 GitHub Pages；個人非商業 Demo 可補充用 Vercel Hobby</div></figure><figure data-kind="示意"><div class="dt-q">需要使用者上傳檔案並在伺服器端處理？</div></figure><figure data-kind="示意"><div class="dt-arrow"><span aria-hidden="true">→</span></div></figure><figure data-kind="示意"><div class="dt-a yes"><div class="dt-a-label">是</div>需要後端接收 multipart/form-data，處理後送 AI</div></figure><figure data-kind="示意"><div class="dt-arrow">|</div></figure><figure data-kind="示意"><div class="dt-a no"><div class="dt-a-label">否（純文字輸入）</div>無後端方案完全可行</div></figure><section data-kind="重點"><p>💡
+</div></figure><p data-kind="眉標">(02)</p><h2>需不需要後端？<em>決策樹</em></h2><p>這是最常讓初學者卡關的決策。不是所有 AI 應用都需要後端，但有些情況不加後端會有安全風險。</p><figure data-kind="示意"><div class="dt-row">
+<div class="dt-q">需要保護 API Key 不暴露在前端？</div>
+<div class="dt-arrow"><span aria-hidden="true">→</span></div>
+<div class="dt-a yes"><div class="dt-a-label">是</div>需要後端；本課主路徑用 Express + Render 把 API Key 放 Environment</div>
+<div class="dt-arrow">|</div>
+<div class="dt-a no"><div class="dt-a-label">否（內部工具/個人用）</div>可用前端直呼，但務必不要把含 Key 的程式碼推上 GitHub</div>
+</div></figure><figure data-kind="示意"><div class="dt-row">
+<div class="dt-q">需要處理資料庫、RAG 管線或複雜運算？</div>
+<div class="dt-arrow"><span aria-hidden="true">→</span></div>
+<div class="dt-a yes"><div class="dt-a-label">是</div>後端是必要的，前端不適合做重型資料處理</div>
+<div class="dt-arrow">|</div>
+<div class="dt-a no"><div class="dt-a-label">否</div>純靜態用 GitHub Pages；個人非商業 Demo 可補充用 Vercel Hobby</div>
+</div></figure><figure data-kind="示意"><div class="dt-row">
+<div class="dt-q">需要使用者上傳檔案並在伺服器端處理？</div>
+<div class="dt-arrow"><span aria-hidden="true">→</span></div>
+<div class="dt-a yes"><div class="dt-a-label">是</div>需要後端接收 multipart/form-data，處理後送 AI</div>
+<div class="dt-arrow">|</div>
+<div class="dt-a no"><div class="dt-a-label">否（純文字輸入）</div>無後端方案完全可行</div>
+</div></figure><section data-kind="重點"><p>💡
 <strong>MVP 建議：從靜態開始，有需要再加後端。</strong>很多人一開始就假設需要後端，結果花了大量時間在基礎設施上，核心功能反而做不完。先讓工具跑起來，再考慮安全與擴展。
 </p></section><p data-kind="眉標">(03)</p><h2>安全 Checklist：<em>開始開發前必須確認的四件事</em></h2><p>🔑
 

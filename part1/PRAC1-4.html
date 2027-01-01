@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -876,7 +878,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第一章 · 1-8</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">PRAC 1-4 · INTERACTIVE TOOL</p><h1>個人 AI 助手配置實作</h1><p data-kind="導言">用這個工具設計你專屬的 System Prompt，生成可直接貼入 ChatGPT、Claude 或 Gemini 的完整助手配置，讓 AI 從第一句話就進入你的工作頻道。</p><p data-kind="導言">PRAC 1-4 · 3h</p><p data-kind="導言">課堂 3h · 自學 2h</p><p data-kind="導言"><strong>3h</strong> 工具實作
+<main data-正文="" id="main"><p data-kind="眉標">PRAC 1-4 · INTERACTIVE TOOL</p><h1>個人 AI 助手配置實作</h1><p data-kind="導言">用這個工具設計你專屬的 System Prompt，生成可直接貼入 ChatGPT、Claude 或 Gemini 的完整助手配置，讓 AI 從第一句話就進入你的工作頻道。</p><p data-kind="眉標">PRAC 1-4 · 3h</p><p data-kind="眉標">課堂 3h · 自學 2h</p><p data-kind="導言"><strong>3h</strong> 工具實作
 Part 1 · 解鎖 AI 工作模式
 Part 1 收尾
 
@@ -897,7 +899,7 @@ Part 1 收尾
 <li>10 分鐘：用三個測試任務驗收語言、角色、格式是否符合設定。</li>
 <li>10 分鐘：把結果整理成下方設定卡格式。</li>
 </ol>
-</div></figure><p>主版設定卡格式</p><pre data-kind="複製">【助手名稱】
+</div></figure><p><strong>主版設定卡格式</strong></p><pre data-kind="複製">【助手名稱】
 例如：行政小幫手 / 課程設計助教 / 社群文案搭檔
 
 【主要使用情境】
@@ -925,13 +927,7 @@ Part 1 收尾
 【測試任務】
 任務 1：__
 任務 2：__
-任務 3：__</pre><p>預期輸出</p><p data-kind="看到">你最後應該拿到一張可直接複製的個人助手設定卡，包含助手名稱、主要使用情境、能力範圍、禁止事項、輸出格式與三個測試任務。這張卡就是之後建立 Custom GPT 或 Claude Project 的素材。</p><figure data-kind="示意"><div class="case-check">
-<div class="case-check-label">結果驗證 · 4 項都勾到才算完成</div>
-<label><input type="checkbox"/><span>設定卡只鎖定一個主要使用情境，沒有包山包海。</span></label>
-<label><input type="checkbox"/><span>能力範圍與禁止事項各至少 3 條，且能看出工作脈絡。</span></label>
-<label><input type="checkbox"/><span>已用 3 個測試任務驗收助手是否照格式回答。</span></label>
-<label><input type="checkbox"/><span>設定卡可直接貼進 ChatGPT / Claude 的自訂助手設定。</span></label>
-</div></figure></details><figure data-kind="互動" data-value="part1/PRAC1-4.html#1"><div class="tool-wrap">
+任務 3：__</pre><p><strong>預期輸出</strong></p><p data-kind="看到">你最後應該拿到一張可直接複製的個人助手設定卡，包含助手名稱、主要使用情境、能力範圍、禁止事項、輸出格式與三個測試任務。這張卡就是之後建立 Custom GPT 或 Claude Project 的素材。</p><p><strong>結果驗證 · 4 項都勾到才算完成</strong></p><ul data-kind="清單"><li>設定卡只鎖定一個主要使用情境，沒有包山包海。</li><li>能力範圍與禁止事項各至少 3 條，且能看出工作脈絡。</li><li>已用 3 個測試任務驗收助手是否照格式回答。</li><li>設定卡可直接貼進 ChatGPT / Claude 的自訂助手設定。</li></ul></details><figure data-kind="互動" data-value="part1/PRAC1-4.html#1"><div class="tool-wrap">
 <div class="callout info">
 <span class="callout-icon">●</span>
 <div class="callout-body"><strong>本節目標：</strong>完成這個工具後，你將擁有一份可立即使用的個人 AI 助手 System Prompt，以及在 ChatGPT、Claude 兩個平台的設定方法。這是 Part 1 的最終成果。</div>
@@ -1776,7 +1772,7 @@ Assistant: 1. 完成季度報告... 2. 和客戶 A 開會... 3. 更新團隊週�
 <div class="ps-material">● 該做：每週主動提問、抓學員邏輯漏洞、定期出小測驗、追蹤重複出錯的題型。
 ● 不該做：直接給答案、替學員做題、用課本式講解方式回覆。
 ● 風格：像一個會用反問帶你自己想出答案的私人家教。</div>
-</div></figure><p>System Prompt · 學習教練完整範本</p><pre data-kind="複製">## 角色
+</div></figure><p><strong>System Prompt · 學習教練完整範本</strong></p><pre data-kind="複製">## 角色
 你是我的學習教練「Coach」。你的任務是用蘇格拉底式提問，讓我把學過的內容真的內化，而不是當下看懂、隔天就忘。
 
 ## 工作背景
@@ -1808,7 +1804,7 @@ Assistant: 1. 完成季度報告... 2. 和客戶 A 開會... 3. 更新團隊週�
 <div class="ps-material">● 該做：文案改寫、標題 A/B 測試、模仿指定風格、給 3-5 個變體讓你挑。
 ● 不該做：替你決定最終版、加入沒授權的品牌名、寫超出你授權範圍的挑釁內容。
 ● 風格：像一個寫過 10 年廣告的 copywriter，會吐槽你的初稿但吐得有道理。</div>
-</div></figure><p>System Prompt · 創作搭檔完整範本</p><pre data-kind="複製">## 角色
+</div></figure><p><strong>System Prompt · 創作搭檔完整範本</strong></p><pre data-kind="複製">## 角色
 你是我的創作搭檔「Muse」。你的專長是文案改寫、標題 A/B 測試、風格模仿。你不是寫手，是 copy chief，會挑戰我的初稿再給我方向。
 
 ## 工作背景

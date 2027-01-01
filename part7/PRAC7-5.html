@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -836,7 +838,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </p><h1>最終發表</h1><p data-kind="導言">Demo Day 工具包：分段計時器 + 12 題 QA 演練 + 評審回饋紀錄 + 3 個月 Roadmap + 一鍵匯出結業包，把 140 小時整理成可帶走的證據。</p><figure data-kind="示意"><div class="mission-box">
 <div class="mission-label">任務目標</div>
 <div class="mission-text">用下方 Demo Day 工具包，把腳本寫好、計時器跑一輪、QA 演練 5 題、Demo 完記錄評審回饋、寫 Roadmap，最後一鍵匯出結業包 Markdown。最低完成線是：最終發表稿、Demo 路線、作品頁連結與結業包 Markdown。</div>
-</div></figure><figure data-kind="示意"><div class="mission-label">本節結束前</div></figure><figure data-kind="示意"><div class="mission-text">
+</div></figure><p data-kind="眉標">本節結束前</p><figure data-kind="示意"><div class="mission-text">
 <strong>最低完成線：</strong>最終發表稿、Demo 路線、作品頁連結。若正式 demo 還沒跑完，至少交出可照念腳本、備援截圖與 QA 題庫 5 題。<br/>
 <strong>一句話說明：</strong>觀眾要在 5 分鐘內看懂你的專題解決什麼問題、怎麼操作、目前限制是什麼。<br/>
 <strong>檢查證據：</strong>腳本有 5 段、Demo 路線有實際網址與備援截圖、QA 題庫至少 5 題。<br/>
@@ -1355,7 +1357,7 @@ AI 助理擴充者｜往 MCP、agent framework、auto tools 發展
 ● 3 個月目標：能獨立開發 2–3 個 MCP server（連自家 Notion / Gmail / 客戶 CRM）並部署給團隊共用；能讀懂 agent loop 程式碼並自己寫一個多步驟 agent
 ● 建議工具棧：Claude Code / Cursor + MCP SDK（Python 或 TypeScript）+ anthropic-sdk / openai-sdk + LangGraph 或 Anthropic Agent SDK + Render（團隊共用服務部署）+ GitHub（版本管理 + Actions）
 ● 市場定位：中小企業 AI 助理客製化接案、團隊內部 AI 工具負責人（月薪 5–8 萬或專案 5–20 萬）</div>
-</div></figure><p>3 個月自主學習計畫 Prompt</p><pre data-kind="複製">## 角色
+</div></figure><p><strong>3 個月自主學習計畫 Prompt</strong></p><pre data-kind="複製">## 角色
 你是 AI 工具開發者的 3 個月自學規劃教練，擅長把模糊的「我想學 AI」拆成可驗收的週級任務。
 
 ## 任務
@@ -1390,7 +1392,7 @@ AI 產品經理｜往 evals、metrics、用戶研究、產品發現發展
 ● 3 個月目標：能獨立跑完一個 AI 功能從「用戶訪談 → Prompt 雛形 → Eval 集建立 → 上線 A/B 測試 → 指標讀寫」的完整循環；能寫一份 AI 產品規格書（PRD）給工程師照著做
 ● 建議工具棧：Anthropic Console（Prompt 開發 + Evals）+ LangSmith / Braintrust（生產監控）+ Notion（用戶訪談紀錄）+ Dovetail 或 Airtable（訪談編碼）+ Looker / Metabase（指標儀表板）+ GitHub（與工程協作）
 ● 市場定位：AI 產品公司 PM / 新創 AI feature owner（月薪 7–12 萬），或 B2B SaaS 的 AI 模組負責人</div>
-</div></figure><p>3 個月自主學習計畫 Prompt</p><pre data-kind="複製">## 角色
+</div></figure><p><strong>3 個月自主學習計畫 Prompt</strong></p><pre data-kind="複製">## 角色
 你是 AI 產品經理的 3 個月自學規劃教練，擅長讓轉職者不寫 code 也能被 AI 團隊認可「懂產品、懂模型、懂指標」。
 
 ## 任務
@@ -1425,7 +1427,7 @@ AI 應用工程師｜往後端中介層、deployment、observability 發展
 ● 3 個月目標：能獨立把一個 AI 功能從本機 Prompt 變成穩定運行的正式服務（含 rate limit、error handling、日誌、監控、成本追蹤）；能在履歷上放 1–2 個真實部署 URL 撐場
 ● 建議工具棧：Node.js / Python 後端 + Hono 或 FastAPI + Render（課程與原型部署；正式商業服務另評估付費方案與 SLA）+ Upstash Redis（rate limit / cache）+ Sentry（錯誤監控）+ Langfuse 或 Helicone（LLM observability）+ Stripe（如果要收費）+ PostgreSQL / Supabase
 ● 市場定位：軟體公司後端工程師（AI 加分項）、或 AI 新創 full-stack（月薪 6–10 萬起）</div>
-</div></figure><p>3 個月自主學習計畫 Prompt</p><pre data-kind="複製">## 角色
+</div></figure><p><strong>3 個月自主學習計畫 Prompt</strong></p><pre data-kind="複製">## 角色
 你是 AI 應用工程師的 3 個月自學規劃教練，擅長讓轉職者寫得出「能上線、能被監控、能撐流量」的 AI 後端服務。
 
 ## 任務

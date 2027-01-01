@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -733,7 +735,7 @@ figure[data-kind="示意"] .sdot.active,figure[data-kind="互動"] .sdot.active{
 
 
 
-</p><p data-kind="眉標">(01)</p><h2>問題不是你的 HTML 不好，是你<em>沒有網址</em></h2><p data-kind="導言">本節解決什麼</p><p data-kind="導言">行政小陳上週跟 Gemini 聊了一小時做出漂亮的個人介紹頁，但朋友打不開。不能用 LINE 傳、不能用 Email 寄、不能截圖（截圖不能點按鈕）。她卡了兩小時，最後放棄。這 1.5 小時要解決的，就是「把 AI 給你的程式碼變成一個能分享的 https:// 網址」。</p><figure data-kind="示意"><div class="big-quote">
+</p><p data-kind="眉標">(01)</p><h2>問題不是你的 HTML 不好，是你<em>沒有網址</em></h2><p data-kind="眉標">本節解決什麼</p><p data-kind="導言">行政小陳上週跟 Gemini 聊了一小時做出漂亮的個人介紹頁，但朋友打不開。不能用 LINE 傳、不能用 Email 寄、不能截圖（截圖不能點按鈕）。她卡了兩小時，最後放棄。這 1.5 小時要解決的，就是「把 AI 給你的程式碼變成一個能分享的 https:// 網址」。</p><figure data-kind="示意"><div class="big-quote">
     你不需要懂 GitHub，你只需要會點按鈕。
   </div></figure><p>只要學會這 5 步，你以後做的所有 AI 工具、遊戲、單頁網站，都能丟出去給朋友、客戶、面試官看。<strong>全程不打開 Terminal、不裝任何軟體、不背任何 git 指令</strong>。</p><p>這節課之後，CH5-6、PRAC5-13、PRAC5-14、PRAC5-15 全部都會回頭叫你「請執行 CH5-5 五步」。這 5 步<strong>務必記熟</strong>。</p><p data-kind="眉標">(02)</p><h2>開始前先問自己：這是<em>單檔</em>嗎？</h2><p>開始之前只要回答一個問題：<strong>AI 給你的程式碼，是不是「一個 index.html 檔，裡面什麼都包了」？</strong></p><table>
 <thead>
@@ -802,7 +804,7 @@ figure[data-kind="示意"] .sdot.active,figure[data-kind="互動"] .sdot.active{
 </tbody>
 </table><section data-kind="重點"><p>⚠
 Gemini 與 AI Studio 是多檔重災區。Canvas 視窗看起來只顯示一個主檔案，但內部還有 <code>style.css</code>、<code>script.js</code>，甚至 <code>assets/</code> 資料夾。<strong>Phase 1 先學單檔場景（Claude Artifacts、ChatGPT Canvas）</strong>，熟練後再回 CH5-6 解多檔。
-</p></section><p data-kind="眉標">(04)</p><h2>5 步部署動線：<em>核心示範</em></h2><p>這段是本單元的核心。跟著下面的步驟示範做一遍，走完就學會了。</p><p data-kind="導言">前置條件（開課前一週應已完成）</p><p data-kind="導言">學員已註冊 GitHub 帳號、已完成 2FA 設定（可裝 Google Authenticator 掃 QR Code）、已在課堂確認網路能通 GitHub Pages（部分學校網路會擋）。</p><p><strong>準備：</strong>從 Claude Artifacts 隨便產一個單檔 HTML（例如「請做一個顯示時鐘的單檔 HTML 頁」），複製整段程式碼放剪貼簿備用。</p><figure data-kind="示意"><div class="demo-flow">
+</p></section><p data-kind="眉標">(04)</p><h2>5 步部署動線：<em>核心示範</em></h2><p>這段是本單元的核心。跟著下面的步驟示範做一遍，走完就學會了。</p><p data-kind="眉標">前置條件（開課前一週應已完成）</p><p data-kind="導言">學員已註冊 GitHub 帳號、已完成 2FA 設定（可裝 Google Authenticator 掃 QR Code）、已在課堂確認網路能通 GitHub Pages（部分學校網路會擋）。</p><p><strong>準備：</strong>從 Claude Artifacts 隨便產一個單檔 HTML（例如「請做一個顯示時鐘的單檔 HTML 頁」），複製整段程式碼放剪貼簿備用。</p><figure data-kind="示意"><div class="demo-flow">
 <div class="demo-flow-label">講師示範 · 5 步從零到公開網址</div>
 <div class="demo-step">
 <div class="demo-step-title">步驟 1 — 開新 repo（1 分鐘）</div>
@@ -927,8 +929,7 @@ Add a README file：必須勾選（不然 repo 是空的進不去）
 <span>repo 沒了。回步驟 1 重做一遍，5 分鐘搞定。</span>
 </div>
 </div>
-</div></figure><section data-kind="讀完之後"><p><strong>為什麼這樣最快：</strong>GitHub 免費 repo 數量沒上限、做第二次只要 5 分鐘、這個 repo 你只有 1 個檔案 5 分鐘工作量。砍掉重練比修慢炸還快——這是工程智慧，不是放棄。</p></section><p data-kind="眉標">(07)</p><h2>除錯回貼三段式：<em>讓 AI 30 秒內診斷你的問題</em></h2><p>當你真的不知道怎麼辦——15 分鐘卡住——你會去找助教，或把錯誤丟回 AI 問。<strong>問題是：學員常常只貼一句「它壞了」「不能用」「怪怪的」——沒人能診斷。</strong></p><section data-kind="重點"><p>除錯回貼三段式格式
-</p><figure data-kind="示意"><div class="debug-block">
+</div></figure><section data-kind="讀完之後"><p><strong>為什麼這樣最快：</strong>GitHub 免費 repo 數量沒上限、做第二次只要 5 分鐘、這個 repo 你只有 1 個檔案 5 分鐘工作量。砍掉重練比修慢炸還快——這是工程智慧，不是放棄。</p></section><p data-kind="眉標">(07)</p><h2>除錯回貼三段式：<em>讓 AI 30 秒內診斷你的問題</em></h2><p>當你真的不知道怎麼辦——15 分鐘卡住——你會去找助教，或把錯誤丟回 AI 問。<strong>問題是：學員常常只貼一句「它壞了」「不能用」「怪怪的」——沒人能診斷。</strong></p><section data-kind="重點"><p><strong>除錯回貼三段式格式</strong></p><figure data-kind="示意"><div class="debug-block">
 <div class="debug-block-title">我做的事</div>
       剛剛點了什麼、貼了什麼、做了哪一步
     </div></figure><figure data-kind="示意"><div class="debug-block">
@@ -946,7 +947,7 @@ Pages 設定頁顯示「Your site is live at https://chen.github.io/my-clock/」
 【我期待的】
 看到我的時鐘畫面。
 
-請問我下一步該做什麼？</pre><p data-kind="看到">助教 / AI 大概會回</p><p data-kind="看到"><strong>診斷：</strong>應該是快取問題或 Pages 還沒建好。</p><p data-kind="看到"><strong>下一步：</strong>1. 用 <code>Cmd+Shift+R</code> 強制重新整理（繞過快取）。2. 如果還是 404，去 repo 的 Actions 分頁看部署狀態——是否有黃色轉圈圈（還在跑）或紅色叉叉（失敗）。3. 如果是紅叉，回步驟 4 確認有 commit &amp; push 成功。</p><p data-kind="看到">實際回覆每次略有差異，重點是診斷速度——三段式貼過去，助教或 AI 在 30 秒內就能給你下一步。</p><p>把這個三段式存成手機備忘錄，卡關時直接套。</p><p data-kind="眉標">(08)</p><h2>動手做：<em>現在輪到你了</em>（30 分鐘）</h2><figure data-kind="示意"><div class="drill-card">
+請問我下一步該做什麼？</pre><section data-kind="看到"><p><strong>助教 / AI 大概會回</strong></p><p><strong>診斷：</strong>應該是快取問題或 Pages 還沒建好。</p><p><strong>下一步：</strong>1. 用 <code>Cmd+Shift+R</code> 強制重新整理（繞過快取）。2. 如果還是 404，去 repo 的 Actions 分頁看部署狀態——是否有黃色轉圈圈（還在跑）或紅色叉叉（失敗）。3. 如果是紅叉，回步驟 4 確認有 commit &amp; push 成功。</p><p data-kind="看到">實際回覆每次略有差異，重點是診斷速度——三段式貼過去，助教或 AI 在 30 秒內就能給你下一步。</p></section><p>把這個三段式存成手機備忘錄，卡關時直接套。</p><p data-kind="眉標">(08)</p><h2>動手做：<em>現在輪到你了</em>（30 分鐘）</h2><figure data-kind="示意"><div class="drill-card">
 <div class="drill-head">
 <div class="drill-eyebrow">課堂練習</div>
 <div class="drill-time">30 分鐘</div>

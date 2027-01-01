@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -776,7 +778,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第五章 · 5-1</span></header>
 <main data-正文="" id="main"><p data-kind="導言">Part 5 · 前端與部署實戰
-</p><p data-kind="導言">CH 5-1 · 3h
+</p><p data-kind="眉標">CH 5-1 · 3h
 </p><p data-kind="導言">課堂 3h · 自學 2h</p><h1>看懂 HTML / CSS / JavaScript的<em>最低必要知識</em></h1><p data-kind="導言">你不需要從零學會寫網頁，但你需要能夠讀懂 AI 幫你生出來的程式碼。這節課把前端三大語言拆解成「能讀、能判斷、能改」所需要的最小知識集合。</p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果 · OUTCOMES</div>
 <div class="outcome-item"><div class="outcome-dot"></div>能識別 HTML 各類標籤的功能，並在 AI 產出的頁面中快速定位你要修改的結構</div>
@@ -797,12 +799,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 
 
 
-</p><p data-kind="眉標">GUIDED · 45 分鐘照著做主線</p><h2>先跟著做一遍：<em>把一段看不懂的程式碼讀通</em></h2><p>第一次面對 AI 生出來的程式碼，不用先把底下三種語言的原理全背起來。跟著這條主線走 5 步，45 分鐘後你會用 AI 把一段陌生的程式碼逐段拆解開來，並學會怎麼預測「改一個值畫面會怎樣」。<strong>先把這條主線走完</strong>；做完還想多練，再往下走「進階練習池」——那裡有 HTML／CSS／JavaScript 三種語言的完整講解、3 個讀碼迷你練習和一份課堂作業。主線和練習池是同一個主題的不同深度，主線是正式入門路徑，練習池是自選加練。</p><figure data-kind="示意"><div class="case-check" data-mp="ch5-1-walkaway">
-<span class="case-check-label">本節結束前你會帶走</span>
-<label><input type="checkbox"/><span>一段陌生程式碼已被逐行加註解，能說明每段在做什麼。</span></label>
-<label><input type="checkbox"/><span>能分辨 HTML、CSS、JavaScript 三種角色（結構／樣式／行為）。</span></label>
-<label><input type="checkbox"/><span>至少預測過一次「改這個值畫面會怎樣」，並驗證預測正確。</span></label>
-</div></figure><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>建宏拿到一段看不懂的程式碼</h2><p>情境
+</p><p data-kind="眉標">GUIDED · 45 分鐘照著做主線</p><h2>先跟著做一遍：<em>把一段看不懂的程式碼讀通</em></h2><p>第一次面對 AI 生出來的程式碼，不用先把底下三種語言的原理全背起來。跟著這條主線走 5 步，45 分鐘後你會用 AI 把一段陌生的程式碼逐段拆解開來，並學會怎麼預測「改一個值畫面會怎樣」。<strong>先把這條主線走完</strong>；做完還想多練，再往下走「進階練習池」——那裡有 HTML／CSS／JavaScript 三種語言的完整講解、3 個讀碼迷你練習和一份課堂作業。主線和練習池是同一個主題的不同深度，主線是正式入門路徑，練習池是自選加練。</p><p><strong>本節結束前你會帶走</strong></p><ul data-kind="清單"><li>一段陌生程式碼已被逐行加註解，能說明每段在做什麼。</li><li>能分辨 HTML、CSS、JavaScript 三種角色（結構／樣式／行為）。</li><li>至少預測過一次「改這個值畫面會怎樣」，並驗證預測正確。</li></ul><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>建宏拿到一段看不懂的程式碼</h2><p>情境
 <strong>建宏，31 歲，行銷公司的活動企劃。</strong>他昨天請 AI 幫他生了一個「報名人數計算小工具」的網頁，AI 一口氣丟回來一整份 HTML 檔——裡面標籤、樣式、程式碼全混在一起，大約 60 行。工具打開能跑，但主管今天想把按鈕從藍色改成綠色、把預設文字改掉。建宏盯著這 60 行程式碼，<strong>完全不知道哪幾行管按鈕顏色、哪幾行管文字、哪幾行管「按下去會發生什麼」</strong>。他不想從零學寫網頁，他只想「看懂這段碼，知道改哪裡」。
 
 </p><p>今天你就是建宏。你要用任一 AI 工具，把一段混在一起的程式碼拆解成 HTML／CSS／JavaScript 三段，看懂每一段在做什麼，並能預測「改某個值畫面會怎樣」。</p><p data-kind="眉標">照著做主線 · STEP 2 / 5 · 看示範（10 分鐘）</p><h2>先看一份標好註解的小頁程式碼</h2><p>動手前先看一次。下面是一個<strong>完整但簡短的單頁網頁</strong>：一個有按鈕的頁面，按下去文字會變、按鈕會變色。三個區塊已經用註解標好——這就是你等一下要請 AI 幫你拆出來的「成品長什麼樣」。先照著註解認得三段各做什麼。</p><figure data-kind="示意"><div class="code-block">
@@ -864,16 +861,10 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 【輸出格式】
 先用一句話總結這個網頁在做什麼。
 接著分「HTML 區塊／CSS 區塊／JavaScript 區塊」三段說明，每段先標行號範圍，再用白話解釋。
-最後用「想改畫面的話」清單，列出 2-3 個我最可能想改的值，以及改了會發生什麼。</pre><p data-kind="範例"><strong>為何這樣寫：</strong><br/>
+最後用「想改畫面的話」清單，列出 2-3 個我最可能想改的值，以及改了會發生什麼。</pre><p data-kind="看到"><strong>為何這樣寫：</strong><br/>
         · <strong>角色</strong>指定「講給沒寫過程式的人聽」，AI 才不會丟一堆術語把你淹掉——讀碼的目標是看懂，不是學名詞。<br/>
         · <strong>任務第 1 條先要 AI 切三塊並標行號</strong>，這樣你能拿它的切法對照 STEP 2 的示範，馬上看出有沒有切錯。<br/>
-        · <strong>任務第 4 條＋輸出的「想改畫面」清單是關鍵</strong>：它逼 AI 把「改一個值會怎樣」說清楚，這正是你接下來改程式碼的依據，也是 STEP 5 檢查表要驗的能力。</p><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步讀懂一段碼</h2><section data-kind="步驟" data-label="1"><h3>準備一段程式碼。</h3><p>找一段 AI 生過給你的網頁程式碼；手邊沒有的話，就用 STEP 2 那份示範小頁——把整段複製下來當練習對象。</p></section><section data-kind="步驟" data-label="2"><h3>打開 AI 工具開新對話。</h3><p>ChatGPT、Gemini、Copilot、Claude.ai 的免費版都可以，開一個新對話視窗。</p></section><section data-kind="步驟" data-label="3"><h3>貼上主版 Prompt 與程式碼。</h3><p>複製 STEP 3 的主版 Prompt 貼進 AI，把裡面的 <code>[貼上你的程式碼全文]</code> 換成你的程式碼，送出。</p></section><section data-kind="步驟" data-label="4"><h3>對照示範看 AI 的拆解。</h3><p>AI 應該把碼切成 HTML／CSS／JavaScript 三段。對照 STEP 2 的示範與三張說明卡，確認 AI 的切法和白話解釋說得通——讀不懂的地方就追問「這段可以再講白話一點嗎」。</p></section><section data-kind="步驟" data-label="5"><h3>挑一個值問「改了會怎樣」。</h3><p>從 AI 列的「想改畫面」清單挑一個值（例如按鈕顏色），先自己預測畫面會怎麼變，再請 AI 確認你猜對了沒。猜對了，代表你真的讀懂這段碼了。</p></section><p><strong>免費版提醒：</strong>一段小頁程式碼通常只有幾十到一兩百行，所有主流免費版 AI 都放得下，全程貼文字、免上傳檔案。若程式碼較長被截斷，分兩次貼上、並告訴 AI「這是同一份檔案的上下半段」即可。</p><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 看懂了沒（5 分鐘）</p><h2>離開前用這張卡打 4 個勾</h2><p>「看 AI 解釋覺得有道理」不等於真的看懂。下面 4 項要你自己說得出、答得對，今天的主線才算完成。答不出的，回 STEP 4 對著示範重看一次、或追問 AI。</p><figure data-kind="示意"><div class="mini-prac-check">
-<span class="mini-prac-check-label">看懂檢查表</span>
-<label><input type="checkbox"/><span><strong>說得出三段各做什麼</strong>：你能不能不看 AI 的回答，自己用一句話講出 HTML、CSS、JavaScript 各管什麼（結構／外觀／行為）？</span></label>
-<label><input type="checkbox"/><span><strong>指得出三段的位置</strong>：把程式碼攤開，你能不能指出哪幾行是 HTML、哪幾行是 CSS、哪幾行是 JavaScript？</span></label>
-<label><input type="checkbox"/><span><strong>預測得出改一個值的效果</strong>：挑一個 CSS 的值（如按鈕顏色色碼），你能不能在改之前就說出「畫面會變成怎樣」，而且和 AI 的說法一致？</span></label>
-<label><input type="checkbox"/><span><strong>找得到行為的入口</strong>：你能不能指出 JavaScript 裡「按下去會發生什麼」是從哪一行開始的（提示：找 <code>click</code> 那段）？</span></label>
-</div></figure><p>4 個勾全打完，你已經完成第一條讀碼主線。想再多練——往下走「進階練習池」：那裡有 HTML 標籤、CSS 屬性、JavaScript 邏輯三種語言的完整講解，還有 3 個讀真實爛碼的迷你練習和一份課堂作業。</p><figure data-kind="互動" data-value="part5/CH5-1.html#1"><div class="instructor-check">
+        · <strong>任務第 4 條＋輸出的「想改畫面」清單是關鍵</strong>：它逼 AI 把「改一個值會怎樣」說清楚，這正是你接下來改程式碼的依據，也是 STEP 5 檢查表要驗的能力。</p><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步讀懂一段碼</h2><section data-kind="步驟" data-label="1"><h3>準備一段程式碼。</h3><p>找一段 AI 生過給你的網頁程式碼；手邊沒有的話，就用 STEP 2 那份示範小頁——把整段複製下來當練習對象。</p></section><section data-kind="步驟" data-label="2"><h3>打開 AI 工具開新對話。</h3><p>ChatGPT、Gemini、Copilot、Claude.ai 的免費版都可以，開一個新對話視窗。</p></section><section data-kind="步驟" data-label="3"><h3>貼上主版 Prompt 與程式碼。</h3><p>複製 STEP 3 的主版 Prompt 貼進 AI，把裡面的 <code>[貼上你的程式碼全文]</code> 換成你的程式碼，送出。</p></section><section data-kind="步驟" data-label="4"><h3>對照示範看 AI 的拆解。</h3><p>AI 應該把碼切成 HTML／CSS／JavaScript 三段。對照 STEP 2 的示範與三張說明卡，確認 AI 的切法和白話解釋說得通——讀不懂的地方就追問「這段可以再講白話一點嗎」。</p></section><section data-kind="步驟" data-label="5"><h3>挑一個值問「改了會怎樣」。</h3><p>從 AI 列的「想改畫面」清單挑一個值（例如按鈕顏色），先自己預測畫面會怎麼變，再請 AI 確認你猜對了沒。猜對了，代表你真的讀懂這段碼了。</p></section><p><strong>免費版提醒：</strong>一段小頁程式碼通常只有幾十到一兩百行，所有主流免費版 AI 都放得下，全程貼文字、免上傳檔案。若程式碼較長被截斷，分兩次貼上、並告訴 AI「這是同一份檔案的上下半段」即可。</p><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 看懂了沒（5 分鐘）</p><h2>離開前用這張卡打 4 個勾</h2><p>「看 AI 解釋覺得有道理」不等於真的看懂。下面 4 項要你自己說得出、答得對，今天的主線才算完成。答不出的，回 STEP 4 對著示範重看一次、或追問 AI。</p><p><strong>看懂檢查表</strong></p><ul data-kind="清單"><li><strong>說得出三段各做什麼</strong>：你能不能不看 AI 的回答，自己用一句話講出 HTML、CSS、JavaScript 各管什麼（結構／外觀／行為）？</li><li><strong>指得出三段的位置</strong>：把程式碼攤開，你能不能指出哪幾行是 HTML、哪幾行是 CSS、哪幾行是 JavaScript？</li><li><strong>預測得出改一個值的效果</strong>：挑一個 CSS 的值（如按鈕顏色色碼），你能不能在改之前就說出「畫面會變成怎樣」，而且和 AI 的說法一致？</li><li><strong>找得到行為的入口</strong>：你能不能指出 JavaScript 裡「按下去會發生什麼」是從哪一行開始的（提示：找 <code>click</code> 那段）？</li></ul><p>4 個勾全打完，你已經完成第一條讀碼主線。想再多練——往下走「進階練習池」：那裡有 HTML 標籤、CSS 屬性、JavaScript 邏輯三種語言的完整講解，還有 3 個讀真實爛碼的迷你練習和一份課堂作業。</p><figure data-kind="互動" data-value="part5/CH5-1.html#1"><div class="instructor-check">
 <div class="ic-eyebrow">CHECKPOINT · 助教檢核 / 同學互查</div>
 <div class="ic-desc">完成主線 5 步後，找助教或同學交換你的「逐行加註解程式碼」結果，互相用一段陌生程式碼檢查對方：能不能指出「哪幾行管按鈕顏色、哪幾行管文字、哪幾行管按下去發生什麼」，並預測「改某個值畫面會怎樣」。對方說得清楚就互相打勾，再進進階練習池加深。</div>
 <label class="ic-check">

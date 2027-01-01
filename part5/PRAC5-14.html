@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -769,11 +771,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 （複製選項 B 提示詞，貼進 Claude Artifacts）
 
 請用單一 HTML 檔做一個 4×4 記憶配對翻牌遊戲。要求：8 對配對卡片（共 16 張）、點擊翻牌、配對成功保持翻開、失敗 1 秒後翻回去、配對成功播放音效（用 Web Audio API 純音、不要外部音檔）、顯示步數計時器、全部配對完顯示「恭喜！X 步、Y 秒」、用 localStorage 存最少步數紀錄、介面米白底、卡片正面用主題色（米白底 + 深綠的襯線數字 #1-#8）、卡片反面顯示內容、內容由我提供，請先回我「請給我 8 對配對的內容（每對：標題 + 對應描述）」。主題我會說，你先回我那句確認。
-        </pre><p data-kind="看到">Claude Artifacts 大概會回</p><p data-kind="看到">好的，請給我 8 對配對的內容（每對：標題 + 對應描述）。<br/><br/>
+        </pre><section data-kind="看到"><p><strong>Claude Artifacts 大概會回</strong></p><p data-kind="看到">好的，請給我 8 對配對的內容（每對：標題 + 對應描述）。<br/><br/>
 例如：<br/>
 1. 標題「小華」→ 描述「業務部、最愛拿鐵」<br/>
 2. ...<br/><br/>
-你只要告訴我 8 對就好。</p><p data-kind="看到">實際措辭每次略有差異，但會確認要收 8 對內容。</p><pre data-kind="複製">學員
+你只要告訴我 8 對就好。</p><p data-kind="看到">實際措辭每次略有差異，但會確認要收 8 對內容。</p></section><pre data-kind="複製">學員
 （貼自己的 8 對。這裡用示範資料）
 
 1. 阿宏 / 工程部、會養多肉
@@ -791,16 +793,16 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 7. 老王 / IT、收藏 Lego
 
 8. 子瑜 / 法務、跑馬拉松
-        </pre><p data-kind="看到">Claude Artifacts 產出</p><p data-kind="看到">產出完整單檔 HTML，約 250 行，含 CSS、JS、音效邏輯、localStorage。打開後看到：<br/><br/>
+        </pre><section data-kind="看到"><p><strong>Claude Artifacts 產出</strong></p><p data-kind="看到">產出完整單檔 HTML，約 250 行，含 CSS、JS、音效邏輯、localStorage。打開後看到：<br/><br/>
       ・標題「同事姓名記憶配對」<br/>
       ・步數計時器（左上）、最少步數紀錄（右上）<br/>
       ・4×4 卡片陣列，正面寫 #1-#8 大字<br/>
       ・點兩張是同一對 → 配對成功 + 叮咚音效<br/>
       ・點兩張不同 → 1 秒後翻回去<br/>
       ・全部配完 → 跳出「恭喜！X 步、Y 秒」
-      </p><p data-kind="看到">你沒寫一個字程式碼——翻牌動畫、配對判斷、音效、計時、最高分紀錄，全部 Claude 寫好了。</p><section data-kind="重點"><p>💡
+      </p><p data-kind="看到">你沒寫一個字程式碼——翻牌動畫、配對判斷、音效、計時、最高分紀錄，全部 Claude 寫好了。</p></section><section data-kind="重點"><p>💡
 <strong>主題換一換就是全新工具：</strong>課程術語（AI 名詞配解釋）、公司產品（產品配特色）、英文單字（單字配中文）—— 只要換 8 對內容，遊戲邏輯完全相同。
-</p></section><p data-kind="眉標">(04) · 元能力</p><h2>「遊戲要存最高分」這招要背起來</h2><p>這是本單元最值得帶走的「元能力」：你不需要懂 <code>localStorage</code> 是什麼，<strong>只要會在提示詞裡指名</strong>。</p><section data-kind="重點"><p data-kind="眉標">背起來這個句型</p><p>「請用 localStorage 存 [某個東西]，下次打開還在。」
+</p></section><p data-kind="眉標">(04) · 元能力</p><h2>「遊戲要存最高分」這招要背起來</h2><p>這是本單元最值得帶走的「元能力」：你不需要懂 <code>localStorage</code> 是什麼，<strong>只要會在提示詞裡指名</strong>。</p><section data-kind="重點"><p><strong>背起來這個句型</strong></p><p>「請用 localStorage 存 [某個東西]，下次打開還在。」
 凡是你做的小遊戲、小工具，只要結果想存下來（最高分、設定、上次填過的內容），在原提示詞末尾加一句就好。
 
 範例：

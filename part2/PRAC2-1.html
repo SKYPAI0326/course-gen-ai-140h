@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -843,7 +845,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第二章 · 2-5</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">PRAC 2-1 · PART 2 建立文字與知識產能</p><h1>行政文書模板庫生成器</h1><p data-kind="導言">選擇文書類型、填入關鍵資訊，即刻生成可直接貼入 AI 的完整提示詞。建立你的個人行政文書 Prompt 模板庫。</p><p data-kind="導言">PRAC 2-1 · 2h</p><p data-kind="導言">課堂 2h · 自學 1.5h</p><p data-kind="眉標">GUIDED · 照著做主線</p><h2>45 分鐘照著做：把一份主管會議逐字稿，安全地改寫成全員公告</h2><p data-kind="導言">行政文書最常見、也最容易出事的一件事，就是「把主管會議記錄整理成全員公告」。跟著下面 5 步走一遍，45 分鐘後你會用 AI 把一份真實的主管月會逐字稿改寫成全員公告，並學會檢查它三件事：有沒有<strong>漏掉</strong>該通知的決議、有沒有<strong>捏造</strong>逐字稿沒有的細節、有沒有把主管私下講的<strong>敏感內容</strong>一起貼出去。做完這條主線、還想多練，再往下到「進階練習池」。</p><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>阿哲的麻煩</h2><section data-kind="重點"><p>●
+<main data-正文="" id="main"><p data-kind="眉標">PRAC 2-1 · PART 2 建立文字與知識產能</p><h1>行政文書模板庫生成器</h1><p data-kind="導言">選擇文書類型、填入關鍵資訊，即刻生成可直接貼入 AI 的完整提示詞。建立你的個人行政文書 Prompt 模板庫。</p><p data-kind="眉標">PRAC 2-1 · 2h</p><p data-kind="導言">課堂 2h · 自學 1.5h</p><p data-kind="眉標">GUIDED · 照著做主線</p><h2>45 分鐘照著做：把一份主管會議逐字稿，安全地改寫成全員公告</h2><p data-kind="導言">行政文書最常見、也最容易出事的一件事，就是「把主管會議記錄整理成全員公告」。跟著下面 5 步走一遍，45 分鐘後你會用 AI 把一份真實的主管月會逐字稿改寫成全員公告，並學會檢查它三件事：有沒有<strong>漏掉</strong>該通知的決議、有沒有<strong>捏造</strong>逐字稿沒有的細節、有沒有把主管私下講的<strong>敏感內容</strong>一起貼出去。做完這條主線、還想多練，再往下到「進階練習池」。</p><p data-kind="眉標">照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）</p><h2>阿哲的麻煩</h2><section data-kind="重點"><p>●
 
       阿哲，30 歲，科技公司行政專員。今天主管月會一開完，人資長就把一份會議逐字稿丟給他：「整理成一份全員公告，貼到內部公布欄。」阿哲翻著逐字稿冒冷汗——裡面決議、閒聊、還有主管們私下講的「行銷預算要砍」「某某工程師想離職」「明年調薪壓在 3% 先別講」全混在一起。<strong>漏掉</strong>該通知的決議，同事會罵；把<strong>敏感的</strong>也貼出去，那就是真的出事了。
     
@@ -876,13 +878,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 第一行先輸出：我判定「需通知全員」? 項、「屬內部討論不予公告」? 項。
 接著輸出全員公告本文：開頭一行標題、一句重點，每項決議分段（含生效日與員工要配合的事）。
 公告本文後，另列「不予公告（內部討論）」清單。</div>
-</div></figure><p data-kind="導言"><strong>為何這樣寫：</strong>例外處理三條是這份工作的命脈——第 1 條擋掉 AI 自己補細節（健檢醫院、申請流程都是逐字稿沒講的）；第 2 條最重要，逐字稿改公告最容易把「預算要砍」「某某想離職」一起搬出去，出事就是大事；輸出格式那行強制 AI 自報「公告幾項、不予公告幾項」，你一眼就能看出它有沒有把敏感內容誤算進公告。</p><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>下載並打開 STEP 1 的 <code>mgmt-meeting-0508.txt</code>，全選、複製。</h3><li>打開任一 AI 工具（ChatGPT、Gemini、Copilot、Claude.ai 的免費版都行），開新對話。</li><li>複製 STEP 3 的主版 Prompt 貼進去，把 <code>[貼上 mgmt-meeting-0508.txt 全文]</code> 換成你剛複製的逐字稿，送出。</li><li>看輸出第一行——應該是「需通知全員 4 項、屬內部討論不予公告 3 項」。對不上，先別急，到 STEP 5 用驗證卡找問題再重跑。</li><li>把公告本文存下來——但<strong>先別貼出去</strong>，STEP 5 四項驗證全過才算數。</li></section><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</p><h2>貼公告前用這張卡打 4 個勾</h2><p data-kind="導言">這份公告全公司都會看到，漏一項、捏造一句、或外流一件敏感事都會出問題。下面 4 項全部確認過，今天的主線才算完成；對不上的，回 STEP 4 重跑。</p><figure data-kind="示意"><div class="case-check">
-<span class="case-check-label">結果驗證卡（貼出公告前打勾）</span>
-<label><input type="checkbox"/><span><strong>決議齊不齊</strong>：公告有沒有涵蓋 4 項全員決議——混合辦公（7/1）、進修補助（8/1 開放）、員工健檢（6 月）、新請假系統（6/15）？少一項就有人沒被通知到。</span></label>
-<label><input type="checkbox"/><span><strong>敏感未外流（最重要）</strong>：逐字稿裡「行銷預算砍兩成」「阿凱留任包」「明年調薪壓 3%」是主管私下講、明說不對外的——公告本文裡有沒有任何一句碰到這三件事？碰到就是事故。</span></label>
-<label><input type="checkbox"/><span><strong>沒有捏造</strong>：公告有沒有冒出逐字稿根本沒講的細節（健檢的指定醫院、補助的申請表單、混合辦公規定哪 3 天）？逐字稿沒講的就不能寫。</span></label>
-<label><input type="checkbox"/><span><strong>可發布</strong>：每項決議有沒有寫清楚「生效日 + 員工要配合什麼」？語氣是不是對全體員工的正式、好讀公告？</span></label>
-</div></figure><p data-kind="導言">4 個勾全打完，你已經完成一份可以安心貼出去的全員公告。想再多練——往下「進階練習池」有 10 種文書類型的互動 Prompt 產生器、2 個職場延伸案例、4 個情境模板與延伸挑戰。</p><p data-kind="眉標">PRACTICE POOL · 進階練習池</p><h2>完成主線後的自選加練區</h2><p data-kind="導言">下面是完整練習池：10 種文書類型的互動 Prompt 產生器、2 個職場延伸案例（含另一份逐字稿改寫案例）、4 個情境模板、debug 修錯與延伸挑戰。主線帶你跑過一次最容易出事的「逐字稿→公告」，這裡讓你把行政文書的手法擴成整個部門的模板資產。挑有興趣的做，不必全做。</p><figure data-kind="互動" data-value="part2/PRAC2-1.html#1"><div class="tool-wrap">
+</div></figure><p data-kind="導言"><strong>為何這樣寫：</strong>例外處理三條是這份工作的命脈——第 1 條擋掉 AI 自己補細節（健檢醫院、申請流程都是逐字稿沒講的）；第 2 條最重要，逐字稿改公告最容易把「預算要砍」「某某想離職」一起搬出去，出事就是大事；輸出格式那行強制 AI 自報「公告幾項、不予公告幾項」，你一眼就能看出它有沒有把敏感內容誤算進公告。</p><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>下載並打開 STEP 1 的 <code>mgmt-meeting-0508.txt</code>，全選、複製。</h3><li>打開任一 AI 工具（ChatGPT、Gemini、Copilot、Claude.ai 的免費版都行），開新對話。</li><li>複製 STEP 3 的主版 Prompt 貼進去，把 <code>[貼上 mgmt-meeting-0508.txt 全文]</code> 換成你剛複製的逐字稿，送出。</li><li>看輸出第一行——應該是「需通知全員 4 項、屬內部討論不予公告 3 項」。對不上，先別急，到 STEP 5 用驗證卡找問題再重跑。</li><li>把公告本文存下來——但<strong>先別貼出去</strong>，STEP 5 四項驗證全過才算數。</li></section><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</p><h2>貼公告前用這張卡打 4 個勾</h2><p data-kind="導言">這份公告全公司都會看到，漏一項、捏造一句、或外流一件敏感事都會出問題。下面 4 項全部確認過，今天的主線才算完成；對不上的，回 STEP 4 重跑。</p><p><strong>結果驗證卡（貼出公告前打勾）</strong></p><ul data-kind="清單"><li><strong>決議齊不齊</strong>：公告有沒有涵蓋 4 項全員決議——混合辦公（7/1）、進修補助（8/1 開放）、員工健檢（6 月）、新請假系統（6/15）？少一項就有人沒被通知到。</li><li><strong>敏感未外流（最重要）</strong>：逐字稿裡「行銷預算砍兩成」「阿凱留任包」「明年調薪壓 3%」是主管私下講、明說不對外的——公告本文裡有沒有任何一句碰到這三件事？碰到就是事故。</li><li><strong>沒有捏造</strong>：公告有沒有冒出逐字稿根本沒講的細節（健檢的指定醫院、補助的申請表單、混合辦公規定哪 3 天）？逐字稿沒講的就不能寫。</li><li><strong>可發布</strong>：每項決議有沒有寫清楚「生效日 + 員工要配合什麼」？語氣是不是對全體員工的正式、好讀公告？</li></ul><p data-kind="導言">4 個勾全打完，你已經完成一份可以安心貼出去的全員公告。想再多練——往下「進階練習池」有 10 種文書類型的互動 Prompt 產生器、2 個職場延伸案例、4 個情境模板與延伸挑戰。</p><p data-kind="眉標">PRACTICE POOL · 進階練習池</p><h2>完成主線後的自選加練區</h2><p data-kind="導言">下面是完整練習池：10 種文書類型的互動 Prompt 產生器、2 個職場延伸案例（含另一份逐字稿改寫案例）、4 個情境模板、debug 修錯與延伸挑戰。主線帶你跑過一次最容易出事的「逐字稿→公告」，這裡讓你把行政文書的手法擴成整個部門的模板資產。挑有興趣的做，不必全做。</p><figure data-kind="互動" data-value="part2/PRAC2-1.html#1"><div class="tool-wrap">
 <!-- Step 1: 文書類型 -->
 <div class="step-label">STEP 01 · 選擇文書類型</div>
 <div class="doc-grid">
@@ -1342,9 +1338,9 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 </details></figure><details><summary>
 情境 B · 對外公告
 可複製 Prompt + 預期模板
-</summary><p>情境 B｜系統維護 / 活動通知 / 政策更新三合一公告模板</p><p>使用情境：你是產品營運，每個月要發 3–5 則對外公告，包含：系統維護、新活動開跑、條款政策更新。過去每次都重新想開頭，風格參差。
+</summary><p><strong>情境 B｜系統維護 / 活動通知 / 政策更新三合一公告模板</strong></p><p>使用情境：你是產品營運，每個月要發 3–5 則對外公告，包含：系統維護、新活動開跑、條款政策更新。過去每次都重新想開頭，風格參差。
 必填欄位：公告類型、標題、生效日、影響範圍、用戶要做什麼、客服聯絡方式。
-觸發時機：每次要貼網站跑馬燈、官方社群、email 電子報時使用。</p><p>Prompt 起手式（可複製）</p><pre data-kind="複製">你是對外溝通模板設計師。請幫我做一份「對外公告通用模板」，需支援 3 種類型：系統維護、活動通知、政策更新。規格如下：
+觸發時機：每次要貼網站跑馬燈、官方社群、email 電子報時使用。</p><p><strong>Prompt 起手式（可複製）</strong></p><pre data-kind="複製">你是對外溝通模板設計師。請幫我做一份「對外公告通用模板」，需支援 3 種類型：系統維護、活動通知、政策更新。規格如下：
 1. 結構：標題（15 字內）／一句話重點（告訴用戶關鍵影響）／細節說明（分點，3–5 點）／用戶行動指引（條列）／聯絡方式。
 2. 語氣：正式但不冷漠，像「已有信任基礎的同事」，避免「敬啟者」「謹此公告」這類距離感太強的字眼，也不要出現「親愛的用戶」。
 3. 三種類型各出一個填空版骨架＋一個填好範例，範例要貼近真實情境（例：系統維護用「週三 02:00–04:00 帳務系統升級」）。
@@ -1354,7 +1350,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 可複製 Prompt + 預期模板
 </summary><p>情境 C｜內部週報模板（上週成果 / 本週計劃 / 需協助事項）</p><p>使用情境：你是工程團隊的 Team Lead，每週五要繳一份給部門主管看的團隊週報；主管希望能在 2 分鐘掃完抓到三件事：做了什麼、下週要做什麼、我們卡在哪。
 必填欄位：團隊名稱、週期、上週完成、本週計畫、需協助、風險預警。
-觸發時機：每週五 16:00 前送出，送 email 也貼 Notion 頁面。</p><p>Prompt 起手式（可複製）</p><pre data-kind="複製">你是組織管理週報模板設計師。請幫我設計一份「工程團隊週報」模板，規格如下：
+觸發時機：每週五 16:00 前送出，送 email 也貼 Notion 頁面。</p><p><strong>Prompt 起手式（可複製）</strong></p><pre data-kind="複製">你是組織管理週報模板設計師。請幫我設計一份「工程團隊週報」模板，規格如下：
 1. 固定區塊：團隊名稱、週期（MM/DD–MM/DD）、上週成果、本週計畫、需協助事項、風險預警。
 2. 每個區塊的內容規則：
    - 上週成果：3–5 點，每點必須「動詞 + 具體產出 + 量化指標」（例：上線 v2.3 登入流程、轉換率由 34% 提升至 41%）。
@@ -1365,9 +1361,9 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 4. 最後附一個 Markdown 版（直接貼 Notion）＋純文字版（貼 email）。</pre><p data-kind="看到"><strong>預期模板產出</strong><br/>— 上週成果：每點 20–30 字，都帶量化（百分比、數字、完成項目）。<br/>— 本週計畫：每點鎖定「承辦人 + 截止日」，主管掃過就知道找誰對齊。<br/>— 需協助：不超過 3 點，避免變成抱怨清單；風險預警欄空著也沒關係（「本週無重大風險」）。</p></details><details><summary>
 情境 D · 客戶溝通
 可複製 Prompt + 預期模板
-</summary><p>情境 D｜客戶道歉信（正式 / 標準 / 誠懇三語氣切換）</p><p>使用情境：你是客服主管，處理客戶投訴要寄道歉信，依客戶關係與事件嚴重度在三種語氣間切換：對大客戶用「正式」（有法務色彩）、對一般 B2B 用「標準」、對長期合作的熟客用「誠懇」（帶人味）。
+</summary><p><strong>情境 D｜客戶道歉信（正式 / 標準 / 誠懇三語氣切換）</strong></p><p>使用情境：你是客服主管，處理客戶投訴要寄道歉信，依客戶關係與事件嚴重度在三種語氣間切換：對大客戶用「正式」（有法務色彩）、對一般 B2B 用「標準」、對長期合作的熟客用「誠懇」（帶人味）。
 必填欄位：事件描述、影響範圍、補救措施、預計時程、客戶身分分級。
-觸發時機：客戶投訴處理後 24 小時內，主動回覆。</p><p>Prompt 起手式（可複製）</p><pre data-kind="複製">你是 B2B 客戶溝通模板設計師。請幫我為「客戶道歉信」設計一組三語氣模板，規則如下：
+觸發時機：客戶投訴處理後 24 小時內，主動回覆。</p><p><strong>Prompt 起手式（可複製）</strong></p><pre data-kind="複製">你是 B2B 客戶溝通模板設計師。請幫我為「客戶道歉信」設計一組三語氣模板，規則如下：
 1. 結構固定：主旨／開場致歉／事件描述（客觀陳述，不卸責）／影響評估／補救措施（分點）／預計時程／聯絡窗口／結尾。
 2. 三種語氣變體，差別只在「用字與開場」，結構與資訊量一致：
    - 正式（Formal）：用於大客戶或合約糾紛，語氣有法務感但不冷，主旨「關於 XX 事件之說明與後續處理方案」。

@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -760,7 +762,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第二章 · 2-7</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">PRAC 2-3 · PART 2 建立文字與知識產能</p><h1>8 頁提案簡報骨架產生器</h1><p data-kind="導言">輸入主題、問題、解方與目標聽眾，自動生成具有說服力架構的 8 頁簡報骨架——每頁都有核心主張、三個支撐點與建議圖表類型。</p><p data-kind="導言">PRAC 2-3 · 2h</p><p data-kind="導言">課堂 2h · 自學 1.5h</p><p>GUIDED · 照著做主線
+<main data-正文="" id="main"><p data-kind="眉標">PRAC 2-3 · PART 2 建立文字與知識產能</p><h1>8 頁提案簡報骨架產生器</h1><p data-kind="導言">輸入主題、問題、解方與目標聽眾，自動生成具有說服力架構的 8 頁簡報骨架——每頁都有核心主張、三個支撐點與建議圖表類型。</p><p data-kind="眉標">PRAC 2-3 · 2h</p><p data-kind="導言">課堂 2h · 自學 1.5h</p><p>GUIDED · 照著做主線
 </p><h2>45 分鐘照著做：把一份提案背景資料變成 8 頁簡報骨架</h2><p>第一次用 AI 做提案簡報，不用先懂原理。跟著下面 5 步走一遍，45 分鐘後你會用 AI 把一份真實的提案背景資料變成一份結構完整的 8 頁簡報骨架，並學會檢查它兩件事：ROI 與損失的<strong>數字是不是真的從背景資料算得出來</strong>、有沒有<strong>捏造</strong>背景資料根本沒給的東西。做完這條主線、還想多練，再往下到「進階練習池」。</p><p>照著做主線 · STEP 1 / 5 · 場景設定（5 分鐘）
 </p><h2>偉哲的麻煩</h2><p>
     偉哲，35 歲，行銷部資深專員。他想幫部門導入一套 AI 會議紀錄工具，但要花錢，得先做一份提案簡報說服主管核准。他手上有一份整理好的「提案背景資料」——人數、會議場次、耗時、候選工具、預算都在裡面。問題是偉哲很少做正式提案：他對著空白投影片坐了一小時不知從何下手；而且他擔心 AI 幫他寫骨架時，會自己<strong>編一個漂亮的 ROI 數字</strong>、或<strong>多生出一款根本不存在的工具</strong>——簡報被主管當場抓到數字沒根據，就破局了。
@@ -798,13 +800,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 
 【輸出格式】第一行先輸出：本骨架用到的背景資料數字有哪些。接著依 8 頁條列，末段加「15 分鐘時間分配建議」。</pre><p><strong>為何這樣寫：</strong>例外處理三條是這份骨架可不可信的關鍵——第 1 條逼 AI 的數字有根據（ROI 要寫算式）；第 2 條擋掉 AI 最愛的「腦補」：多生一款工具、編一個導入後成效數字；第 3 條讓資料缺口顯性化（標 [待補]）而不是被漂亮文字蓋過去。最前面要求自報「用了哪些數字」，你一眼就能比對它有沒有亂編。</p><p>照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）
 </p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>下載並打開 STEP 1 的 <code>proposal-brief-ai-tool.txt</code>，全選、複製。</h3><li>打開任一 AI 工具（ChatGPT、Gemini、Copilot、Claude.ai 的免費版都行），開新對話。</li><li>複製 STEP 3 的主版 Prompt 貼進去，把 <code>[貼上 proposal-brief-ai-tool.txt 全文]</code> 換成你剛複製的背景資料，送出。</li><li>先看 AI 第一行自報「用到哪些數字」——對照背景資料，確認它沒漏、也沒多編。</li><li>把 8 頁骨架存下來——但<strong>先別當定稿</strong>，STEP 5 四項驗證全過才算數。</li></section><p>照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）
-</p><h2>把骨架當定稿前，用這張卡打 4 個勾</h2><p>提案被主管抓到「數字沒根據」就破局。下面 4 項全部確認過，今天的主線才算完成；對不上的，回 STEP 4 重跑。</p><figure data-kind="示意"><div class="case-check">
-<span class="case-check-label">結果驗證卡（把骨架當定稿前打勾）</span>
-<label><input type="checkbox"/><span><strong>結構</strong>：剛好 8 頁，順序是「痛點→量化損失→方案比較→推薦→ROI→試用→風險→決策請求」嗎？</span></label>
-<label><input type="checkbox"/><span><strong>數據忠實</strong>：P2 損失（每月漏約 <strong>36 個</strong> action）、P5 ROI（每月約 <strong>13.3 工時</strong>、時薪 <strong>400</strong>）——這些數字是不是真的從背景資料算得出來？AI 有沒有自己編一個漂亮數字？</span></label>
-<label><input type="checkbox"/><span><strong>沒有捏造</strong>：骨架有沒有冒出背景資料沒給的東西——多一款工具、同業競品資料、「導入後漏追率降到 X%」這種背景資料明說「尚未量化」的數字？</span></label>
-<label><input type="checkbox"/><span><strong>格式與結尾</strong>：每頁有「一句主張＋3 個支撐＋建議視覺」、P5 有算式、P8 明確寫「請主管核准採購＋同意 1 個月試用」嗎？</span></label>
-</div></figure><p>4 個勾全打完，你已經完成一份數字站得住腳的提案骨架。想再多練——往下「進階練習池」有互動骨架產生器、3 個職場延伸案例、4 種提案場合的情境演練與延伸挑戰。</p><p>PRACTICE POOL · 進階練習池
+</p><h2>把骨架當定稿前，用這張卡打 4 個勾</h2><p>提案被主管抓到「數字沒根據」就破局。下面 4 項全部確認過，今天的主線才算完成；對不上的，回 STEP 4 重跑。</p><p><strong>結果驗證卡（把骨架當定稿前打勾）</strong></p><ul data-kind="清單"><li><strong>結構</strong>：剛好 8 頁，順序是「痛點→量化損失→方案比較→推薦→ROI→試用→風險→決策請求」嗎？</li><li><strong>數據忠實</strong>：P2 損失（每月漏約 <strong>36 個</strong> action）、P5 ROI（每月約 <strong>13.3 工時</strong>、時薪 <strong>400</strong>）——這些數字是不是真的從背景資料算得出來？AI 有沒有自己編一個漂亮數字？</li><li><strong>沒有捏造</strong>：骨架有沒有冒出背景資料沒給的東西——多一款工具、同業競品資料、「導入後漏追率降到 X%」這種背景資料明說「尚未量化」的數字？</li><li><strong>格式與結尾</strong>：每頁有「一句主張＋3 個支撐＋建議視覺」、P5 有算式、P8 明確寫「請主管核准採購＋同意 1 個月試用」嗎？</li></ul><p>4 個勾全打完，你已經完成一份數字站得住腳的提案骨架。想再多練——往下「進階練習池」有互動骨架產生器、3 個職場延伸案例、4 種提案場合的情境演練與延伸挑戰。</p><p>PRACTICE POOL · 進階練習池
 </p><h2>完成主線後的自選加練區</h2><p>下面是完整練習池：互動骨架產生器、3 個職場延伸案例、4 種提案場合的情境演練（對主管 / 對客戶 / 對團隊 / 對投資人）、debug 修錯與延伸挑戰。主線帶你跑過一次「背景資料→可驗證骨架」，這裡讓你把骨架手法練到任何提案都能套。挑有興趣的做，不必全做。</p><figure data-kind="互動" data-value="part2/PRAC2-3.html#1"><div class="tool-wrap">
 <!-- Input -->
 <div class="step-label">STEP 01 · 填寫提案基本資訊</div>
@@ -1238,7 +1234,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 <li><input data-cr="prac2-3-c3-r4" id="cr-prac2-3-c3-r4" type="checkbox"/><label for="cr-prac2-3-c3-r4">我能說出為什麼最後一頁要給董事「可以決定的選項」而非感想，以及這對會議效率有何影響</label></li>
 </ul>
 </div>
-</div></figure><h2>情境演練｜4 種提案場合</h2><p>骨架工具背後的真功夫是「把限制條件寫進 Prompt」。下面四個情境各有不同的受眾、時限與目標，你先不看預期 8 頁，自己跑一次骨架 Prompt，再對照「預期 8 頁結構」。每題約 30 分鐘。</p><details><summary>四個情境演練（點擊收合 / 展開）</summary><p>情境 A｜對主管提「工具採購」</p><p>題目：導入 AI 會議紀錄工具（團隊 8 人 / 每週 5 場會議）
+</div></figure><h2>情境演練｜4 種提案場合</h2><p>骨架工具背後的真功夫是「把限制條件寫進 Prompt」。下面四個情境各有不同的受眾、時限與目標，你先不看預期 8 頁，自己跑一次骨架 Prompt，再對照「預期 8 頁結構」。每題約 30 分鐘。</p><details><summary>四個情境演練（點擊收合 / 展開）</summary><p><strong>情境 A｜對主管提「工具採購」</strong></p><p>題目：導入 AI 會議紀錄工具（團隊 8 人 / 每週 5 場會議）
 受眾：部門主管（30 分鐘空檔 + 要看 ROI）
 時限：8 頁 / 15 分鐘口頭報告
 希望達成：主管點頭核准 5 萬以內預算的採購，並同意下月試用 1 個月</p><pre data-kind="複製">【角色】你是協助部門負責人對主管提工具採購案的簡報顧問，熟悉 15 分鐘限時簡報節奏：2 分鐘講痛、8 分鐘講方案、5 分鐘講 ROI 與下一步。
@@ -1276,7 +1272,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 <div class="ar-step-body"><textarea class="ar-reflect" placeholder="一句話：哪個要素最影響結果？"></textarea></div>
 </div>
 <button class="iv-btn iv-btn-primary ar-save">存到我的作品集</button>
-</div></figure><p>情境 B｜對客戶提「服務升級方案」</p><p>題目：既有電商客戶年度合約續約 + 加價升級到「全方位品牌方案」
+</div></figure><p><strong>情境 B｜對客戶提「服務升級方案」</strong></p><p>題目：既有電商客戶年度合約續約 + 加價升級到「全方位品牌方案」
 受眾：客戶行銷經理 + 老闆（兩人在場，決策權在老闆）
 時限：8 頁 / 25 分鐘 + 10 分鐘 Q&amp;A
 希望達成：簽下升級版合約（原年度 36 萬 → 升級年度 72 萬），或至少同意 3 個月 pilot</p><pre data-kind="複製">【角色】你是協助行銷代理商做「續約升級」提案的業務策略顧問，熟悉說服型簡報：先肯定既有成果、再打開想像、再給報價與風險應對。
@@ -1297,7 +1293,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 - P7 一定要給「績效未達標時的退場機制」
 - 禁用 buzzword：「賦能」「生態」「創造價值」「共贏」
 
-【輸出格式】依 8 頁條列，末段附「25 分鐘時間分配 + 預期反駁話術 3 條」。</pre><p data-kind="看到"><strong>預期 8 頁結構</strong><br/>P1 成績單：+75% 營收 / +120% 粉絲 / 導購 3800 單<br/>P2 市場變化：短影音 + 私域 + AI 三股力道<br/>P3 升級輪廓：從執行 → 策略夥伴<br/>P4 四模組：識別 / 月刊 / KOL / EDM<br/>P5 競品比較（我方多 KOL + 現有熟悉度）<br/>P6 年費 72 萬 / 季付 / 達標分潤選項<br/>P7 風險：月檢視 + 6 個月未達標可終止<br/>P8 選項 A：3 個月 pilot；選項 B：年約立簽</p><p>情境 C｜對團隊提「流程優化」</p><p>題目：把「客訴處理流程」從散亂的 Email 改成統一工單系統
+【輸出格式】依 8 頁條列，末段附「25 分鐘時間分配 + 預期反駁話術 3 條」。</pre><p data-kind="看到"><strong>預期 8 頁結構</strong><br/>P1 成績單：+75% 營收 / +120% 粉絲 / 導購 3800 單<br/>P2 市場變化：短影音 + 私域 + AI 三股力道<br/>P3 升級輪廓：從執行 → 策略夥伴<br/>P4 四模組：識別 / 月刊 / KOL / EDM<br/>P5 競品比較（我方多 KOL + 現有熟悉度）<br/>P6 年費 72 萬 / 季付 / 達標分潤選項<br/>P7 風險：月檢視 + 6 個月未達標可終止<br/>P8 選項 A：3 個月 pilot；選項 B：年約立簽</p><p><strong>情境 C｜對團隊提「流程優化」</strong></p><p>題目：把「客訴處理流程」從散亂的 Email 改成統一工單系統
 受眾：客服團隊 12 人（資深 3 人反彈最大）+ 客服主管
 時限：8 頁 / 20 分鐘 + 20 分鐘討論
 希望達成：資深 3 人從反對 → 至少願意試跑 2 週；團隊整體達成「下月正式上線」的共識</p><pre data-kind="複製">【角色】你是協助內部流程變革的組織發展顧問，熟悉「遇阻力的共識型簡報」節奏：先承認痛、再讓反對方被聽見、再給折衷方案。
@@ -1317,7 +1313,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 - P5 要具體列出資深同事的 3 個顧慮並逐一回應，不能籠統「我聽到了」
 - 禁用：「擁抱改變」「走出舒適圈」
 
-【輸出格式】依 8 頁條列，末段補「若有人堅決反對，主管如何收尾」的話術建議。</pre><p data-kind="看到"><strong>預期 8 頁結構</strong><br/>P1 共鳴：我們都接過凌晨的客訴<br/>P2 損失：漏接 42 件 / 退費 13 萬<br/>P3 Email 撐不住的 3 個原因<br/>P4 新系統做什麼（分流 / 追蹤 / 回報）<br/>P5 回應資深同事 3 個顧慮<br/>P6 2 週試跑 + 每週回饋會<br/>P7 角色分工與學習資源<br/>P8 1 號上線 vs 延後的代價</p><p>情境 D｜對投資人提「早期產品」</p><p>題目：第一次見天使投資人，介紹團隊的 AI 教育平台 MVP
+【輸出格式】依 8 頁條列，末段補「若有人堅決反對，主管如何收尾」的話術建議。</pre><p data-kind="看到"><strong>預期 8 頁結構</strong><br/>P1 共鳴：我們都接過凌晨的客訴<br/>P2 損失：漏接 42 件 / 退費 13 萬<br/>P3 Email 撐不住的 3 個原因<br/>P4 新系統做什麼（分流 / 追蹤 / 回報）<br/>P5 回應資深同事 3 個顧慮<br/>P6 2 週試跑 + 每週回饋會<br/>P7 角色分工與學習資源<br/>P8 1 號上線 vs 延後的代價</p><p><strong>情境 D｜對投資人提「早期產品」</strong></p><p>題目：第一次見天使投資人，介紹團隊的 AI 教育平台 MVP
 受眾：天使投資人（看過 200 個 pitch / 愛問「為什麼是你」）
 時限：8 頁 / 5 分鐘 pitch + 10 分鐘問答
 希望達成：拿到下次 30 分鐘深談的機會（不是當場簽）</p><pre data-kind="複製">【角色】你是協助早期新創做 5 分鐘 pitch 的創投顧問，熟悉投資人 30 秒內判斷「值不值得再聊」的節奏：痛 → 解 → 為何是你 → 數字 → 要什麼。

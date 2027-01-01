@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -744,7 +746,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-main:#37528c}</style>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第二章 · 2-2</span></header>
 <main data-正文="" id="main"><p data-kind="導言">PART 2 · 建立文字與知識產能
-</p><p data-kind="導言">CH 2-2 · 2.5h
+</p><p data-kind="眉標">CH 2-2 · 2.5h
 </p><p data-kind="導言">課堂 2.5h · 自學 1.5h</p><h1>文書工作流：Email、公告、週報、會議紀錄</h1><p data-kind="導言">把職場最耗時的四種文書任務，從「每次從零開始」變成「有 Prompt 模板的可重複工作流」。一次建好，終身受用。</p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果 · OUTCOMES</div>
 <div class="outcome-item"><div class="outcome-dot"></div>能建立四種 Email 類型（確認/拒絕/請示/跟進）的可複用 Prompt 模板</div>
@@ -884,12 +886,7 @@ Email 類型：[確認 / 拒絕 / 請示 / 跟進] 擇一
 <label><input type="checkbox"/><span>正文控制在 200 字以內，沒有過時套語</span></label>
 <label><input type="checkbox"/><span>結尾有明確的下一步行動</span></label>
 </div>
-</div></figure><figure data-kind="示意"><div class="case-check" data-mp="ch2-2-walkaway">
-<span class="case-check-label">本節結束前你會帶走</span>
-<label><input type="checkbox"/><span>最低完成線：Email、公告、週報、會議記錄四選一，完成 1 個可直接複用的 Prompt 模板。</span></label>
-<label><input type="checkbox"/><span>模板含【背景／角色／任務／限制】四要素，不是只丟主題就期待 AI 寫好。</span></label>
-<label><input type="checkbox"/><span>能說出這個模板哪一段固定不變、哪一段每次要替換。</span></label>
-</div></figure><p data-kind="眉標">(02)</p><h2>會議記錄的<em>轉換邏輯</em></h2><p>會議記錄最大的問題在「記了沒有用」——因為記錄沒有轉換成行動。AI 最能幫上忙的地方，正是把雜亂的會議記錄或逐字稿，轉換成有負責人、有截止日期的結構化待辦清單。</p><figure data-kind="示意"><div class="meeting-flow">
+</div></figure><p><strong>本節結束前你會帶走</strong></p><ul data-kind="清單"><li>最低完成線：Email、公告、週報、會議記錄四選一，完成 1 個可直接複用的 Prompt 模板。</li><li>模板含【背景／角色／任務／限制】四要素，不是只丟主題就期待 AI 寫好。</li><li>能說出這個模板哪一段固定不變、哪一段每次要替換。</li></ul><p data-kind="眉標">(02)</p><h2>會議記錄的<em>轉換邏輯</em></h2><p>會議記錄最大的問題在「記了沒有用」——因為記錄沒有轉換成行動。AI 最能幫上忙的地方，正是把雜亂的會議記錄或逐字稿，轉換成有負責人、有截止日期的結構化待辦清單。</p><figure data-kind="示意"><div class="meeting-flow">
 <div class="mf-item">
 <div class="mf-arrow">1</div>
 <div class="mf-content">

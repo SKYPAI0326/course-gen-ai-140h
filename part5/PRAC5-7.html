@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -717,7 +719,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第五章 · 5-13</span></header>
-<main data-正文="" id="main"><p data-kind="導言">PART 5 · 自由演練庫</p><p data-kind="導言">自由演練 7 · 0.5h</p><p data-kind="導言">課堂 0.5h · 自學 0.5h</p><h1>站立會議發言抽籤器</h1><p data-kind="導言">晨會從此不無聊。輸入團隊名單，按下抽籤，下一位報告者隨機揭曉——直到所有人都發言完畢。</p><figure data-kind="示意"><div class="outcomes">
+<main data-正文="" id="main"><p data-kind="眉標">PART 5 · 自由演練庫</p><p data-kind="眉標">自由演練 7 · 0.5h</p><p data-kind="導言">課堂 0.5h · 自學 0.5h</p><h1>站立會議發言抽籤器</h1><p data-kind="導言">晨會從此不無聊。輸入團隊名單，按下抽籤，下一位報告者隨機揭曉——直到所有人都發言完畢。</p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">PRACTICE GOALS</div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>練習陣列隨機抽取與狀態管理</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>理解 CSS 動畫搭配 JavaScript 觸發的互動效果</span></div>
@@ -739,16 +741,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 - 背景 #f5f3ee、卡片白色；主按鈕用 #b5703a；字體 Shippori Mincho（標題）+ Noto Sans TC（內文）
 - 名字顯示區用白色卡片、2rem 以上大字型；圓角 6px，無陰影漸層
 
-【輸出格式】只輸出完整的單一 HTML 程式碼，所有功能寫在 inline JS 中，前後不要加任何說明文字或驗證報告——這段你會整段存成 .html 檔，多餘的文字會被一起存進去、變成工具裡的雜訊。</div></figure><p><strong>為何這樣寫：</strong>功能需求逐條寫死，是這套 Prompt 的關鍵——抽籤器最常見的漏做就是「抽過的人會被重抽」「全員抽完按鈕還能按」，把每條規則拆開寫清楚，AI 才不會自行簡化。最後一段明令<strong>只輸出 HTML、不附驗證報告</strong>：產出是要存檔的程式碼，AI 若在前後加說明或報告，會被一起存進 .html 變成工具裡的雜訊。驗證改用更可靠的方式——STEP 4 打開工具，用功能對照檢查表逐項看它做齊了沒。</p><p data-kind="眉標">照著做主線 · STEP 3 / 4 · 上機（約 6 分鐘）</p><h2>跟著這 4 步生出工具並實際用一次</h2><section data-kind="步驟" data-label="1"><h3>複製主版 Prompt 貼進 AI 送出</h3><p>按 STEP 2 主版 Prompt 右上角的「複製指令」鈕。ChatGPT、Gemini、Claude.ai 的免費版都可以，開一個新對話視窗貼上去送出，AI 會回一整段 HTML。</p></section><section data-kind="步驟" data-label="2"><h3>存成 .html 檔</h3><p>把 AI 回的程式碼整段複製，貼進一個純文字檔，存檔時把副檔名改成 <strong>standup-lottery.html</strong>。用 Gemini Canvas 的話可直接按「下載」存檔。</p></section><section data-kind="步驟" data-label="3"><h3>用瀏覽器打開來測</h3><p>在檔案上點兩下，用瀏覽器打開。貼入一份 5 人左右的名單，按「開始抽籤」，再連按 Next 把所有人抽完，看抽過的人有沒有被標掉、全員抽完按鈕有沒有停用。</p></section><section data-kind="步驟" data-label="4"><h3>用 STEP 4 檢查表逐項驗收</h3><p>對照下方「工具功能對照檢查表」逐條打勾。<strong>有任一條沒做到</strong>，回到 AI 對話視窗，把缺的那條規則貼給它說「這個功能沒做到，請補上並重出完整 HTML」，再存檔重測。</p></section><p data-kind="眉標">照著做主線 · STEP 4 / 4 · 工具功能對照檢查表（約 3 分鐘）</p><h2>打開你生出的工具，逐項對照打勾</h2><p>這張表的每一條都對應 STEP 2 Prompt 裡寫的一條規格。打開你存下的 <strong>standup-lottery.html</strong>，逐項實測——全部勾起來，才算這條主線完成。</p><figure data-kind="示意"><div class="case-check">
-<span class="case-check-label">工具功能對照檢查表</span>
-<label><input type="checkbox"/><span>有一個文字框可貼入名單，每行一位；按「開始抽籤」能初始化，空白行被忽略</span></label>
-<label><input type="checkbox"/><span>名單為空時按「開始抽籤」會有提示，不會直接出錯或無反應</span></label>
-<label><input type="checkbox"/><span>有大型「Next」按鈕，每按一次隨機抽出一位，名字以大字體彈入顯示</span></label>
-<label><input type="checkbox"/><span>抽過的名字以刪除線標籤列在下方，不會被重複抽到</span></label>
-<label><input type="checkbox"/><span>有「已發言 N / 總數 N」計數，數字隨抽籤正確更新</span></label>
-<label><input type="checkbox"/><span>全員抽完後 Next 按鈕自動停用，並顯示「全員發言完畢」完成訊息</span></label>
-<label><input type="checkbox"/><span>有「重置名單」按鈕，按下能清空回到輸入名單畫面</span></label>
-</div></figure><section data-kind="重點"><p>💡
+【輸出格式】只輸出完整的單一 HTML 程式碼，所有功能寫在 inline JS 中，前後不要加任何說明文字或驗證報告——這段你會整段存成 .html 檔，多餘的文字會被一起存進去、變成工具裡的雜訊。</div></figure><p><strong>為何這樣寫：</strong>功能需求逐條寫死，是這套 Prompt 的關鍵——抽籤器最常見的漏做就是「抽過的人會被重抽」「全員抽完按鈕還能按」，把每條規則拆開寫清楚，AI 才不會自行簡化。最後一段明令<strong>只輸出 HTML、不附驗證報告</strong>：產出是要存檔的程式碼，AI 若在前後加說明或報告，會被一起存進 .html 變成工具裡的雜訊。驗證改用更可靠的方式——STEP 4 打開工具，用功能對照檢查表逐項看它做齊了沒。</p><p data-kind="眉標">照著做主線 · STEP 3 / 4 · 上機（約 6 分鐘）</p><h2>跟著這 4 步生出工具並實際用一次</h2><section data-kind="步驟" data-label="1"><h3>複製主版 Prompt 貼進 AI 送出</h3><p>按 STEP 2 主版 Prompt 右上角的「複製指令」鈕。ChatGPT、Gemini、Claude.ai 的免費版都可以，開一個新對話視窗貼上去送出，AI 會回一整段 HTML。</p></section><section data-kind="步驟" data-label="2"><h3>存成 .html 檔</h3><p>把 AI 回的程式碼整段複製，貼進一個純文字檔，存檔時把副檔名改成 <strong>standup-lottery.html</strong>。用 Gemini Canvas 的話可直接按「下載」存檔。</p></section><section data-kind="步驟" data-label="3"><h3>用瀏覽器打開來測</h3><p>在檔案上點兩下，用瀏覽器打開。貼入一份 5 人左右的名單，按「開始抽籤」，再連按 Next 把所有人抽完，看抽過的人有沒有被標掉、全員抽完按鈕有沒有停用。</p></section><section data-kind="步驟" data-label="4"><h3>用 STEP 4 檢查表逐項驗收</h3><p>對照下方「工具功能對照檢查表」逐條打勾。<strong>有任一條沒做到</strong>，回到 AI 對話視窗，把缺的那條規則貼給它說「這個功能沒做到，請補上並重出完整 HTML」，再存檔重測。</p></section><p data-kind="眉標">照著做主線 · STEP 4 / 4 · 工具功能對照檢查表（約 3 分鐘）</p><h2>打開你生出的工具，逐項對照打勾</h2><p>這張表的每一條都對應 STEP 2 Prompt 裡寫的一條規格。打開你存下的 <strong>standup-lottery.html</strong>，逐項實測——全部勾起來，才算這條主線完成。</p><p><strong>工具功能對照檢查表</strong></p><ul data-kind="清單"><li>有一個文字框可貼入名單，每行一位；按「開始抽籤」能初始化，空白行被忽略</li><li>名單為空時按「開始抽籤」會有提示，不會直接出錯或無反應</li><li>有大型「Next」按鈕，每按一次隨機抽出一位，名字以大字體彈入顯示</li><li>抽過的名字以刪除線標籤列在下方，不會被重複抽到</li><li>有「已發言 N / 總數 N」計數，數字隨抽籤正確更新</li><li>全員抽完後 Next 按鈕自動停用，並顯示「全員發言完畢」完成訊息</li><li>有「重置名單」按鈕，按下能清空回到輸入名單畫面</li></ul><section data-kind="重點"><p>💡
 
 <strong>主線到這裡結束。</strong>你已經用 AI 生出一個能在晨會現場用的抽籤器。想再練深一點，往下走「進階練習池」——那裡有現成可玩的互動工具、另一版復刻 Prompt、進階挑戰、真實 Scrum 團隊的延伸案例與自我演練。
       

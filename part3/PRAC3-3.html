@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -785,7 +787,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 (function(){const K='gen140_auth',H='34810b0ecfa2dab0a29120fc3ff1f867aec23bc5f23a184b8c6c3c7d3a550400';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">生成式AI職訓實務應用班</a><span class="tag">第三章 · 3-6</span></header>
-<main data-正文="" id="main"><p data-kind="導言">PART 3 · 把資料變成流程</p><p data-kind="導言">PRAC 3-3 · 2.5h</p><p data-kind="導言">課堂 2.5h · 自學 2h</p><h1>表單送件 → AI 摘要<br/>→ 通知回傳</h1><p>在 Make 或 n8n 完成第一條真正跑起來的 AI 自動化鏈。</p><figure data-kind="示意"><div class="mission-box">
+<main data-正文="" id="main"><p data-kind="導言">PART 3 · 把資料變成流程</p><p data-kind="眉標">PRAC 3-3 · 2.5h</p><p data-kind="導言">課堂 2.5h · 自學 2h</p><h1>表單送件 → AI 摘要<br/>→ 通知回傳</h1><p>在 Make 或 n8n 完成第一條真正跑起來的 AI 自動化鏈。</p><figure data-kind="示意"><div class="mission-box">
 <div>
 <div class="mission-label">任務步驟</div>
 <div class="mission-val">5 個步驟</div>
@@ -811,7 +813,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 4. 2026/05/06 16:25 ｜ 吳家蓉 ｜ 5 ｜ 實作練習 ｜ 沒有建議，整體很好 ｜ （未填）
 5. 2026/05/06 16:33 ｜ 王思妤 ｜ 2 ｜ （未填）｜ 課程內容跟報名說明落差大，想了解能不能補課 ｜ ssuyu.wang@example.com
 6. 2026/05/06 16:41 ｜ 何宗翰 ｜ 1 ｜ （未填）｜ 講師遲到 25 分鐘，希望主辦單位說明並提供補償方案 ｜ tsunghan.ho@example.com</div>
-</div></figure><p data-kind="範例"><strong>預期範例（成品該長什麼樣，供 STEP 5 對照）</strong><br/><br/>
+</div></figure><p data-kind="看到"><strong>預期範例（成品該長什麼樣，供 STEP 5 對照）</strong><br/><br/>
         本批共讀進 <strong>6 筆</strong>回應；平均滿意度 <strong>3.3</strong>；需後續聯繫 <strong>2 筆</strong><br/><br/>
         | 姓名 | 滿意度級別 | 主要建議 | 需後續聯繫 |<br/>
         | 林佩蓁 | 高（5）| 教室冷氣偏冷，建議調整 | 否 |<br/>
@@ -839,16 +841,10 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 接著輸出 Markdown 表格，欄位為 姓名 | 滿意度級別 | 主要建議 | 需後續聯繫
 不要捏造表單沒有的資訊；資料沒寫的就標「未提供」或「無建議」。
 
-【驗證要求】最後補一行：我判定需後續聯繫共 ? 筆，分別是 ?（列出姓名）。</pre><p data-kind="範例"><strong>為何這樣寫：</strong><br/>
+【驗證要求】最後補一行：我判定需後續聯繫共 ? 筆，分別是 ?（列出姓名）。</pre><p data-kind="看到"><strong>為何這樣寫：</strong><br/>
         · <strong>角色</strong>讓 AI 進入「課務行政助理」視角，輸出會更貼近「主管要看的摘要」，而不是泛泛的條列。<br/>
         · <strong>任務第 4 點是關鍵</strong>：把「需後續聯繫」的判定寫成明確規則（滿意度 ≤ 2 或建議含投訴類字眼），AI 才不會憑感覺亂標，也不會因為對方建議寫得客氣就漏掉該追的人。<br/>
-        · <strong>驗證要求</strong>強制 AI 自報「需聯繫幾筆、是哪幾位」，你才能一眼對照預期範例，檢查它判定標準有沒有跑掉。這就是讓自動化鏈裡 AI 摘要段「結果可被驗證」的設計——接到 Make / n8n 後，這一行也能用來判斷流程有沒有跑歪。</p><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>複製素材</h3><p>把 STEP 2 上方那段 6 筆課後回饋表單回應整段選取、複製。</p></section><section data-kind="步驟" data-label="2"><h3>打開 AI 工具開新對話</h3><p>ChatGPT、Gemini、Copilot、Claude.ai 的免費版都可以，開一個新對話視窗。</p></section><section data-kind="步驟" data-label="3"><h3>貼上主版 Prompt 與素材</h3><p>複製 STEP 3 的主版 Prompt 貼進 AI，把裡面的 <code>[貼上上方 6 筆表單回應]</code> 換成你剛複製的素材，送出。</p></section><section data-kind="步驟" data-label="4"><h3>看輸出的第一行</h3><p>AI 應該說「讀進 6 筆、平均滿意度 3.3、需後續聯繫 2 筆」。如果數字不一樣，先別急，到 STEP 5 用檢查表找出問題再重跑。</p></section><section data-kind="步驟" data-label="5"><h3>存下摘要表</h3><p>把 AI 給的 Markdown 表格複製到記事本或試算表。這就是「AI 摘要」這一段的產出——在真實的 Make / n8n 流程裡，它會被自動寫回試算表、再觸發通知。</p></section><p data-kind="導言"><strong>免費版提醒：</strong>這份素材只有 6 筆、約 350 字，所有主流免費版 AI 都放得下，全程貼文字、免上傳檔案。真實表單一梯可能幾十筆，分批貼上、或之後接到 Make / n8n 由流程自動逐筆送，都可以——主線先把單批跑通就好。</p><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</p><h2>離開前對照預期範例打 4 個勾</h2><p data-kind="導言">AI 的摘要表看起來再整齊，都要驗。把你的輸出和 STEP 2 的<strong>預期範例</strong>逐項比對，下面 4 項全部確認過，今天的主線才算完成。對不上的，回 STEP 4 重跑一次。</p><p>對照預期範例檢查表
-<strong>總筆數</strong>：AI 第一行有沒有說「讀進 6 筆」？少於 6 代表它漏看了回應，對不上預期範例。
-<strong>平均滿意度</strong>：AI 報的平均滿意度應為 <strong>3.3</strong>（5＋4＋3＋5＋2＋1＝20，÷6≈3.3）。對不上代表它算錯或漏算某筆分數。
-<strong>需後續聯繫筆數</strong>：應為 <strong>2 筆，分別是王思妤、何宗翰</strong>。和預期範例一致才算對。多標、少標都代表判定規則跑掉了。
-<strong>沒有捏造</strong>：對照預期範例，AI 有沒有冒出表單沒寫的細節（補課的具體安排、補償的金額、聯絡時間）？「建議」欄為空的兩筆（陳柏宇、吳家蓉）有沒有被硬填內容？表單沒寫的就不該出現。
-
-</p><p data-kind="導言">4 個勾全打完，你已經把自動化鏈裡最核心的「AI 摘要」段練會了。想再多練——往下走「進階練習池」：那裡有表單的資料結構、流程規格書產生器、三條真實觸發鏈的 Webhook／n8n 節點、情境演練與 Quiz，把這段「AI 摘要」接上觸發與通知，組成一條真正能在 Make / n8n 跑起來的自動化鏈。</p><p data-kind="眉標">PRACTICE POOL · 進階練習池</p><h2>完成主線後的自選加練區</h2><p data-kind="導言">下面是這頁原本的完整內容：從建表單、流程規格書產生器，到三條真實觸發鏈與情境演練。主線練的是其中「AI 摘要」那一段；這裡把它接上觸發與通知，組成完整一條 Make / n8n 自動化鏈。先跑完上面的主線，再依興趣選做這區。</p><p data-kind="眉標">STEPS · 任務步驟</p><h2>依序完成這五個步驟</h2><section data-kind="步驟" data-label="1"><h3>建立 Google 表單</h3><p>設計一個情境表單（如「課後回饋」或「需求申請」），連結到 Google Sheets。確保 Sheets 有一個「回應」工作表，作為後續觸發的資料來源。</p></section><section data-kind="步驟" data-label="2"><h3>在 Make/n8n 建立流程</h3><p>新增「Google Sheets → 觸發」節點，設定監聽新列。Make 使用「Watch Rows」，n8n 使用「Google Sheets Trigger」。</p></section><section data-kind="步驟" data-label="3"><h3>加入 AI 摘要節點</h3><p>呼叫 Claude 或 GPT，輸入表單回答，輸出一段結構化摘要。System Prompt 要明確說明摘要格式（例如：主題、關鍵點、建議行動）。</p></section><section data-kind="步驟" data-label="4"><h3>設定輸出目的地</h3><p>將摘要寫回 Sheets 的新欄位，同時發 Email 或 Slack 通知。兩個輸出可以並行，用「Router」或「Branch」節點分叉。</p></section><section data-kind="步驟" data-label="5"><h3>執行測試</h3><p>實際提交表單一次，確認整條鏈路跑通。在 Make/n8n 的執行紀錄中確認每個節點都成功，沒有錯誤訊息。</p></section><p data-kind="眉標">TOOL · 互動工具</p><h2>流程規格書產生器</h2><figure data-kind="互動" data-value="part3/PRAC3-3.html#1"><div class="tool-wrap">
+        · <strong>驗證要求</strong>強制 AI 自報「需聯繫幾筆、是哪幾位」，你才能一眼對照預期範例，檢查它判定標準有沒有跑掉。這就是讓自動化鏈裡 AI 摘要段「結果可被驗證」的設計——接到 Make / n8n 後，這一行也能用來判斷流程有沒有跑歪。</p><p data-kind="眉標">照著做主線 · STEP 4 / 5 · 換你跑（20 分鐘）</p><h2>跟著這 5 步跑一次</h2><section data-kind="步驟" data-label="1"><h3>複製素材</h3><p>把 STEP 2 上方那段 6 筆課後回饋表單回應整段選取、複製。</p></section><section data-kind="步驟" data-label="2"><h3>打開 AI 工具開新對話</h3><p>ChatGPT、Gemini、Copilot、Claude.ai 的免費版都可以，開一個新對話視窗。</p></section><section data-kind="步驟" data-label="3"><h3>貼上主版 Prompt 與素材</h3><p>複製 STEP 3 的主版 Prompt 貼進 AI，把裡面的 <code>[貼上上方 6 筆表單回應]</code> 換成你剛複製的素材，送出。</p></section><section data-kind="步驟" data-label="4"><h3>看輸出的第一行</h3><p>AI 應該說「讀進 6 筆、平均滿意度 3.3、需後續聯繫 2 筆」。如果數字不一樣，先別急，到 STEP 5 用檢查表找出問題再重跑。</p></section><section data-kind="步驟" data-label="5"><h3>存下摘要表</h3><p>把 AI 給的 Markdown 表格複製到記事本或試算表。這就是「AI 摘要」這一段的產出——在真實的 Make / n8n 流程裡，它會被自動寫回試算表、再觸發通知。</p></section><p data-kind="導言"><strong>免費版提醒：</strong>這份素材只有 6 筆、約 350 字，所有主流免費版 AI 都放得下，全程貼文字、免上傳檔案。真實表單一梯可能幾十筆，分批貼上、或之後接到 Make / n8n 由流程自動逐筆送，都可以——主線先把單批跑通就好。</p><p data-kind="眉標">照著做主線 · STEP 5 / 5 · 驗證有沒有做對（5 分鐘）</p><h2>離開前對照預期範例打 4 個勾</h2><p data-kind="導言">AI 的摘要表看起來再整齊，都要驗。把你的輸出和 STEP 2 的<strong>預期範例</strong>逐項比對，下面 4 項全部確認過，今天的主線才算完成。對不上的，回 STEP 4 重跑一次。</p><p><strong>對照預期範例檢查表</strong></p><ul data-kind="清單"><li><strong>總筆數</strong>：AI 第一行有沒有說「讀進 6 筆」？少於 6 代表它漏看了回應，對不上預期範例。</li><li><strong>平均滿意度</strong>：AI 報的平均滿意度應為 <strong>3.3</strong>（5＋4＋3＋5＋2＋1＝20，÷6≈3.3）。對不上代表它算錯或漏算某筆分數。</li><li><strong>需後續聯繫筆數</strong>：應為 <strong>2 筆，分別是王思妤、何宗翰</strong>。和預期範例一致才算對。多標、少標都代表判定規則跑掉了。</li><li><strong>沒有捏造</strong>：對照預期範例，AI 有沒有冒出表單沒寫的細節（補課的具體安排、補償的金額、聯絡時間）？「建議」欄為空的兩筆（陳柏宇、吳家蓉）有沒有被硬填內容？表單沒寫的就不該出現。</li></ul><p data-kind="導言">4 個勾全打完，你已經把自動化鏈裡最核心的「AI 摘要」段練會了。想再多練——往下走「進階練習池」：那裡有表單的資料結構、流程規格書產生器、三條真實觸發鏈的 Webhook／n8n 節點、情境演練與 Quiz，把這段「AI 摘要」接上觸發與通知，組成一條真正能在 Make / n8n 跑起來的自動化鏈。</p><p data-kind="眉標">PRACTICE POOL · 進階練習池</p><h2>完成主線後的自選加練區</h2><p data-kind="導言">下面是這頁原本的完整內容：從建表單、流程規格書產生器，到三條真實觸發鏈與情境演練。主線練的是其中「AI 摘要」那一段；這裡把它接上觸發與通知，組成完整一條 Make / n8n 自動化鏈。先跑完上面的主線，再依興趣選做這區。</p><p data-kind="眉標">STEPS · 任務步驟</p><h2>依序完成這五個步驟</h2><section data-kind="步驟" data-label="1"><h3>建立 Google 表單</h3><p>設計一個情境表單（如「課後回饋」或「需求申請」），連結到 Google Sheets。確保 Sheets 有一個「回應」工作表，作為後續觸發的資料來源。</p></section><section data-kind="步驟" data-label="2"><h3>在 Make/n8n 建立流程</h3><p>新增「Google Sheets → 觸發」節點，設定監聽新列。Make 使用「Watch Rows」，n8n 使用「Google Sheets Trigger」。</p></section><section data-kind="步驟" data-label="3"><h3>加入 AI 摘要節點</h3><p>呼叫 Claude 或 GPT，輸入表單回答，輸出一段結構化摘要。System Prompt 要明確說明摘要格式（例如：主題、關鍵點、建議行動）。</p></section><section data-kind="步驟" data-label="4"><h3>設定輸出目的地</h3><p>將摘要寫回 Sheets 的新欄位，同時發 Email 或 Slack 通知。兩個輸出可以並行，用「Router」或「Branch」節點分叉。</p></section><section data-kind="步驟" data-label="5"><h3>執行測試</h3><p>實際提交表單一次，確認整條鏈路跑通。在 Make/n8n 的執行紀錄中確認每個節點都成功，沒有錯誤訊息。</p></section><p data-kind="眉標">TOOL · 互動工具</p><h2>流程規格書產生器</h2><figure data-kind="互動" data-value="part3/PRAC3-3.html#1"><div class="tool-wrap">
 <div class="tool-topbar">
 <div class="tool-dot tool-dot-r"></div>
 <div class="tool-dot tool-dot-y"></div>
@@ -1370,7 +1366,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </div></figure><p data-kind="眉標">(A) · Automation Drills</p><h2>情境演練：<em>三條真實觸發鏈</em></h2><p data-kind="導言">工具產生器只是把規格書寫出來，真實自動化要面對的是：Webhook payload 欄位缺、AI 節點偶發噴錯、通知頻道一多就開始亂炸。下面三個情境提供觸發事件、輸入資料、期望通知三段，附上 n8n 流程節點列表讓你對著做。做完一輪約 60 分鐘，把規則帶回公司手上的表單試跑一次才是真的學會。</p><details><summary>
 情境 A · 新客戶聯絡表單
 Webhook 接入 → AI 判斷意圖（詢價／合作／客訴／其他）→ 分派到對應 Slack 頻道。
-</summary><p>觸發事件｜官網「聯絡我們」送出後打 Webhook</p><p>POST /webhook/contact-form
+</summary><p><strong>觸發事件｜官網「聯絡我們」送出後打 Webhook</strong></p><p>POST /webhook/contact-form
 Content-Type: application/json
 
 {
@@ -1380,7 +1376,7 @@ Content-Type: application/json
   "email": "daming.wang@example.com",
   "phone": "02-2345-6789",
   "message": "你好 看到你們網站上的企業顧問方案 想約一個 30 分鐘的線上簡報 我們公司 80 人規模 主要想解決業務流程自動化 下週三四下午比較方便"
-}</p><p>n8n 流程步驟</p><pre data-kind="複製">1. Webhook (trigger)
+}</p><p><strong>n8n 流程步驟</strong></p><pre data-kind="複製">1. Webhook (trigger)
    └─ Path: /contact-form
    └─ Response: immediately (204)
 
@@ -1413,7 +1409,7 @@ Content-Type: application/json
 <strong>常見漏點</strong>：phone 沒規範格式（有人填 09xx-xxx-xxx 有人填 +886）要在 Set 節點先 normalize；message 是空字串時要 skip 不要送 AI 浪費 token。</p></details><details><summary>
 情境 B · 員工請假單
 Google Form 送出 → AI 摘要請假原因與代理人工作 → Email 通知代理人。
-</summary><p>觸發事件｜Google Form 寫入試算表新列</p><p>試算表：人資_請假單_2026
+</summary><p><strong>觸發事件｜Google Form 寫入試算表新列</strong></p><p>試算表：人資_請假單_2026
 新列欄位：
 - 時間戳記：2026/04/20 09:32:11
 - 申請人：林曉芬（行銷部）
@@ -1421,7 +1417,7 @@ Google Form 送出 → AI 摘要請假原因與代理人工作 → Email 通知�
 - 請假類型：事假
 - 起訖：2026/04/24 全天 ~ 2026/04/26 全天（3 天）
 - 事由：小孩學校校外教學要陪同 當天下午有一個客戶 A 的提案會議需要代理人代開 simo 桌面已整理好交接文件 需要代確認三件事：提案 PDF 最終版／講者接待動線／會後感謝信
-- 附件：https://drive.google.com/file/d/1xyz/交接清單.pdf</p><p>n8n 流程步驟</p><pre data-kind="複製">1. Google Sheets Trigger
+- 附件：https://drive.google.com/file/d/1xyz/交接清單.pdf</p><p><strong>n8n 流程步驟</strong></p><pre data-kind="複製">1. Google Sheets Trigger
    └─ Spreadsheet: 人資_請假單_2026
    └─ Mode: row added
 
@@ -1464,7 +1460,7 @@ Google Form 送出 → AI 摘要請假原因與代理人工作 → Email 通知�
 <strong>易漏點</strong>：代理人 email 欄位是「姓名」而非 email，要先用員工名冊對照表查出來；同一天同部門兩人請假要加一段 conflict 警告。</p></details><details><summary>
 情境 C · 客訴通報
 LINE Bot 收訊 → AI 評估情緒＋急迫度 → 按優先級通知主管（P1 電話 / P2 LINE / P3 工單）。
-</summary><p>觸發事件｜品牌 LINE 官方帳號收到客人訊息</p><p>{
+</summary><p><strong>觸發事件｜品牌 LINE 官方帳號收到客人訊息</strong></p><p>{
   "event": "message",
   "source": {
     "type": "user",
@@ -1477,7 +1473,7 @@ LINE Bot 收訊 → AI 評估情緒＋急迫度 → 按優先級通知主管（P
     "text": "我上週買的藍牙耳機用了三天右邊就沒聲音 上禮拜已經 LINE 問客服 到現在都沒人理我 我已經是你們家買第五次了 這樣我下次真的不會再買 你們品管是在做什麼",
     "timestamp": "2026-04-20T11:04:33+08:00"
   }
-}</p><p>n8n 流程步驟</p><pre data-kind="複製">1. LINE Webhook (trigger)
+}</p><p><strong>n8n 流程步驟</strong></p><pre data-kind="複製">1. LINE Webhook (trigger)
    └─ events[].type == "message"
 
 2. Set (bind member lookup)

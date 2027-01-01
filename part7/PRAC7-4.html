@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -746,7 +748,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </p><h1>部署與驗收</h1><p data-kind="導言">把 v1 部署到公開網址，完成 10 筆測試案例，更新作品集。這一小時結束，你有了一個真實存在於網路上的 AI 應用。</p><figure data-kind="示意"><div class="mission-box">
 <div class="mission-label">任務目標</div>
 <div class="mission-text">含後端的 AI App 部署到 Render；純靜態頁面使用 GitHub Pages，個人非商業作品可選 Vercel Hobby。取得公開 URL 後執行驗收測試並記錄通過率，更新作品集展示頁。最低完成線是：公開網址可開啟、至少 1 筆正式環境測試成功、手機畫面可用。</div>
-</div></figure><figure data-kind="示意"><div class="mission-label">本節結束前</div></figure><figure data-kind="示意"><div class="mission-text">
+</div></figure><p data-kind="眉標">本節結束前</p><figure data-kind="示意"><div class="mission-text">
 <strong>最低完成線：</strong>部署連結、正式網址驗收截圖、錯誤修正紀錄。若部署失敗，至少交出 build log 截圖、錯誤原因分類與下一步修正方案。<br/>
 <strong>一句話說明：</strong>這個專題現在已經可以在哪個公開網址被打開與測試。<br/>
 <strong>檢查證據：</strong>正式網址可開啟、至少 1 筆 AI 回應成功、手機畫面可用，並記錄測試通過率。<br/>
@@ -1005,7 +1007,7 @@ A：我會把 GitHub 專案權限轉給你或你指定的工程師。程式碼�
 ● 停留時間：3–15 秒（手機滑到，沒興趣就走）
 ● 期望行動：點進其中 1 個專題詳細頁，或把網址加到書籤
 ● 限制：3 個專題同時出現，不能讓訪客選擇障礙；自我介紹 1 句話，不要寫履歷式自述</div>
-</div></figure><p>頁面結構 Prompt</p><pre data-kind="複製">## 角色
+</div></figure><p><strong>頁面結構 Prompt</strong></p><pre data-kind="複製">## 角色
 你是作品集 landing page 的資訊架構師，擅長讓訪客 3 秒看懂製作者在做什麼。
 
 ## 任務
@@ -1037,7 +1039,7 @@ A：我會把 GitHub 專案權限轉給你或你指定的工程師。程式碼�
 ● 停留時間：30 秒–3 分鐘（有具體問題才會停下來看）
 ● 期望行動：點 CTA 試用、留 Email、或加入 waitlist
 ● 限制：第一屏就要回答「這解決我什麼問題」；Demo 影片要在 1 分鐘內看到核心功能</div>
-</div></figure><p>頁面結構 Prompt</p><pre data-kind="複製">## 角色
+</div></figure><p><strong>頁面結構 Prompt</strong></p><pre data-kind="複製">## 角色
 你是 SaaS / 工具型產品 landing page 的結構設計師。
 
 ## 任務
@@ -1073,7 +1075,7 @@ A：我會把 GitHub 專案權限轉給你或你指定的工程師。程式碼�
 ● 停留時間：3–8 分鐘（會認真看技術決策與取捨）
 ● 期望行動：分享到社群、follow 你的 GitHub、把你加進「這人懂做東西」清單
 ● 限制：可以講技術，但要講「為什麼選這個」不是「這東西很酷」；踩坑紀錄要誠實，不要包裝成「我早就知道」</div>
-</div></figure><p>頁面結構 Prompt</p><pre data-kind="複製">## 角色
+</div></figure><p><strong>頁面結構 Prompt</strong></p><pre data-kind="複製">## 角色
 你是寫給技術社群看的工程 blog / case study 結構師，目標讓讀者學到東西，而不是炫耀。
 
 ## 任務
@@ -1108,7 +1110,7 @@ A：我會把 GitHub 專案權限轉給你或你指定的工程師。程式碼�
 ● 停留時間：2–5 分鐘（會看數字、比較差異）
 ● 期望行動：預約 30 分鐘通話、下載方案書、直接 LINE 聯絡
 ● 限制：第一屏就要有「問題規模有多大」的數字；解法段要明確與市面上現有工具的差異，不能含糊</div>
-</div></figure><p>頁面結構 Prompt</p><pre data-kind="複製">## 角色
+</div></figure><p><strong>頁面結構 Prompt</strong></p><pre data-kind="複製">## 角色
 你是 B2B 商業提案 landing page 的結構策略師，讀者會用「值不值得預約通話」的角度看。
 
 ## 任務

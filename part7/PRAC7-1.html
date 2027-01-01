@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -738,7 +740,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 </p><h1>開發衝刺第一輪</h1><p data-kind="導言">4 小時，目標一個：讓你的專題主要使用路徑可以跑通。不需要完美，需要可以讓人用。</p><figure data-kind="示意"><div class="mission-box">
 <div class="mission-label">任務目標</div>
 <div class="mission-text">完成專題 v0：前端頁面架好、AI 串接跑通、核心輸入<span aria-hidden="true">→</span>輸出路徑可以演示。用下方「專題定義器」確認你的設計方向後，開始開發。</div>
-</div></figure><figure data-kind="示意"><div class="mission-label">本節結束前</div></figure><figure data-kind="示意"><div class="mission-text">
+</div></figure><p data-kind="眉標">本節結束前</p><figure data-kind="示意"><div class="mission-text">
 <strong>必交：</strong>第一輪可用 demo 連結，或 3 張核心流程截圖（輸入畫面、送出後 Loading、AI 回應結果）。<br/>
 <strong>一句話說明：</strong>這個 v0 demo 已經能讓使用者完成哪一件事。<br/>
 <strong>檢查證據：</strong>正常輸入、邊界輸入、空白輸入各 1 筆測試結果，至少 1 筆截圖看得到成功輸出。<br/>
@@ -795,18 +797,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 
 ——以下是我的 v0 規格書——
 [貼上專題定義器產出的 spec 全文]</pre><p><strong>期待 LLM 回覆會看到</strong><br/>① 模糊偵測表（3-5 列，每列含原文／為何模糊／建議改寫三欄）<br/>② MVP 三級分類（必做／可砍／越界各帶 1 句理由）<br/>③ GWT 驗收條件清單（每個必做功能 1 行）<br/>④ 30 字優先級結論<br/><br/>⚠ 若 LLM 只回「整體看起來不錯」這種泛用評語，代表 spec 太薄餵不出具體建議——回去重填工具欄位（特別是 System Prompt 與「先不做」欄）再來。
-
-演練檢核
-把規格書貼進網頁版 LLM 並拿到完整三段回覆
-至少採納 1 條「模糊偵測」建議改寫 spec
-把「越界該移除」清單對照到工具的「先不做」欄位
-把 GWT 驗收條件貼到 README，作為 PRAC7-3 開發日誌的初始驗收線
-
-
-
-
-
-</p><figure data-kind="互動" data-value="part7/PRAC7-1.html#2"><div class="reveal">
+</p><p><strong>演練檢核</strong></p><ul data-kind="清單"><li>把規格書貼進網頁版 LLM 並拿到完整三段回覆</li><li>至少採納 1 條「模糊偵測」建議改寫 spec</li><li>把「越界該移除」清單對照到工具的「先不做」欄位</li><li>把 GWT 驗收條件貼到 README，作為 PRAC7-3 開發日誌的初始驗收線</li></ul><figure data-kind="互動" data-value="part7/PRAC7-1.html#2"><div class="reveal">
 <div class="progress-label" id="prog-label">完成進度：0 / 5</div>
 <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar" style="width:0%"></div></div>
 <div class="challenge-title">第一輪衝刺驗收</div>
